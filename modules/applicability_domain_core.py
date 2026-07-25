@@ -1,7 +1,12 @@
 
+import logging
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+
+
+logger = logging.getLogger(__name__)
 
 def ad_build_williams_plot_df(
     y_true,
@@ -129,85 +134,6 @@ def ad_make_williams_plot(
  
  
 def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
-    """
-    Applicability Domain через leverage.
-
-    X_train — матрица обучающих дескрипторов.
-    X_query — матрица веществ, для которых считаем leverage.
-              Если None, считаем для самой обучающей выборки.
-
-    Возвращает:
-    {
-        "leverage": ndarray,
-        "threshold": float,
-        "p": int,
-        "n": int,
-        "status": list[str]
-    }
-    """
-    X_train = np.asarray(X_train, dtype=float)
-
-    if X_query is None:
-        X_query = X_train
-    else:
-        X_query = np.asarray(X_query, dtype=float)
-
-    if X_train.ndim != 2:
-        raise ValueError("X_train должен быть двумерной матрицей.")
-
-    if X_query.ndim != 2:
-        raise ValueError("X_query должен быть двумерной матрицей.")
-
-    n, p = X_train.shape
-
-    if n < 2:
-        raise ValueError("Для Applicability Domain нужно минимум 2 вещества.")
-
-    if X_query.shape[1] != p:
-        raise ValueError(
-            f"Число дескрипторов X_query ({X_query.shape[1]}) "
-            f"не совпадает с X_train ({p})."
-        )
-
-    # Добавляем свободный член, поэтому p_eff = p + 1.
-    X_train_aug = np.column_stack([
-        np.ones(n),
-        X_train
-    ])
-
-    X_query_aug = np.column_stack([
-        np.ones(X_query.shape[0]),
-        X_query
-    ])
-
-    rank = int(np.linalg.matrix_rank(X_train_aug))
-    xtx_inv = np.linalg.pinv(X_train_aug.T @ X_train_aug)
-
-    leverage = np.sum(
-        (X_query_aug @ xtx_inv) * X_query_aug,
-        axis=1
-    )
-
-    p_eff = rank
-    threshold = 3.0 * p_eff / n
-
-    # Формально h не может быть больше 1 для обучающей OLS-H,
-    # но при p >> n и псевдообратной матрице порог может быть > 1.
-    # Для отображения оставляем классическую формулу.
-    status = [
-        "в AD" if h <= threshold else "вне AD"
-        for h in leverage
-    ]
-
-    return {
-        "leverage": leverage,
-        "threshold": float(threshold),
-        "p": int(p),
-        "n": int(n),
-        "status": status
-    }
-
-def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     """Applicability Domain via leverage with rank-aware threshold."""
     X_train = np.asarray(X_train, dtype=float)
     if X_query is None:
@@ -312,6 +238,7 @@ def qspr_count_outside_ad_for_model(model_data):
         percent_out = n_out / len(leverage) * 100 if len(leverage) else np.nan
         return n_out, percent_out
     except Exception:
+        logger.exception("Could not calculate leverage AD summary for the model.")
         return np.nan, np.nan    
 
 def ad_williams_summary(

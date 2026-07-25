@@ -282,28 +282,6 @@ def uncertainty_range_ad(X_train, X_query, tolerance=0.05):
     }
 
 
-def uncertainty_leverage_ad(X_train, X_query):
-    """Classical leverage AD for query objects."""
-    X_train = _matrix(X_train, "X_train")
-    X_query = _matrix(X_query, "X_query")
-    if X_train.shape[1] != X_query.shape[1]:
-        raise ValueError("X_train and X_query dimensions differ.")
-    n, p = X_train.shape
-    train_augmented = np.column_stack([np.ones(n), X_train])
-    query_augmented = np.column_stack([np.ones(len(X_query)), X_query])
-    inverse = np.linalg.pinv(train_augmented.T @ train_augmented)
-    leverage = np.sum(
-        (query_augmented @ inverse) * query_augmented,
-        axis=1,
-    )
-    threshold = 3.0 * (p + 1) / n
-    return {
-        "leverage": leverage,
-        "threshold": float(threshold),
-        "inside": leverage <= threshold,
-    }
-
-
 def _morgan_fingerprint(smiles):
     if Chem is None or rdFingerprintGenerator is None:
         return None

@@ -20,6 +20,7 @@ import json
 import time
 import uuid
 import shutil
+import logging
 import urllib.parse
 import urllib.request
 import threading
@@ -32,7 +33,83 @@ import pandas as pd
 from rdkit import Chem
 from sklearn.decomposition import TruncatedSVD
 
+try:
+    from .system_error_log import log_message as augur_log_message
+except ImportError:
+    try:
+        from system_error_log import log_message as augur_log_message  # type: ignore
+    except ImportError:
+        def augur_log_message(module, function, level, message, params=None, run_context=None):
+            return ""
+
 SPECTRA_HTTP_TIMEOUT = 20
+logger = logging.getLogger(__name__)
+SPECTRA_REMOTE_OPERATION_LOCK = threading.RLock()
+SPECTRA_REMOTE_OPERATION_RESULTS = {}
+
+
+def spectra_record_remote_operation(operation, ok, code="", message=""):
+    """Store a safe, UI-ready result for a remote spectra-bank operation."""
+    result = {
+        "operation": str(operation),
+        "ok": bool(ok),
+        "code": str(code or ""),
+        "message": str(message or ""),
+        "timestamp": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    with SPECTRA_REMOTE_OPERATION_LOCK:
+        SPECTRA_REMOTE_OPERATION_RESULTS[result["operation"]] = result
+    if result["ok"]:
+        logger.info(
+            "Spectra remote operation completed: operation=%s code=%s",
+            result["operation"],
+            result["code"],
+        )
+    else:
+        logger.warning(
+            "Spectra remote operation failed: operation=%s code=%s message=%s",
+            result["operation"],
+            result["code"],
+            result["message"],
+        )
+        try:
+            augur_log_message(
+                module="spectra_core",
+                function="spectra_record_remote_operation",
+                level="WARNING",
+                message="Spectra remote operation failed.",
+                params=result,
+            )
+        except Exception:
+            logger.exception("Could not persist spectra remote-operation log entry.")
+    return result
+
+
+def spectra_get_remote_operation_results():
+    """Return a snapshot of the latest remote-operation results."""
+    with SPECTRA_REMOTE_OPERATION_LOCK:
+        return {
+            operation: dict(result)
+            for operation, result in SPECTRA_REMOTE_OPERATION_RESULTS.items()
+        }
+
+
+def spectra_remote_error_message(exc, action):
+    """Map transport errors to a useful message without exposing request URLs or keys."""
+    if isinstance(exc, requests.Timeout):
+        return "NETWORK_TIMEOUT", f"{action}: истекло время ожидания ответа сервера."
+    if isinstance(exc, requests.ConnectionError):
+        return "NETWORK_CONNECTION", f"{action}: не удалось подключиться к серверу."
+    if isinstance(exc, requests.HTTPError):
+        status_code = getattr(getattr(exc, "response", None), "status_code", None)
+        if status_code:
+            return "HTTP_ERROR", f"{action}: сервер вернул HTTP {status_code}."
+        return "HTTP_ERROR", f"{action}: сервер отклонил запрос."
+    if isinstance(exc, requests.RequestException):
+        return "NETWORK_REQUEST", f"{action}: ошибка сетевого запроса."
+    if isinstance(exc, OSError):
+        return "LOCAL_WRITE", f"{action}: не удалось сохранить файл локально."
+    return "REMOTE_ERROR", f"{action}: непредвиденная ошибка ({type(exc).__name__})."
 
 
 def spectra_set_http_timeout(timeout_seconds):
@@ -269,13 +346,19 @@ def spectra_normalize_download_url(url):
     return url
 
 
-def spectra_download_public_file(url, filepath, timeout=60):
+def spectra_download_public_file(url, filepath, timeout=60, operation="remote_download"):
     """
     Скачивает небольшой публичный файл в локальный runtime cache.
     """
     url = spectra_normalize_download_url(url)
 
     if not url:
+        spectra_record_remote_operation(
+            operation,
+            ok=False,
+            code="CONFIG_MISSING",
+            message="Не задан адрес удалённого файла.",
+        )
         return False
 
     headers = {
@@ -285,33 +368,54 @@ def spectra_download_public_file(url, filepath, timeout=60):
         "Connection": "close",
     }
 
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    try:
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+        response = requests.get(
+            url,
+            headers=headers,
+            timeout=timeout,
+            allow_redirects=True,
+        )
+        response.raise_for_status()
 
-    response = requests.get(
-        url,
-        headers=headers,
-        timeout=timeout,
-        allow_redirects=True,
-    )
+        with open(filepath, "wb") as f:
+            f.write(response.content)
 
-    response.raise_for_status()
+        downloaded = os.path.exists(filepath) and os.path.getsize(filepath) > 0
+        if downloaded:
+            spectra_record_remote_operation(operation, ok=True, code="DOWNLOADED")
+            return True
 
-    with open(filepath, "wb") as f:
-        f.write(response.content)
+        spectra_record_remote_operation(
+            operation,
+            ok=False,
+            code="EMPTY_FILE",
+            message="Сервер вернул пустой файл.",
+        )
+        return False
+    except Exception as exc:
+        logger.exception("Could not download remote spectra-bank file: operation=%s", operation)
+        code, message = spectra_remote_error_message(exc, "Не удалось загрузить удалённый файл")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
+        return False
 
-    return os.path.exists(filepath) and os.path.getsize(filepath) > 0
 
-
-def spectra_download_public_drive_file(file_id, filepath, timeout=60):
+def spectra_download_public_drive_file(file_id, filepath, timeout=60, operation="remote_download"):
     """
     Скачивает публичный файл Google Drive по file_id.
     """
     url = spectra_google_drive_download_url(file_id)
 
     if not url:
+        spectra_record_remote_operation(
+            operation,
+            ok=False,
+            code="CONFIG_MISSING",
+            message="Не задан идентификатор файла Google Drive.",
+        )
         return False
 
-    return spectra_download_public_file(url, filepath, timeout=timeout)
+    return spectra_download_public_file(url, filepath, timeout=timeout, operation=operation)
 
 
 def spectra_get_remote_bank_folder_id():
@@ -378,6 +482,12 @@ def spectra_build_manifest_from_drive_folder():
     root_folder_id = spectra_get_remote_bank_folder_id()
 
     if not root_folder_id or not SPECTRA_GOOGLE_DRIVE_API_KEY:
+        spectra_record_remote_operation(
+            "remote_manifest",
+            ok=False,
+            code="CONFIG_MISSING",
+            message="Для чтения папки Google Drive не заданы ID папки или ключ API.",
+        )
         return pd.DataFrame()
 
     folder_mime = "application/vnd.google-apps.folder"
@@ -390,6 +500,16 @@ def spectra_build_manifest_from_drive_folder():
         try:
             children = spectra_drive_api_list_children(folder_id)
         except Exception:
+            logger.exception(
+                "Could not list Google Drive folder %s while building the spectral manifest.",
+                folder_id,
+            )
+            spectra_record_remote_operation(
+                "remote_manifest_folder",
+                ok=False,
+                code="DRIVE_LIST_FAILED",
+                message="Не удалось прочитать часть папки спектрального банка в Google Drive.",
+            )
             continue
 
         for item in children:
@@ -485,6 +605,7 @@ def spectra_ensure_remote_index():
     Подтягивает только spectra_index.csv, если локального индекса ещё нет.
     """
     if os.path.exists(SPECTRA_INDEX_FILE) and os.path.getsize(SPECTRA_INDEX_FILE) > 0:
+        spectra_record_remote_operation("remote_index", ok=True, code="LOCAL_AVAILABLE")
         return True
 
     try:
@@ -492,18 +613,29 @@ def spectra_ensure_remote_index():
             return spectra_download_public_file(
                 SPECTRA_REMOTE_INDEX_URL,
                 SPECTRA_INDEX_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_index",
             )
 
         if SPECTRA_REMOTE_INDEX_FILE_ID:
             return spectra_download_public_drive_file(
                 SPECTRA_REMOTE_INDEX_FILE_ID,
                 SPECTRA_INDEX_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_index",
             )
-    except Exception:
+    except Exception as exc:
+        logger.exception("Could not ensure remote spectra index.")
+        code, message = spectra_remote_error_message(exc, "Не удалось получить индекс спектров")
+        spectra_record_remote_operation("remote_index", ok=False, code=code, message=message)
         return False
 
+    spectra_record_remote_operation(
+        "remote_index",
+        ok=False,
+        code="CONFIG_MISSING",
+        message="Не настроен источник удалённого индекса спектров.",
+    )
     return False
 
 
@@ -525,6 +657,7 @@ def spectra_ensure_remote_manifest():
         and os.path.getsize(SPECTRA_REMOTE_MANIFEST_FILE) > 0
         and not (drive_folder_configured and spectra_manifest_needs_drive_rebuild())
     ):
+        spectra_record_remote_operation("remote_manifest", ok=True, code="LOCAL_AVAILABLE")
         return True
 
     try:
@@ -532,24 +665,36 @@ def spectra_ensure_remote_manifest():
             manifest = spectra_build_manifest_from_drive_folder()
 
             if spectra_save_remote_manifest(manifest):
+                spectra_record_remote_operation("remote_manifest", ok=True, code="DRIVE_MANIFEST_BUILT")
                 return True
 
         if SPECTRA_REMOTE_MANIFEST_URL and not os.path.exists(SPECTRA_REMOTE_MANIFEST_FILE):
             return spectra_download_public_file(
                 SPECTRA_REMOTE_MANIFEST_URL,
                 SPECTRA_REMOTE_MANIFEST_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_manifest",
             )
 
         if SPECTRA_REMOTE_MANIFEST_FILE_ID and not os.path.exists(SPECTRA_REMOTE_MANIFEST_FILE):
             return spectra_download_public_drive_file(
                 SPECTRA_REMOTE_MANIFEST_FILE_ID,
                 SPECTRA_REMOTE_MANIFEST_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_manifest",
             )
-    except Exception:
+    except Exception as exc:
+        logger.exception("Could not ensure remote spectra manifest.")
+        code, message = spectra_remote_error_message(exc, "Не удалось получить manifest спектров")
+        spectra_record_remote_operation("remote_manifest", ok=False, code=code, message=message)
         return False
 
+    spectra_record_remote_operation(
+        "remote_manifest",
+        ok=False,
+        code="REMOTE_DATA_EMPTY",
+        message="Удалённый manifest не содержит доступных записей или источник не настроен.",
+    )
     return False
 
 
@@ -561,6 +706,7 @@ def spectra_ensure_remote_search_cache():
         os.path.exists(SPECTRA_SEARCH_CACHE_FILE)
         and os.path.getsize(SPECTRA_SEARCH_CACHE_FILE) > 0
     ):
+        spectra_record_remote_operation("remote_search_cache", ok=True, code="LOCAL_AVAILABLE")
         return True
 
     try:
@@ -568,18 +714,29 @@ def spectra_ensure_remote_search_cache():
             return spectra_download_public_file(
                 SPECTRA_REMOTE_SEARCH_CACHE_URL,
                 SPECTRA_SEARCH_CACHE_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_search_cache",
             )
 
         if SPECTRA_REMOTE_SEARCH_CACHE_FILE_ID:
             return spectra_download_public_drive_file(
                 SPECTRA_REMOTE_SEARCH_CACHE_FILE_ID,
                 SPECTRA_SEARCH_CACHE_FILE,
-                timeout=60
+                timeout=60,
+                operation="remote_search_cache",
             )
-    except Exception:
+    except Exception as exc:
+        logger.exception("Could not ensure remote spectra search cache.")
+        code, message = spectra_remote_error_message(exc, "Не удалось получить кэш поиска спектров")
+        spectra_record_remote_operation("remote_search_cache", ok=False, code=code, message=message)
         return False
 
+    spectra_record_remote_operation(
+        "remote_search_cache",
+        ok=False,
+        code="CONFIG_MISSING",
+        message="Не настроен источник удалённого кэша поиска спектров.",
+    )
     return False
 
 
@@ -626,7 +783,10 @@ def spectra_load_remote_manifest():
 
     try:
         manifest = pd.read_csv(SPECTRA_REMOTE_MANIFEST_FILE)
-    except Exception:
+    except Exception as exc:
+        logger.exception("Could not read local remote spectra manifest.")
+        code, message = spectra_remote_error_message(exc, "Не удалось прочитать локальный manifest спектров")
+        spectra_record_remote_operation("remote_manifest", ok=False, code=code, message=message)
         return pd.DataFrame()
 
     if manifest.empty:
@@ -813,6 +973,14 @@ def spectra_remote_bank_status():
         except Exception:
             pass
 
+    remote_operations = spectra_get_remote_operation_results()
+    status["remote_operations"] = remote_operations
+    status["remote_errors"] = [
+        result
+        for result in remote_operations.values()
+        if not result.get("ok", False)
+    ]
+
     return status
 
 
@@ -948,6 +1116,12 @@ def spectra_materialize_remote_bank_file(local_or_relative_path, spectrum_record
     )
 
     if remote_record is None:
+        spectra_record_remote_operation(
+            "remote_file",
+            ok=False,
+            code="REMOTE_RECORD_MISSING",
+            message="Для спектра нет записи в удалённом manifest.",
+        )
         return ""
 
     target_rel = remote_record.get("path", "") or spectra_normalize_bank_relative_path(
@@ -959,11 +1133,18 @@ def spectra_materialize_remote_bank_file(local_or_relative_path, spectrum_record
         base_name = os.path.basename(str(local_or_relative_path or ""))
 
         if not base_name:
+            spectra_record_remote_operation(
+                "remote_file",
+                ok=False,
+                code="INVALID_PATH",
+                message="Не удалось определить локальный путь для файла спектра.",
+            )
             return ""
 
         target_path = os.path.join(SPECTRA_BANK_DIR, "remote_cache", base_name)
 
     if os.path.exists(target_path) and os.path.getsize(target_path) > 0:
+        spectra_record_remote_operation("remote_file", ok=True, code="LOCAL_AVAILABLE")
         return target_path
 
     try:
@@ -971,15 +1152,34 @@ def spectra_materialize_remote_bank_file(local_or_relative_path, spectrum_record
         file_id = str(remote_record.get("file_id", "")).strip()
 
         if download_url:
-            ok = spectra_download_public_file(download_url, target_path, timeout=90)
+            ok = spectra_download_public_file(
+                download_url,
+                target_path,
+                timeout=90,
+                operation="remote_file",
+            )
         else:
-            ok = spectra_download_public_drive_file(file_id, target_path, timeout=90)
+            ok = spectra_download_public_drive_file(
+                file_id,
+                target_path,
+                timeout=90,
+                operation="remote_file",
+            )
 
         if ok:
             return target_path
-    except Exception:
+    except Exception as exc:
+        logger.exception("Could not materialize remote spectrum file.")
+        code, message = spectra_remote_error_message(exc, "Не удалось получить файл спектра")
+        spectra_record_remote_operation("remote_file", ok=False, code=code, message=message)
         return ""
 
+    spectra_record_remote_operation(
+        "remote_file",
+        ok=False,
+        code="REMOTE_DOWNLOAD_FAILED",
+        message="Не удалось загрузить файл спектра из удалённого банка.",
+    )
     return ""
 
 # Защита CSV-файлов от одновременной записи при параллельном IR/Mass-поиске.
@@ -2355,7 +2555,7 @@ def spectra_clear_not_found_table(spectrum_type):
 # ------------------------------------------------------------------
 # HTTP / NIST
 
-def spectra_urlopen_text(url, timeout=20):
+def spectra_urlopen_text(url, timeout=20, operation="nist_http"):
     """
     Аккуратное чтение текста по URL.
 
@@ -2386,8 +2586,10 @@ def spectra_urlopen_text(url, timeout=20):
             response.raise_for_status()
 
             if response.encoding:
+                spectra_record_remote_operation(operation, ok=True, code="HTTP_OK")
                 return response.text
 
+            spectra_record_remote_operation(operation, ok=True, code="HTTP_OK")
             return response.content.decode("utf-8", errors="replace")
 
         except requests.exceptions.SSLError as e:
@@ -2396,17 +2598,29 @@ def spectra_urlopen_text(url, timeout=20):
             if verify_ssl:
                 continue
 
+            logger.exception("NIST request failed after SSL fallback.")
+            code, message = spectra_remote_error_message(e, "Не удалось получить данные NIST")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
-        except Exception:
+        except Exception as exc:
+            logger.exception("NIST request failed.")
+            code, message = spectra_remote_error_message(exc, "Не удалось получить данные NIST")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
     if last_error is not None:
+        logger.error(
+            "NIST request failed after SSL fallback.",
+            exc_info=(type(last_error), last_error, last_error.__traceback__),
+        )
+        code, message = spectra_remote_error_message(last_error, "Не удалось получить данные NIST")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
         raise last_error
 
     return ""
 
-def spectra_download_binary(url, filepath, timeout=30):
+def spectra_download_binary(url, filepath, timeout=30, operation="nist_download"):
     """
     Скачивает файл по URL.
     """
@@ -2437,6 +2651,7 @@ def spectra_download_binary(url, filepath, timeout=30):
             with open(filepath, "wb") as f:
                 f.write(response.content)
 
+            spectra_record_remote_operation(operation, ok=True, code="DOWNLOADED")
             return
 
         except requests.exceptions.SSLError as e:
@@ -2445,12 +2660,24 @@ def spectra_download_binary(url, filepath, timeout=30):
             if verify_ssl:
                 continue
 
+            logger.exception("NIST binary download failed after SSL fallback.")
+            code, message = spectra_remote_error_message(e, "Не удалось загрузить файл спектра NIST")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
-        except Exception:
+        except Exception as exc:
+            logger.exception("NIST binary download failed.")
+            code, message = spectra_remote_error_message(exc, "Не удалось загрузить файл спектра NIST")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
     if last_error is not None:
+        logger.error(
+            "NIST binary download failed after SSL fallback.",
+            exc_info=(type(last_error), last_error, last_error.__traceback__),
+        )
+        code, message = spectra_remote_error_message(last_error, "Не удалось загрузить файл спектра NIST")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
         raise last_error
 
 def spectra_is_jcamp_text(text):
@@ -2887,7 +3114,7 @@ def spectra_mona_http_headers(accept="application/json,text/plain,*/*", referer=
     return headers
 
 
-def spectra_urlopen_json_get_params(url, params, timeout=40, referer=None):
+def spectra_urlopen_json_get_params(url, params, timeout=40, referer=None, operation="mona_http"):
     """
     GET JSON с query-параметрами.
     Для MoNA:
@@ -2917,8 +3144,10 @@ def spectra_urlopen_json_get_params(url, params, timeout=40, referer=None):
             text = response.text.strip()
 
             if not text:
+                spectra_record_remote_operation(operation, ok=True, code="HTTP_EMPTY")
                 return {}
 
+            spectra_record_remote_operation(operation, ok=True, code="HTTP_OK")
             return response.json()
 
         except requests.exceptions.SSLError as e:
@@ -2927,17 +3156,29 @@ def spectra_urlopen_json_get_params(url, params, timeout=40, referer=None):
             if verify_ssl:
                 continue
 
+            logger.exception("MoNA request failed after SSL fallback.")
+            code, message = spectra_remote_error_message(e, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
-        except Exception:
+        except Exception as exc:
+            logger.exception("MoNA request failed.")
+            code, message = spectra_remote_error_message(exc, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
     if last_error is not None:
+        logger.error(
+            "MoNA request failed after SSL fallback.",
+            exc_info=(type(last_error), last_error, last_error.__traceback__),
+        )
+        code, message = spectra_remote_error_message(last_error, "Не удалось получить данные MoNA")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
         raise last_error
 
     return {}
 
-def spectra_urlopen_text_get(url, timeout=40, referer=None):
+def spectra_urlopen_text_get(url, timeout=40, referer=None, operation="mona_http"):
     """
     GET text. Нужен для MSP fallback.
     """
@@ -2960,6 +3201,7 @@ def spectra_urlopen_text_get(url, timeout=40, referer=None):
             )
 
             response.raise_for_status()
+            spectra_record_remote_operation(operation, ok=True, code="HTTP_OK")
             return response.text
 
         except requests.exceptions.SSLError as e:
@@ -2968,18 +3210,30 @@ def spectra_urlopen_text_get(url, timeout=40, referer=None):
             if verify_ssl:
                 continue
 
+            logger.exception("MoNA text request failed after SSL fallback.")
+            code, message = spectra_remote_error_message(e, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
-        except Exception:
+        except Exception as exc:
+            logger.exception("MoNA text request failed.")
+            code, message = spectra_remote_error_message(exc, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
     if last_error is not None:
+        logger.error(
+            "MoNA text request failed after SSL fallback.",
+            exc_info=(type(last_error), last_error, last_error.__traceback__),
+        )
+        code, message = spectra_remote_error_message(last_error, "Не удалось получить данные MoNA")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
         raise last_error
 
     return ""
 
 
-def spectra_urlopen_json_get(url, timeout=40, referer=None):
+def spectra_urlopen_json_get(url, timeout=40, referer=None, operation="mona_http"):
     """
     GET JSON без параметров.
 
@@ -3010,8 +3264,10 @@ def spectra_urlopen_json_get(url, timeout=40, referer=None):
             text = response.text.strip()
 
             if not text:
+                spectra_record_remote_operation(operation, ok=True, code="HTTP_EMPTY")
                 return {}
 
+            spectra_record_remote_operation(operation, ok=True, code="HTTP_OK")
             return response.json()
 
         except requests.exceptions.SSLError as e:
@@ -3020,12 +3276,24 @@ def spectra_urlopen_json_get(url, timeout=40, referer=None):
             if verify_ssl:
                 continue
 
+            logger.exception("MoNA JSON request failed after SSL fallback.")
+            code, message = spectra_remote_error_message(e, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
-        except Exception:
+        except Exception as exc:
+            logger.exception("MoNA JSON request failed.")
+            code, message = spectra_remote_error_message(exc, "Не удалось получить данные MoNA")
+            spectra_record_remote_operation(operation, ok=False, code=code, message=message)
             raise
 
     if last_error is not None:
+        logger.error(
+            "MoNA JSON request failed after SSL fallback.",
+            exc_info=(type(last_error), last_error, last_error.__traceback__),
+        )
+        code, message = spectra_remote_error_message(last_error, "Не удалось получить данные MoNA")
+        spectra_record_remote_operation(operation, ok=False, code=code, message=message)
         raise last_error
 
     return {}
@@ -5894,12 +6162,7 @@ def spectra_search_one_compound(compound, spectrum_type="IR", selected_sources=N
                 "message": "Поиск остановлен пользователем перед скачиванием файла.",
             }
 
-        if source_mode == "download_if_numeric_link_exists":
-            downloaded = spectra_download_best_sdbs_candidate(
-                compound=compound,
-                candidates=candidates
-            )
-        elif source_mode == "mona_download":
+        if source_mode == "mona_download":
             downloaded = spectra_download_best_mona_mass_candidate(
                 compound=compound,
                 candidates=candidates

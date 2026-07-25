@@ -12,6 +12,7 @@ from sklearn.impute import SimpleImputer
 from modules.i18n import t
 from modules.analysis_state import analysis_result_hash, attach_result_cache_metadata, cached_result_is_current
 from modules.module_explain_ui import render_module_explanation
+from modules.system_error_log import log_exception as augur_log_exception
 from modules.ui_timer import finish_elapsed_timer, show_last_elapsed_time, start_elapsed_timer
 from modules.model_catalog import (
     MODEL_GROUP_BOOSTING,
@@ -39,6 +40,19 @@ from modules.qspr_core import (
     qspr_train_analysis_model,
 )
 from modules.structural_filter_core import qspr_show_descriptor_meaning_table
+
+
+def _log_training_exception(function, exc, params=None):
+    """Persist training failures without introducing a second UI failure path."""
+    try:
+        augur_log_exception(
+            module="training_ui",
+            function=function,
+            exc=exc,
+            params=params or {},
+        )
+    except Exception:
+        pass
 
 
 def render_auto_selection_settings(context):
@@ -1310,6 +1324,11 @@ def render_training_section(context):
                     )
                     st.session_state.seed_stability_result = seed_result
                 except Exception as e:
+                    _log_training_exception(
+                        "seed_stability_holdout",
+                        e,
+                        {"model": model_name, "test_percent": seed_test_percent},
+                    )
                     st.error(t("model_params.seed_stability_failed", error=e))
             seed_result = st.session_state.get("seed_stability_result")
             if isinstance(seed_result, dict):
@@ -1528,6 +1547,17 @@ def render_training_section(context):
                     st.rerun()
     
         except Exception as e:
+            _log_training_exception(
+                "train_analysis_model",
+                e,
+                {
+                    "model": model_name,
+                    "auto_feature_selection": bool(st.session_state.get("auto_feature_selection", False)),
+                    "auto_hyperparameter_optimization": bool(
+                        st.session_state.get("auto_hyperparameter_optimization", False)
+                    ),
+                },
+            )
             st.error(t('model_training.train_error', error=e))
         finally:
             if not timer_finished:

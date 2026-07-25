@@ -882,7 +882,7 @@ from modules.training_ui import render_auto_selection_settings, render_training_
 from modules.report_ui import render_report_section
 from modules.statistics_summary_ui import render_final_statistics_summary
 from modules.chemical_diversity_ui import render_chemical_diversity_section
-from modules.model_catalog import MODEL_GROUP_LINEAR, get_model_group
+from modules.model_catalog import MODEL_GROUP_LINEAR, get_model_group, normalize_runtime_name
 from modules.training_ui import MODEL_GROUP_TREE_ENSEMBLES
 from modules.analysis_state import (
     ALGORITHM_VERSIONS,
@@ -5395,9 +5395,6 @@ def show_compact_matplotlib_plot(fig, width=850, dpi=140):
     plt.close(fig)
 
 
-def tooltip(text, explanation):
-    return f"{text} <span style='cursor: help; border-bottom: 1px dotted gray;' title='{explanation}'>ℹ️</span>"
-
 def spectral_selection_reason_to_text(reason):
     """
     Человекочитаемое объяснение причины выбора спектра.
@@ -6760,24 +6757,6 @@ def qspr_model_group_for_name(model_name, model_groups=None):
             return group_name
 
     return ""
-
-
-def qspr_count_outside_ad_for_model(model_data):
-    """Считает число обучающих веществ вне leverage AD для сохранённой модели."""
-    try:
-        X_model = model_data.get("X_scaled", None)
-
-        if X_model is None:
-            return np.nan, np.nan
-
-        ad = applicability_domain_core.qspr_calculate_leverage_ad(X_train=X_model)
-        leverage = np.asarray(ad["leverage"], dtype=float)
-        threshold = float(ad["threshold"])
-        n_out = int(np.sum(leverage > threshold))
-        percent_out = n_out / len(leverage) * 100 if len(leverage) else np.nan
-        return n_out, percent_out
-    except Exception:
-        return np.nan, np.nan
 
 
 def qspr_make_model_comment(row):
@@ -8241,82 +8220,6 @@ def store_descriptor_bundle(bundle, source_label):
     )
 
 def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
-    """
-    Applicability Domain через leverage.
-
-    X_train — матрица обучающих дескрипторов.
-    X_query — матрица веществ, для которых считаем leverage.
-              Если None, считаем для самой обучающей выборки.
-
-    Возвращает:
-    {
-        "leverage": ndarray,
-        "threshold": float,
-        "p": int,
-        "n": int,
-        "status": list[str]
-    }
-    """
-    X_train = np.asarray(X_train, dtype=float)
-
-    if X_query is None:
-        X_query = X_train
-    else:
-        X_query = np.asarray(X_query, dtype=float)
-
-    if X_train.ndim != 2:
-        raise ValueError(t('ad_leverage.train_2d'))
-
-    if X_query.ndim != 2:
-        raise ValueError(t('ad_leverage.query_2d'))
-
-    n, p = X_train.shape
-
-    if n < 2:
-        raise ValueError(t('ad_leverage.min_compounds'))
-
-    if X_query.shape[1] != p:
-        raise ValueError(t('ad_leverage.dim_mismatch', query_dim=X_query.shape[1], train_dim=p))
-
-    # Добавляем свободный член, поэтому p_eff = p + 1.
-    X_train_aug = np.column_stack([
-        np.ones(n),
-        X_train
-    ])
-
-    X_query_aug = np.column_stack([
-        np.ones(X_query.shape[0]),
-        X_query
-    ])
-
-    xtx_inv = np.linalg.pinv(X_train_aug.T @ X_train_aug)
-
-    leverage = np.sum(
-        (X_query_aug @ xtx_inv) * X_query_aug,
-        axis=1
-    )
-
-    p_eff = p + 1
-    threshold = 3.0 * p_eff / n
-
-    # Формально h не может быть больше 1 для обучающей OLS-H,
-    # но при p >> n и псевдообратной матрице порог может быть > 1.
-    # Для отображения оставляем классическую формулу.
-    status = [
-        t('ad_leverage.in_ad') if h <= threshold else t('ad_leverage.out_ad')
-        for h in leverage
-    ]
-
-    return {
-        "leverage": leverage,
-        "threshold": float(threshold),
-        "p": int(p),
-        "n": int(n),
-        "status": status
-    }
-
-
-def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     """Compatibility wrapper around the shared AD implementation."""
     return applicability_domain_core.qspr_calculate_leverage_ad(
         X_train=X_train,
@@ -8324,50 +8227,6 @@ def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
         desc_names=desc_names,
     )
 
-
-def qspr_make_ad_table(
-    X_train,
-    smiles,
-    y=None,
-    original_indices=None,
-    desc_names=None
-):
-    """
-    Таблица Applicability Domain для обучающей выборки.
-    """
-    ad = applicability_domain_core.qspr_calculate_leverage_ad(
-        X_train=X_train,
-        X_query=None,
-        desc_names=desc_names
-    )
-
-    n = len(ad["leverage"])
-
-    table = pd.DataFrame({
-        "№": range(1, n + 1),
-        "Leverage h": ad["leverage"],
-        t('ad_table.col_threshold'): ad["threshold"],
-        t('ad_table.col_status'): ad["status"],
-    })
-
-    if original_indices is not None:
-        table.insert(1, t('ad_table.col_original_index'), list(original_indices))
-
-    if smiles is not None:
-        insert_pos = 2 if original_indices is not None else 1
-        table.insert(insert_pos, "SMILES", list(smiles))
-
-    if y is not None:
-        table[t('ad_table.col_property')] = y
-
-    table[t('ad_table.col_reliability')] = table[t('ad_table.col_status')].map({
-        "IN_AD": t('ad_table.reliability_in'),
-        "OUT_OF_AD": t('ad_table.reliability_out')
-    })
-    table["AD informative"] = bool(ad.get("informative", True))
-    table["AD warnings"] = "; ".join(ad.get("warnings", []))
-
-    return table, ad
 
 def descriptor_source_message():
     source = st.session_state.get("custom_descriptor_source", "molecular_calculated")
@@ -16119,6 +15978,18 @@ def render_spectra_descriptor_workbench():
             )
 
             with st.expander(t("spectra_report.bank_diagnostics_title"), expanded=True):
+                remote_errors = bank_status.get("remote_errors", [])
+                if isinstance(remote_errors, list):
+                    for remote_error in remote_errors:
+                        if not isinstance(remote_error, dict):
+                            continue
+                        message = str(remote_error.get("message", "")).strip()
+                        code = str(remote_error.get("code", "")).strip()
+                        operation = str(remote_error.get("operation", "remote operation")).strip()
+                        if message:
+                            suffix = f" (код: {code})" if code else ""
+                            st.error(f"Спектральный банк [{operation}]: {message}{suffix}")
+
                 diagnostic_rows = [
                     {
                         "Параметр": "spectra_index.csv найден",

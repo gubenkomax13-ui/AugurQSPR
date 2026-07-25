@@ -12,6 +12,7 @@ from modules.analysis_state import analysis_result_hash, attach_result_cache_met
 from modules.i18n import t
 from modules.model_catalog import normalize_model_id
 from modules.module_explain_ui import render_module_explanation
+from modules.system_error_log import log_exception as augur_log_exception
 from modules.qspr_core import (
     qspr_csv_download_bytes,
     qspr_external_validation_simulator,
@@ -19,6 +20,19 @@ from modules.qspr_core import (
     qspr_kfold_validation,
     qspr_loo_validation,
 )
+
+
+def _log_validation_exception(function, exc, params=None):
+    """Persist a diagnostic traceback without affecting the validation UI."""
+    try:
+        augur_log_exception(
+            module="validation_ui",
+            function=function,
+            exc=exc,
+            params=params or {},
+        )
+    except Exception:
+        pass
 
 
 def _fmt_validation_metric(value, digits=3):
@@ -434,6 +448,11 @@ def render_validation_section(context):
             except Exception as e:
                 message = t('validation.holdout_error', error=e)
                 st.error(message)
+                _log_validation_exception(
+                    "holdout_validation",
+                    e,
+                    {"model": st.session_state.last_model_algorithm, "test_size": test_size},
+                )
                 log_streamlit_message(
                     "VALIDATION",
                     message,
@@ -811,6 +830,11 @@ def render_validation_section(context):
             except Exception as e:
                 message = t('validation.kfold_error', error=e)
                 st.error(message)
+                _log_validation_exception(
+                    "kfold_validation",
+                    e,
+                    {"model": st.session_state.last_model_algorithm, "folds": k},
+                )
                 log_streamlit_message(
                     "VALIDATION",
                     message,
@@ -1035,6 +1059,11 @@ def render_validation_section(context):
             except Exception as e:
                 message = t('validation.loo_error', error=e)
                 st.error(message)
+                _log_validation_exception(
+                    "loo_validation",
+                    e,
+                    {"model": st.session_state.last_model_algorithm},
+                )
                 log_streamlit_message(
                     "VALIDATION",
                     message,
@@ -1317,6 +1346,11 @@ def render_validation_section(context):
             except Exception as e:
                 message = t('validation.external.error', error=e)
                 st.error(message)
+                _log_validation_exception(
+                    "external_validation",
+                    e,
+                    {"model": st.session_state.last_model_algorithm},
+                )
                 log_streamlit_message(
                     "VALIDATION",
                     message,
@@ -1550,6 +1584,11 @@ def render_validation_section(context):
                 except Exception as e:
                     message = t('repeated_holdout.error', error=e)
                     st.error(message)
+                    _log_validation_exception(
+                        "repeated_holdout_validation",
+                        e,
+                        {"model": current_model_for_repeated_holdout},
+                    )
                     log_streamlit_message(
                         "VALIDATION",
                         message,
@@ -1840,6 +1879,11 @@ def render_validation_section(context):
                 except Exception as e:
                     message = t('bootstrap.ui_error', error=e)
                     st.error(message)
+                    _log_validation_exception(
+                        "bootstrap_validation",
+                        e,
+                        {"model": current_model_for_bootstrap},
+                    )
                     log_streamlit_message(
                         "BOOTSTRAP",
                         message,
@@ -2152,6 +2196,11 @@ def render_validation_section(context):
                 except Exception as e:
                     message = t('y_rand.ui_error', error=e)
                     st.error(message)
+                    _log_validation_exception(
+                        "y_randomization_validation",
+                        e,
+                        {"model": current_model_for_y_rand},
+                    )
                     log_streamlit_message(
                         "Y_RANDOMIZATION",
                         message,

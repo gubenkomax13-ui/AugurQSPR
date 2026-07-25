@@ -16,6 +16,7 @@ from modules.validation_extensions_core import (
     scaffold_holdout_validation,
 )
 from modules.module_explain_ui import render_module_explanation
+from modules.system_error_log import log_exception as augur_log_exception
 
 
 TOOL_EXPLANATION_KEYS = {
@@ -24,6 +25,19 @@ TOOL_EXPLANATION_KEYS = {
     "learning_curves": "advanced_validation.learning_curves_explanation",
     "interval_coverage": "advanced_validation.interval_coverage_explanation",
 }
+
+
+def _log_advanced_validation_exception(function, exc, params=None):
+    """Persist advanced-validation failures while keeping the UI responsive."""
+    try:
+        augur_log_exception(
+            module="advanced_validation_ui",
+            function=function,
+            exc=exc,
+            params=params or {},
+        )
+    except Exception:
+        pass
 
 
 def _advanced_validation_model_name():
@@ -137,7 +151,12 @@ def render_advanced_validation_section(context):
         st.info(t("advanced_validation.train_model_first"))
         return
 
-    params = get_model_params_from_session()
+    get_model_params = context.get("get_model_params_from_session")
+    if not callable(get_model_params):
+        st.error("Advanced validation is unavailable: model parameter provider is missing.")
+        return
+
+    params = get_model_params()
     smiles_values = _advanced_validation_smiles()
 
     _render_tool_badge()
@@ -200,6 +219,11 @@ def render_advanced_validation_section(context):
                 progress.progress(100, text=t("advanced_validation.repeated_kfold_complete"))
                 st.success(t("advanced_validation.repeated_kfold_complete"))
             except Exception as exc:
+                _log_advanced_validation_exception(
+                    "repeated_kfold_validation",
+                    exc,
+                    {"model": model_name, "folds": int(rkf_k), "repeats": int(rkf_repeats)},
+                )
                 st.error(t("advanced_validation.repeated_kfold_error", error=exc))
 
         rkf_result = _advanced_validation_get("repeated_kfold_results_dict", model_name)
@@ -308,6 +332,11 @@ def render_advanced_validation_section(context):
                 )
                 st.success(t("advanced_validation.group_scaffold_complete"))
             except Exception as exc:
+                _log_advanced_validation_exception(
+                    "group_scaffold_validation",
+                    exc,
+                    {"model": model_name, "grouping": str(grouping_mode)},
+                )
                 st.error(t("advanced_validation.group_scaffold_error", error=exc))
 
         group_result = _advanced_validation_get("group_split_results_dict", model_name)
@@ -354,6 +383,11 @@ def render_advanced_validation_section(context):
                 )
                 st.success(t("advanced_validation.learning_curves_complete"))
             except Exception as exc:
+                _log_advanced_validation_exception(
+                    "learning_curve_validation",
+                    exc,
+                    {"model": model_name},
+                )
                 st.error(t("advanced_validation.learning_curve_error", error=exc))
 
         lc_result = _advanced_validation_get("learning_curve_results_dict", model_name)
@@ -446,6 +480,11 @@ def render_advanced_validation_section(context):
                 )
                 st.success(t("advanced_validation.interval_coverage_complete"))
             except Exception as exc:
+                _log_advanced_validation_exception(
+                    "prediction_interval_coverage",
+                    exc,
+                    {"model": model_name, "confidence": float(pi_confidence)},
+                )
                 st.error(t("advanced_validation.interval_coverage_error", error=exc))
 
         pi_result = _advanced_validation_get("interval_coverage_results_dict", model_name)

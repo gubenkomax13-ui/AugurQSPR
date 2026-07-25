@@ -129,6 +129,11 @@ PowerShell alternative:
 .\run_augur.ps1
 ```
 
+The launch scripts set `MKL_THREADING_LAYER=SEQUENTIAL` before Python starts.
+This avoids a Windows MKL crash during NumPy/scikit-learn matrix operations in
+some environments. When starting Streamlit manually on Windows, set the same
+variable before running `python -m streamlit run qspr_app.py`.
+
 The full setup creates `.venv`, installs `requirements-full.txt`, prepares
 PySR/Juliacall on first import, and prints the number of model candidates seen
 by Augur. A complete local installation should report 25 available model

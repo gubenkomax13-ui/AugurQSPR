@@ -209,59 +209,6 @@ except Exception:
 
 
 def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
-    """
-    Leverage Applicability Domain.
-
-    h = x (X'X)^-1 x'
-    h* = 3(p + 1) / n
-
-    X_train и X_query должны быть в том же пространстве признаков, в котором
-    работает модель. Обычно это уже scale-transform матрицы.
-    """
-    X_train = np.asarray(X_train, dtype=float)
-
-    if X_train.ndim != 2:
-        raise ValueError("X_train должен быть двумерной матрицей.")
-
-    if X_train.shape[0] < 2:
-        raise ValueError("Для AD нужно минимум 2 обучающих вещества.")
-
-    if X_query is None:
-        X_query = X_train
-    else:
-        X_query = np.asarray(X_query, dtype=float)
-
-    if X_query.ndim == 1:
-        X_query = X_query.reshape(1, -1)
-
-    if X_query.shape[1] != X_train.shape[1]:
-        raise ValueError(
-            f"Размерность X_query ({X_query.shape[1]}) не совпадает "
-            f"с X_train ({X_train.shape[1]})."
-        )
-
-    n, p = X_train.shape
-    threshold = 3.0 * (p + 1.0) / float(n)
-
-    # Добавляем intercept, как в классической leverage-формуле.
-    X_aug = np.column_stack([np.ones(n), X_train])
-    Xq_aug = np.column_stack([np.ones(X_query.shape[0]), X_query])
-
-    xtx_inv = np.linalg.pinv(X_aug.T @ X_aug)
-    leverage = np.einsum("ij,jk,ik->i", Xq_aug, xtx_inv, Xq_aug)
-    status = np.where(leverage <= threshold, "в AD", "вне AD")
-
-    return {
-        "leverage": leverage,
-        "threshold": float(threshold),
-        "status": status,
-        "n": int(n),
-        "p": int(p),
-        "desc_names": safe_list(desc_names),
-    }
-
-
-def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     """Stable leverage-like AD for prediction without pseudo-inverse failures."""
     X_train = np.asarray(X_train, dtype=float)
 

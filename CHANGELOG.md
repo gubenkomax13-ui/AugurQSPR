@@ -1,5 +1,19 @@
 # Журнал исправлений
 
+## 2026-07-25
+
+- Fixed code-link failures found by static tracing: advanced validation now takes the model-parameter provider explicitly from `context`; `qspr_app.py` imports `normalize_runtime_name`; and the unreachable spectrum-download branch no longer calls a missing SDBS helper. The auditor now recognizes module-level aliases and verifies internal imports/calls reproducibly.
+
+- Исправлен аварийный сбой Python 3.11 при матричном умножении NumPy/scikit-learn на Windows (`0xc06d007f` / окно `python.exe`): `run_augur.bat` и `run_augur.ps1` до старта Python включают совместимый последовательный backend MKL (`MKL_THREADING_LAYER=SEQUENTIAL`). Рекомендация для всех пользователей Windows: запускать приложение этими скриптами; при ручном запуске задать ту же переменную окружения до `python -m streamlit run qspr_app.py`.
+
+- Проведён аудит и удалены затенённые дубликаты функций leverage AD и иерархической SAOD-проверки; удалены подтверждённо неиспользуемые локальные помощники и дублирующие AD-обёртки. Уточнена обработка ошибки при подсчёте AD.
+
+- Для удалённого спектрального банка, Google Drive, NIST и MoNA добавлен единый контракт сетевых результатов: статус, код, безопасное сообщение и время операции. Ошибки удалённых источников показываются в диагностике спектрального банка без раскрытия URL и ключей API.
+
+- Ошибки пользовательских операций обучения и валидации теперь сохраняются с traceback: Hold-out, K-Fold, LOO, внешняя валидация, Repeated Hold-out, Bootstrap, Y-randomization, Repeated K-Fold, Group/Scaffold split, Learning curves, prediction intervals, обучение модели и проверка устойчивости по seed. Внешнее поведение и ограничения онлайн-версии не изменены.
+
+- Все последующие исправления должны добавляться в этот журнал с датой и кратким описанием.
+
 ## 2026-07-21
 
 - Контроль качества исходных данных сделан автоматическим: ручная кнопка «Проверить исходные данные» убрана. QC запускается при открытии нового датасета и при изменении его правил; единственное ручное действие — «Применить QC к рабочему датасету» после просмотра журнала и результатов.
