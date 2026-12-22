@@ -111,6 +111,7 @@ try:
         qspr_descriptor_prediction_indicators,
         qspr_read_rdkit_diagnostics,
         qspr_ipc_version_for_schema,
+        _rdkit_descriptor_functions,
         IPC_LEGACY_VERSION,
         XTB_GEOMETRY_VERSION,
         qspr_train_analysis_model,
@@ -129,6 +130,7 @@ except Exception:  # fallback для прямого запуска файла в
         qspr_descriptor_prediction_indicators,
         qspr_read_rdkit_diagnostics,
         qspr_ipc_version_for_schema,
+        _rdkit_descriptor_functions,
         IPC_LEGACY_VERSION,
         XTB_GEOMETRY_VERSION,
         qspr_train_analysis_model,
@@ -228,7 +230,7 @@ except Exception:
 
 
 def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
-    """Stable leverage-like AD for prediction without pseudo-inverse failures."""
+    """Use the same rank-aware projection as the training diagnostics."""
     X_train = np.asarray(X_train, dtype=float)
 
     if X_train.ndim != 2:
@@ -257,43 +259,12 @@ def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     n, p = X_train.shape
     if not np.isfinite(X_train).all() or not np.isfinite(X_query).all():
         raise ValueError("Leverage AD requires finite descriptors.")
-    center = np.nanmean(X_train, axis=0)
-    scale = np.nanstd(X_train, axis=0, ddof=1)
-    active = np.isfinite(scale) & (scale > 1e-12)
-    if not np.any(active):
-        leverage = np.full(X_query.shape[0], 1.0 / float(n))
-        rank = 1
-    else:
-        z_query = (X_query[:, active] - center[active]) / scale[active]
-        leverage = (1.0 / float(n)) + (
-            np.sum(z_query * z_query, axis=1) / max(float(n - 1), 1.0)
-        )
-        rank = min(int(np.sum(active)) + 1, n)
-    # Detect query components outside the affine training span, including constants.
-    train_aug = np.column_stack([np.ones(n), X_train])
-    query_aug = np.column_stack([np.ones(len(X_query)), X_query])
-    residual = np.linalg.norm(query_aug - query_aug @ np.linalg.pinv(train_aug) @ train_aug, axis=1)
-    outside_span = residual > 1e-8 * np.maximum(1.0, np.linalg.norm(query_aug, axis=1))
-    leverage = np.where(outside_span, np.inf, leverage)
-    threshold = 3.0 * float(rank) / float(n)
-    warnings = []
-    if rank < p + 1:
-        warnings.append("DESCRIPTOR_MATRIX_RANK_DEFICIENT")
-    if threshold >= 1.0:
-        warnings.append("LEVERAGE_THRESHOLD_GE_1_NOT_INFORMATIVE")
+    from modules.applicability_domain_core import qspr_calculate_leverage_ad
 
-    return {
-        "leverage": leverage,
-        "threshold": float(threshold),
-        "status": np.where(leverage <= threshold, "IN_AD", "OUT_OF_AD"),
-        "n": int(n),
-        "p": int(p),
-        "rank": rank,
-        "p_eff": rank,
-        "warnings": warnings,
-        "informative": threshold < 1.0,
-        "desc_names": safe_list(desc_names),
-    }
+    result = qspr_calculate_leverage_ad(X_train, X_query)
+    result["status"] = np.asarray(result["status"])
+    result["desc_names"] = safe_list(desc_names)
+    return result
 
 
 def qspr_prog_descriptor_group_key(name):
@@ -624,7 +595,7 @@ def qspr_prog_build_ad_profile(
         "status_rule": "outside if any hard AD signal is outside; borderline if near a threshold or medium reliability; inside otherwise",
         "leverage": {
             "method": "stable diagonal leverage-like distance in scaled descriptor space",
-            "threshold_formula": "h* = 3 * min(active_features + 1, n) / n",
+            "threshold_formula": "h* = 3 * rank([1, X]) / n",
         },
         "distance": {
             "method": "nearest-neighbour distance in scaled descriptor space",
@@ -771,7 +742,7 @@ def qspr_prog_calculate_subspace_ad(
             qspr_prog_cosine_similarity_ad(train_scaled, query_scaled)
         )
 
-    leverage_inside = np.asarray(leverage_ad["leverage"]) <= float(leverage_ad["threshold"])
+    leverage_inside = np.asarray(leverage_ad["status"]) == "IN_AD"
     components = np.column_stack((leverage_inside, distance_inside, range_inside, similarity_inside))
     outside = (components == 0).any(axis=1)
     inside = (components == 1).all(axis=1)
@@ -1152,6 +1123,12 @@ def qspr_prog_load_saved_package_to_session(package):
             raise ValueError(f"Saved model descriptor schema conflicts with its feature list: {key}.")
     # Old packages have identifiable feature names but may have no producer versions.
     loaded_schema = {**shape_schema, "descriptor_generator_versions": {}, **saved_schema}
+
+    if (not saved_schema and not loaded_schema["descriptor_mode"]
+            and loaded_schema["descriptor_source"] == "molecular_calculated"
+            and set(names) <= {name for name, _ in _rdkit_descriptor_functions()}):
+        loaded_schema["descriptor_mode"] = "rdkit_fast"
+        loaded_schema["legacy_rdkit_names"] = True
 
     ad_mode = package.get("ad_mode", "warn")
     if ad_mode not in AD_MODES:
@@ -2443,6 +2420,8 @@ def qspr_prog_prepare_descriptor_frame_for_model(
         )
 
     X_df = desc_all[required_desc].copy()
+    # pandas compares attrs during per-column conversion; a DataFrame has no scalar truth value.
+    X_df.attrs.pop("duplicate_column_report", None)
     X_df, _ = qspr_prog_validate_descriptor_schema(
         X_df,
         required_desc,
@@ -2549,6 +2528,12 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
     # Molecular RDKit/Mordred/PaDEL
 
     if flags["need_molecular"]:
+        schema = st.session_state.get("prog_descriptor_schema") or {}
+        legacy_rdkit = (schema.get("legacy_rdkit_names") is True
+                        and list(required_desc) == schema.get("descriptor_names"))
+        if legacy_rdkit:
+            descriptor_mode = "rdkit_fast"
+            desc_lists = {"rdkit_all": list(required_desc)}
         molecular_desc_df = qspr_prog_calculate_molecular_descriptors_for_prediction(
             new_df=base_df,
             smiles_col=smiles_col,
@@ -2564,6 +2549,10 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
         missing = molecular_desc_df.attrs.get("missing_positions", [])
         for position in missing:
             diagnostic_reasons[position] = diagnostic_reasons[position] or "descriptor_calculation_failed"
+        if legacy_rdkit:
+            molecular_desc_df = molecular_desc_df.rename(
+                columns={f"RDKit::{name}": name for name in required_desc}
+            )
         molecular_desc_df.attrs.clear()
         desc_parts.append(molecular_desc_df.reset_index(drop=True))
 
@@ -2571,8 +2560,7 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
     # xTB default
 
     if flags["need_xtb"]:
-        if any(str(name).startswith("xtb_") and not str(name).endswith(f"@{XTB_GEOMETRY_VERSION}")
-               for name in required_desc):
+        if _requires_legacy_xtb_table(required_desc):
             raise ValueError(
                 "Legacy xTB model requires its original descriptor table. "
                 "Recalculate descriptors and retrain to predict from SMILES with corrected xTB units."
@@ -3537,7 +3525,7 @@ def qspr_prog_show_prediction_result(pred_df, ad_done, download_key):
         col_rel_3.metric(t("prognostic.metric_medium_reliability"), medium)
         col_rel_4.metric(t("prognostic.metric_low_reliability"), low)
 
-    st.dataframe(pred_df, width="stretch", hide_index=True)
+    st.dataframe(pred_df, use_container_width=True, hide_index=True)
 
     diagnostics = uncertainty_payload.get("diagnostics", {})
     if diagnostics:
@@ -3738,6 +3726,7 @@ def qspr_prog_build_available_model_cards():
             "descriptor_set": descriptor_source,
             "descriptor_source": descriptor_source,
             "descriptor_counts": descriptor_counts,
+            "desc_names": desc_names,
             "descriptor_flags": flags,
             "n_descriptors": row.get("Дескрипторов", ""),
             "package_path": package_path,
@@ -3760,6 +3749,7 @@ def qspr_prog_build_available_model_cards():
             "descriptor_set": descriptor_source,
             "descriptor_source": descriptor_source,
             "descriptor_counts": qspr_prog_descriptor_category_counts(desc_names),
+            "desc_names": desc_names,
             "descriptor_flags": qspr_prog_descriptor_source_flags(descriptor_source),
             "n_descriptors": len(desc_names),
             "package_path": "",
@@ -3769,7 +3759,15 @@ def qspr_prog_build_available_model_cards():
     return cards
 
 
+def _requires_legacy_xtb_table(names):
+    return any(str(name).startswith("xtb_") and not str(name).endswith(f"@{XTB_GEOMETRY_VERSION}")
+               for name in names)
+
+
 def qspr_prog_smiles_runnable_for_card(card):
+    if _requires_legacy_xtb_table(safe_list(card.get("desc_names"))):
+        return False, t("prediction_page.capability_reason_legacy_xtb")
+
     flags = card.get("descriptor_flags") or qspr_prog_descriptor_source_flags(
         card.get("descriptor_source", card.get("descriptor_set", ""))
     )
@@ -4023,11 +4021,17 @@ def qspr_show_prediction_capability_tool():
         height=120,
     )
 
-    if not st.button(
+    search_clicked = st.button(
         t("prediction_page.capability_run"),
         type="primary",
         key="prediction_capability_run",
-    ):
+    )
+    # Streamlit reruns the page when a model is selected or launched.
+    query_key = "prediction_capability_active_query"
+    if search_clicked:
+        st.session_state[query_key] = smiles_text
+    elif st.session_state.get(query_key) != smiles_text:
+        st.session_state.pop(query_key, None)
         return
 
     smiles_list = [
@@ -4110,7 +4114,7 @@ def qspr_show_prediction_capability_tool():
     if not all_rows:
         return
 
-    st.dataframe(pd.DataFrame(all_rows), width="stretch", hide_index=True)
+    st.dataframe(pd.DataFrame(all_rows), use_container_width=True, hide_index=True)
 
     if not runnable_options:
         st.info(t("prediction_page.capability_no_runnable_models"))

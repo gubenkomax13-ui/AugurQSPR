@@ -3005,6 +3005,7 @@
     "capability_select_prediction": "Select prediction to run",
     "capability_launch_prediction": "Run prediction",
     "capability_tool_unavailable": "The chemical classification tool is unavailable.",
+    "capability_reason_legacy_xtb": "this legacy xTB model requires its original descriptor table",
     "capability_reason_spectral_descriptors": "the model requires spectral descriptors that cannot be reconstructed from SMILES",
     "capability_reason_requires_3d": "the model requires 3D/quantum-chemical descriptors; calculation may be slow or unavailable",
     "capability_reason_smiles_runnable": "descriptors can be calculated from SMILES",

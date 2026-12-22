@@ -3005,6 +3005,7 @@
     "capability_select_prediction": "Выберите прогноз для запуска",
     "capability_launch_prediction": "Запустить прогноз",
     "capability_tool_unavailable": "Инструмент химической классификации недоступен.",
+    "capability_reason_legacy_xtb": "архивной модели xTB нужна исходная таблица дескрипторов",
     "capability_reason_spectral_descriptors": "модель требует спектральные дескрипторы, которые нельзя восстановить из SMILES",
     "capability_reason_requires_3d": "модель требует 3D/квантово-химические дескрипторы; расчёт может быть долгим или недоступным",
     "capability_reason_smiles_runnable": "дескрипторы можно рассчитать по SMILES",

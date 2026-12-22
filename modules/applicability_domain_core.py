@@ -168,7 +168,8 @@ def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     if rank < p + 1:
         warnings.append("DESCRIPTOR_MATRIX_RANK_DEFICIENT")
     # A pseudoinverse discards directions absent from the training span.
-    residual = np.linalg.norm(X_query_aug - (X_query_aug @ np.linalg.pinv(X_train_aug)) @ X_train_aug, axis=1)
+    basis = right_vectors[retained]
+    residual = np.linalg.norm(X_query_aug - (X_query_aug @ basis.T) @ basis, axis=1)
     tolerance = 1e-8 * np.maximum(1.0, np.linalg.norm(X_query_aug, axis=1))
     status = ["NOT_ASSESSED" if not np.isfinite(h) else "IN_AD" if h <= threshold and r <= tol else "OUT_OF_AD"
               for h, r, tol in zip(leverage, residual, tolerance)]

@@ -972,7 +972,7 @@ def qspr_compute_descriptor_lists(probe_padel=False):
     }
 
     rdkit_all = [
-        name for name, _ in Descriptors._descList
+        name for name, _ in _rdkit_descriptor_functions()
     ]
 
     result["rdkit_all"] = sorted(rdkit_all)
@@ -1537,6 +1537,34 @@ def qspr_ipc_version_for_schema(names):
     return next(iter(versions), None)
 
 
+@lru_cache(maxsize=1)
+def _fallback_fragment_functions():
+    """Read RDKit 2024.03.5 fragment SMARTS when its data directory is unavailable."""
+    table = Path(__file__).with_name("rdkit_data") / "FragmentDescriptors.csv"
+    functions = []
+    for line in table.read_text(encoding="utf-8").splitlines():
+        fields = line.split("\t")
+        if line.startswith("#") or len(fields) < 3:
+            continue
+        name = fields[0].replace("=", "_").replace("-", "_")
+        pattern = Chem.MolFromSmarts(fields[2])
+        if pattern is None:
+            raise ValueError(f"Invalid RDKit fragment pattern: {name}")
+
+        def count_matches(mol, pattern=pattern):
+            return len(mol.GetSubstructMatches(pattern, uniquify=True))
+
+        functions.append((name, count_matches))
+    return tuple(functions)
+
+
+def _rdkit_descriptor_functions():
+    functions = Descriptors._descList
+    if any(name.startswith("fr_") for name, _ in functions):
+        return functions
+    return [*functions, *_fallback_fragment_functions()]
+
+
 def qspr_calc_rdkit_descriptors_filtered(
     mol, allowed_names=None, *, return_diagnostics=False, ipc_version=IPC_EXACT_VERSION,
 ):
@@ -1549,7 +1577,7 @@ def qspr_calc_rdkit_descriptors_filtered(
     recovered_bcut = None
     ipc_values = None
 
-    for name, func in Descriptors._descList:
+    for name, func in _rdkit_descriptor_functions():
         if allowed is not None and name not in allowed:
             continue
         if name in IPC_NAMES and ipc_version != IPC_LEGACY_VERSION:
@@ -2472,7 +2500,7 @@ def qspr_calc_xtb_descriptors_dataframe(
 
     data_for_xtb = data.copy()
     if "row_position" not in data_for_xtb.columns:
-        data_for_xtb["row_position"] = list(data_for_xtb.index)
+        data_for_xtb["row_position"] = np.arange(len(data_for_xtb))
     if "source_index" not in data_for_xtb.columns:
         data_for_xtb["source_index"] = list(data_for_xtb.index)
 
@@ -3465,11 +3493,16 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
             for _ in range(population_size)
         ]
 
+        # Expressions are immutable and fitness is deterministic for this fit only.
+        @lru_cache(maxsize=10000)
+        def score(expr):
+            return self._fitness(expr, X, y)
+
         best_expr = population[0]
-        best_score, best_scale, best_offset = self._fitness(best_expr, X, y)
+        best_score, best_scale, best_offset = score(best_expr)
 
         for _ in range(generations):
-            fitnesses = [self._fitness(expr, X, y) for expr in population]
+            fitnesses = [score(expr) for expr in population]
 
             current_best_idx = int(np.argmin([f[0] for f in fitnesses]))
             current_score, current_scale, current_offset = fitnesses[current_best_idx]

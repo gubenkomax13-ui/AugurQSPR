@@ -2949,6 +2949,7 @@
     "capability_select_prediction": "Іске қосылатын болжамды таңдаңыз",
     "capability_launch_prediction": "Болжамды іске қосу",
     "capability_tool_unavailable": "Химиялық жіктеу құралы қолжетімсіз.",
+    "capability_reason_legacy_xtb": "мұрағаттағы xTB моделіне бастапқы дескрипторлар кестесі қажет",
     "capability_reason_spectral_descriptors": "модель SMILES-тен қалпына келмейтін спектрлік дескрипторларды қажет етеді",
     "capability_reason_requires_3d": "модель 3D/кванттық-химиялық дескрипторларды қажет етеді; есептеу ұзақ немесе қолжетімсіз болуы мүмкін",
     "capability_reason_smiles_runnable": "дескрипторларды SMILES бойынша есептеуге болады",
