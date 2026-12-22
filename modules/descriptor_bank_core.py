@@ -437,18 +437,8 @@ def descriptor_bank_attach_target(df, source_df, target_col):
         )
         return out
 
-    idx = pd.to_numeric(out[index_col], errors="coerce")
-    valid = idx.notna()
-
-    out[target_col] = np.nan
-
-    if valid.any():
-        idx_valid = idx.loc[valid].astype(int)
-
-        out.loc[valid, target_col] = pd.to_numeric(
-            source_df.loc[idx_valid, target_col].values,
-            errors="coerce",
-        )
+    targets = source_df[target_col].reindex(out[index_col])
+    out[target_col] = pd.to_numeric(targets, errors="coerce").to_numpy()
 
     return out
 
