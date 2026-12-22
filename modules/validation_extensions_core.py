@@ -227,7 +227,7 @@ def murcko_scaffold_labels(smiles):
     labels = []
     for index, value in enumerate(smiles):
         mol = Chem.MolFromSmiles(str(value))
-        if mol is None:
+        if mol is None or not mol.GetNumAtoms():
             labels.append(f"invalid::{index}")
             continue
         scaffold = MurckoScaffold.MurckoScaffoldSmiles(
@@ -538,7 +538,18 @@ def prediction_interval_holdout_coverage(
         test_size=float(test_size),
         random_state=int(random_state),
     )
-    groups = np.arange(n)
+    structures = ["" if pd.isna(value) else str(value).strip() for value in smiles]
+    groups = []
+    for position, value in enumerate(structures):
+        if not value:
+            groups.append(f"row:{position}")
+            continue
+        mol = Chem.MolFromSmiles(str(value)) if Chem is not None else None
+        structure = Chem.MolToSmiles(mol) if mol is not None else str(value).strip()
+        groups.append(f"structure:{structure}")
+    groups = np.asarray(groups)
+    if len(set(groups)) < 3:
+        raise ValueError("Prediction-interval validation requires at least three distinct groups.")
     train_idx, test_idx = next(splitter.split(X, y, groups=groups))
 
     estimator = _make_pipeline(
@@ -556,6 +567,7 @@ def prediction_interval_holdout_coverage(
         X=X[train_idx],
         y=y[train_idx],
         cv=int(calibration_cv),
+        groups=groups[train_idx] if any(structures) else None,
         random_state=int(random_state),
     )
     residuals = oof - y[train_idx]
@@ -582,6 +594,7 @@ def prediction_interval_holdout_coverage(
         "model_name": model_name,
         "confidence": float(confidence),
         "coverage": coverage,
+        "calibration_status": interval["calibration_status"],
         "coverage_gap": coverage - float(confidence),
         "radius": float(interval["radius"]),
         "train_idx": train_idx,

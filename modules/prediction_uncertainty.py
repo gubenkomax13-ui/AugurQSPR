@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 from sklearn.base import clone
-from sklearn.model_selection import KFold, cross_val_predict
+from sklearn.model_selection import GroupKFold, KFold, cross_val_predict
 from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -90,13 +90,17 @@ def uncertainty_oof_predictions(
     y,
     cv=5,
     random_state=42,
+    groups=None,
 ):
     """Return out-of-fold predictions using the complete preprocessing path."""
     X = _matrix(X, "X")
     y = _vector(y, "y")
     if len(y) != X.shape[0]:
         raise ValueError("X and y contain different numbers of objects.")
-    n_splits = min(max(2, int(cv)), len(y))
+    if groups is not None and len(groups) != len(y):
+        raise ValueError("Calibration groups must align with training rows.")
+    n_units = len(y) if groups is None else len(set(groups))
+    n_splits = min(max(2, int(cv)), n_units)
     if n_splits < 2:
         raise ValueError("At least two objects are required for calibration.")
 
@@ -105,6 +109,8 @@ def uncertainty_oof_predictions(
         shuffle=True,
         random_state=int(random_state),
     )
+    if groups is not None:
+        splitter = list(GroupKFold(n_splits=n_splits).split(X, y, groups))
     estimator = uncertainty_make_estimator(model, scaler)
     return np.ravel(cross_val_predict(estimator, X, y, cv=splitter, n_jobs=None))
 
@@ -121,12 +127,10 @@ def uncertainty_conformal_quantile(absolute_residuals, alpha=0.10):
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be between 0 and 1.")
 
-    level = math.ceil((len(residuals) + 1) * (1.0 - alpha)) / len(residuals)
-    level = min(1.0, max(0.0, level))
-    try:
-        return float(np.quantile(residuals, level, method="higher"))
-    except TypeError:
-        return float(np.quantile(residuals, level, interpolation="higher"))
+    rank = math.ceil((len(residuals) + 1) * (1.0 - alpha))
+    if rank > len(residuals):
+        return np.inf
+    return float(np.partition(residuals, rank - 1)[rank - 1])
 
 
 def uncertainty_conformal_interval(point_prediction, oof_residuals, alpha=0.10):
@@ -138,6 +142,7 @@ def uncertainty_conformal_interval(point_prediction, oof_residuals, alpha=0.10):
         "lower": point - radius,
         "upper": point + radius,
         "radius": radius,
+        "calibration_status": "available" if np.isfinite(radius) else "insufficient_calibration_size",
         "confidence": 1.0 - float(alpha),
     }
 
@@ -289,7 +294,7 @@ def _morgan_fingerprint(smiles):
     if Chem is None or rdFingerprintGenerator is None:
         return None
     mol = Chem.MolFromSmiles(str(smiles))
-    if mol is None:
+    if mol is None or not mol.GetNumAtoms():
         return None
     generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
     return generator.GetFingerprint(mol)
@@ -384,8 +389,9 @@ def uncertainty_model_consensus(model_entries, X_query, weights=None):
             [float(weights.get(name, 0.0)) for name in used_names],
             dtype=float,
         )
-        if not np.isfinite(weight_values).all() or np.sum(weight_values) <= 0:
-            weight_values = np.ones(len(used_names), dtype=float)
+        if not np.isfinite(weight_values).all() or (weight_values < 0).any() or not weight_values.any():
+            raise ValueError("Consensus weights must be finite, nonnegative and have positive sum.")
+        weight_values /= weight_values.max()
     weight_values = weight_values / np.sum(weight_values)
 
     mean = np.average(values, axis=0, weights=weight_values)

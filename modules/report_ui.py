@@ -99,8 +99,14 @@ def _qmrf_validation_table(result, kind):
         return frame
     y = np.asarray(result.get("y", []), dtype=float)
     y_pred = np.asarray(result.get("y_pred_cv", []), dtype=float)
-    smiles = list(result.get("smiles", []))
-    n = min(len(y), len(y_pred))
+    raw_smiles = result.get("smiles")
+    smiles = [] if raw_smiles is None else list(raw_smiles)
+    n = len(y)
+    if len(y_pred) != n or (smiles and len(smiles) != n):
+        raise ValueError("QMRF OOF observations, predictions and structures must align.")
+    indices = result.get("valid_indices")
+    if indices is not None and (len(indices) != n or not pd.Index(indices).is_unique):
+        raise ValueError("QMRF OOF row identifiers must align and be unique.")
     if n == 0:
         return pd.DataFrame()
     return pd.DataFrame({
