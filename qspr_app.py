@@ -7285,6 +7285,8 @@ def qspr_bootstrap_validation(
     y = np.asarray(y, dtype=float)
 
     n = len(y)
+    if X.ndim != 2 or y.ndim != 1 or len(X) != n:
+        raise ValueError("Bootstrap descriptor and target rows must align.")
 
     if n < 5:
         raise ValueError(t('bootstrap.min_compounds'))
@@ -7301,6 +7303,9 @@ def qspr_bootstrap_validation(
         smiles = [""] * n
     else:
         smiles = list(smiles)
+
+    if len(valid_indices) != n or len(smiles) != n:
+        raise ValueError("Bootstrap identifiers and structures must align with the input rows.")
 
     n_iterations = int(n_iterations)
     n_iterations = max(1, n_iterations)
@@ -7325,6 +7330,7 @@ def qspr_bootstrap_validation(
         bootstrap_idx = np.array([], dtype=int)
         bootstrap_unique = set()
         oob_idx = np.array([], dtype=int)
+        scored_n = 0
         try:
             iter_rng = np.random.default_rng(iteration_seed)
             bootstrap_idx = iter_rng.integers(0, n, size=boot_size)
@@ -7344,6 +7350,7 @@ def qspr_bootstrap_validation(
                     "Train n": len(bootstrap_idx),
                     "Train unique n": len(bootstrap_unique),
                     "OOB n": len(oob_idx),
+                    "OOB scored n": 0,
                     "R2 OOB": np.nan,
                     "RMSE OOB": np.nan,
                     "MAE OOB": np.nan,
@@ -7386,9 +7393,28 @@ def qspr_bootstrap_validation(
 
             model.fit(X_train, y_train)
 
-            y_oob_pred = np.ravel(model.predict(X_oob))
-
+            predictions = np.asarray(model.predict(X_oob), dtype=float)
+            if predictions.shape not in ((len(oob_idx),), (len(oob_idx), 1)):
+                raise ValueError("Expected one prediction per OOB row.")
+            y_oob_pred = predictions.reshape(-1)
+            scored_n = int(np.sum(np.isfinite(y_oob) & np.isfinite(y_oob_pred)))
+            if scored_n != len(oob_idx):
+                raise ValueError(f"Only {scored_n}/{len(oob_idx)} OOB pairs are finite.")
             metrics_oob = qspr_core.qspr_metrics(y_oob, y_oob_pred)
+            prediction_rows = []
+            for local_pos, idx_oob in enumerate(oob_idx):
+                row_id = valid_indices[idx_oob]
+                original_row = int(row_id) + 1 if isinstance(row_id, (int, np.integer)) else row_id
+                error = float(y_oob[local_pos] - y_oob_pred[local_pos])
+                prediction_rows.append({
+                    t('bootstrap.iteration'): i + 1,
+                    t('bootstrap.original_row'): original_row,
+                    "SMILES": smiles[idx_oob],
+                    t('bootstrap.experimental'): float(y_oob[local_pos]),
+                    t('bootstrap.predicted'): float(y_oob_pred[local_pos]),
+                    t('bootstrap.error'): error,
+                    t('bootstrap.abs_error'): abs(error),
+                })
 
             iteration_rows.append({
                 t('bootstrap.iteration'): i + 1,
@@ -7396,22 +7422,13 @@ def qspr_bootstrap_validation(
                 "Train n": len(bootstrap_idx),
                 "Train unique n": len(bootstrap_unique),
                 "OOB n": len(oob_idx),
+                "OOB scored n": scored_n,
                 "R2 OOB": metrics_oob.get("R2", np.nan),
                 "RMSE OOB": metrics_oob.get("RMSE", np.nan),
                 "MAE OOB": metrics_oob.get("MAE", np.nan),
                 "MAPE OOB, %": metrics_oob.get("MAPE_percent", np.nan),
             })
-
-            for local_pos, idx_oob in enumerate(oob_idx):
-                oob_prediction_rows.append({
-                    t('bootstrap.iteration'): i + 1,
-                    t('bootstrap.original_row'): int(valid_indices[idx_oob]) + 1,
-                    "SMILES": smiles[idx_oob] if idx_oob < len(smiles) else "",
-                    t('bootstrap.experimental'): float(y_oob[local_pos]),
-                    t('bootstrap.predicted'): float(y_oob_pred[local_pos]),
-                    t('bootstrap.error'): float(y_oob[local_pos] - y_oob_pred[local_pos]),
-                    t('bootstrap.abs_error'): float(abs(y_oob[local_pos] - y_oob_pred[local_pos])),
-                })
+            oob_prediction_rows.extend(prediction_rows)
 
         except Exception as e:
             skipped_iterations += 1
@@ -7421,7 +7438,8 @@ def qspr_bootstrap_validation(
                 t('bootstrap.status'): f"error: {e}",
                 "Train n": len(bootstrap_idx) if len(bootstrap_idx) else np.nan,
                 "Train unique n": len(bootstrap_unique) if bootstrap_unique else np.nan,
-                "OOB n": len(oob_idx) if len(oob_idx) else np.nan,
+                "OOB n": len(oob_idx),
+                "OOB scored n": scored_n,
                 "R2 OOB": np.nan,
                 "RMSE OOB": np.nan,
                 "MAE OOB": np.nan,
@@ -7434,7 +7452,8 @@ def qspr_bootstrap_validation(
                 "reason": str(e),
                 "train_n": int(len(bootstrap_idx)) if len(bootstrap_idx) else 0,
                 "train_unique_n": int(len(bootstrap_unique)) if bootstrap_unique else 0,
-                "oob_n": int(len(oob_idx)) if len(oob_idx) else 0,
+                "oob_n": int(len(oob_idx)),
+                "oob_scored_n": scored_n,
                 "model": model_name,
                 "model_params": dict(params or {}),
             })
@@ -7625,6 +7644,7 @@ def qspr_y_randomization_test(
         original_table = original_result.get("result_table", pd.DataFrame())
         validation_label = f"{k}-Fold CV"
 
+    original_scored = int(original_metrics.get("N_used", 0))
     original_q2 = float(original_metrics.get("R2", np.nan))
     original_rmse = float(original_metrics.get("RMSE", np.nan))
     original_mae = float(original_metrics.get("MAE", np.nan))
@@ -7633,6 +7653,7 @@ def qspr_y_randomization_test(
 
     for i in range(n_permutations):
         y_perm = rng.permutation(y)
+        scored_n = 0
 
         try:
             if method == "LOO":
@@ -7657,7 +7678,7 @@ def qspr_y_randomization_test(
                     params=params,
                     scale=scale,
                     shuffle=True,
-                    random_state=int(random_state) + i + 1,
+                    random_state=int(random_state),
                     selector_config=selector_config,
                 )
 
@@ -7668,7 +7689,13 @@ def qspr_y_randomization_test(
             mae_perm = float(perm_metrics.get("MAE", np.nan))
             mape_perm = float(perm_metrics.get("MAPE_percent", np.nan))
 
-            status = "ok"
+            scored_n = int(perm_metrics.get("N_used", 0))
+            if scored_n != len(y):
+                status = "incomplete_coverage"
+            elif not np.isfinite(q2_perm):
+                status = "undefined_statistic"
+            else:
+                status = "ok"
 
         except Exception as e:
             q2_perm = np.nan
@@ -7684,6 +7711,8 @@ def qspr_y_randomization_test(
             t('y_randomization.mae_perm'): mae_perm,
             t('y_randomization.mape_perm_pct'): mape_perm,
             t('y_randomization.status'): status,
+            "n_scored": scored_n,
+            "coverage": scored_n / len(y),
         })
 
         if progress_callback is not None:
@@ -7691,9 +7720,13 @@ def qspr_y_randomization_test(
 
     permutation_table = pd.DataFrame(rows)
 
-    q2_values = permutation_table[t('y_randomization.q2_perm')].replace([np.inf, -np.inf], np.nan).dropna()
+    comparable = permutation_table[t('y_randomization.status')].eq("ok")
+    q2_values = permutation_table.loc[comparable, t('y_randomization.q2_perm')]
+    p_value = np.nan
+    if original_scored == len(y) and len(q2_values) == n_permutations and np.isfinite(original_q2):
+        p_value = float((np.sum(q2_values >= original_q2) + 1) / (n_permutations + 1))
 
-    if len(q2_values) > 0 and np.isfinite(original_q2):
+    if len(q2_values) > 0:
         mean_q2_perm = float(q2_values.mean())
         median_q2_perm = float(q2_values.median())
         max_q2_perm = float(q2_values.max())
@@ -7702,7 +7735,6 @@ def qspr_y_randomization_test(
         q2_perm_ci95_low = float(q2_values.quantile(0.025))
         q2_perm_ci95_high = float(q2_values.quantile(0.975))
 
-        p_value = float((np.sum(q2_values >= original_q2) + 1) / (len(q2_values) + 1))
     else:
         mean_q2_perm = np.nan
         median_q2_perm = np.nan
@@ -7711,7 +7743,6 @@ def qspr_y_randomization_test(
         std_q2_perm = np.nan
         q2_perm_ci95_low = np.nan
         q2_perm_ci95_high = np.nan
-        p_value = np.nan
 
     if np.isfinite(p_value) and np.isfinite(original_q2):
         if p_value <= 0.01 and original_q2 > mean_q2_perm:
@@ -7730,6 +7761,8 @@ def qspr_y_randomization_test(
         "validation_method": validation_label,
         "n_permutations": int(n_permutations),
         "original_q2": original_q2,
+        "original_n_scored": original_scored,
+        "original_coverage": original_scored / len(y),
         "original_rmse": original_rmse,
         "original_mae": original_mae,
         "mean_q2_permuted": mean_q2_perm,
@@ -7758,8 +7791,8 @@ def qspr_y_randomization_test(
         {t('y_randomization.summary_prompt'): t('y_randomization.summary_max_q2'), t('y_randomization.summary_value'): max_q2_perm},
         {t('y_randomization.summary_prompt'): t('y_randomization.summary_min_q2'), t('y_randomization.summary_value'): min_q2_perm},
         {t('y_randomization.summary_prompt'): t('y_randomization.summary_std_q2'), t('y_randomization.summary_value'): std_q2_perm},
-        {t('y_randomization.summary_prompt'): "Permutation Q2 95% CI low", t('y_randomization.summary_value'): q2_perm_ci95_low},
-        {t('y_randomization.summary_prompt'): "Permutation Q2 95% CI high", t('y_randomization.summary_value'): q2_perm_ci95_high},
+        {t('y_randomization.summary_prompt'): "Permutation Q2 2.5th percentile", t('y_randomization.summary_value'): q2_perm_ci95_low},
+        {t('y_randomization.summary_prompt'): "Permutation Q2 97.5th percentile", t('y_randomization.summary_value'): q2_perm_ci95_high},
         {t('y_randomization.summary_prompt'): "Successful permutations", t('y_randomization.summary_value'): int(len(q2_values))},
         {t('y_randomization.summary_prompt'): "Failed permutations", t('y_randomization.summary_value'): int(n_permutations - len(q2_values))},
         {t('y_randomization.summary_prompt'): t('y_randomization.summary_p_value'), t('y_randomization.summary_value'): p_value},
@@ -7826,6 +7859,7 @@ def qspr_repeated_holdout_validation(
     for i in range(n_repeats):
         current_seed = int(random_state) + i
 
+        train_n = test_n = train_scored = test_scored = 0
         try:
             res_hold = qspr_core.qspr_holdout_validation(
                 X=X,
@@ -7845,37 +7879,39 @@ def qspr_repeated_holdout_validation(
             metrics_train = res_hold.get("metrics_train", {})
             metrics_test = res_hold.get("metrics_test", {})
 
-            repeat_rows.append({
-                t('repeated_holdout.repeat'): i + 1,
-                "random_state": current_seed,
+            train_n = len(res_hold["y_train"])
+            test_n = len(res_hold["y_test"])
+            train_scored = int(metrics_train.get("N_used", 0))
+            test_scored = int(metrics_test.get("N_used", 0))
+            if train_scored != train_n or test_scored != test_n:
+                raise ValueError(f"Incomplete holdout predictions: train {train_scored}/{train_n}, test {test_scored}/{test_n}.")
 
+            train_table_i = res_hold["train_table"].copy()
+            test_table_i = res_hold["test_table"].copy()
+            repeat_col = t('repeated_holdout.repeat')
+            for table in (train_table_i, test_table_i):
+                table.insert(0, repeat_col, i + 1)
+                table.insert(1, "random_state", current_seed)
+
+            repeat_rows.append({
+                repeat_col: i + 1,
+                "random_state": current_seed,
                 "Train R²": metrics_train.get("R2", np.nan),
                 "Train RMSE": metrics_train.get("RMSE", np.nan),
                 "Train MAE": metrics_train.get("MAE", np.nan),
                 "Train MAPE, %": metrics_train.get("MAPE_percent", np.nan),
-
                 "Test R²": metrics_test.get("R2", np.nan),
                 "Test RMSE": metrics_test.get("RMSE", np.nan),
                 "Test MAE": metrics_test.get("MAE", np.nan),
                 "Test MAPE, %": metrics_test.get("MAPE_percent", np.nan),
-
-                "Train n": len(res_hold.get("y_train", [])),
-                "Test n": len(res_hold.get("y_test", [])),
+                "Train n": train_n,
+                "Test n": test_n,
+                "Train scored n": train_scored,
+                "Test scored n": test_scored,
                 t('repeated_holdout.status'): "ok",
             })
-
-            train_table_i = res_hold.get("train_table", pd.DataFrame()).copy()
-            test_table_i = res_hold.get("test_table", pd.DataFrame()).copy()
-
-            if isinstance(train_table_i, pd.DataFrame) and not train_table_i.empty:
-                train_table_i.insert(0, t('repeated_holdout.repeat'), i + 1)
-                train_table_i.insert(1, "random_state", current_seed)
-                all_train_tables.append(train_table_i)
-
-            if isinstance(test_table_i, pd.DataFrame) and not test_table_i.empty:
-                test_table_i.insert(0, t('repeated_holdout.repeat'), i + 1)
-                test_table_i.insert(1, "random_state", current_seed)
-                all_test_tables.append(test_table_i)
+            all_train_tables.append(train_table_i)
+            all_test_tables.append(test_table_i)
 
         except Exception as e:
             repeat_rows.append({
@@ -7889,8 +7925,10 @@ def qspr_repeated_holdout_validation(
                 "Test RMSE": np.nan,
                 "Test MAE": np.nan,
                 "Test MAPE, %": np.nan,
-                "Train n": np.nan,
-                "Test n": np.nan,
+                "Train n": train_n,
+                "Test n": test_n,
+                "Train scored n": train_scored,
+                "Test scored n": test_scored,
                 t('repeated_holdout.status'): f"error: {e}",
             })
 

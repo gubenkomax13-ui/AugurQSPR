@@ -7,7 +7,9 @@ import re
 
 import numpy as np
 import pandas as pd
+from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import RobustScaler, StandardScaler
 
 
 BLACK_BOX_KEYWORDS = (
@@ -149,13 +151,12 @@ def mechanism_reference_note(source):
 
 
 def mechanism_effect_direction(row):
-    for column in ("coefficient_signed", "shap_signed", "permutation_signed"):
-        if column in row and pd.notna(row[column]):
-            value = float(row[column])
-            if value > 0:
-                return "positive"
-            if value < 0:
-                return "negative"
+    # Neither an importance score nor a mean SHAP value is a slope.
+    value = pd.to_numeric(row.get("coefficient_signed"), errors="coerce")
+    if np.isfinite(value) and value > 0:
+        return "positive"
+    if np.isfinite(value) and value < 0:
+        return "negative"
     return "mixed"
 
 
@@ -169,7 +170,7 @@ def mechanism_effect_label(direction):
 
 def mechanism_observed_range(X, desc_names, descriptor):
     try:
-        names = [str(name) for name in list(desc_names or [])]
+        names = [str(name) for name in desc_names] if desc_names is not None else []
         index = names.index(str(descriptor))
         values = np.asarray(X, dtype=float)[:, index]
         values = values[np.isfinite(values)]
@@ -231,16 +232,25 @@ def build_mechanistic_interpretation_table(
 
 
 def raw_scale_linear_equation(model, scaler, feature_names, target_name="y", max_terms=80):
-    """Convert linear coefficients from StandardScaler space to raw descriptor units."""
+    """Convert linear coefficients through supported affine preprocessing."""
     estimator = model
     pipeline_scaler = None
-    pipeline_feature_names = list(feature_names or [])
+    pipeline_feature_names = list(feature_names) if feature_names is not None else []
     if isinstance(model, Pipeline):
-        pipeline_scaler = model.named_steps.get("scale")
-        preselect = model.named_steps.get("preselect")
-        selected_names = list(getattr(preselect, "selected_names_", []) or [])
-        if selected_names:
-            pipeline_feature_names = selected_names
+        for name, step in model.steps[:-1]:
+            if step == "passthrough":
+                continue
+            if isinstance(step, (StandardScaler, RobustScaler)) and pipeline_scaler is None:
+                pipeline_scaler = step
+                continue
+            if name == "preselect" and getattr(step, "selected_names_", None) is not None:
+                pipeline_feature_names = list(step.selected_names_)
+                continue
+            if isinstance(step, SimpleImputer) and not step.add_indicator:
+                statistics = getattr(step, "statistics_", None)
+                if statistics is not None and not pd.isna(statistics).any():
+                    continue
+            return None
         estimator = model.steps[-1][1]
 
     if not hasattr(estimator, "coef_"):
@@ -251,31 +261,43 @@ def raw_scale_linear_equation(model, scaler, feature_names, target_name="y", max
     except Exception:
         return None
 
+    if pipeline_scaler is not None and scaler is not None and scaler is not pipeline_scaler:
+        return None
     active_scaler = pipeline_scaler if pipeline_scaler is not None else scaler
     names = [str(name) for name in pipeline_feature_names]
     if len(names) != len(coef_scaled):
         return None
 
-    if active_scaler is not None and hasattr(active_scaler, "scale_") and hasattr(active_scaler, "mean_"):
-        scale = np.asarray(active_scaler.scale_, dtype=float)
-        mean = np.asarray(active_scaler.mean_, dtype=float)
-        if len(scale) != len(coef_scaled):
+    if active_scaler is not None:
+        if isinstance(active_scaler, StandardScaler):
+            offset = active_scaler.mean_ if active_scaler.with_mean else None
+            scale_note = "raw_descriptor_units_from_standard_scaler"
+        elif isinstance(active_scaler, RobustScaler):
+            offset = active_scaler.center_ if active_scaler.with_centering else None
+            scale_note = "raw_descriptor_units_from_robust_scaler"
+        else:
             return None
-        safe_scale = np.where(np.abs(scale) > 1e-12, scale, 1.0)
-        coef_raw = coef_scaled / safe_scale
-        intercept_raw = intercept_scaled - float(np.sum(coef_scaled * mean / safe_scale))
-        scale_note = "raw_descriptor_units_from_standard_scaler"
+        scale = active_scaler.scale_
+        scale = np.ones_like(coef_scaled) if scale is None else np.asarray(scale, dtype=float)
+        offset = np.zeros_like(coef_scaled) if offset is None else np.asarray(offset, dtype=float)
+        if (scale.shape != coef_scaled.shape or offset.shape != coef_scaled.shape
+                or not np.isfinite(scale).all() or np.any(scale <= 0)):
+            return None
+        coef_raw = coef_scaled / scale
+        intercept_raw = intercept_scaled - float(np.dot(coef_raw, offset))
+        if not np.isfinite(coef_raw).all() or not np.isfinite(intercept_raw):
+            return None
     else:
         coef_raw = coef_scaled
         intercept_raw = intercept_scaled
         scale_note = "model_features_no_scaler_detected"
 
-    parts = [f"{target_name} = {intercept_raw:.6g}"]
+    parts = [f"{target_name} = {intercept_raw:.12g}"]
     order = np.argsort(np.abs(coef_raw))[::-1]
     for index in order[: int(max_terms)]:
         value = float(coef_raw[index])
         sign = "+" if value >= 0 else "-"
-        parts.append(f" {sign} {abs(value):.6g}·{names[index]}")
+        parts.append(f" {sign} {abs(value):.12g}·{names[index]}")
     if len(order) > int(max_terms):
         parts.append(f" ... ({len(order) - int(max_terms)} terms omitted)")
 

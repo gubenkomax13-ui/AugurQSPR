@@ -138,6 +138,8 @@ def _collapse_replicates(
     output_rows = []
     policy = str(policy or "median").lower()
 
+    for _, item in work.loc[~mergeable].iterrows():
+        output_rows.append(item.copy())
     for _, group in work.loc[mergeable].groupby(group_cols, dropna=False, sort=False):
         values = pd.to_numeric(group[target_col], errors="coerce")
         finite = values.dropna()
@@ -230,7 +232,7 @@ def run_input_data_quality_control(
 
     censored_policy = str(censored_policy).strip().lower()
     replicate_policy = str(replicate_policy).strip().lower()
-    if censored_policy not in {"exclude", "keep_boundary"}:
+    if censored_policy not in {"exclude", "keep_boundary", "keep"}:
         raise ValueError(f"Unsupported censored policy: {censored_policy}")
     if replicate_policy not in {"median", "mean", "keep_all"}:
         raise ValueError(f"Unsupported replicate policy: {replicate_policy}")
@@ -271,7 +273,7 @@ def run_input_data_quality_control(
         target_factor = display_unit_to_factor(target_unit)
         unit_norm = work[unit_col].map(normalize_unit)
         unit_factor = unit_norm.map(lambda u: UNIT_TO_MOLAR.get(u) if u else None)
-        unknown_unit_mask = unit_norm.astype(str).str.strip().ne("") & unit_factor.isna()
+        unknown_unit_mask = unit_norm.ne("") & unit_factor.isna()
 
         for idx, row in work.loc[unknown_unit_mask].iterrows():
             exclude_mask.loc[idx] = True

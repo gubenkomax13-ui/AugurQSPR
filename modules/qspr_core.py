@@ -20,6 +20,7 @@ qspr_core.py
 import os
 import gc
 import json
+import math
 import re
 import uuid
 import hashlib
@@ -44,9 +45,9 @@ import numpy as np
 import pandas as pd
 
 try:
-    from .padel_runtime import prepare_padel_runtime
+    from .padel_runtime import prepare_padel_runtime, qspr_padel_rows
 except ImportError:
-    from modules.padel_runtime import prepare_padel_runtime
+    from modules.padel_runtime import prepare_padel_runtime, qspr_padel_rows
 
 try:
     from .model_catalog import (
@@ -85,7 +86,7 @@ except ImportError:
         normalize_runtime_name,
     )
 
-from rdkit import Chem
+from rdkit import Chem, rdBase
 
 try:
     from .runtime_mode import qspr_is_online_mode as _runtime_is_online_mode
@@ -95,8 +96,13 @@ except Exception:
     except Exception:
         def _runtime_is_online_mode():
             return False
-from rdkit.Chem import Descriptors
+from rdkit.Chem import Descriptors, rdMolDescriptors, rdPartialCharges
 from rdkit.Chem import AllChem
+try:
+    from .rdkit_ipc_core import IPC_EXACT_VERSION, IPC_LEGACY_VERSION, IPC_NAMES, calculate_exact_ipc
+except ImportError:
+    from rdkit_ipc_core import IPC_EXACT_VERSION, IPC_LEGACY_VERSION, IPC_NAMES, calculate_exact_ipc
+
 
 from sklearn.ensemble import (
     ExtraTreesRegressor,
@@ -164,15 +170,11 @@ padel_available = False
 padel_status = _optional_dependency_status("padelpy", RuntimeError("not checked"))
 
 try:
-    from padelpy import from_smiles
+    padel_runtime = prepare_padel_runtime()
+    if not padel_runtime["ready"]:
+        raise RuntimeError(padel_runtime["message"])
     padel_available = True
     padel_status = _optional_dependency_status("padelpy")
-    padel_runtime = prepare_padel_runtime()
-    if not padel_runtime.get("ready", False):
-        padel_status = _optional_dependency_status(
-            "padelpy",
-            RuntimeError(padel_runtime.get("message", "PaDEL runtime preparation failed")),
-        )
 except Exception as exc:
     padel_available = False
     padel_status = _optional_dependency_status("padelpy", exc)
@@ -214,16 +216,15 @@ except Exception as exc:
     catboost_status = _optional_dependency_status("catboost", exc)
 
 
-pysr_available = False
-pysr_status = _optional_dependency_status("pysr", RuntimeError("not checked"))
+# Finding the Python package is safe; importing it can initialize Julia.
+pysr_available = importlib.util.find_spec("pysr") is not None
+pysr_status = {
+    **_optional_dependency_status(
+        "pysr", None if pysr_available else ModuleNotFoundError("pysr"),
+    ),
+    "functional_status": "not_checked" if pysr_available else "unavailable",
+}
 
-pysr_spec = importlib.util.find_spec("pysr")
-if pysr_spec is not None:
-    pysr_available = True
-    pysr_status = _optional_dependency_status("pysr")
-else:
-    pysr_available = False
-    pysr_status = _optional_dependency_status("pysr", ModuleNotFoundError("pysr"))
 
 xtb_python_available = False
 xtb_python_status = _optional_dependency_status("xtb", RuntimeError("not checked"))
@@ -244,6 +245,8 @@ except Exception as exc:
     xtb_python_status = _optional_dependency_status("xtb", exc)
 
 HARTREE_TO_EV = 27.211386245988
+XTB_GEOMETRY_VERSION = "bohr_v1"
+
 XTB_REQUIRED_DESCRIPTOR_COLUMNS = [
     "xtb_energy_hartree",
     "xtb_singlepoint_gradient_norm_on_rdkit_geometry",
@@ -380,6 +383,7 @@ def qspr_rename_duplicate_columns(df):
     if df is None or not hasattr(df, "columns"):
         return df
     counts = {}
+    original_names = {str(column) for column in df.columns}
     new_columns = []
     used_columns = set()
     duplicate_rows = []
@@ -391,7 +395,7 @@ def qspr_rename_duplicate_columns(df):
             used_columns.add(name)
         else:
             new_name = f"{name}__duplicate_{counts[name]}"
-            while new_name in used_columns:
+            while new_name in used_columns or new_name in original_names:
                 counts[name] += 1
                 new_name = f"{name}__duplicate_{counts[name]}"
             new_columns.append(new_name)
@@ -470,27 +474,30 @@ def _qspr_normalize_numeric_token(text):
     token = str(text).strip()
     token = token.replace("\u00a0", " ").replace("\u202f", " ")
     token = token.replace("\u2212", "-").replace("\u2013", "-").replace("\u2014", "-")
-    token = re.sub(r"\s+", "", token)
     token = re.sub(
         r"(?i)([+-]?\d+(?:[.,]\d+)?)\s*(?:\u00d7|x|\*)\s*10\s*\^?\s*([+-]?\d+)",
         r"\1e\2",
         token,
     )
+    if re.search(r"\s", token):
+        if not re.fullmatch(r"[+-]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?(?:[eE][+-]?\d+)?", token):
+            return ""
+        token = token.replace(" ", "")
 
-    comma_pos = token.rfind(",")
-    dot_pos = token.rfind(".")
-    if comma_pos >= 0 and dot_pos >= 0:
-        if comma_pos > dot_pos:
-            token = token.replace(".", "").replace(",", ".")
-        else:
-            token = token.replace(",", "")
-    elif "," in token:
-        if re.fullmatch(r"[+-]?\d{1,3}(,\d{3})+", token):
-            token = token.replace(",", "")
-        else:
-            token = token.replace(",", ".")
-    elif "." in token and re.fullmatch(r"[+-]?\d{1,3}(\.\d{3})+", token):
-        token = token.replace(".", "")
+    if "," in token and "." in token:
+        decimal = "," if token.rfind(",") > token.rfind(".") else "."
+        grouping = "." if decimal == "," else ","
+        pattern = rf"[+-]?\d{{1,3}}(?:{re.escape(grouping)}\d{{3}})+{re.escape(decimal)}\d+(?:[eE][+-]?\d+)?"
+        if not re.fullmatch(pattern, token):
+            return ""
+        token = token.replace(grouping, "").replace(decimal, ".")
+    elif token.count(",") > 1 or token.count(".") > 1:
+        grouping = "," if "," in token else "."
+        if not re.fullmatch(rf"[+-]?\d{{1,3}}(?:{re.escape(grouping)}\d{{3}})+", token):
+            return ""
+        token = token.replace(grouping, "")
+    else:
+        token = token.replace(",", ".")
     return token
 
 
@@ -528,6 +535,9 @@ def qspr_parse_numeric_value(value):
     except (TypeError, ValueError):
         pass
 
+    if isinstance(value, (complex, np.complexfloating)):
+        return result
+
     if isinstance(value, (int, float, np.number)):
         numeric_value = float(value)
         if np.isposinf(numeric_value):
@@ -557,7 +567,11 @@ def qspr_parse_numeric_value(value):
     uncertainty_parts = re.split(r"\s*(?:\u00b1|\+/-)\s*", normalized_text, maxsplit=1)
     numeric_text = uncertainty_parts[0]
     if len(uncertainty_parts) == 2:
-        result["uncertainty"] = _qspr_parse_float_token(uncertainty_parts[1])
+        supplied_uncertainty = _qspr_parse_float_token(uncertainty_parts[1])
+        if not np.isfinite(supplied_uncertainty) or supplied_uncertainty < 0:
+            result["status"] = "invalid_uncertainty"
+            return result
+        result["uncertainty"] = supplied_uncertainty
 
     numeric_value = _qspr_parse_float_token(numeric_text)
     if np.isposinf(numeric_value):
@@ -592,7 +606,10 @@ def qspr_parse_numeric_series(series):
     else:
         input_series = pd.Series(series)
     parsed_rows = [qspr_parse_numeric_value(value) for value in input_series]
-    report = pd.DataFrame(parsed_rows, index=input_series.index)
+    report = pd.DataFrame(
+        parsed_rows, index=input_series.index,
+        columns=["original_value", "value", "relation", "censoring", "uncertainty", "status"],
+    )
     report["value"] = pd.to_numeric(report["value"], errors="coerce")
     report["uncertainty"] = pd.to_numeric(report["uncertainty"], errors="coerce")
     return report
@@ -626,7 +643,7 @@ def qspr_clean_numeric_dataframe(df, return_report=False):
         statuses = status_sets.get(col, set())
         if statuses and statuses.issubset({"missing"}):
             empty_cols.append(col)
-        elif statuses.intersection({"parse_failed", "calculation_failed"}):
+        elif statuses.intersection({"parse_failed", "calculation_failed", "invalid_uncertainty"}):
             non_numeric_cols.append(col)
         else:
             empty_cols.append(col)
@@ -991,7 +1008,7 @@ def qspr_compute_descriptor_lists(probe_padel=False):
 
     if padel_available and probe_padel:
         try:
-            test_fp = from_smiles(["CCO"], fingerprints=True)
+            test_fp = qspr_padel_rows("CCO", descriptors=False, fingerprints=True, threads=qspr_n_jobs())
 
             if test_fp and len(test_fp) > 0:
                 padel_fp = sorted(list(test_fp[0].keys()))
@@ -1000,7 +1017,7 @@ def qspr_compute_descriptor_lists(probe_padel=False):
             padel_fp = []
 
         try:
-            test_desc = from_smiles(["CCO"], fingerprints=False)
+            test_desc = qspr_padel_rows("CCO", descriptors=True, fingerprints=False, threads=qspr_n_jobs())
 
             if test_desc and len(test_desc) > 0:
                 padel_desc = sorted(list(test_desc[0].keys()))
@@ -1219,23 +1236,374 @@ def qspr_get_model_help(model_name):
 # ------------------------------------------------------------------
 # Расчёт дескрипторов
 
-def qspr_calc_rdkit_descriptors_filtered(mol, allowed_names=None):
-    """
-    Расчёт RDKit-дескрипторов.
-    """
-    desc_dict = {}
-    allowed_set = None if allowed_names is None else set(allowed_names)
+_RDKIT_GASTEIGER_DESCRIPTORS = frozenset(
+    [f"PEOE_VSA{i}" for i in range(1, 15)]
+    + ["MaxPartialCharge", "MinPartialCharge", "MaxAbsPartialCharge",
+       "MinAbsPartialCharge", "BCUT2D_CHGHI", "BCUT2D_CHGLO"]
+)
+_RDKIT_BCUT_INDEPENDENT_GROUPS = {
+    "MW": ("BCUT2D_MWHI", "BCUT2D_MWLOW"),
+    "LOGP": ("BCUT2D_LOGPHI", "BCUT2D_LOGPLOW"),
+    "MR": ("BCUT2D_MRHI", "BCUT2D_MRLOW"),
+}
+_RDKIT_BCUT_INDEPENDENT_COMPONENTS = frozenset(
+    name for pair in _RDKIT_BCUT_INDEPENDENT_GROUPS.values() for name in pair
+)
 
-    for name, func in Descriptors._descList:
-        if allowed_set is not None and name not in allowed_set:
+
+RDKIT_DIAGNOSTICS_COLUMN = "__augur_rdkit_diagnostics"
+_RDKIT_DIAGNOSTICS_VERSION = 1
+
+
+def qspr_rdkit_feature_name(name):
+    """Recognize RDKit columns without touching another generator's namespace."""
+    name = str(name).removeprefix("MOL_")
+    return name.removeprefix("RDKit::")
+
+
+def qspr_has_rdkit_charge_features(names):
+    return any(qspr_rdkit_feature_name(name) in _RDKIT_GASTEIGER_DESCRIPTORS for name in names)
+
+
+def qspr_descriptor_record_ids(data):
+    ids = data.get("record_id")
+    if ids is None:
+        return [f"record_{i + 1:06d}" for i in range(len(data))]
+    if ids.isna().any() or ids.astype(str).str.strip().eq("").any():
+        raise ValueError("Descriptor record_id must be present for every row.")
+    ids = ids.astype(str).tolist()
+    if len(set(ids)) != len(ids):
+        raise ValueError("Descriptor record_id must be unique even when SMILES repeat.")
+    return ids
+
+
+def qspr_descriptor_export_frame(frame, record_ids, diagnostics):
+    """Serialize row diagnostics alongside, never inside, the feature matrix."""
+    result = frame.copy()
+    result["record_id"] = record_ids
+    by_id = {} if diagnostics is None or diagnostics.empty else {
+        entry["record_id"]: entry for entry in diagnostics.to_dict("records")
+    }
+    payloads = []
+    for record_id, (_, row) in zip(record_ids, frame.iterrows()):
+        diag = by_id.get(record_id)
+        if diag is None:
+            payloads.append("")
+            continue
+        verified = {}
+        if diag["status"] == "ok":
+            for column, value in row.items():
+                if qspr_rdkit_feature_name(column) in _RDKIT_GASTEIGER_DESCRIPTORS:
+                    numeric = qspr_parse_numeric_value(value)["value"]
+                    if np.isfinite(numeric):
+                        verified[str(column)] = float(numeric)
+        payloads.append(json.dumps({
+            "version": _RDKIT_DIAGNOSTICS_VERSION,
+            "rdkit_version": rdBase.rdkitVersion,
+            "record_id": record_id,
+            "status": diag["status"],
+            "detail": diag.get("detail", ""),
+            "blocked_descriptors": diag.get("blocked_descriptors", {}),
+            "bcut_groups": diag.get("bcut_groups") if isinstance(diag.get("bcut_groups"), dict) else {},
+            "verified_values": verified,
+        }, allow_nan=False))
+    result[RDKIT_DIAGNOSTICS_COLUMN] = payloads
+    return result
+
+
+def qspr_read_rdkit_diagnostics(data, descriptor_cols, smiles_col="SMILES", *, recalculate=False):
+    """Restore known diagnostics and verify or recalculate imported RDKit charges."""
+    names = {col: qspr_rdkit_feature_name(col) for col in descriptor_cols}
+    names = {col: name for col, name in names.items() if name in _RDKIT_GASTEIGER_DESCRIPTORS}
+    ids = qspr_descriptor_record_ids(data)
+    values = data[list(descriptor_cols)].copy()
+    diagnostics = []
+    for position, (_, row) in enumerate(data.iterrows()):
+        record_id = ids[position]
+        try:
+            saved = json.loads(str(row.get(RDKIT_DIAGNOSTICS_COLUMN, "")))
+            if (not isinstance(saved, dict) or saved.get("version") != _RDKIT_DIAGNOSTICS_VERSION
+                    or saved.get("record_id") != record_id
+                    or not isinstance(saved.get("blocked_descriptors"), dict)
+                    or not isinstance(saved.get("verified_values"), dict)):
+                saved = {}
+        except (TypeError, ValueError):
+            saved = {}
+        selected = set(descriptor_cols) | {qspr_rdkit_feature_name(col) for col in descriptor_cols}
+        blocked = {
+            col: reason for col, reason in saved.get("blocked_descriptors", {}).items()
+            if col in selected
+        }
+        status = saved.get("status", "provenance_unverified")
+        if not names and not saved:
+            continue
+        trusted_values = saved.get("verified_values", {})
+        saved_blocked = saved.get("blocked_descriptors", {})
+        recalc = {}
+        for column, name in names.items():
+            reason = saved_blocked.get(column, saved_blocked.get(name))
+            if reason:
+                blocked[column] = reason
+                continue
+            numeric = qspr_parse_numeric_value(row[column])["value"]
+            trusted = trusted_values.get(str(column))
+            if (status == "ok" and saved.get("rdkit_version") == rdBase.rdkitVersion
+                    and isinstance(trusted, (int, float)) and np.isfinite(numeric)
+                    and math.isclose(numeric, trusted, rel_tol=1e-14, abs_tol=0.0)):
+                continue
+            recalc[column] = name
+        mol = None
+        if recalc and recalculate and pd.notna(row.get(smiles_col)):
+            mol = Chem.MolFromSmiles(str(row[smiles_col]).strip())
+        if mol is not None and mol.GetNumAtoms():
+            calculated, diag = qspr_calc_rdkit_descriptors_filtered(
+                mol, recalc.values(), return_diagnostics=True,
+            )
+            status = diag["status"]
+            for column, name in recalc.items():
+                numeric = calculated.get(name, np.nan)
+                values.iat[position, values.columns.get_loc(column)] = numeric
+                if not np.isfinite(numeric):
+                    blocked[column] = diag["blocked_descriptors"].get(name, "descriptor_calculation_failed")
+        else:
+            blocked.update(dict.fromkeys(recalc, "provenance_unverified"))
+            if recalc and status == "ok":
+                status = "provenance_unverified"
+        for column in descriptor_cols:
+            if column in blocked or qspr_rdkit_feature_name(column) in blocked:
+                values.iat[position, values.columns.get_loc(column)] = np.nan
+        diagnostics.append({
+            "record_id": record_id, "row_position": position, "source_index": data.index[position],
+            "status": status, "detail": saved.get("detail", ""),
+            "blocked_descriptors": blocked, "bcut_groups": saved.get("bcut_groups", {}),
+        })
+    return values, pd.DataFrame(diagnostics)
+
+
+def qspr_descriptor_numeric_profile(matrix, names):
+    """Describe this reference sample without marking its features for removal."""
+    frame = pd.DataFrame(np.asarray(matrix, dtype=float), columns=names)
+    finite = frame.replace([np.inf, -np.inf], np.nan)
+    max_abs = finite.abs().max().replace(0.0, 1.0)
+    relative = finite.divide(max_abs)
+    nonzero_min = relative.abs().replace(0.0, np.nan).min()
+    spread = relative.std(ddof=0)
+    return pd.DataFrame({
+        "nan_count": frame.isna().sum(),
+        "inf_count": pd.Series(np.isinf(frame).sum(axis=0), index=frame.columns),
+        "minimum": finite.min(),
+        "maximum": finite.max(),
+        "reference_scale": max_abs,
+        "relative_mean": relative.mean(),
+        "relative_sd": spread,
+        "near_constant": spread.le(1e-12),
+        "wide_dynamic_range": nonzero_min.lt(1e-8),
+    })
+
+
+def qspr_descriptor_prediction_indicators(matrix, names, train_profile):
+    """Evaluate query values using a previously fitted training profile."""
+    query = pd.DataFrame(np.asarray(matrix, dtype=float), columns=names)
+    finite = query.replace([np.inf, -np.inf], np.nan)
+    outside = finite.lt(train_profile["minimum"]) | finite.gt(train_profile["maximum"])
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        z = (finite.divide(train_profile["reference_scale"]) - train_profile["relative_mean"])
+        z = z.divide(train_profile["relative_sd"].replace(0.0, np.nan)).abs()
+    result = pd.DataFrame({
+        "missing_descriptor_count": query.isna().sum(axis=1),
+        "nonfinite_descriptor_count": np.isinf(query).sum(axis=1),
+        "descriptors_outside_training_range": outside.sum(axis=1),
+        "descriptor_range_complete": (
+            finite.notna() & train_profile["minimum"].notna() & train_profile["maximum"].notna()
+        ).all(axis=1),
+        "max_abs_descriptor_z": z.max(axis=1),
+    })
+    for threshold in (5, 10, 100, 1000):
+        result[f"descriptor_abs_z_ge_{threshold}"] = z.ge(threshold).sum(axis=1)
+    return result
+
+
+def qspr_descriptor_refusal_reasons(record_ids, descriptor_names, diagnostics):
+    """Resolve blocked feature cells against an already fixed feature schema."""
+    columns = list(descriptor_names)
+    charge_required = qspr_has_rdkit_charge_features(columns)
+    by_id = {}
+    if diagnostics is not None and not diagnostics.empty:
+        if (not {"record_id", "blocked_descriptors"} <= set(diagnostics.columns)
+                or diagnostics["record_id"].isna().any()
+                or not diagnostics["record_id"].is_unique
+                or not diagnostics["blocked_descriptors"].map(lambda value: isinstance(value, dict)).all()):
+            raise ValueError("Descriptor diagnostics require one valid record per row identifier.")
+        by_id = diagnostics.set_index("record_id")["blocked_descriptors"].to_dict()
+    reasons = []
+    for record_id in record_ids:
+        if record_id not in by_id and charge_required:
+            reasons.append("rdkit_charge_provenance_unverified")
+            continue
+        blocked = by_id.get(record_id, {})
+        items = []
+        for name in columns:
+            reason = blocked.get(name) or blocked.get(qspr_rdkit_feature_name(name))
+            if reason:
+                items.append(f"{name}: {reason}")
+        reasons.append(", ".join(items))
+    return reasons
+
+
+
+def _rdkit_recover_bcut_components(mol, requested):
+    """Evaluate only the requested independent BCUT pairs after Gasteiger failure."""
+    values = dict.fromkeys(requested, np.nan)
+    diagnostics = {}
+    try:
+        # Extract atom properties and construct the matrix on the same graph.
+        bcut_mol = Chem.RemoveHs(mol)
+    except Exception as exc:
+        return values, {
+            group: {"status": "independent_failed", "detail": str(exc)}
+            for group, names in _RDKIT_BCUT_INDEPENDENT_GROUPS.items()
+            if requested.intersection(names)
+        }
+
+    crippen = None
+    crippen_error = None
+    if requested.difference(_RDKIT_BCUT_INDEPENDENT_GROUPS["MW"]):
+        try:
+            crippen = rdMolDescriptors._CalcCrippenContribs(bcut_mol, force=True)
+        except Exception as exc:
+            crippen_error = exc
+
+    for group, names in _RDKIT_BCUT_INDEPENDENT_GROUPS.items():
+        if not requested.intersection(names):
+            continue
+        try:
+            if group == "MW":
+                props = [atom.GetMass() for atom in bcut_mol.GetAtoms()]
+            else:
+                if crippen_error is not None:
+                    raise crippen_error
+                column = 0 if group == "LOGP" else 1
+                props = [pair[column] for pair in crippen]
+            if len(props) != bcut_mol.GetNumAtoms() or not np.isfinite(props).all():
+                raise ValueError("BCUT atom properties must be finite and aligned with atom indices")
+            high, low = rdMolDescriptors.BCUT2D(bcut_mol, props)
+            if not np.isfinite((high, low)).all() or high < low:
+                raise ValueError("BCUT eigenvalue pair must be finite and ordered HI, LOW")
+        except Exception as exc:
+            diagnostics[group] = {"status": "independent_failed", "detail": str(exc)}
             continue
 
-        try:
-            desc_dict[name] = func(mol)
-        except Exception:
-            desc_dict[name] = np.nan
+        diagnostics[group] = {"status": "independent_finite", "detail": ""}
+        for name, value in zip(names, (high, low)):
+            if name in requested:
+                values[name] = value
+    return values, diagnostics
 
-    return desc_dict
+
+def _rdkit_gasteiger_status(mol):
+    try:
+        rdPartialCharges.ComputeGasteigerCharges(mol, throwOnParamFailure=True)
+    except Exception as exc:
+        detail = str(exc)
+        if "No Gasteiger Partial Charge parameters" in detail:
+            return "gasteiger_missing_parameters", detail
+        return "gasteiger_calculation_failed", f"{type(exc).__name__}: {detail}"
+
+    for atom in mol.GetAtoms():
+        for prop in ("_GasteigerCharge", "_GasteigerHCharge"):
+            if not atom.HasProp(prop):
+                return "gasteiger_invalid_charges", f"Atom {atom.GetIdx()}: missing {prop}"
+            try:
+                finite = np.isfinite(atom.GetDoubleProp(prop))
+            except (ValueError, TypeError, RuntimeError):
+                finite = False
+            if not finite:
+                return "gasteiger_invalid_charges", f"Atom {atom.GetIdx()}: invalid {prop}"
+    return "ok", ""
+
+
+def qspr_ipc_version_for_schema(names):
+    versions = set()
+    for name in map(qspr_rdkit_feature_name, names):
+        if name in IPC_NAMES:
+            versions.add(IPC_LEGACY_VERSION)
+        elif name.partition("@")[0] in IPC_NAMES:
+            version = name.partition("@")[2]
+            if version != IPC_EXACT_VERSION:
+                raise ValueError(f"Unknown Ipc algorithm version: {version}")
+            versions.add(version)
+    if len(versions) > 1:
+        raise ValueError("Legacy and exact Ipc values cannot share a model schema.")
+    return next(iter(versions), None)
+
+
+def qspr_calc_rdkit_descriptors_filtered(
+    mol, allowed_names=None, *, return_diagnostics=False, ipc_version=IPC_EXACT_VERSION,
+):
+    """Calculate RDKit descriptors, optionally returning one charge diagnostic."""
+    allowed = None if allowed_names is None else set(allowed_names)
+    guarded = _RDKIT_GASTEIGER_DESCRIPTORS | _RDKIT_BCUT_INDEPENDENT_COMPONENTS
+    values = {}
+    diagnostic = {"status": "not_requested", "detail": "", "blocked_descriptors": {}}
+    charge_mol = None
+    recovered_bcut = None
+    ipc_values = None
+
+    for name, func in Descriptors._descList:
+        if allowed is not None and name not in allowed:
+            continue
+        if name in IPC_NAMES and ipc_version != IPC_LEGACY_VERSION:
+            if ipc_version != IPC_EXACT_VERSION:
+                raise ValueError(f"Unknown Ipc algorithm version: {ipc_version}")
+            if ipc_values is None:
+                try:
+                    ipc, average, ipc_errors = calculate_exact_ipc(mol)
+                except (ArithmeticError, ValueError, RuntimeError):
+                    ipc, average = np.nan, np.nan
+                    ipc_errors = dict.fromkeys(IPC_NAMES, "ipc_calculation_failed")
+                ipc_values = {"Ipc": ipc, "AvgIpc": average}
+            values[name] = ipc_values[name]
+            if name in ipc_errors:
+                diagnostic["blocked_descriptors"][name] = ipc_errors[name]
+            continue
+        descriptor_mol = mol
+        if name in guarded:
+            if charge_mol is None:
+                # Use a separate RDKit object so stale charges and Python descriptor
+                # caches on the input molecule cannot bypass the strict check.
+                charge_mol = Chem.Mol(mol)
+                for atom in charge_mol.GetAtoms():
+                    for prop in ("_GasteigerCharge", "_GasteigerHCharge"):
+                        if atom.HasProp(prop):
+                            atom.ClearProp(prop)
+                diagnostic["status"], diagnostic["detail"] = _rdkit_gasteiger_status(charge_mol)
+            if diagnostic["status"] != "ok":
+                if name in _RDKIT_BCUT_INDEPENDENT_COMPONENTS:
+                    if recovered_bcut is None:
+                        requested = _RDKIT_BCUT_INDEPENDENT_COMPONENTS
+                        if allowed is not None:
+                            requested = requested & allowed
+                        recovered_bcut, diagnostic["bcut_groups"] = _rdkit_recover_bcut_components(
+                            charge_mol, requested
+                        )
+                    values[name] = recovered_bcut[name]
+                    if not np.isfinite(values[name]):
+                        diagnostic["blocked_descriptors"][name] = "bcut_calculation_failed"
+                else:
+                    values[name] = np.nan
+                    diagnostic["blocked_descriptors"][name] = diagnostic["status"]
+                continue
+            descriptor_mol = charge_mol
+
+        try:
+            values[name] = func(descriptor_mol)
+        except Exception:
+            values[name] = np.nan
+        if name in guarded and not np.isfinite(values[name]):
+            values[name] = np.nan
+            diagnostic["blocked_descriptors"][name] = "descriptor_calculation_failed"
+
+    return (values, diagnostic) if return_diagnostics else values
 
 
 def qspr_mordred_descriptor_name(descriptor):
@@ -1343,7 +1711,14 @@ def qspr_calc_padel_descriptors_filtered(
     Расчёт PaDEL-дескрипторов через padelpy.
     """
     if not padel_available:
-        return ({}, []) if return_diagnostics else {}
+        diagnostics = [{
+            "source": "PaDEL",
+            "descriptor_name": "",
+            "status": "dependency_unavailable",
+            "error_type": "PaDELUnavailable",
+            "error_message": "PaDEL is unavailable in the current environment.",
+        }]
+        return ({}, diagnostics) if return_diagnostics else {}
 
     diagnostics = []
 
@@ -1358,7 +1733,7 @@ def qspr_calc_padel_descriptors_filtered(
 
         if allowed_set is None:
             try:
-                result_all = from_smiles([smiles_str], fingerprints=True)
+                result_all = qspr_padel_rows(smiles_str, descriptors=True, fingerprints=True, threads=qspr_n_jobs())
 
                 if result_all and len(result_all) > 0:
                     raw_all = dict(result_all[0] or {})
@@ -1377,7 +1752,7 @@ def qspr_calc_padel_descriptors_filtered(
                 })
         else:
             try:
-                result_desc = from_smiles([smiles_str], fingerprints=False)
+                result_desc = qspr_padel_rows(smiles_str, descriptors=True, fingerprints=False, threads=qspr_n_jobs())
                 desc_dict = dict(result_desc[0] or {}) if result_desc else {}
                 for name, value in desc_dict.items():
                     if name in allowed_set or f"PaDEL_2D::{name}" in allowed_set:
@@ -1405,7 +1780,7 @@ def qspr_calc_padel_descriptors_filtered(
 
             if missing_after_2d or explicitly_fp:
                 try:
-                    result_fp = from_smiles([smiles_str], fingerprints=True)
+                    result_fp = qspr_padel_rows(smiles_str, descriptors=False, fingerprints=True, threads=qspr_n_jobs())
                     fp_dict = dict(result_fp[0] or {}) if result_fp else {}
                     for name, value in fp_dict.items():
                         if (
@@ -1489,9 +1864,18 @@ def qspr_xtb_formal_charge_and_electrons(mol):
 
 
 def qspr_xtb_validate_charge_uhf(mol, charge=0, uhf=0):
+    if mol is None or not mol.GetNumAtoms():
+        return False, "invalid_molecule"
+    try:
+        charge, uhf = float(charge), float(uhf)
+    except (TypeError, ValueError, OverflowError):
+        return False, "charge_and_uhf_must_be_integers"
+    if not charge.is_integer() or not uhf.is_integer():
+        return False, "charge_and_uhf_must_be_integers"
+    charge, uhf = int(charge), int(uhf)
     formal_charge, electrons = qspr_xtb_formal_charge_and_electrons(mol)
-    charge = int(charge)
-    uhf = int(uhf)
+    if uhf > electrons:
+        return False, "uhf_exceeds_electron_count"
 
     if formal_charge != charge:
         return False, (
@@ -1669,7 +2053,11 @@ def qspr_xtb_orbital_diagnostics(result):
     try:
         eigenvalues = np.asarray(result.get_orbital_eigenvalues(), dtype=float)
         occupations = np.asarray(result.get_orbital_occupations(), dtype=float)
-        if len(eigenvalues) != len(occupations) or len(eigenvalues) == 0:
+        if (eigenvalues.ndim != 1 or occupations.shape != eigenvalues.shape or not eigenvalues.size
+                or not np.isfinite(eigenvalues).all() or not np.isfinite(occupations).all()
+                or (occupations < -XTB_OCCUPATION_EPS).any()
+                or (occupations > 2 + XTB_OCCUPATION_EPS).any()):
+            diagnostics["xtb_frontier_orbital_assignment_status"] = "invalid_orbital_data"
             return diagnostics
 
         occupied = occupations > XTB_OCCUPATION_EPS
@@ -1702,9 +2090,11 @@ def qspr_xtb_orbital_diagnostics(result):
         lumo = diagnostics["xtb_lumo_hartree"]
         if np.isfinite(homo) and np.isfinite(lumo):
             diagnostics["xtb_gap_hartree"] = float(lumo - homo)
-        diagnostics["xtb_frontier_orbital_assignment_status"] = (
-            "ambiguous_fractional_occupations" if np.any(fractional) else "closed_shell_like"
-        )
+            diagnostics["xtb_frontier_orbital_assignment_status"] = (
+                "ambiguous_fractional_occupations" if np.any(fractional) else "closed_shell_like"
+            )
+        else:
+            diagnostics["xtb_frontier_orbital_assignment_status"] = "incomplete_frontier_orbitals"
     except Exception:
         pass
     return diagnostics
@@ -1726,7 +2116,7 @@ def qspr_xtb_homo_lumo_from_result(result):
     return homo, lumo, gap
 
 
-def qspr_xtb_update_descriptors_from_result(base, result):
+def qspr_xtb_update_descriptors_from_result(base, result, expected_atoms=None):
     try:
         base["xtb_energy_hartree"] = float(result.get_energy())
     except Exception:
@@ -1742,14 +2132,18 @@ def qspr_xtb_update_descriptors_from_result(base, result):
 
     try:
         charges = np.asarray(result.get_charges(), dtype=float)
-
-        if charges.size > 0:
-            base["xtb_charge_min"] = float(np.nanmin(charges))
-            base["xtb_charge_max"] = float(np.nanmax(charges))
-            base["xtb_charge_mean"] = float(np.nanmean(charges))
-            base["xtb_charge_std"] = float(np.nanstd(charges))
+        if (charges.ndim != 1 or not charges.size or not np.isfinite(charges).all()
+                or (expected_atoms is not None and charges.size != expected_atoms)):
+            raise ValueError("Expected one finite charge per atom.")
+        base["xtb_charge_min"] = float(charges.min())
+        base["xtb_charge_max"] = float(charges.max())
+        base["xtb_charge_mean"] = float(charges.mean())
+        base["xtb_charge_std"] = float(charges.std())
+        base["xtb_charge_status"] = "ok"
     except Exception:
-        pass
+        for key in ("xtb_charge_min", "xtb_charge_max", "xtb_charge_mean", "xtb_charge_std"):
+            base[key] = np.nan
+        base["xtb_charge_status"] = "invalid_or_incomplete_charges"
 
     try:
         dipole = np.asarray(result.get_dipole(), dtype=float)
@@ -1834,9 +2228,9 @@ def qspr_calc_xtb_descriptors_single(
         "xtb_frontier_orbital_assignment_status": "",
         "xtb_n_orbitals": np.nan,
         "xtb_formal_charge_rdkit": np.nan,
-        "xtb_requested_charge": int(charge),
-        "xtb_uhf": int(uhf),
-        "xtb_multiplicity": int(uhf) + 1,
+        "xtb_requested_charge": np.nan,
+        "xtb_uhf": np.nan,
+        "xtb_multiplicity": np.nan,
         "xtb_electron_count": np.nan,
         "xtb_electronic_structure_type": "",
         "conformer_count_generated": 0,
@@ -1855,24 +2249,17 @@ def qspr_calc_xtb_descriptors_single(
 
     try:
         mol_for_charge = Chem.MolFromSmiles(str(smiles).strip())
-        if mol_for_charge is not None:
-            formal_charge, electron_count = qspr_xtb_formal_charge_and_electrons(mol_for_charge)
-            base["xtb_formal_charge_rdkit"] = int(formal_charge)
-            base["xtb_electron_count"] = int(electron_count)
-            base["xtb_requested_charge"] = int(charge)
-            base["xtb_uhf"] = int(uhf)
-            base["xtb_multiplicity"] = int(uhf) + 1
-            base["xtb_electronic_structure_type"] = (
-                "closed_shell" if int(uhf) == 0 else "open_shell"
-            )
-        charge_ok, charge_status = qspr_xtb_validate_charge_uhf(
-            mol_for_charge,
-            charge=charge,
-            uhf=uhf,
-        )
+        charge_ok, charge_status = qspr_xtb_validate_charge_uhf(mol_for_charge, charge=charge, uhf=uhf)
         if not charge_ok:
             base["xtb_status"] = charge_status
             return base
+        charge, uhf = int(float(charge)), int(float(uhf))
+        formal_charge, electron_count = qspr_xtb_formal_charge_and_electrons(mol_for_charge)
+        base.update(
+            xtb_formal_charge_rdkit=formal_charge, xtb_electron_count=electron_count,
+            xtb_requested_charge=charge, xtb_uhf=uhf, xtb_multiplicity=uhf + 1,
+            xtb_electronic_structure_type="closed_shell" if uhf == 0 else "open_shell",
+        )
 
         mol3d, prep_status = qspr_xtb_prepare_3d_mol_from_smiles(
             smiles=smiles,
@@ -1935,120 +2322,57 @@ def qspr_calc_xtb_descriptors_single(
 
         best_result = None
         best_energy = np.inf
+        best_atom_count = None
         evaluated = 0
-
+        errors = []
         for conf_id in conformer_ids_to_run:
             numbers, positions = qspr_xtb_mol_to_numbers_positions(mol3d, conf_id=conf_id)
-
             if numbers is None or positions is None:
+                errors.append(f"conformer {conf_id}: no_3d_coordinates")
                 continue
-
-            calc = XTBCalculator(
-                get_method(method),
-                numbers,
-                positions,
-                charge=float(charge),
-                uhf=int(uhf)
-            )
-
             try:
-                calc.set_verbosity(VERBOSITY_MUTED)
-            except Exception:
-                pass
-
-            try:
-                calc.set_accuracy(float(accuracy))
-            except Exception:
-                pass
-
-            try:
-                calc.set_electronic_temperature(float(electronic_temperature))
-            except Exception:
-                pass
-
-            try:
-                calc.set_max_iterations(int(max_iterations))
-            except Exception:
-                pass
-
-            result_candidate = calc.singlepoint()
-            evaluated += 1
-            try:
+                calc = XTBCalculator(
+                    get_method(method), numbers, positions / 0.529177210544,
+                    charge=float(charge), uhf=uhf,
+                )
+                try:
+                    calc.set_verbosity(VERBOSITY_MUTED)
+                except Exception:
+                    pass
+                for setter, value in (
+                    ("set_accuracy", float(accuracy)),
+                    ("set_electronic_temperature", float(electronic_temperature)),
+                    ("set_max_iterations", int(max_iterations)),
+                ):
+                    try:
+                        getattr(calc, setter)(value)
+                    except Exception as exc:
+                        raise ValueError(f"{setter} rejected the requested value {value}: {exc}") from exc
+                evaluated += 1
+                result_candidate = calc.singlepoint()
                 energy_candidate = float(result_candidate.get_energy())
-            except Exception:
-                energy_candidate = np.inf
-            if energy_candidate < best_energy:
-                best_energy = energy_candidate
-                best_result = result_candidate
+                if not np.isfinite(energy_candidate):
+                    raise ValueError("nonfinite_singlepoint_energy")
+                if energy_candidate < best_energy:
+                    best_energy = energy_candidate
+                    best_result = result_candidate
+                    best_atom_count = len(numbers)
+            except Exception as exc:
+                errors.append(f"conformer {conf_id}: {exc}")
 
+        base["conformer_count_xtb_evaluated"] = evaluated
+        if errors:
+            base["xtb_error"] = "; ".join(errors)
         if best_result is None:
-            base["xtb_status"] = "no_3d_coordinates"
+            if errors and all(error.endswith("no_3d_coordinates") for error in errors):
+                base["xtb_status"] = "no_3d_coordinates"
+            elif errors and all(error.endswith("nonfinite_singlepoint_energy") for error in errors):
+                base["xtb_status"] = "nonfinite_singlepoint_energy"
+            else:
+                base["xtb_status"] = "failed"
             return base
-
-        base["conformer_count_xtb_evaluated"] = int(evaluated)
-        if np.isfinite(best_energy):
-            base["selected_conformer_energy"] = float(best_energy)
-        result = best_result
-
-        try:
-            base["xtb_energy_hartree"] = float(result.get_energy())
-        except Exception:
-            pass
-
-        try:
-            gradient = np.asarray(result.get_gradient(), dtype=float)
-            gradient_norm = float(np.linalg.norm(gradient))
-            base["xtb_singlepoint_gradient_norm_on_rdkit_geometry"] = gradient_norm
-            base["xtb_gradient_norm"] = gradient_norm
-        except Exception:
-            pass
-
-        try:
-            charges = np.asarray(result.get_charges(), dtype=float)
-
-            if charges.size > 0:
-                base["xtb_charge_min"] = float(np.nanmin(charges))
-                base["xtb_charge_max"] = float(np.nanmax(charges))
-                base["xtb_charge_mean"] = float(np.nanmean(charges))
-                base["xtb_charge_std"] = float(np.nanstd(charges))
-        except Exception:
-            pass
-
-        try:
-            dipole = np.asarray(result.get_dipole(), dtype=float)
-
-            if dipole.size >= 3:
-                base["xtb_dipole_x"] = float(dipole[0])
-                base["xtb_dipole_y"] = float(dipole[1])
-                base["xtb_dipole_z"] = float(dipole[2])
-                base["xtb_dipole_norm"] = float(np.linalg.norm(dipole[:3]))
-        except Exception:
-            pass
-
-        try:
-            homo, lumo, gap = qspr_xtb_homo_lumo_from_result(result)
-            orbital_diagnostics = qspr_xtb_orbital_diagnostics(result)
-            base["xtb_homo_hartree"] = homo
-            base["xtb_lumo_hartree"] = lumo
-            base["xtb_gap_hartree"] = gap
-            for key, value in orbital_diagnostics.items():
-                base[key] = value
-            if np.isfinite(homo):
-                base["xtb_homo_eV"] = float(homo * HARTREE_TO_EV)
-            if np.isfinite(lumo):
-                base["xtb_lumo_eV"] = float(lumo * HARTREE_TO_EV)
-            if np.isfinite(gap):
-                base["xtb_gap_eV"] = float(gap * HARTREE_TO_EV)
-            somo = base.get("xtb_somo_hartree", np.nan)
-            if np.isfinite(somo):
-                base["xtb_somo_eV"] = float(somo * HARTREE_TO_EV)
-        except Exception:
-            pass
-
-        try:
-            base["xtb_n_orbitals"] = int(result.get_number_of_orbitals())
-        except Exception:
-            pass
+        base["selected_conformer_energy"] = best_energy
+        qspr_xtb_update_descriptors_from_result(base, best_result, expected_atoms=best_atom_count)
 
         observed_count = 0
         for col in XTB_REQUIRED_DESCRIPTOR_COLUMNS:
@@ -2064,7 +2388,7 @@ def qspr_calc_xtb_descriptors_single(
         )
         base["xtb_descriptor_n_observed"] = int(observed_count)
         base["descriptor_completeness"] = float(completeness)
-        if observed_count == len(XTB_REQUIRED_DESCRIPTOR_COLUMNS):
+        if observed_count == len(XTB_REQUIRED_DESCRIPTOR_COLUMNS) and not errors:
             base["xtb_status"] = "complete"
         elif observed_count > 0:
             base["xtb_status"] = "partial"
@@ -2100,21 +2424,18 @@ def qspr_select_xtb_work_rows(
     if strategy in {"random", "reproducible_random"}:
         return work.sample(n=limit, random_state=int(random_seed)).sort_index()
     if strategy in {"property_range", "target_range", "uniform_target"} and target_col in work.columns:
-        y = qspr_to_numeric(work[target_col])
-        valid = work.loc[y.notna()].copy()
-        if valid.empty:
+        y = qspr_to_numeric(work[target_col]).reset_index(drop=True)
+        order = y.dropna().sort_values(kind="stable").index.to_numpy()
+        if not len(order):
             return work.head(limit).copy()
-        valid_y = y.loc[valid.index]
-        order = valid_y.sort_values().index.to_numpy()
-        if len(order) <= limit:
-            selected_idx = list(order)
-        else:
-            positions = np.linspace(0, len(order) - 1, num=limit)
-            selected_idx = list(order[np.unique(np.rint(positions).astype(int))])
-        if len(selected_idx) < limit:
-            remaining = [idx for idx in work.index if idx not in set(selected_idx)]
-            selected_idx.extend(remaining[: limit - len(selected_idx)])
-        return work.loc[selected_idx[:limit]].sort_index().copy()
+        if len(order) > limit:
+            quantile_positions = np.linspace(0, len(order) - 1, num=limit)
+            order = order[np.rint(quantile_positions).astype(int)]
+        selected = list(order)
+        if len(selected) < limit:
+            seen = set(selected)
+            selected.extend(position for position in range(len(work)) if position not in seen)
+        return work.iloc[sorted(selected[:limit])].copy()
     return work.head(limit).copy()
 
 
@@ -2171,10 +2492,8 @@ def qspr_calc_xtb_descriptors_dataframe(
         row_charge = charge
         row_uhf = uhf
         if charge_col and charge_col in row.index:
-            try:
-                row_charge = int(row.get(charge_col))
-            except Exception:
-                row_charge = charge
+            if pd.notna(row.get(charge_col)):
+                row_charge = row.get(charge_col)
         elif auto_charge_from_smiles:
             try:
                 mol_charge = Chem.MolFromSmiles(smiles)
@@ -2183,15 +2502,13 @@ def qspr_calc_xtb_descriptors_dataframe(
             except Exception:
                 row_charge = charge
         if uhf_col and uhf_col in row.index:
-            try:
-                row_uhf = int(row.get(uhf_col))
-            except Exception:
-                row_uhf = uhf
+            if pd.notna(row.get(uhf_col)):
+                row_uhf = row.get(uhf_col)
         elif multiplicity_col and multiplicity_col in row.index:
             try:
-                row_uhf = max(0, int(row.get(multiplicity_col)) - 1)
-            except Exception:
-                row_uhf = uhf
+                row_uhf = float(row.get(multiplicity_col)) - 1 if pd.notna(row.get(multiplicity_col)) else uhf
+            except (TypeError, ValueError):
+                row_uhf = row.get(multiplicity_col)
 
         desc = qspr_calc_xtb_descriptors_single(
             smiles=smiles,
@@ -2276,7 +2593,12 @@ def qspr_calc_xtb_descriptors_dataframe(
         if "xtb_status" in df_desc.columns
         else pd.Series(False, index=df_desc.index)
     )
+    # Keep old tables and models distinguishable from corrected geometry inputs.
+    versioned_cols = {col: f"{col}@{XTB_GEOMETRY_VERSION}" for col in descriptor_cols}
+    df_desc = df_desc.rename(columns=versioned_cols)
+    descriptor_cols = list(versioned_cols.values())
     report = {
+        "geometry_version": XTB_GEOMETRY_VERSION,
         "total": len(df_desc),
         "ok": int(complete_mask.sum()),
         "complete": int(complete_mask.sum()),
@@ -2414,7 +2736,8 @@ def qspr_calculate_molecular_descriptors(
     allowed_mordred_names=None,
     allowed_padel_names=None,
     preserve_constant_columns=False,
-    max_descriptor_missing_fraction=0.30
+    max_descriptor_missing_fraction=0.30,
+    ipc_version=IPC_EXACT_VERSION,
 ):
     """
     Рассчитывает молекулярные дескрипторы для датасета.
@@ -2432,6 +2755,7 @@ def qspr_calculate_molecular_descriptors(
     if smiles_col not in data.columns:
         raise ValueError(f"Не найдена колонка SMILES: {smiles_col}")
 
+    record_ids = qspr_descriptor_record_ids(data)
     started_at = time.perf_counter()
     settings = qspr_descriptor_mode_settings(
         mode=mode,
@@ -2502,6 +2826,8 @@ def qspr_calculate_molecular_descriptors(
     all_desc = []
     valid_indices = []
     descriptor_quality_rows = []
+    rdkit_charge_rows = []
+    guarded_counts = []
     mordred_descriptor_error_rows = []
     mordred_descriptor_error_count = 0
     mordred_error_sample_limit = 500
@@ -2517,7 +2843,7 @@ def qspr_calculate_molecular_descriptors(
     for idx, smiles in enumerate(smiles_list):
         mol = Chem.MolFromSmiles(str(smiles).strip())
 
-        if mol is None:
+        if mol is None or not mol.GetNumAtoms():
             invalid_smiles_count += 1
             continue
 
@@ -2525,13 +2851,38 @@ def qspr_calculate_molecular_descriptors(
         module_counts = {"RDKit": 0, "Mordred": 0, "PaDEL": 0}
         module_status = {"RDKit": "not_requested", "Mordred": "not_requested", "PaDEL": "not_requested"}
         failure_reasons = []
+        guarded_count = 0
 
         if settings["use_rdkit"]:
             step_started = time.perf_counter()
-            rdkit_dict = qspr_calc_rdkit_descriptors_filtered(
-                mol,
-                allowed_names=settings["rdkit_names"]
+            rdkit_dict, charge_diagnostic = qspr_calc_rdkit_descriptors_filtered(
+                mol, allowed_names=settings["rdkit_names"], return_diagnostics=True,
+                ipc_version=ipc_version,
             )
+            if ipc_version == IPC_EXACT_VERSION:
+                for name in IPC_NAMES.intersection(rdkit_dict):
+                    versioned = f"{name}@{IPC_EXACT_VERSION}"
+                    # Preserve catalog order while changing the public matrix identity.
+                    blocked = charge_diagnostic["blocked_descriptors"]
+                    if name in blocked:
+                        blocked[versioned] = blocked.pop(name)
+                rdkit_dict = {
+                    f"{name}@{IPC_EXACT_VERSION}" if name in IPC_NAMES else name: value
+                    for name, value in rdkit_dict.items()
+                }
+            guarded_count = sum(
+                reason == "gasteiger_missing_parameters"
+                or reason in {"gasteiger_invalid_charges", "gasteiger_calculation_failed"}
+                or reason.startswith("ipc_")
+                for reason in charge_diagnostic["blocked_descriptors"].values()
+            )
+            if charge_diagnostic["status"] != "not_requested" or charge_diagnostic["blocked_descriptors"]:
+                rdkit_charge_rows.append({
+                    "row_position": idx,
+                    "source_index": data.index[idx],
+                    "record_id": record_ids[idx],
+                    **charge_diagnostic,
+                })
             timing_totals["rdkit"] += time.perf_counter() - step_started
             module_counts["RDKit"] = len(rdkit_dict)
             module_status["RDKit"] = "ok" if rdkit_dict else "failed"
@@ -2599,6 +2950,7 @@ def qspr_calculate_molecular_descriptors(
 
         descriptor_calculation_success = bool(desc_combined)
         all_desc.append(desc_combined)
+        guarded_counts.append(guarded_count)
         valid_indices.append(idx)
         descriptor_quality_rows.append({
             "row_position": int(idx),
@@ -2636,11 +2988,15 @@ def qspr_calculate_molecular_descriptors(
     descriptor_quality_df["descriptor_success_fraction"] = success_fraction.values
     descriptor_quality_df["descriptor_missing_fraction"] = missing_fraction.values
 
+    # A descriptor known to be inapplicable for this molecule must not cause
+    # rejection of its available independent features by the row coverage filter.
+    applicable_counts = requested_descriptor_count - np.asarray(guarded_counts)
+    filter_missing_fraction = 1.0 - successful_counts / np.maximum(applicable_counts, 1)
     keep_descriptor_rows = (successful_counts > 0) & (
-        missing_fraction <= float(max_descriptor_missing_fraction)
+        filter_missing_fraction <= float(max_descriptor_missing_fraction)
     )
     exclusion_reasons = []
-    for success_count, miss_frac in zip(successful_counts, missing_fraction):
+    for success_count, miss_frac in zip(successful_counts, filter_missing_fraction):
         if int(success_count) <= 0:
             exclusion_reasons.append("no_descriptors_calculated")
         elif float(miss_frac) > float(max_descriptor_missing_fraction):
@@ -2661,19 +3017,7 @@ def qspr_calculate_molecular_descriptors(
         if bool(keep)
     ]
 
-    if preserve_constant_columns:
-        df_desc = df_desc_raw.copy()
-        for col in df_desc.columns:
-            df_desc[col] = pd.to_numeric(df_desc[col], errors="coerce")
-        df_desc = df_desc.replace([np.inf, -np.inf], np.nan)
-        df_desc = df_desc.dropna(axis=1, how="all")
-        for col in df_desc.columns:
-            median_value = df_desc[col].median()
-            if pd.isna(median_value):
-                median_value = 0.0
-            df_desc[col] = df_desc[col].fillna(median_value)
-    else:
-        df_desc = qspr_clean_numeric_dataframe(df_desc_raw)
+    df_desc = df_desc_raw.apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan)
 
     if df_desc.empty:
         raise ValueError("После очистки не осталось числовых дескрипторов.")
@@ -2757,13 +3101,11 @@ def qspr_calculate_molecular_descriptors(
             data.index[idx]
             for idx in valid_indices
         ],
-        "record_ids": [
-            str(data.iloc[idx].get("record_id", f"record_{idx + 1:06d}"))
-            for idx in valid_indices
-        ],
+        "record_ids": [record_ids[idx] for idx in valid_indices],
         "desc_names": desc_names,
         "descriptor_provenance": qspr_descriptor_provenance_table(desc_names),
         "descriptor_quality": descriptor_quality_df.reset_index(drop=True),
+        "rdkit_charge_diagnostics": pd.DataFrame(rdkit_charge_rows),
         "mordred_descriptor_errors": pd.DataFrame(mordred_descriptor_error_rows),
         "padel_descriptor_warnings": pd.DataFrame(padel_descriptor_warning_rows),
         "report": report
@@ -2810,6 +3152,7 @@ def qspr_prepare_custom_descriptors_from_file(
 
     work = data.copy()
     work["row_position"] = np.arange(len(work), dtype=int)
+    work["record_id"] = qspr_descriptor_record_ids(data)
     if "source_index" not in work.columns:
         work["source_index"] = list(data.index)
 
@@ -2819,15 +3162,21 @@ def qspr_prepare_custom_descriptors_from_file(
     if saved in work:
         censored |= work[saved].fillna("").astype(str).str.strip().ne("")
     work[target_col] = parsed["value"].where(~censored)
+    descriptor_cols = [c for c in descriptor_cols if c != RDKIT_DIAGNOSTICS_COLUMN]
+    if not descriptor_cols:
+        raise ValueError("Select at least one descriptor column.")
+    qspr_ipc_version_for_schema(descriptor_cols)
+    protected, diagnostics = qspr_read_rdkit_diagnostics(
+        work, descriptor_cols, smiles_col, recalculate=True,
+    )
 
     for col in descriptor_cols:
         if col not in work.columns:
             raise ValueError(f"Колонка-дескриптор не найдена: {col}")
 
-        work[col] = qspr_to_numeric(work[col]).replace([np.inf, -np.inf], np.nan)
+        work[col] = qspr_to_numeric(protected[col]).replace([np.inf, -np.inf], np.nan)
 
     valid_mask = work[target_col].notna()
-    valid_mask = valid_mask & work[descriptor_cols].notna().any(axis=1)
 
     work_valid = work.loc[valid_mask].copy()
 
@@ -2861,6 +3210,7 @@ def qspr_prepare_custom_descriptors_from_file(
         "source": "custom_descriptors",
         "n_input_rows": len(data),
         "n_valid_rows": len(valid_indices),
+        "n_censored_target_rows": int(censored.sum()),
         "n_descriptors": len(desc_names),
         "index_standard": "valid_indices_are_row_positions",
     }
@@ -2874,6 +3224,7 @@ def qspr_prepare_custom_descriptors_from_file(
         "source_indices": source_indices,
         "record_ids": record_ids,
         "desc_names": desc_names,
+        "rdkit_charge_diagnostics": diagnostics,
         "report": report
     }
 
@@ -2887,8 +3238,7 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
     """
     Лёгкая sklearn-совместимая symbolic regression модель.
 
-    Это практический fallback для пункта "GEP Symbolic Regression" без тяжёлых
-    внешних зависимостей. Модель эволюционно ищет короткую математическую
+    Древовидное генетическое программирование. Модель эволюционно ищет математическую
     формулу из дескрипторов и затем калибрует её линейно:
 
         y = scale * expression(X) + offset
@@ -3862,9 +4212,27 @@ def qspr_make_descriptor_selector(selector_config=None):
     )
 
 
-def qspr_make_model_pipeline(model, scale=True, selector_config=None):
+def qspr_make_model_pipeline(model, scale=True, selector_config=None,
+                             spectral_svd_columns=None, spectral_svd_components=10):
     """Build a leakage-safe descriptor preprocessing and model pipeline."""
-    steps = [("imputer", SimpleImputer(strategy="median"))]
+    steps = []
+    if spectral_svd_columns is not None:
+        from sklearn.compose import ColumnTransformer
+        from sklearn.decomposition import TruncatedSVD
+
+        columns = list(spectral_svd_columns)
+        if len(set(columns)) != len(columns) or not 1 <= spectral_svd_components < len(columns):
+            raise ValueError("Spectral SVD requires unique grid columns and fewer components than columns.")
+        svd = TruncatedSVD(n_components=int(spectral_svd_components), random_state=42)
+        spectral_branch = Pipeline([
+            ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
+            ("svd", svd),
+        ])
+        spectral_transform = ColumnTransformer(
+            [("spectral_svd", spectral_branch, columns)], remainder="passthrough",
+        )
+        steps.append(("spectral_projection", spectral_transform))
+    steps.append(("imputer", SimpleImputer(strategy="median", keep_empty_features=bool(selector_config))))
     selector = qspr_make_descriptor_selector(selector_config)
     if selector is not None:
         steps.append(("preselect", selector))
@@ -3890,14 +4258,18 @@ def qspr_filter_param_grid_for_cv(model_name, param_grid, n_samples, n_features,
         filtered["model__n_components"] = [
             int(v) for v in filtered["model__n_components"]
             if int(v) <= max_comp
-        ] or [1]
+        ]
+        if not filtered["model__n_components"]:
+            raise ValueError("No requested PLS component count is valid for the CV training partition.")
 
     if model_id == "knn_regression" and "model__n_neighbors" in filtered:
         max_neighbors = max(1, int(min_inner_train))
         filtered["model__n_neighbors"] = [
             int(v) for v in filtered["model__n_neighbors"]
             if int(v) <= max_neighbors
-        ] or [1]
+        ]
+        if not filtered["model__n_neighbors"]:
+            raise ValueError("No requested KNN neighbour count is valid for the CV training partition.")
 
     return filtered
 
@@ -4074,7 +4446,9 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
             "rfe + ridge": "rfe_ridge",
         }
 
-        return aliases.get(method, method)
+        if method not in aliases:
+            raise ValueError(f"Unknown descriptor selection method: {method}.")
+        return aliases[method]
 
     def _safe_numeric_matrix(self, X, fit=False):
         X = np.asarray(X, dtype=float)
@@ -4104,8 +4478,8 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
 
         names = list(self.desc_names)
 
-        if len(names) != n_features:
-            return [f"x{i}" for i in range(n_features)]
+        if len(names) != n_features or len(set(names)) != len(names):
+            raise ValueError("Descriptor selector names must be unique and match the input columns.")
 
         return names
 
@@ -4393,7 +4767,12 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
             )
 
         target_scores = self._target_scores(X, y, method="f_regression")
-        mi_scores = self._target_scores(X, y, method="mutual_info")
+        # Mutual-information diagnostics are potentially expensive. Compute them
+        # where they are part of the requested method, not for unrelated fits.
+        mi_scores = (
+            self._target_scores(X, y, method="mutual_info")
+            if method == "mutual_info" else np.full(n_features, np.nan)
+        )
 
         if method == "none":
             corr_kept_indices, removed_by_corr = nonconstant_indices, {}
@@ -4481,6 +4860,7 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
             "actual_method": getattr(self, "actual_method_", method),
             "fallback_reason": getattr(self, "fallback_reason_", ""),
             "scoring_fallbacks": list(getattr(self, "score_fallbacks_", [])),
+            "mutual_information_reported": method == "mutual_info",
             "n_samples": int(n_samples),
             "n_features_initial": int(n_features),
             "n_after_constant_filter": int(len(nonconstant_indices)),
@@ -4505,6 +4885,13 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X):
+        if hasattr(self, "n_features_in_") and (
+            np.ndim(X) != 2 or np.shape(X)[1] != self.n_features_in_
+        ):
+            raise ValueError("Descriptor selector input width differs from its fitted schema.")
+        if isinstance(X, pd.DataFrame) and hasattr(self, "desc_names_"):
+            if self.desc_names is not None and list(X.columns) != self.desc_names_:
+                raise ValueError("Descriptor selector input order differs from its fitted schema.")
         X = self._safe_numeric_matrix(X, fit=False)
 
         if not hasattr(self, "selected_indices_"):
@@ -4514,6 +4901,8 @@ class QSPRDescriptorSelector(BaseEstimator, TransformerMixin):
 
     def get_feature_names_out(self, input_features=None):
         if hasattr(self, "selected_names_"):
+            if input_features is not None and list(input_features) != self.desc_names_:
+                raise ValueError("Descriptor selector input names differ from its fitted schema.")
             return np.asarray(self.selected_names_, dtype=object)
 
         return np.asarray([], dtype=object) 
@@ -4594,8 +4983,8 @@ def qspr_auto_select_and_tune(
 
     desc_names = list(desc_names)
 
-    if len(desc_names) != n_features:
-        desc_names = [f"x{i}" for i in range(n_features)]
+    if len(desc_names) != n_features or len(set(desc_names)) != len(desc_names):
+        raise ValueError("Auto-selection descriptor names must be unique and match the feature matrix.")
 
     method = str(feature_selection_method).strip().lower()
 
@@ -4645,7 +5034,7 @@ def qspr_auto_select_and_tune(
         params=params
     )
 
-    steps = [("imputer", SimpleImputer(strategy="median"))]
+    steps = [("imputer", SimpleImputer(strategy="median", keep_empty_features=True))]
     steps.append(("preselect", selector))
     if scale:
         steps.append(("scale", StandardScaler()))
@@ -4703,16 +5092,23 @@ def qspr_auto_select_and_tune(
 
     # Кросс-валидационный прогноз. При оптимизации гиперпараметров используем
     # nested-подход: search заново подбирается внутри каждой внешней складки.
+    nested_inner_k = None
     try:
         cv_estimator = best_model
         if optimize_hyperparams and param_grid:
+            min_outer_train = qspr_min_inner_train_size(n_samples, cv)
+            nested_inner_k = min(cv, min_outer_train)
+            nested_inner_cv = KFold(n_splits=nested_inner_k, shuffle=True, random_state=random_seed)
+            nested_grid = qspr_filter_param_grid_for_cv(
+                model_name, param_grid, min_outer_train, n_model_features, nested_inner_k,
+            )
             if search_method == "random":
                 cv_estimator = RandomizedSearchCV(
                     pipe,
-                    param_distributions=param_grid,
+                    param_distributions=nested_grid,
                     n_iter=int(n_iter),
                     scoring=scoring,
-                    cv=inner_cv,
+                    cv=nested_inner_cv,
                     random_state=random_seed,
                     n_jobs=qspr_search_n_jobs(),
                     error_score=np.nan
@@ -4720,9 +5116,9 @@ def qspr_auto_select_and_tune(
             else:
                 cv_estimator = GridSearchCV(
                     pipe,
-                    param_grid=param_grid,
+                    param_grid=nested_grid,
                     scoring=scoring,
-                    cv=inner_cv,
+                    cv=nested_inner_cv,
                     n_jobs=qspr_search_n_jobs(),
                     error_score=np.nan
                 )
@@ -4828,8 +5224,10 @@ def qspr_auto_select_and_tune(
         "best_cv_rmse": best_cv_rmse,
         "best_cv_rmse_label": "Internal hyperparameter-search CV RMSE",
         "cv_metrics_label": (
-            "Repeated CV prediction of selected configuration; not an independent external validation"
+            "Nested internal cross-validation" if optimize_hyperparams and param_grid
+            else "Internal cross-validation"
         ),
+        "nested_inner_cv_folds": nested_inner_k,
         "cv_splitter": f"KFold(shuffle=True, random_state={random_seed + 1})",
         "inner_cv_splitter": f"KFold(shuffle=True, random_state={random_seed})",
         "feature_selection_method": method,
@@ -4847,7 +5245,7 @@ def qspr_available_model_options(active_filters=None, match_mode="all"):
         "xgboost": xgboost_available,
         "lightgbm": lightgbm_available,
         "catboost": catboost_available,
-        "pysr": pysr_available,
+        "pysr": pysr_available and not qspr_core_is_online_mode(),
     }
     return get_models_by_group(
         active_filters=active_filters,
@@ -4864,7 +5262,10 @@ def qspr_train_analysis_model(
     y,
     model_name,
     params=None,
-    scale=True
+    scale=True,
+    descriptor_names=None,
+    ipc_representation="exact",
+    ipc_groups=None,
 ):
     """
     Обучает аналитическую модель на всех данных.
@@ -4889,17 +5290,21 @@ def qspr_train_analysis_model(
     )
     pipeline = qspr_make_model_pipeline(model, scale=scale)
 
-    pipeline.fit(X, y)
+    from .rc2_prediction_policy import fit_ipc_pipeline
+
+    pipeline, ipc_metadata = fit_ipc_pipeline(
+        pipeline, X, y, () if descriptor_names is None else descriptor_names,
+        ipc_representation, ipc_groups,
+    )
 
     y_pred = np.ravel(pipeline.predict(X))
 
     metrics = qspr_metrics(y, y_pred)
-    X_model = pipeline.named_steps["imputer"].transform(X)
-    if scale and "scale" in pipeline.named_steps:
-        X_model = pipeline.named_steps["scale"].transform(X_model)
+    X_model = pipeline[:-1].transform(X)
 
     return {
         "model": pipeline,
+        "ipc_representation": ipc_metadata,
         "scaler": None,
         "X_scaled": X_model,
         "y_pred": y_pred,
@@ -5101,6 +5506,8 @@ def qspr_seed_stability_holdout(
     selector_config=None,
 ):
     seeds = [1, 7, 42, 101, 2026] if seeds is None else [int(seed) for seed in seeds]
+    if not seeds:
+        raise ValueError("Seed stability requires at least one seed.")
     rows = []
     for seed in seeds:
         seed_params = dict(params or {})
@@ -5157,6 +5564,100 @@ def qspr_seed_stability_holdout(
     return {"summary": summary, "results_df": results_df}
 
 
+def qspr_evaluate_descriptor_fold(X, y, train_idx, test_idx, reasons, make_estimator):
+    """Fit only applicable training rows and account for all requested test rows."""
+    train = np.asarray(train_idx, dtype=int)
+    test = np.asarray(test_idx, dtype=int)
+    train_ok = train[[not reasons[i] for i in train]]
+    refusal = np.array([reasons[i] for i in test], dtype=object)
+    prediction = np.full(len(test), np.nan)
+    applicable = refusal == ""
+    fold_error = ""
+    if len(train_ok) < 2:
+        refusal[applicable] = "insufficient_applicable_training_records"
+    elif not np.isfinite(X[train_ok]).any(axis=0).all():
+        refusal[applicable] = "required_descriptor_missing_in_training"
+    elif applicable.any():
+        try:
+            estimator = make_estimator(len(train_ok))
+            estimator.fit(X[train_ok], y[train_ok])
+            predicted = np.asarray(estimator.predict(X[test[applicable]]), dtype=float)
+            if predicted.shape not in ((applicable.sum(),), (applicable.sum(), 1)):
+                raise ValueError("Fold estimator must return one prediction per applicable row.")
+            prediction[applicable] = predicted.reshape(-1)
+            refusal[applicable & ~np.isfinite(prediction)] = "nonfinite_prediction"
+        except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as error:
+            fold_error = f"{type(error).__name__}: {error}"
+            refusal[applicable] = "fold_fit_or_prediction_failed"
+    predicted = refusal == ""
+    scored = int(predicted.sum())
+    prediction[~predicted] = np.nan
+    counts = pd.Series(refusal[~predicted], dtype=object).value_counts().to_dict()
+    return prediction, refusal, {
+        "train_n": len(train),
+        "train_applicable_n": len(train_ok),
+        "train_refused_n": len(train) - len(train_ok),
+        "test_n": len(test),
+        "predicted_n": scored,
+        "refused_n": len(test) - scored,
+        "coverage": scored / len(test),
+        "refusal_counts": json.dumps(counts, ensure_ascii=False),
+        "fold_error": fold_error,
+        **qspr_metrics(y[test], prediction),
+    }
+
+
+def _qspr_cross_validation_with_coverage(
+    X, y, cv, model_name, params, scale, selector_config, refusal_reasons, record_ids,
+):
+    n = len(y)
+    reasons = [""] * n if refusal_reasons is None else list(refusal_reasons)
+    if len(reasons) != n or any(not isinstance(item, str) for item in reasons):
+        raise ValueError("Descriptor refusal reasons must align with the validation rows.")
+    ids = list(range(n)) if record_ids is None else list(record_ids)
+    if len(ids) != n or len(set(ids)) != n:
+        raise ValueError("Validation record IDs must be unique and align with the input.")
+    if X.shape[0] != n:
+        raise ValueError("Validation descriptors and target must have the same number of rows.")
+
+    def make_estimator(train_size):
+        model = qspr_create_regression_model(
+            model_name, n_samples=train_size, n_features=X.shape[1], params=params,
+        )
+        return qspr_make_model_pipeline(model, scale=scale, selector_config=selector_config)
+
+    prediction = np.full(n, np.nan)
+    refusal = np.full(n, "", dtype=object)
+    fold_ids = np.zeros(n, dtype=int)
+    folds = []
+    splits = cv.split(X) if hasattr(cv, "split") else cv
+    for fold, (train, test) in enumerate(splits, start=1):
+        train, test = np.asarray(train), np.asarray(test)
+        for rows in (train, test):
+            if (rows.ndim != 1 or not np.issubdtype(rows.dtype, np.integer)
+                    or len(rows) == 0 or (rows < 0).any() or (rows >= n).any()
+                    or len(np.unique(rows)) != len(rows)):
+                raise ValueError("OOF folds must use nonempty, unique, valid row positions.")
+        if np.intersect1d(train, test).size:
+            raise ValueError("OOF train and test positions must be disjoint within each fold.")
+        if fold_ids[test].any():
+            raise ValueError("OOF folds must test each input row exactly once.")
+        prediction[test], refusal[test], summary = qspr_evaluate_descriptor_fold(
+            X, y, train, test, reasons, make_estimator,
+        )
+        fold_ids[test] = fold
+        folds.append({"fold": fold, **summary})
+    if not np.all(fold_ids):
+        raise ValueError("OOF folds must test each input row exactly once.")
+    accounting = pd.DataFrame({
+        "record_id": ids,
+        "fold": fold_ids,
+        "prediction_status": np.where(refusal == "", "ok", "not_applicable"),
+        "prediction_refusal_reason": refusal,
+    })
+    return prediction, accounting, pd.DataFrame(folds)
+
+
 def qspr_kfold_validation(
     X,
     y,
@@ -5168,7 +5669,10 @@ def qspr_kfold_validation(
     scale=True,
     shuffle=True,
     random_state=42,
-    selector_config=None
+    selector_config=None,
+    refusal_reasons=None,
+    record_ids=None,
+    groups=None,
 ):
     """
     K-Fold cross-validation.
@@ -5192,32 +5696,17 @@ def qspr_kfold_validation(
     if n < 2 or k < 2:
         raise ValueError("K-fold validation requires at least 2 objects after filtering and k >= 2.")
 
-    min_train_size = n - int(np.ceil(n / k))
-
-    model_cv = qspr_create_regression_model(
-        model_name,
-        n_samples=min_train_size,
-        n_features=X.shape[1],
-        params=params
+    if groups is None:
+        splits = KFold(n_splits=k, shuffle=shuffle, random_state=random_state if shuffle else None)
+    else:
+        from sklearn.model_selection import GroupKFold
+        if len(groups) != n or len(set(groups)) < k:
+            raise ValueError("Grouped K-fold requires at least k distinct groups aligned with the records.")
+        splits = GroupKFold(n_splits=k).split(X, y, groups)
+    y_pred_cv, accounting, fold_table = _qspr_cross_validation_with_coverage(
+        X, y, splits,
+        model_name, params, scale, selector_config, refusal_reasons, record_ids,
     )
-
-    pipe = qspr_make_model_pipeline(model_cv, scale=scale, selector_config=selector_config)
-
-    cv = KFold(
-        n_splits=k,
-        shuffle=shuffle,
-        random_state=random_state if shuffle else None
-    )
-
-    y_pred_cv = np.ravel(
-        cross_val_predict(
-            pipe,
-            X,
-            y,
-            cv=cv
-        )
-    )
-
     metrics = qspr_metrics(y, y_pred_cv)
 
     result_table = qspr_prediction_table(
@@ -5228,6 +5717,9 @@ def qspr_kfold_validation(
         dataset_label=f"{k}-fold"
     )
 
+    result_table = pd.concat([result_table.reset_index(drop=True), accounting], axis=1)
+    scored = int(np.isfinite(y_pred_cv).sum())
+
     return {
         "y": y,
         "y_pred_cv": y_pred_cv,
@@ -5236,8 +5728,12 @@ def qspr_kfold_validation(
         "k": k,
         "metrics": metrics,
         "result_table": result_table,
+        "fold_table": fold_table,
+        "predicted_n": scored,
+        "refused_n": n - scored,
+        "coverage": scored / n,
         "model_name": model_name,
-        "preprocessing_pipeline": " -> ".join(pipe.named_steps),
+        "preprocessing_pipeline": " -> ".join(qspr_make_model_pipeline(None, scale=scale, selector_config=selector_config).named_steps),
         "selector_config": selector_config or {},
     }
 
@@ -5250,7 +5746,9 @@ def qspr_loo_validation(
     smiles=None,
     params=None,
     scale=True,
-    selector_config=None
+    selector_config=None,
+    refusal_reasons=None,
+    record_ids=None,
 ):
     """
     Leave-One-Out cross-validation.
@@ -5269,24 +5767,10 @@ def qspr_loo_validation(
     if smiles is None:
         smiles = [""] * n
 
-    model_loo = qspr_create_regression_model(
-        model_name,
-        n_samples=n - 1,
-        n_features=X.shape[1],
-        params=params
+    y_pred_loo, accounting, fold_table = _qspr_cross_validation_with_coverage(
+        X, y, LeaveOneOut(),
+        model_name, params, scale, selector_config, refusal_reasons, record_ids,
     )
-
-    pipe = qspr_make_model_pipeline(model_loo, scale=scale, selector_config=selector_config)
-
-    y_pred_loo = np.ravel(
-        cross_val_predict(
-            pipe,
-            X,
-            y,
-            cv=LeaveOneOut()
-        )
-    )
-
     metrics = qspr_metrics(y, y_pred_loo)
 
     result_table = qspr_prediction_table(
@@ -5297,6 +5781,9 @@ def qspr_loo_validation(
         dataset_label="LOO"
     )
 
+    result_table = pd.concat([result_table.reset_index(drop=True), accounting], axis=1)
+    scored = int(np.isfinite(y_pred_loo).sum())
+
     return {
         "y": y,
         "y_pred_loo": y_pred_loo,
@@ -5304,8 +5791,12 @@ def qspr_loo_validation(
         "smiles": smiles,
         "metrics": metrics,
         "result_table": result_table,
+        "fold_table": fold_table,
+        "predicted_n": scored,
+        "refused_n": n - scored,
+        "coverage": scored / n,
         "model_name": model_name,
-        "preprocessing_pipeline": " -> ".join(pipe.named_steps),
+        "preprocessing_pipeline": " -> ".join(qspr_make_model_pipeline(None, scale=scale, selector_config=selector_config).named_steps),
         "selector_config": selector_config or {},
     }
 
@@ -5342,12 +5833,20 @@ def qspr_external_validation_simulator(
 
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float)
+    if X.ndim != 2 or y.ndim != 1 or len(X) != len(y):
+        raise ValueError("Stress-test descriptors and targets must have matching rows.")
     n = len(y)
+    if n < 2:
+        raise ValueError("Stress testing requires at least two objects.")
+    if n_repeats < 1:
+        raise ValueError("Stress testing requires at least one repetition.")
     if valid_indices is None:
         valid_indices = list(range(n))
     if smiles is None:
         smiles = [""] * n
 
+    if len(valid_indices) != n or len(smiles) != n:
+        raise ValueError("Stress-test record metadata must align with the input rows.")
     if fraction <= 0 or fraction >= 1:
         raise ValueError("fraction должна быть между 0 и 1.")
 
@@ -5440,7 +5939,7 @@ def qspr_external_validation_simulator(
             y_pred=y_pred_test,
             smiles=test_smiles,
             original_indices=test_orig_indices,
-            dataset_label=f"External Test (rep {rep+1})"
+            dataset_label=f"Internal distance-based stress test (rep {rep+1})"
         )
         all_tables.append(test_table)
         all_metrics.append({
@@ -5467,7 +5966,7 @@ def qspr_external_validation_simulator(
     test_selection_frequency = pd.DataFrame([
         {
             "local_index": int(idx),
-            "original_index": int(valid_indices[idx]) if idx < len(valid_indices) else int(idx),
+            "original_index": valid_indices[idx],
             "smiles": smiles[idx] if idx < len(smiles) else "",
             "test_count": int(count),
             "test_frequency": float(count) / max(int(n_repeats), 1),
@@ -5576,8 +6075,10 @@ def qspr_consensus_predictions(
         else:
             X_scaled = X
         try:
-            pred = np.ravel(model.predict(X_scaled))
-            preds.append(pred)
+            pred = np.asarray(model.predict(X_scaled), dtype=float)
+            if pred.shape not in ((len(X),), (len(X), 1)) or not np.isfinite(pred).all():
+                raise ValueError("Expected one finite consensus prediction per query row.")
+            preds.append(pred.reshape(-1))
         except Exception as e:
             raise RuntimeError(f"Ошибка прогноза для модели {name}: {e}")
 
@@ -5602,12 +6103,16 @@ def qspr_consensus_predictions(
             [float(weights.get(name, 0.0)) for name in names],
             dtype=float,
         )
-        weight_values[~np.isfinite(weight_values)] = 0.0
-        if np.sum(weight_values) <= 0:
-            weight_values = np.ones(n_models, dtype=float)
-        weight_values = weight_values / np.sum(weight_values)
-        mean_pred = np.average(preds, axis=0, weights=weight_values)
-        consensus_method = method
+        if not np.isfinite(weight_values).all() or (weight_values < 0).any():
+            raise ValueError("Consensus weights must be finite and nonnegative.")
+        if weight_values.any():
+            weight_values = weight_values / weight_values.max()
+            weight_values = weight_values / np.sum(weight_values)
+            mean_pred = np.average(preds, axis=0, weights=weight_values)
+            consensus_method = method
+        else:
+            mean_pred = np.mean(preds, axis=0)
+            consensus_method = "equal_mean"
     else:
         mean_pred = np.mean(preds, axis=0)
         consensus_method = "equal_mean"
@@ -5749,334 +6254,137 @@ def qspr_build_descriptor_matrix_from_sources(
     use_spectral=False,
     spectral_desc_df=None,
     smiles_col="SMILES",
-    restrict_to_spectral_subset=True
+    restrict_to_spectral_subset=True,
+    rdkit_charge_diagnostics=None,
 ):
-    """
-    Собирает итоговую матрицу признаков из источников:
+    """Build a row-aligned feature matrix from molecular and spectral descriptors.
 
-    - молекулярные дескрипторы;
-    - спектральные дескрипторы;
-    - молекулярные + спектральные.
-
-    Важно:
-    если use_spectral=True, итоговая выборка ограничивается веществами,
-    для которых есть спектральные дескрипторы.
+    Spectral-only matrices contain only records with usable spectral values.
+    Combined matrices use their intersection by default; disabling the
+    restriction keeps molecular rows and leaves unavailable spectra missing.
     """
     if not use_molecular and not use_spectral:
-        raise ValueError("Нужно выбрать хотя бы один источник дескрипторов.")
-
+        raise ValueError("At least one descriptor source is required.")
     if target_col not in current_df.columns:
-        raise ValueError(f"Целевое свойство не найдено: {target_col}")
+        raise ValueError(f"Target column not found: {target_col}.")
 
-    current_work = current_df.copy()
-    if "row_position" not in current_work.columns:
-        current_work["row_position"] = np.arange(len(current_work), dtype=int)
-    if "source_index" not in current_work.columns:
-        current_work["source_index"] = list(current_work.index)
-    if "source_row" not in current_work.columns:
+    current_work = current_df.reset_index(drop=True).copy()
+    current_work["row_position"] = np.arange(len(current_work), dtype=int)
+    current_work["record_id"] = qspr_descriptor_record_ids(current_df)
+    if "source_index" not in current_work:
+        current_work["source_index"] = current_df.index
+    if "source_row" not in current_work:
         current_work["source_row"] = current_work["source_index"]
-    if "record_id" not in current_work.columns:
-        current_work["record_id"] = [
-            f"record_{int(i) + 1:06d}"
-            for i in range(len(current_work))
-        ]
-    if "compound_id" not in current_work.columns:
-        current_work["compound_id"] = current_work["record_id"].astype(str)
+    if "compound_id" not in current_work:
+        current_work["compound_id"] = current_work["record_id"]
+    target_numeric = qspr_to_numeric(current_work[target_col])
 
-    target_numeric = qspr_to_numeric(current_work[target_col]).reset_index(drop=True)
-    source_meta_cols_base = [
-        c for c in [
-            "row_position",
-            "source_index",
-            "source_row",
-            "record_id",
-            "compound_id",
-            "canonical_smiles",
-            "inchikey",
-            smiles_col,
-        ]
-        if c in current_work.columns
-    ]
-    source_meta = current_work.reset_index(drop=True)[source_meta_cols_base].copy()
+    def positions_for(values, label):
+        positions = pd.to_numeric(pd.Series(list(values)), errors="coerce")
+        if not positions.between(0, len(current_work) - 1).all() or (positions % 1 != 0).any():
+            raise ValueError(f"{label} must contain valid integer row positions.")
+        if positions.duplicated().any():
+            raise ValueError(f"{label} must identify each dataset row at most once.")
+        return positions.astype(int).to_numpy()
 
-    parts = []
-    row_position_source = None
-    meta = None
+    def feature_table(frame, prefix, positions):
+        numeric = frame.apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan)
+        numeric.columns = [name if name.startswith(prefix) else prefix + name for name in map(str, numeric.columns)]
+        if not numeric.columns.is_unique:
+            raise ValueError(f"Duplicate {prefix.rstrip('_')} descriptor names after normalization.")
+        numeric.index = pd.Index(positions, name="row_position")
+        return numeric
 
-    # ------------------------------------------------------------
-    # Спектральная часть
-
+    spectral = molecular = spectral_meta = None
+    reserved = {"row_position", "row_index", "source_index", "source_row", "record_id",
+                "compound_id", "canonical_smiles", "inchikey", smiles_col, target_col}
     if use_spectral:
         if spectral_desc_df is None or spectral_desc_df.empty:
-            raise ValueError("Спектральные дескрипторы не переданы или пусты.")
-
-        spectral_work = spectral_desc_df.copy()
-
-        if "row_position" not in spectral_work.columns and "row_index" not in spectral_work.columns:
-            raise ValueError(
-                "В spectral_desc_df нет row_index. "
-                "Нельзя корректно сопоставить спектральные дескрипторы с датасетом."
-            )
-
-        if "row_position" not in spectral_work.columns:
-            if "source_index" in spectral_work.columns:
-                source_to_position = {
-                    source_index: position
-                    for position, source_index in enumerate(current_work.index.tolist())
-                }
-                mapped_positions = spectral_work["source_index"].map(source_to_position)
-                if mapped_positions.notna().all():
-                    spectral_work["row_position"] = mapped_positions.astype(int)
-                else:
-                    missing_sources = spectral_work.loc[
-                        mapped_positions.isna(),
-                        "source_index",
-                    ].astype(str).head(10).tolist()
-                    raise ValueError(
-                        "Spectral descriptors contain source_index values that "
-                        "cannot be matched to the current dataset index: "
-                        + ", ".join(missing_sources)
-                    )
-            else:
-                row_index_values = pd.to_numeric(
-                    spectral_work["row_index"],
-                    errors="coerce",
-                )
-                if (
-                    row_index_values.notna().all()
-                    and (row_index_values >= 0).all()
-                    and (row_index_values < len(current_work)).all()
-                ):
-                    spectral_work["row_position"] = row_index_values.astype(int)
-                else:
-                    raise ValueError(
-                        "Spectral descriptors use legacy row_index, but it is "
-                        "not a valid 0-based row position for the current dataset. "
-                        "Provide row_position or source_index to avoid row mismatch."
-                    )
-        spectral_work["row_position"] = spectral_work["row_position"].astype(int)
-        spectral_work["row_index"] = spectral_work["row_position"]
-        if "record_id" not in spectral_work.columns:
-            spectral_work["record_id"] = spectral_work["row_position"].map(
-                lambda value: f"record_{int(value) + 1:06d}"
-            )
-        if "source_row" not in spectral_work.columns:
-            spectral_work["source_row"] = spectral_work["row_position"]
-
-        spectral_meta_cols = [
-            "record_id",
-            "row_position",
-            "row_index",
-            "source_index",
-            "source_row",
-            "compound_id",
-            "name",
-            "input_smiles",
-            "canonical_smiles",
-            "inchikey",
-            "spectrum_type",
-            "spectrum_id",
-            "spectrum_source",
-            "processed_file"
-        ]
-
-        spectral_meta_cols = [
-            c for c in spectral_meta_cols
-            if c in spectral_work.columns
-        ]
-
-        spectral_desc_cols = [
-            c for c in spectral_work.columns
-            if c not in spectral_meta_cols
-        ]
-
-        spectral_numeric = spectral_work[spectral_desc_cols].apply(
-            pd.to_numeric,
-            errors="coerce"
-        )
-
-        spectral_numeric = qspr_clean_numeric_dataframe(spectral_numeric)
-
-        spectral_numeric.columns = [
-            f"SPEC_{c}"
-            if not str(c).startswith("SPEC_")
-            else c
-            for c in spectral_numeric.columns
-        ]
-
-        spectral_part = pd.concat(
-            [
-                spectral_work[["row_position"]].reset_index(drop=True),
-                spectral_numeric.reset_index(drop=True)
-            ],
-            axis=1
-        )
-
-        row_position_source = spectral_work[["row_position"]].copy()
-
-        meta = spectral_work[spectral_meta_cols].copy()
-
-        parts.append(("spectral", spectral_part))
-
-    # ------------------------------------------------------------
-    # Молекулярная часть
+            raise ValueError("Spectral descriptors are missing.")
+        work = spectral_desc_df.copy().reset_index(drop=True)
+        if not work.columns.is_unique:
+            raise ValueError("Spectral descriptor columns must be unique.")
+        provided_ids = work.get("record_id", pd.Series("", index=work.index)).fillna("").astype(str).str.strip()
+        if "row_position" in work:
+            raw_positions = work["row_position"]
+        elif "source_index" in work:
+            sources = current_work["source_index"]
+            duplicate = sources[sources.duplicated(keep=False)]
+            if work["source_index"].isin(duplicate).any():
+                raise ValueError("Spectral source_index is ambiguous; supply row_position.")
+            unique_sources = sources[~sources.duplicated(keep=False)]
+            raw_positions = work["source_index"].map(pd.Series(unique_sources.index, index=unique_sources))
+        elif provided_ids.ne("").all():
+            raw_positions = provided_ids.map(pd.Series(current_work.index, index=current_work["record_id"]))
+        elif "row_index" in work:
+            raw_positions = work["row_index"]
+        else:
+            raise ValueError("Spectral descriptors require row_position, record_id, or source_index.")
+        positions = positions_for(raw_positions, "Spectral rows")
+        expected_ids = current_work["record_id"].iloc[positions].to_numpy()
+        if (provided_ids.ne("") & provided_ids.ne(expected_ids)).any():
+            raise ValueError("Spectral record_id conflicts with the dataset at the supplied position.")
+        if "source_index" in work:
+            expected_sources = current_work["source_index"].iloc[positions].to_numpy()
+            if (work["source_index"].notna() & work["source_index"].ne(expected_sources)).any():
+                raise ValueError("Spectral source_index conflicts with the dataset at the supplied position.")
+        additional_meta = {"name", "input_smiles", "processed_file"}
+        meta_names = [name for name in work
+                      if name in reserved | additional_meta or str(name).startswith("spectrum_")]
+        descriptors = [name for name in work if name not in meta_names and not re.fullmatch(
+            r"(?:SPEC_)?(?:IR|MASS)_SVD_\d+(?:@[^\s]+)?", str(name), re.IGNORECASE,
+        )]
+        if not descriptors:
+            raise ValueError("Cohort-fitted SVD is exploratory. Select per-spectrum training descriptors.")
+        spectral = feature_table(work[descriptors], "SPEC_", positions)
+        spectral = spectral.loc[spectral.notna().any(axis=1)]
+        if spectral.empty:
+            raise ValueError("No spectral rows contain a usable descriptor.")
+        spectral_meta = work[meta_names].set_axis(positions)
+        dataset_fields = reserved - {name for name in ("canonical_smiles", "inchikey") if name not in current_work}
+        spectral_meta = spectral_meta.drop(columns=list(dataset_fields), errors="ignore")
 
     if use_molecular:
-        if molecular_desc_df is None or molecular_desc_df.empty:
-            raise ValueError("Молекулярные дескрипторы не переданы или пусты.")
+        if molecular_desc_df is None or molecular_desc_df.empty or molecular_valid_indices is None:
+            raise ValueError("Molecular descriptors and their row positions are required.")
+        positions = positions_for(molecular_valid_indices, "Molecular rows")
+        if len(positions) != len(molecular_desc_df):
+            raise ValueError("Molecular descriptors must align with their row positions.")
+        index = molecular_desc_df.index
+        if not index.equals(pd.RangeIndex(len(index))) and not index.equals(pd.Index(positions)):
+            raise ValueError("The molecular descriptor index conflicts with its supplied row order.")
+        descriptors = [name for name in molecular_desc_df if name not in reserved]
+        if not descriptors:
+            raise ValueError("No molecular descriptor columns remain after excluding metadata.")
+        molecular = feature_table(molecular_desc_df[descriptors], "MOL_", positions)
 
-        if molecular_valid_indices is None:
-            raise ValueError("Не переданы molecular_valid_indices.")
-
-        mol_work = molecular_desc_df.copy().reset_index(drop=True)
-        mol_work["row_position"] = list(molecular_valid_indices)
-        mol_work["row_index"] = mol_work["row_position"]
-
-        mol_desc_cols = [
-            c for c in mol_work.columns
-            if c not in {"row_position", "row_index"}
-        ]
-
-        mol_numeric = mol_work[mol_desc_cols].apply(
-            pd.to_numeric,
-            errors="coerce"
-        )
-
-        mol_numeric = qspr_clean_numeric_dataframe(mol_numeric)
-
-        mol_numeric.columns = [
-            f"MOL_{c}"
-            if not str(c).startswith("MOL_")
-            else c
-            for c in mol_numeric.columns
-        ]
-
-        mol_part = pd.concat(
-            [
-                mol_work[["row_position"]].reset_index(drop=True),
-                mol_numeric.reset_index(drop=True)
-            ],
-            axis=1
-        )
-
-        if use_spectral and restrict_to_spectral_subset:
-            if row_position_source is None:
-                raise ValueError("Внутренняя ошибка: нет row_position_source.")
-
-            mol_part = row_position_source.merge(
-                mol_part,
-                on="row_position",
-                how="inner"
-            )
-
-        else:
-            if row_position_source is None:
-                row_position_source = mol_work[["row_position"]].copy()
-
-        parts.append(("molecular", mol_part))
-
-    # ------------------------------------------------------------
-    # Объединение
-
-    if len(parts) == 1:
-        final = parts[0][1].copy()
-
+    if molecular is None:
+        final = spectral
+    elif spectral is None:
+        final = molecular
+    elif restrict_to_spectral_subset:
+        final = spectral.join(molecular, how="inner", validate="one_to_one")
     else:
-        final = parts[0][1].copy()
+        final = molecular.join(spectral, how="left", validate="one_to_one").reindex(
+            columns=[*spectral.columns, *molecular.columns],
+        )
 
-        for _, part_df in parts[1:]:
-            final = final.merge(
-                part_df,
-                on="row_position",
-                how="inner"
-            )
-
+    final = final.loc[target_numeric.loc[final.index].notna()]
     if final.empty:
-        raise ValueError("После объединения источников дескрипторов не осталось веществ.")
-
-    final["target_value"] = target_numeric.iloc[
-        final["row_position"].astype(int)
-    ].values
-
-    final = final[final["target_value"].notna()].copy()
-
-    if final.empty:
-        raise ValueError("После удаления строк без целевого свойства не осталось веществ.")
-
-    y_all = final["target_value"].values.astype(float)
-
-    desc_df = final.drop(
-        columns=["row_position", "row_index", "target_value"],
-        errors="ignore"
-    )
-
-    desc_df = qspr_clean_numeric_dataframe(desc_df)
-
-    if desc_df.empty:
-        raise ValueError("После подготовки итоговой матрицы не осталось дескрипторов.")
-
-    X_all = desc_df.values.astype(float)
-    valid_indices = final["row_position"].astype(int).tolist()
+        raise ValueError("No aligned rows contain both the required descriptors and a numeric target.")
+    valid_indices = final.index.tolist()
+    y_all = target_numeric.loc[valid_indices].to_numpy(dtype=float)
+    desc_df = final
+    X_all = desc_df.to_numpy(dtype=float)
     desc_names = desc_df.columns.tolist()
-
-    if meta is not None:
-        match_info = meta[
-            meta["row_position"].astype(int).isin(valid_indices)
-        ].copy()
-    else:
-        match_info = pd.DataFrame({
-            "record_id": [
-                f"record_{idx + 1:06d}"
-                for idx in valid_indices
-            ],
-            "row_position": valid_indices
-        })
-
-    if "row_position" not in match_info.columns and "row_index" in match_info.columns:
-        row_index_values = pd.to_numeric(match_info["row_index"], errors="coerce")
-        if (
-            row_index_values.notna().all()
-            and (row_index_values >= 0).all()
-            and (row_index_values < len(current_work)).all()
-        ):
-            match_info["row_position"] = row_index_values.astype(int)
-        else:
-            raise ValueError(
-                "match_info contains legacy row_index values that are not valid "
-                "0-based row positions for the current dataset."
-            )
-    match_info["row_index"] = match_info["row_position"].astype(int)
-    if "source_row" not in match_info.columns:
-        match_info["source_row"] = match_info["row_position"]
-
-    if smiles_col in current_work.columns:
-        match_info = match_info.merge(
-            source_meta[["row_position", smiles_col]].rename(columns={smiles_col: "SMILES"}),
-            on="row_position",
-            how="left"
-        )
-
-    source_meta_cols = [
-        col for col in [
-            "record_id",
-            "compound_id",
-            "source_index",
-            "source_row",
-            "canonical_smiles",
-            "inchikey",
-        ]
-        if col in current_work.columns and col not in match_info.columns
-    ]
-    if source_meta_cols:
-        match_info = match_info.merge(
-            source_meta[["row_position"] + source_meta_cols],
-            on="row_position",
-            how="left",
-        )
-
-    match_info[target_col] = target_numeric.iloc[
-        match_info["row_position"].astype(int)
-    ].values
+    match_columns = ["row_position", "record_id", "source_index", "source_row", "compound_id"]
+    match_columns.extend(name for name in (smiles_col, "canonical_smiles", "inchikey")
+                         if name in current_work and name not in match_columns)
+    match_info = current_work.loc[valid_indices, match_columns].rename(columns={smiles_col: "SMILES"})
+    if spectral_meta is not None:
+        match_info = match_info.join(spectral_meta, how="left", validate="one_to_one")
+    match_info["row_index"] = valid_indices
+    match_info[target_col] = y_all
 
     if use_molecular and use_spectral:
         source_label = "molecular_plus_spectral"
@@ -6108,6 +6416,7 @@ def qspr_build_descriptor_matrix_from_sources(
             for idx in valid_indices
         ],
         "desc_names": desc_names,
+        "rdkit_charge_diagnostics": rdkit_charge_diagnostics,
         "match_info": match_info.reset_index(drop=True),
         "report": report
     }

@@ -1,61 +1,54 @@
-# -*- coding: utf-8 -*-
-"""Runtime preparation for padelpy on Windows paths containing spaces.
-
-padelpy builds the Java command as a string without quoting the path to
-PaDEL-Descriptor.jar.  A project installed in e.g. ``QSPR Forge`` therefore
-fails despite a successful import.  PaDEL's JAR also needs its adjacent
-libraries, so the complete bundled directory is copied to a temporary path
-without spaces and padelpy is pointed there.
-"""
-
-from __future__ import annotations
+"""Launch the PaDEL jar bundled with padelpy."""
 
 import shutil
-import tempfile
 from pathlib import Path
 
 
 def prepare_padel_runtime() -> dict:
-    """Make padelpy's bundled Java runtime safe for a path with spaces."""
+    """Locate the bundled jar without relocating its dependency directory."""
     try:
-        from padelpy import wrapper
-    except Exception as exc:
+        import padelpy
+    except ImportError as exc:
         return {"ready": False, "prepared": False, "message": str(exc)}
 
-    source_jar = Path(str(wrapper._PADEL_PATH)).resolve()
-    if not source_jar.exists():
-        return {
-            "ready": False,
-            "prepared": False,
-            "message": f"PaDEL JAR not found: {source_jar}",
-        }
-    if " " not in str(source_jar):
-        return {"ready": True, "prepared": False, "message": "PaDEL path has no spaces."}
+    jar = Path(padelpy.__file__).resolve().parent / "PaDEL-Descriptor" / "PaDEL-Descriptor.jar"
+    if not jar.is_file():
+        return {"ready": False, "prepared": False, "message": f"PaDEL JAR not found: {jar}"}
+    return {"ready": True, "prepared": False, "message": "Bundled PaDEL JAR located.",
+            "runtime_path": str(jar)}
 
-    runtime_root = Path(tempfile.gettempdir()) / "augur_padel_runtime"
-    # A temporary folder with a space would not fix padelpy's quoting defect.
-    if " " in str(runtime_root):
-        return {
-            "ready": False,
-            "prepared": False,
-            "message": f"Temporary PaDEL path contains spaces: {runtime_root}",
-        }
 
-    target_jar = runtime_root / source_jar.name
-    try:
-        copy_needed = (
-            not target_jar.exists()
-            or target_jar.stat().st_size != source_jar.stat().st_size
-            or target_jar.stat().st_mtime_ns < source_jar.stat().st_mtime_ns
-        )
-        if copy_needed:
-            shutil.copytree(source_jar.parent, runtime_root, dirs_exist_ok=True)
-        wrapper._PADEL_PATH = str(target_jar)
-        return {
-            "ready": True,
-            "prepared": True,
-            "message": f"PaDEL runtime prepared at {runtime_root}",
-            "runtime_path": str(target_jar),
-        }
-    except Exception as exc:
-        return {"ready": False, "prepared": False, "message": str(exc)}
+def qspr_padel_rows(smiles, *, descriptors, fingerprints, threads=1):
+    """Run the bundled PaDEL jar with per-call files and literal arguments."""
+    from csv import DictReader
+    from subprocess import run
+    from tempfile import TemporaryDirectory
+
+    java = shutil.which("java")
+    if not java:
+        raise ReferenceError("Java executable not found on PATH (required by PaDEL-Descriptor).")
+    runtime = prepare_padel_runtime()
+    if not runtime["ready"]:
+        raise RuntimeError(runtime["message"])
+    jar = runtime["runtime_path"]
+    with TemporaryDirectory(prefix="augur padel ") as directory:
+        source = Path(directory) / "input.smi"
+        output = Path(directory) / "output.csv"
+        source.write_text(smiles + "\n", encoding="utf-8")
+        command = [java, "-Djava.awt.headless=true", "-jar", str(jar),
+                   "-dir", str(source), "-file", str(output),
+                   "-threads", str(threads), "-retainorder"]
+        if descriptors:
+            command += ["-2d", "-3d", "-convert3d", "-retain3d"]
+        if fingerprints:
+            command.append("-fingerprints")
+        completed = run(command, cwd=directory, capture_output=True, timeout=60)
+        if completed.returncode != 0 or not output.is_file():
+            detail = completed.stderr.decode("utf-8", errors="replace").strip()
+            raise RuntimeError(f"PaDEL-Descriptor did not produce results: {detail}")
+        with output.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(DictReader(stream))
+        if len(rows) != 1 or len(rows[0]) < 2:
+            raise RuntimeError("PaDEL-Descriptor did not return one feature row.")
+        rows[0].pop("Name", None)
+        return rows

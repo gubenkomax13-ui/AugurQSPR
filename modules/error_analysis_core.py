@@ -275,6 +275,7 @@ def error_analysis_group_summary(
         annotation_table,
         on="row_position",
         how="left",
+        validate="one_to_one",
     )
     finite_errors = merged["error"].replace(
         [np.inf, -np.inf], np.nan
@@ -296,6 +297,8 @@ def error_analysis_group_summary(
         n_bootstrap=n_bootstrap,
         random_state=random_state,
     )
+    if overall_row is None:
+        return pd.DataFrame(), merged
     rows.append(overall_row)
 
     for group_column in error_analysis_default_group_columns(annotation_table):
@@ -431,6 +434,7 @@ def error_analysis_cluster_summary(
         cluster_assignments,
         on="row_position",
         how="left",
+        validate="one_to_one",
     )
     finite_errors = merged["error"].replace(
         [np.inf, -np.inf], np.nan

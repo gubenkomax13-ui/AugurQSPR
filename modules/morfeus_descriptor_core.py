@@ -105,10 +105,12 @@ def morfeus_smiles_to_rdkit_3d(
 
         if optimize:
             try:
-                AllChem.UFFOptimizeMolecule(
+                optimize_status = AllChem.UFFOptimizeMolecule(
                     mol,
                     maxIters=int(max_uff_iters)
                 )
+                if optimize_status != 0:
+                    return mol, "uff_not_converged", f"UFF returned status {optimize_status}."
             except Exception as e:
                 # Не считаем это фатальной ошибкой.
                 return mol, "ok_with_uff_warning", f"UFF warning: {e}"
@@ -156,6 +158,8 @@ def morfeus_calculate_basic_geometry_descriptors(elements, coordinates):
     elements = list(elements)
 
     n_atoms = len(elements)
+    if coords.shape != (n_atoms, 3) or not np.isfinite(coords).all():
+        raise ValueError("Morfeus geometry requires one finite 3D coordinate per atom.")
     heavy_mask = np.asarray([int(z) > 1 for z in elements], dtype=bool)
 
     result["morfeus_geom_atom_count"] = n_atoms
@@ -247,8 +251,9 @@ def morfeus_calculate_sasa_descriptors(elements, coordinates):
 
         atom_areas = getattr(sasa, "atom_areas", {})
 
-        if isinstance(atom_areas, dict) and atom_areas:
-            vals = np.asarray(list(atom_areas.values()), dtype=float)
+        vals = np.asarray(list(atom_areas.values()), dtype=float) if isinstance(atom_areas, dict) else np.array([])
+        atom_areas_valid = vals.shape == (len(elements),) and vals.size > 0 and np.isfinite(vals).all()
+        if atom_areas_valid:
 
             result["morfeus_sasa_atom_area_min"] = float(np.nanmin(vals))
             result["morfeus_sasa_atom_area_max"] = float(np.nanmax(vals))
@@ -260,7 +265,12 @@ def morfeus_calculate_sasa_descriptors(elements, coordinates):
             result["morfeus_sasa_atom_area_mean"] = np.nan
             result["morfeus_sasa_atom_area_std"] = np.nan
 
-        result["morfeus_sasa_status"] = "ok"
+        totals_valid = True
+        for name in ("morfeus_sasa_area", "morfeus_sasa_volume"):
+            if not np.isfinite(result[name]):
+                result[name] = np.nan
+                totals_valid = False
+        result["morfeus_sasa_status"] = "ok" if totals_valid and atom_areas_valid else "partial"
 
     except Exception as e:
         result["morfeus_sasa_area"] = np.nan
@@ -465,7 +475,12 @@ def morfeus_calculate_xtb_descriptors(elements, coordinates):
             result["morfeus_xtb_bond_order_sum"] = np.nan
             result["morfeus_xtb_bond_order_count"] = np.nan
 
-        result["morfeus_xtb_status"] = "ok"
+        primary = ("energy", "homo", "lumo", "ip", "ea", "dipole_norm", "charge_mean")
+        missing = [name for name in primary
+                   if not np.isfinite(result.get(f"morfeus_xtb_{name}", np.nan))]
+        result["morfeus_xtb_status"] = (
+            "partial: missing " + ", ".join(missing) if missing else "ok"
+        )
 
     except Exception as e:
         result["morfeus_xtb_status"] = f"error: {e}"
@@ -551,7 +566,15 @@ def calculate_morfeus_descriptors_for_smiles(
                 )
             )
 
-        result["morfeus_status"] = "ok"
+        failed = [name for name, requested in (
+            ("sasa", calc_sasa), ("dispersion", calc_dispersion), ("xtb", calc_xtb),
+        ) if requested and result.get(f"morfeus_{name}_status") != "ok"]
+        result["morfeus_status"] = "ok" if status == "ok" and not failed else "partial"
+        if result["morfeus_status"] == "partial":
+            messages = [message] if message else []
+            if failed:
+                messages.append(f"Unavailable or incomplete components: {', '.join(failed)}")
+            result["morfeus_error"] = "; ".join(messages)
 
     except Exception as e:
         result["morfeus_status"] = "error"
@@ -669,7 +692,7 @@ def morfeus_get_numeric_descriptor_columns(df):
     numeric_cols = []
 
     for col in df.columns:
-        if col in service_cols:
+        if col in service_cols or str(col).endswith("_setting"):
             continue
 
         if not str(col).startswith("morfeus_"):
@@ -677,7 +700,7 @@ def morfeus_get_numeric_descriptor_columns(df):
 
         test = pd.to_numeric(df[col], errors="coerce")
 
-        if test.notna().any():
+        if np.isfinite(test.to_numpy(dtype=float, na_value=np.nan)).any():
             numeric_cols.append(col)
 
     return numeric_cols
@@ -702,35 +725,25 @@ def morfeus_make_descriptor_bundle(
     if not desc_cols:
         raise ValueError("Не найдено числовых morfeus-дескрипторов.")
 
-    X_df = morfeus_df[desc_cols].copy()
-
-    for col in desc_cols:
-        X_df[col] = pd.to_numeric(X_df[col], errors="coerce")
-
-    # Удаляем полностью пустые колонки.
-    X_df = X_df.dropna(axis=1, how="all")
-
-    # Заполняем частичные NaN медианами.
-    for col in X_df.columns:
-        med = X_df[col].median()
-
-        if pd.isna(med):
-            med = 0.0
-
-        X_df[col] = X_df[col].fillna(med)
-
-    desc_cols = list(X_df.columns)
-
+    X_df = morfeus_df[desc_cols].apply(pd.to_numeric, errors="coerce")
+    X_df = X_df.replace([np.inf, -np.inf], np.nan).dropna(axis=1, how="all")
     bundle = {
-        "X_all": X_df.values.astype(float),
-        "desc_names": desc_cols,
-        "df_desc": X_df.copy(),
+        "X_all": X_df.to_numpy(dtype=float),
+        "desc_names": X_df.columns.tolist(),
+        "df_desc": X_df,
         "source": "morfeus_descriptors",
     }
 
     if target_series is not None and target_col is not None:
-        y = pd.to_numeric(target_series, errors="coerce")
-        bundle["y_all"] = y.values.astype(float)
+        if isinstance(target_series, pd.Series):
+            if (not X_df.index.is_unique or not target_series.index.is_unique
+                    or len(target_series) != len(X_df) or not X_df.index.isin(target_series.index).all()):
+                raise ValueError("Morfeus target identifiers must align with the descriptor table.")
+            target_series = target_series.reindex(X_df.index)
+        y = np.asarray(pd.to_numeric(target_series, errors="coerce"), dtype=float)
+        if y.shape != (len(X_df),):
+            raise ValueError("Morfeus requires one target per descriptor row.")
+        bundle["y_all"] = y
         bundle["target_col"] = target_col
 
     return bundle

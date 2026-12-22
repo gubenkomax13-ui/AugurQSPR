@@ -588,21 +588,26 @@ def uncertainty_full_analysis(
             except Exception:
                 consensus_cv_rmse[name] = np.nan
                 consensus_weights[name] = 0.0
+    consensus_status = "not_requested"
+    if model_entries and any(weight > 0 for weight in consensus_weights.values()):
+        consensus_status = "available"
         consensus = uncertainty_model_consensus(
             model_entries,
             X_query,
             weights=consensus_weights,
         )
     else:
+        if model_entries:
+            consensus_status = "no_validated_consensus_prediction"
         consensus = {
             "names": [],
             "weights": np.array([]),
             "predictions": np.empty((0, len(point))),
-            "mean": point.copy(),
-            "median": point.copy(),
+            "mean": point.copy() if not model_entries else np.full(len(point), np.nan),
+            "median": point.copy() if not model_entries else np.full(len(point), np.nan),
             "std": np.full(len(point), np.nan),
-            "minimum": point.copy(),
-            "maximum": point.copy(),
+            "minimum": point.copy() if not model_entries else np.full(len(point), np.nan),
+            "maximum": point.copy() if not model_entries else np.full(len(point), np.nan),
         }
 
     leverage_inside = None
@@ -678,6 +683,7 @@ def uncertainty_full_analysis(
         "bootstrap": bootstrap,
         "local": local,
         "consensus": consensus,
+        "consensus_status": consensus_status,
         "consensus_cv_rmse": consensus_cv_rmse,
         "consensus_weights": consensus_weights,
         "gpr_std": gpr_std,

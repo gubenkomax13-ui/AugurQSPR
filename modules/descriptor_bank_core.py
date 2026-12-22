@@ -15,6 +15,8 @@ descriptor_bank_core.py
 
 import os
 from datetime import datetime
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 import pandas as pd
@@ -79,15 +81,10 @@ def descriptor_bank_load(bank_file=DESCRIPTOR_BANK_FILE):
     """
     Загружает CSV-банк дескрипторов.
     """
-    os.makedirs(os.path.dirname(os.path.abspath(bank_file)), exist_ok=True)
-
-    if not os.path.exists(bank_file):
+    if not Path(bank_file).exists():
         return pd.DataFrame(columns=BANK_SERVICE_COLUMNS)
 
-    try:
-        bank = pd.read_csv(bank_file)
-    except Exception:
-        bank = pd.DataFrame(columns=BANK_SERVICE_COLUMNS)
+    bank = pd.read_csv(bank_file)
 
     for col in BANK_SERVICE_COLUMNS:
         if col not in bank.columns:
@@ -100,12 +97,19 @@ def descriptor_bank_save(bank_df, bank_file=DESCRIPTOR_BANK_FILE):
     """
     Сохраняет CSV-банк дескрипторов.
     """
-    os.makedirs(os.path.dirname(os.path.abspath(bank_file)), exist_ok=True)
-
-    bank_df = bank_df.copy()
-    bank_df = qspr_rename_duplicate_columns(bank_df)
-
-    bank_df.to_csv(bank_file, index=False)
+    path = Path(bank_file)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bank_df = qspr_rename_duplicate_columns(bank_df.copy())
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                dir=path.parent, suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            bank_df.to_csv(stream, index=False)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def descriptor_bank_smiles_to_keys(smiles):
@@ -170,8 +174,9 @@ def descriptor_bank_make_input_key_table(df, smiles_col, max_molecules=None):
         )
 
         rows.append({
-            "_original_index": idx,
+            "_original_index": row.get("row_position", idx),
             "row_index": idx,
+            "source_index": row.get("source_index", idx),
             "canonical_smiles": canonical_smiles,
             "inchikey": inchikey,
             "bank_key": bank_key,
@@ -225,25 +230,23 @@ def descriptor_bank_get_cached_and_missing(
         & (bank["descriptor_profile"].astype(str) == str(descriptor_profile))
     ].copy()
 
-    if not bank_part.empty:
-        bank_part = bank_part.drop_duplicates(
-            subset=[
-                "bank_key",
-                "descriptor_family",
-                "descriptor_source",
-                "descriptor_profile",
-            ],
-            keep="last",
-        )
+    structure_key = ["bank_key", "canonical_smiles"]
+    status_col = f"{str(descriptor_source).lower().strip()}_status"
+    if status_col in bank_part:
+        status = bank_part[status_col].astype(str).str.lower().str.strip()
+        bank_part = bank_part.loc[status.isin(["ok", "complete"])]
+    bank_part = bank_part.loc[bank_part["canonical_smiles"].fillna("").astype(str).str.strip().ne("")]
+    bank_part = bank_part.drop_duplicates(subset=structure_key, keep="last")
 
     cached_df = pd.DataFrame()
 
     if not valid_keys.empty and not bank_part.empty:
         cached_df = valid_keys.merge(
             bank_part,
-            on="bank_key",
+            on=structure_key,
             how="inner",
             suffixes=("", "_bank"),
+            validate="many_to_one",
         )
 
         # Берём актуальные индексы текущего датасета.
@@ -260,17 +263,19 @@ def descriptor_bank_get_cached_and_missing(
             )
 
         # Удаляем дублирующиеся bank-колонки после merge.
-        drop_cols = ["canonical_smiles_bank", "inchikey_bank"]
+        drop_cols = [
+            c for c in cached_df.columns
+            if c.endswith("_bank")
+        ]
 
         cached_df = cached_df.drop(columns=drop_cols, errors="ignore")
 
-    cached_keys = set(cached_df["bank_key"].astype(str)) if not cached_df.empty else set()
-
-    missing_key_rows = key_table[
-        ~key_table["bank_key"].astype(str).isin(cached_keys)
-    ].copy()
-
-    missing_df = df.iloc[missing_key_rows.index.to_numpy()].copy()
+    cached_keys = (
+        pd.MultiIndex.from_frame(cached_df[structure_key]) if not cached_df.empty
+        else set()
+    )
+    missing_positions = np.flatnonzero(~pd.MultiIndex.from_frame(key_table[structure_key]).isin(cached_keys))
+    missing_df = df.iloc[missing_positions].copy()
 
     report = {
         "bank_total": int(len(key_table)),
@@ -337,13 +342,15 @@ def descriptor_bank_append(
         keys = []
 
         for _, row in work.iterrows():
-            inchikey = str(row.get("inchikey", "")).strip()
-            canonical_smiles = str(row.get("canonical_smiles", "")).strip()
+            inchikey, canonical_smiles = (
+                "" if pd.isna(row.get(col)) else str(row[col]).strip()
+                for col in ("inchikey", "canonical_smiles")
+            )
             keys.append(inchikey if inchikey else canonical_smiles)
 
         work["bank_key"] = keys
 
-    work = work[work["bank_key"].astype(str).str.strip() != ""].copy()
+    work = work[work["bank_key"].notna() & work["bank_key"].astype(str).str.strip().ne("")].copy()
 
     if work.empty:
         return descriptor_bank_load(bank_file)
@@ -359,6 +366,7 @@ def descriptor_bank_append(
         "_original_index",
         "row_index",
         "row_position",
+        "source_index",
         "bank_key_status",
     ]
 
@@ -393,6 +401,7 @@ def descriptor_bank_append(
     bank = bank.drop_duplicates(
         subset=[
             "bank_key",
+            "canonical_smiles",
             "descriptor_family",
             "descriptor_source",
             "descriptor_profile",
@@ -426,14 +435,16 @@ def descriptor_bank_attach_target(df, source_df, target_col):
         index_col = "row_index"
 
     if index_col is None:
-        out[target_col] = pd.to_numeric(
-            source_df[target_col].values[:len(out)],
-            errors="coerce",
-        )
-        return out
+        raise ValueError("Descriptor rows require explicit source identifiers to attach targets.")
 
-    targets = source_df[target_col].reindex(out[index_col])
-    out[target_col] = pd.to_numeric(targets, errors="coerce").to_numpy()
+    target = source_df[target_col]
+    if index_col == "_original_index" and "row_position" in source_df.columns:
+        target = target.set_axis(source_df["row_position"])
+    if not target.index.is_unique:
+        raise ValueError("Descriptor-bank targets require unique row identifiers.")
+    if not out[index_col].isin(target.index).all() or out[index_col].isna().any():
+        raise ValueError("Descriptor-bank row identifiers are absent from the target dataset.")
+    out[target_col] = pd.to_numeric(out[index_col].map(target), errors="coerce")
 
     return out
 

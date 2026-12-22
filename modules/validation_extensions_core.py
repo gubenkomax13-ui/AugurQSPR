@@ -9,6 +9,8 @@ import pandas as pd
 
 from sklearn.base import clone
 from sklearn.model_selection import (
+    GridSearchCV,
+    GroupKFold,
     GroupShuffleSplit,
     KFold,
     RepeatedKFold,
@@ -19,7 +21,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 
 try:
-    from rdkit import Chem
+    from rdkit import Chem, DataStructs
+    from rdkit.Chem import rdFingerprintGenerator
+    from rdkit.ML.Cluster import Butina
     from rdkit.Chem.Scaffolds import MurckoScaffold
 except Exception:
     Chem = None
@@ -31,6 +35,7 @@ from modules.prediction_uncertainty import (
 )
 from modules.qspr_core import (
     qspr_create_regression_model,
+    qspr_evaluate_descriptor_fold,
     qspr_metrics,
     qspr_prediction_table,
 )
@@ -117,6 +122,8 @@ def repeated_kfold_validation(
     scale=True,
     random_state=42,
     progress_callback=None,
+    refusal_reasons=None,
+    record_ids=None,
 ):
     """Run Repeated K-Fold CV and keep both split metrics and predictions."""
     X = _as_matrix(X)
@@ -132,6 +139,18 @@ def repeated_kfold_validation(
     valid_indices = _normalise_optional_list(valid_indices, n, default=None)
     smiles = _normalise_optional_list(smiles, n)
 
+    reasons = [""] * n if refusal_reasons is None else list(refusal_reasons)
+    ids = list(range(n)) if record_ids is None else list(record_ids)
+    if len(reasons) != n or any(not isinstance(item, str) for item in reasons):
+        raise ValueError("Descriptor refusal reasons must align with the validation rows.")
+    if len(ids) != n or len(set(ids)) != n:
+        raise ValueError("Validation record IDs must be unique and align with the input.")
+
+    def make_estimator(train_size):
+        return _make_pipeline(
+            model_name, n_samples=train_size, n_features=X.shape[1], params=params, scale=scale,
+        )
+
     splitter = RepeatedKFold(
         n_splits=k,
         n_repeats=n_repeats,
@@ -146,44 +165,28 @@ def repeated_kfold_validation(
     for split_index, (train_idx, test_idx) in enumerate(splitter.split(X), start=1):
         repeat = (split_index - 1) // k + 1
         fold = (split_index - 1) % k + 1
-        estimator = _make_pipeline(
-            model_name,
-            n_samples=len(train_idx),
-            n_features=X.shape[1],
-            params=params,
-            scale=scale,
+        pred, refusal, summary = qspr_evaluate_descriptor_fold(
+            X, y, train_idx, test_idx, reasons, make_estimator,
         )
-        estimator.fit(X[train_idx], y[train_idx])
-        pred = np.ravel(np.asarray(estimator.predict(X[test_idx]), dtype=float))
-        metrics = qspr_metrics(y[test_idx], pred)
-
-        rows.append({
-            "repeat": repeat,
-            "fold": fold,
-            "train_n": int(len(train_idx)),
-            "test_n": int(len(test_idx)),
-            "R2": metrics["R2"],
-            "RMSE": metrics["RMSE"],
-            "MAE": metrics["MAE"],
-            "MAPE_percent": metrics["MAPE_percent"],
-        })
-        prediction_sum[test_idx] += pred
-        prediction_count[test_idx] += 1
-        prediction_tables.append(
-            _prediction_rows(
-                y_true=y[test_idx],
-                y_pred=pred,
-                row_indices=test_idx,
-                original_indices=[valid_indices[i] for i in test_idx],
-                smiles=smiles,
-                dataset_label="repeated-kfold-test",
-                extra={"repeat": repeat, "fold": fold},
-            )
+        rows.append({"repeat": repeat, "fold": fold, **summary})
+        scored = np.isfinite(pred)
+        prediction_sum[test_idx[scored]] += pred[scored]
+        prediction_count[test_idx[scored]] += 1
+        predictions = _prediction_rows(
+            y_true=y[test_idx], y_pred=pred, row_indices=test_idx,
+            original_indices=[valid_indices[i] for i in test_idx], smiles=smiles,
+            dataset_label="repeated-kfold-test", extra={"repeat": repeat, "fold": fold},
         )
+        predictions["record_id"] = [ids[i] for i in test_idx]
+        predictions["prediction_status"] = np.where(refusal == "", "ok", "not_applicable")
+        predictions["prediction_refusal_reason"] = refusal
+        prediction_tables.append(predictions)
         if progress_callback is not None:
             progress_callback(split_index, total)
 
-    mean_prediction = prediction_sum / np.maximum(prediction_count, 1)
+    mean_prediction = np.divide(
+        prediction_sum, prediction_count, out=np.full(n, np.nan), where=prediction_count > 0,
+    )
     aggregate_metrics = qspr_metrics(y, mean_prediction)
     split_table = pd.DataFrame(rows)
     summary_rows = []
@@ -204,11 +207,16 @@ def repeated_kfold_validation(
         original_indices=valid_indices,
         dataset_label="repeated-kfold-mean",
     )
+    aggregate_table["record_id"] = ids
     aggregate_table["prediction_count"] = prediction_count
+    aggregate_table["prediction_coverage"] = prediction_count / n_repeats
 
     return {
         "method": "repeated_kfold",
         "model_name": model_name,
+        "predicted_n": int(prediction_count.sum()),
+        "refused_n": int(n * n_repeats - prediction_count.sum()),
+        "coverage": float(prediction_count.sum() / (n * n_repeats)),
         "k": k,
         "n_repeats": n_repeats,
         "metrics": aggregate_metrics,
@@ -225,10 +233,11 @@ def repeated_kfold_validation(
 
 
 def murcko_scaffold_labels(smiles):
-    """Return one group label per SMILES using Bemis-Murcko scaffolds."""
+    """Group ring scaffolds and cluster acyclic structures by Morgan similarity."""
     if Chem is None or MurckoScaffold is None:
         raise ValueError("RDKit MurckoScaffold is not available.")
     labels = []
+    acyclic = {}
     for index, value in enumerate(smiles):
         mol = Chem.MolFromSmiles(str(value))
         if mol is None or not mol.GetNumAtoms():
@@ -240,6 +249,55 @@ def murcko_scaffold_labels(smiles):
         )
         labels.append(scaffold if scaffold else ("acyclic::" + Chem.MolToSmiles(mol, canonical=True)))
     return np.asarray(labels, dtype=object)
+
+
+def fixed_holdout_permutation_test(estimator, param_grid, X_train, y_train,
+                                   groups, X_test, y_test, *, n_permutations=39,
+                                   random_state=42, n_splits=3):
+    """Tune within fixed training groups and evaluate against unchanged test targets."""
+    y_train = _as_vector(y_train)
+    y_test = _as_vector(y_test)
+    X_train, X_test = _as_matrix(X_train), _as_matrix(X_test)
+    if len(X_train) != len(y_train) or len(X_test) != len(y_test):
+        raise ValueError("Features and observations must align in both partitions.")
+    if n_permutations < 1:
+        raise ValueError("At least one permutation is required.")
+    inner = list(GroupKFold(n_splits=n_splits).split(X_train, y_train, groups))
+    rng = np.random.default_rng(random_state)
+
+    def evaluate(target):
+        search = GridSearchCV(clone(estimator), param_grid, cv=inner,
+                              scoring="neg_root_mean_squared_error",
+                              n_jobs=1, error_score="raise")
+        search.fit(X_train, target)
+        prediction = np.asarray(search.predict(X_test), dtype=float).reshape(-1)
+        if len(prediction) != len(y_test):
+            raise ValueError("Predictions must align with the test observations.")
+        if not np.isfinite(prediction).all():
+            raise ValueError("Nonfinite test predictions.")
+        return {
+            "predictions": prediction,
+            "rmse": float(np.sqrt(np.mean((prediction - y_test)**2))),
+            "parameters": search.best_params_,
+        }
+
+    observed = evaluate(y_train)
+    trials = []
+    for _ in range(n_permutations):
+        mapping = rng.permutation(len(y_train))
+        try:
+            result = evaluate(y_train[mapping])
+        except (ValueError, RuntimeError, ArithmeticError) as error:
+            result = {"error": f"{type(error).__name__}: {error}"}
+        trials.append({"mapping": mapping, **result})
+
+    null_scores = [result["rmse"] for result in trials if "rmse" in result]
+    p_value = (
+        (1 + sum(score <= observed["rmse"] for score in null_scores)) / (n_permutations + 1)
+        if len(null_scores) == n_permutations else None
+    )
+    return {"observed": observed, "permutations": trials,
+            "inner_splits": inner, "p_value": p_value}
 
 
 def group_holdout_validation(
@@ -489,8 +547,12 @@ def interpret_learning_curve_table(table, y=None):
         primary_diagnosis = "possible_overfitting"
     elif more_data_may_help:
         primary_diagnosis = "more_data_may_help"
-    else:
+    elif curve_plateau:
         primary_diagnosis = "curve_plateau"
+    elif np.isfinite(improvement_fraction):
+        primary_diagnosis = "worsening_validation_error"
+    else:
+        primary_diagnosis = "insufficient_curve_points"
 
     return {
         "primary_diagnosis": primary_diagnosis,
@@ -571,8 +633,8 @@ def prediction_interval_holdout_coverage(
         X=X[train_idx],
         y=y[train_idx],
         cv=int(calibration_cv),
-        groups=groups[train_idx] if any(structures) else None,
         random_state=int(random_state),
+        groups=groups[train_idx] if any(structures) else None,
     )
     residuals = oof - y[train_idx]
     interval = uncertainty_conformal_interval(point, residuals, alpha=alpha)
@@ -598,12 +660,13 @@ def prediction_interval_holdout_coverage(
         "model_name": model_name,
         "confidence": float(confidence),
         "coverage": coverage,
-        "calibration_status": interval["calibration_status"],
         "coverage_gap": coverage - float(confidence),
         "radius": float(interval["radius"]),
+        "calibration_status": interval["calibration_status"],
         "train_idx": train_idx,
         "test_idx": test_idx,
         "metrics_test": qspr_metrics(y[test_idx], point),
         "table": table,
         "oof_residuals": residuals,
+        "split_grouping": "canonical_structure" if any(structures) else "row",
     }

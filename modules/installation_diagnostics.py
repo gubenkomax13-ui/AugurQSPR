@@ -109,12 +109,8 @@ def _padel_functional(java_ok: bool) -> tuple[bool, str]:
     if not java_ok:
         return False, "Java is required for PaDEL"
     try:
-        from modules.padel_runtime import prepare_padel_runtime
-        from padelpy import from_smiles
-        runtime = prepare_padel_runtime()
-        if not runtime.get("ready", False):
-            return False, runtime.get("message", "PaDEL runtime preparation failed")
-        result = from_smiles(["CCO"], fingerprints=False)
+        from modules.padel_runtime import qspr_padel_rows
+        result = qspr_padel_rows("CCO", descriptors=True, fingerprints=False)
         if result and isinstance(result, list) and result[0]:
             return True, f"{len(result[0])} descriptors"
         return False, "PaDEL returned no descriptors"
@@ -147,14 +143,6 @@ def _kaleido_functional() -> tuple[bool, str]:
         return False, str(exc)
 
 
-def _pysr_functional(julia_ok: bool) -> tuple[bool, str]:
-    if importlib.util.find_spec("pysr") is None:
-        return False, "pysr module spec not found"
-    if not julia_ok:
-        return False, "Julia is required for PySR"
-    return True, "pysr package found and Julia executable found; import is skipped to avoid starting Julia during diagnostics"
-
-
 def _combined_status(import_ok: bool, functional_ok: bool | None) -> InstallStatusCode:
     if functional_ok is True:
         return InstallStatusCode.OK
@@ -175,10 +163,12 @@ def collect_installation_diagnostics() -> list[InstallationDiagnostic]:
     mordred_import, mordred_import_status, mordred_import_details = _module_import_status("mordred")
     kaleido_import, kaleido_import_status, kaleido_import_details = _module_import_status("kaleido")
     kaleido_func, kaleido_func_details = _kaleido_functional() if kaleido_import else (False, kaleido_import_details or "kaleido is not importable")
-    pysr_import = importlib.util.find_spec("pysr") is not None
-    pysr_import_status = "ok" if pysr_import else "not_installed"
-    pysr_import_details = "" if pysr_import else "module spec not found"
-    pysr_func, pysr_func_details = _pysr_functional(julia_ok) if pysr_import else (False, pysr_import_details or "pysr is not importable")
+    pysr_installed = importlib.util.find_spec("pysr") is not None
+    pysr_details = (
+        "Python package found. Import and Julia initialization are intentionally not tested. "
+        "JuliaCall may provision Julia on first import; a PATH executable is not a functional test."
+        if pysr_installed else "Python package not found."
+    )
     xtb_import, xtb_import_status, xtb_import_details = _module_import_status("xtb")
     xtb_func, xtb_func_details = _xtb_functional() if xtb_import else (False, xtb_import_details or "xtb Python package is not importable")
 
@@ -233,11 +223,11 @@ def collect_installation_diagnostics() -> list[InstallationDiagnostic]:
         ),
         InstallationDiagnostic(
             "PySR",
-            _combined_status(pysr_import, pysr_func),
+            InstallStatusCode.MISSING if pysr_installed else InstallStatusCode.UNAVAILABLE,
             "optional symbolic regression package",
-            pysr_import_status,
-            "yes" if pysr_func else "no",
-            pysr_func_details,
+            "not_checked" if pysr_installed else "not_installed",
+            "not_checked" if pysr_installed else "no",
+            pysr_details,
         ),
         InstallationDiagnostic(
             "Julia",

@@ -15,6 +15,8 @@ methodology_generator.py
 
 import json
 import os
+from math import isfinite
+import re
 from typing import Dict, Any, Optional
 
 TEMPLATES_FILE = os.path.join("help", "methodology_templates.json")
@@ -152,6 +154,22 @@ def _evaluate_quality(
     return level
 
 
+def _format_validation(template, values):
+    """Render absent or undefined metrics without inventing numbers."""
+    def field(match):
+        name, spec = match.groups()
+        value = values.get(name)
+        try:
+            numeric = float(value)
+            if not isfinite(numeric):
+                return "—"
+            return format(numeric, spec) if spec else str(value)
+        except (TypeError, ValueError):
+            return "—"
+
+    return re.sub(r"\{(\w+)(?::([^}]+))?\}", field, template)
+
+
 def generate_methodology_text(data: Dict[str, Any], language: str = "ru", style: str = "full") -> str:
     """
     Генерирует текст методики на основе переданных данных.
@@ -261,46 +279,21 @@ def generate_methodology_text(data: Dict[str, Any], language: str = "ru", style:
     val_parts = []
     val_templates = templates.get("validation", {})
 
-    if val.get("kfold"):
-        kf = val["kfold"]
-        val_parts.append(val_templates.get("kfold", "").format(
-            k=kf.get("k", 5),
-            r2=kf.get("r2", 0),
-            rmse=kf.get("rmse", 0),
-            mae=kf.get("mae", 0)
-        ))
-
-    if val.get("holdout"):
-        ho = val["holdout"]
-        val_parts.append(val_templates.get("holdout", "").format(
-            test_size=ho.get("test_size", 0.2),
-            r2=ho.get("r2", 0),
-            rmse=ho.get("rmse", 0),
-            mae=ho.get("mae", 0)
-        ))
-
-    if val.get("loo"):
-        lo = val["loo"]
-        val_parts.append(val_templates.get("loo", "").format(
-            q2=lo.get("q2", 0),
-            rmse=lo.get("rmse", 0)
-        ))
-
-    if val.get("bootstrap"):
-        bs = val["bootstrap"]
-        val_parts.append(val_templates.get("bootstrap", "").format(
-            n_iter=bs.get("n_iter", 0),
-            r2_mean=bs.get("r2_mean", 0),
-            r2_std=bs.get("r2_std", 0)
-        ))
-
-    if val.get("external"):
-        ex = val["external"]
-        val_parts.append(val_templates.get("external", "").format(
-            fraction=ex.get("fraction", 0.2),
-            r2_mean=ex.get("r2_mean", 0),
-            r2_std=ex.get("r2_std", 0)
-        ))
+    for kind in ("kfold", "holdout", "loo", "bootstrap", "external"):
+        result = val.get(kind)
+        if not result:
+            continue
+        template = val_templates.get(kind, "")
+        if kind == "external" and (
+            result.get("is_external_validation") is False
+            or result.get("validation_mode") == "distance_based_holdout_stress_test"
+        ):
+            template = (
+                "Внутренний стресс-тест по расстоянию (доля {fraction:.0%}) дал R² = {r2_mean:.3f} ± {r2_std:.3f}."
+                if language == "ru"
+                else "Internal distance-based hold-out stress test (fraction {fraction:.0%}) gave R² = {r2_mean:.3f} ± {r2_std:.3f}."
+            )
+        val_parts.append(_format_validation(template, result))
 
     if val_parts:
         sections.append(" ".join(val_parts))

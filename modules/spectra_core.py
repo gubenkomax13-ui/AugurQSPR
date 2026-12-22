@@ -1345,14 +1345,16 @@ def spectra_prepare_compounds_from_df(input_df, smiles_col):
 
     rows = []
 
-    for idx, row in input_df.iterrows():
+    for position, (idx, row) in enumerate(input_df.iterrows()):
         input_smiles = str(row.get(smiles_col, "")).strip()
-        record_id = str(row.get("record_id", "")).strip()
+        raw_id = row.get("record_id")
+        record_id = "" if pd.isna(raw_id) else str(raw_id).strip()
         if not record_id:
-            record_id = f"record_{int(idx) + 1:06d}"
+            record_id = f"record_{position + 1:06d}"
 
         base_row = {
             "record_id": record_id,
+            "row_position": position,
             "row_index": idx,
             "source_row": row.get("source_row", idx),
             "compound_id": row.get("compound_id", record_id),
@@ -3693,11 +3695,12 @@ def spectra_mona_parse_peak_string(spectrum_value):
 
         if pairs:
             for mz, intensity in pairs:
-                try:
-                    rows.append((float(mz), float(intensity)))
-                except Exception:
-                    pass
-        else:
+                rows.append((float(mz), float(intensity)))
+            text = re.sub(
+                r"([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s*[:;,]\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)",
+                "", text,
+            )
+        if text.strip():
             # fallback: строки вида "mz intensity"
             lines = text.replace(";", "\n").splitlines()
 
@@ -3719,6 +3722,7 @@ def spectra_mona_parse_peak_string(spectrum_value):
     df = pd.DataFrame(rows, columns=["mz", "intensity"])
     df = df.replace([np.inf, -np.inf], np.nan)
     df = df.dropna(subset=["mz", "intensity"])
+    df = df.loc[df["mz"] > 0]
     df = df.drop_duplicates(subset=["mz"], keep="last")
     df = df.sort_values("mz").reset_index(drop=True)
 
@@ -3772,7 +3776,7 @@ def spectra_mona_parse_msp_peaks(msp_text):
 
     df = pd.DataFrame(rows, columns=["mz", "intensity"])
     df = df.replace([np.inf, -np.inf], np.nan).dropna()
-    df = df.drop_duplicates(subset=["mz"], keep="max")
+    df = df.sort_values("intensity", ascending=False, kind="stable").drop_duplicates(subset=["mz"])
     df = df.sort_values("mz").reset_index(drop=True)
 
     return df
@@ -4360,66 +4364,65 @@ SPECTRA_SOURCE_REGISTRY = {
 # JCAMP / JDX / DX parsing
 
 def spectra_parse_simple_jcamp_xy(raw_text):
-    """
-    Минимальный fallback-парсер JCAMP-DX.
-
-    Читает простые числовые XYDATA/PEAK TABLE.
-    Сжатые JCAMP-форматы может читать неполно.
-    """
-    lines = raw_text.splitlines()
-
+    """Read uncompressed JCAMP XY pairs and X++ blocks."""
+    number = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
     metadata = {}
-    inside_data = False
+    block = None
     xy_rows = []
 
-    for line in lines:
-        s = line.strip()
-
-        if not s:
+    for line in raw_text.splitlines():
+        text = line.split("$$", 1)[0].strip()
+        if not text:
             continue
-
-        if s.startswith("##"):
-            inside_data = False
-
-            if "=" in s:
-                key, value = s[2:].split("=", 1)
-                key = key.strip().upper()
-                metadata[key] = value.strip()
-
-                if key in ["XYDATA", "PEAK TABLE"]:
-                    inside_data = True
-
+        if text.startswith("##"):
+            block = None
+            if "=" in text:
+                key, value = (part.strip() for part in text[2:].split("=", 1))
+                key = key.upper()
+                metadata[key] = value
+                if key == "END":
+                    break
+                if key in {"XYDATA", "XYPOINTS", "PEAK TABLE"}:
+                    block = "incremental" if "X++" in value.upper() else "pairs"
             continue
-
-        if "XYDATA" in metadata or "PEAK TABLE" in metadata or inside_data:
-            nums = re.findall(
-                r"[-+]?\d*\.\d+|[-+]?\d+",
-                s
-            )
-
-            if len(nums) >= 2:
-                vals = [float(x) for x in nums]
-                x0 = vals[0]
-
-                if len(vals) == 2:
-                    xy_rows.append((vals[0], vals[1]))
-                else:
-                    for i, y in enumerate(vals[1:]):
-                        xy_rows.append((x0 + i, y))
+        if block is None:
+            continue
+        tokens = number.findall(text)
+        if not tokens or re.search(r"[^\s,;()]", number.sub("", text)):
+            raise ValueError("The simple JCAMP reader requires uncompressed numeric data.")
+        values = [float(token) for token in tokens]
+        if len(values) < 2 or not np.isfinite(values).all():
+            raise ValueError("Invalid JCAMP numeric row.")
+        x_factor = float(metadata.get("XFACTOR", "1"))
+        y_factor = float(metadata.get("YFACTOR", "1"))
+        if block == "pairs":
+            if len(values) % 2:
+                raise ValueError("JCAMP XY pairs require an even number of values.")
+            xy_rows.extend((x_factor * x, y_factor * y) for x, y in zip(values[::2], values[1::2]))
+        else:
+            if len(values) == 2:
+                xy_rows.append((x_factor * values[0], y_factor * values[1]))
+                continue
+            delta = metadata.get("DELTAX")
+            if delta is None:
+                if not {"FIRSTX", "LASTX", "NPOINTS"} <= metadata.keys() or int(metadata["NPOINTS"]) < 2:
+                    raise ValueError("JCAMP X++ blocks require DELTAX or a complete axis definition.")
+                delta = (float(metadata["LASTX"]) - float(metadata["FIRSTX"])) / (int(metadata["NPOINTS"]) - 1)
+            delta = float(delta)
+            if not np.isfinite(delta) or delta == 0:
+                raise ValueError("Invalid JCAMP axis step.")
+            xy_rows.extend((x_factor * values[0] + i * delta, y_factor * y)
+                           for i, y in enumerate(values[1:]))
 
     if not xy_rows:
         return pd.DataFrame(), metadata
-
-    spectrum_df = pd.DataFrame(
-        xy_rows,
-        columns=["wavenumber", "intensity"]
-    )
-
-    spectrum_df = spectrum_df.dropna()
-    spectrum_df = spectrum_df.drop_duplicates(subset=["wavenumber"])
-    spectrum_df = spectrum_df.sort_values("wavenumber").reset_index(drop=True)
-
-    return spectrum_df, metadata
+    spectrum_df = pd.DataFrame(xy_rows, columns=["wavenumber", "intensity"])
+    if not np.isfinite(spectrum_df.to_numpy()).all():
+        raise ValueError("Nonfinite scaled JCAMP data.")
+    spectrum_df = spectrum_df.drop_duplicates()
+    if spectrum_df["wavenumber"].duplicated().any():
+        raise ValueError("Conflicting intensities at the same JCAMP coordinate.")
+    return spectrum_df.sort_values("wavenumber").reset_index(drop=True), metadata
 
 
 def spectra_read_jdx_file(filepath):
@@ -4435,7 +4438,8 @@ def spectra_read_jdx_file(filepath):
     try:
         import jcamp
 
-        parsed = jcamp.JCAMP_reader(filepath)
+        reader = getattr(jcamp, "readfile", None) or jcamp.JCAMP_reader
+        parsed = reader(filepath)
 
         x = parsed.get("x", None)
         y = parsed.get("y", None)
@@ -4696,14 +4700,23 @@ def spectra_read_numeric_table_file(filepath):
     первая колонка — ось спектра,
     вторая колонка — интенсивность.
     """
+    if hasattr(filepath, "read"):
+        first_line = filepath.readline()
+        filepath.seek(0)
+    else:
+        with open(filepath, encoding="utf-8-sig") as stream:
+            first_line = next((line for line in stream if line.strip() and not line.lstrip().startswith("#")), "")
+    separator = ";" if ";" in first_line else None
     temp = pd.read_csv(
         filepath,
-        sep=None,
+        sep=separator,
         engine="python",
         comment="#",
         header=None
     )
 
+    if separator == ";":
+        temp = temp.replace({r"(?<=\d),(?=\d)": "."}, regex=True)
     numeric = temp.apply(pd.to_numeric, errors="coerce")
     numeric = numeric.dropna(axis=1, how="all")
     numeric = numeric.dropna(axis=0, how="all")
@@ -4717,7 +4730,7 @@ def spectra_read_numeric_table_file(filepath):
     spectrum_df = (
         spectrum_df
         .dropna()
-        .drop_duplicates(subset=["wavenumber"])
+        .drop_duplicates()
         .sort_values("wavenumber")
         .reset_index(drop=True)
     )
@@ -6368,7 +6381,7 @@ def spectral_resolve_processed_spectrum_path(processed_file, spectrum_record=Non
     return ""
 
 
-def spectral_load_processed_spectrum(processed_file, spectrum_record=None):
+def spectral_load_processed_spectrum(processed_file, spectrum_record=None, *, legacy_boundaries=False):
     """
     Загружает processed CSV спектра.
     Ожидаются колонки:
@@ -6405,19 +6418,23 @@ def spectral_load_processed_spectrum(processed_file, spectrum_record=None):
     df["intensity"] = pd.to_numeric(df["intensity"], errors="coerce")
 
     df = df.dropna(subset=["wavenumber", "intensity"])
-    df = df.drop_duplicates(subset=["wavenumber"])
-    df = df.sort_values("wavenumber").reset_index(drop=True)
+    subset = ["wavenumber"] if legacy_boundaries else ["wavenumber", "intensity"]
+    df = df.drop_duplicates(subset=subset)
+    df = df.sort_values("wavenumber", kind="stable").reset_index(drop=True)
 
     return df
 
 
-def spectral_interpolate_to_grid(spectrum_df, wn_min=550, wn_max=3798, step=4):
+def spectral_interpolate_to_grid(spectrum_df, wn_min=550, wn_max=3798, step=4, *, legacy_boundaries=False):
     """
     Интерполирует спектр на единую сетку волновых чисел.
 
     Возвращает:
     grid, values
     """
+    step = float(step)
+    if not np.isfinite(step) or step <= 0:
+        raise ValueError("Spectral grid step must be positive and finite.")
     if spectrum_df.empty:
         return np.array([]), np.array([])
 
@@ -6431,11 +6448,23 @@ def spectral_interpolate_to_grid(spectrum_df, wn_min=550, wn_max=3798, step=4):
     if len(x) < 2:
         return np.array([]), np.array([])
 
+    if not legacy_boundaries:
+        samples = pd.DataFrame({"x": x, "y": y}).drop_duplicates()
+        if samples["x"].duplicated().any():
+            raise ValueError("Conflicting intensities at the same spectral coordinate.")
+        x, y = samples["x"].to_numpy(), samples["y"].to_numpy()
+        if len(x) < 2:
+            return np.array([]), np.array([])
     order = np.argsort(x)
     x = x[order]
     y = y[order]
 
-    grid = np.arange(float(wn_min), float(wn_max) + float(step), float(step))
+    lower, upper = float(wn_min), float(wn_max)
+    if not np.isfinite([lower, upper]).all() or lower > upper:
+        raise ValueError("Spectral grid bounds must be finite and ordered.")
+    grid = np.arange(lower, upper + step, step)
+    if not legacy_boundaries:
+        grid = np.minimum(grid[grid <= np.nextafter(upper, np.inf)], upper)
 
     values = np.interp(grid, x, y)
     values[grid < x.min()] = np.nan
@@ -6453,11 +6482,12 @@ def spectral_normalize_values(values, method="min-max", invert=False):
     """
     values = np.asarray(values, dtype=float)
 
-    if np.all(~np.isfinite(values)):
+    finite = np.isfinite(values)
+    if not finite.any():
         return values
 
-    med = np.nanmedian(values)
-    values = np.where(np.isfinite(values), values, med)
+    median = np.median(values[finite])
+    values = np.where(finite, values, median)
 
     if invert:
         values = np.nanmax(values) - values
@@ -6494,26 +6524,35 @@ def spectral_normalize_values(values, method="min-max", invert=False):
     return values
 
 
-def spectral_make_grid_descriptors(grid, values, prefix="IR_GRID"):
+def spectral_make_grid_descriptors(grid, values, prefix="IR_GRID", *, legacy_boundaries=False):
     """
     Каждая точка спектра становится числовым дескриптором.
     """
     desc = {}
 
+    if len(grid) != len(values):
+        raise ValueError("The spectral grid and intensities must have the same length.")
     for wn, val in zip(grid, values):
-        wn_int = int(round(wn))
-        desc[f"{prefix}_{wn_int}"] = float(val)
+        coordinate = str(int(round(wn))) if legacy_boundaries else np.format_float_positional(float(wn), trim="-")
+        name = f"{prefix}_{coordinate}"
+        if name in desc and not legacy_boundaries:
+            raise ValueError("Spectral grid coordinates must be unique.")
+        desc[name] = float(val)
 
     return desc
 
 
-def spectral_make_binary_fp(grid, values, window_size=20, threshold=0.10, prefix="IR_BIN"):
+def spectral_make_binary_fp(grid, values, window_size=20, threshold=0.10, prefix="IR_BIN", *, legacy_boundaries=False):
     """
     SpectraFP-подобная бинаризация.
 
     Делим спектр на окна.
     В окне ставим 1, если максимум интенсивности >= threshold * global_max.
     """
+    window_size = int(window_size)
+    if window_size <= 0:
+        raise ValueError("Spectral descriptor window size must be positive.")
+
     desc = {}
 
     grid = np.asarray(grid, dtype=float)
@@ -6528,14 +6567,15 @@ def spectral_make_binary_fp(grid, values, window_size=20, threshold=0.10, prefix
         global_max = 1.0
 
     start = int(np.nanmin(grid))
-    end = int(np.nanmax(grid))
+    end = int(np.nanmax(grid)) if legacy_boundaries else float(np.nanmax(grid))
 
     left = start
 
-    while left < end:
-        right = left + int(window_size)
+    while left < end or (not legacy_boundaries and left == start == end):
+        right = left + window_size
 
-        mask = (grid >= left) & (grid < right)
+        final_window = not legacy_boundaries and right >= end
+        mask = (grid >= left) & ((grid <= end) if final_window else (grid < right))
 
         if mask.any():
             local_max = np.nanmax(values[mask])
@@ -6550,11 +6590,15 @@ def spectral_make_binary_fp(grid, values, window_size=20, threshold=0.10, prefix
     return desc
 
 
-def spectral_make_binned_numeric_descriptors(grid, values, window_size=100, prefix="IR_BAND"):
+def spectral_make_binned_numeric_descriptors(grid, values, window_size=100, prefix="IR_BAND", *, legacy_boundaries=False):
     """
     Числовые дескрипторы по диапазонам:
     mean, max, area.
     """
+    window_size = int(window_size)
+    if window_size <= 0:
+        raise ValueError("Spectral descriptor window size must be positive.")
+
     desc = {}
 
     grid = np.asarray(grid, dtype=float)
@@ -6564,14 +6608,15 @@ def spectral_make_binned_numeric_descriptors(grid, values, window_size=100, pref
         return desc
 
     start = int(np.nanmin(grid))
-    end = int(np.nanmax(grid))
+    end = int(np.nanmax(grid)) if legacy_boundaries else float(np.nanmax(grid))
 
     left = start
 
-    while left < end:
-        right = left + int(window_size)
+    while left < end or (not legacy_boundaries and left == start == end):
+        right = left + window_size
 
-        mask = (grid >= left) & (grid < right)
+        final_window = not legacy_boundaries and right >= end
+        mask = (grid >= left) & ((grid <= end) if final_window else (grid < right))
 
         if mask.any():
             local_values = values[mask]
@@ -6976,6 +7021,7 @@ def spectral_find_cached_descriptor_row(spectrum_record, descriptor_settings=Non
 def spectral_make_descriptor_row_metadata(compound, spectrum_record, processed_file):
     return {
         "record_id": compound.get("record_id", ""),
+        **({"row_position": compound["row_position"]} if "row_position" in compound else {}),
         "row_index": compound.get("row_index", ""),
         "source_row": compound.get("source_row", compound.get("row_index", "")),
         "compound_id": compound.get("compound_id", ""),
@@ -7630,6 +7676,7 @@ def spectral_build_descriptors_from_ready_cache_for_dataset(
     descriptors_df = pd.DataFrame(rows)
 
     if use_svd and len(matrix_rows) >= 2 and not descriptors_df.empty:
+        report["svd_scope"] = "exploratory_cohort_only"
         X_spec = np.vstack(matrix_rows)
         max_components = min(
             int(svd_components),
@@ -7906,7 +7953,7 @@ def spectral_build_descriptor_cache_for_all_indexed_spectra(
 
         spectrum_df = spectral_load_processed_spectrum(
             real_processed_path,
-            spectrum_record=spectrum_record
+            spectrum_record=spectrum_record, legacy_boundaries=True
         )
 
         if spectrum_df.empty:
@@ -7917,7 +7964,8 @@ def spectral_build_descriptor_cache_for_all_indexed_spectra(
             spectrum_df,
             wn_min=wn_min,
             wn_max=wn_max,
-            step=step
+            step=step,
+            legacy_boundaries=True
         )
 
         if len(grid) == 0:
@@ -7950,7 +7998,8 @@ def spectral_build_descriptor_cache_for_all_indexed_spectra(
                 spectral_make_grid_descriptors(
                     grid,
                     values_norm,
-                    prefix=f"{spectrum_type_norm}_GRID"
+                    prefix=f"{spectrum_type_norm}_GRID",
+                    legacy_boundaries=True
                 )
             )
 
@@ -7961,7 +8010,8 @@ def spectral_build_descriptor_cache_for_all_indexed_spectra(
                     values_norm,
                     window_size=binary_window,
                     threshold=binary_threshold,
-                    prefix=f"{spectrum_type_norm}_BIN"
+                    prefix=f"{spectrum_type_norm}_BIN",
+                    legacy_boundaries=True
                 )
             )
 
@@ -7971,7 +8021,8 @@ def spectral_build_descriptor_cache_for_all_indexed_spectra(
                     grid,
                     values_norm,
                     window_size=numeric_window,
-                    prefix=f"{spectrum_type_norm}_BAND"
+                    prefix=f"{spectrum_type_norm}_BAND",
+                    legacy_boundaries=True
                 )
             )
 
@@ -8469,7 +8520,9 @@ def spectral_build_descriptors_for_dataset(
     allowed_intensity_types=None,
     prefer_quantitative=False,
     experimental_only=True,
-    progress_callback=None
+    progress_callback=None,
+    *,
+    legacy_boundaries=False,
 ):
     """
     Главная функция:
@@ -8509,6 +8562,7 @@ def spectral_build_descriptors_for_dataset(
         "used_spectra": [],
         "used_phases": {},
         "spectrum_selection_reasons": {},
+        "spectral_boundary_version": "legacy" if legacy_boundaries else "closed_v1",
         "descriptor_cache_hits": 0,
         "descriptor_cache_misses": 0,
         "spectra_bank_status": spectra_remote_bank_status(),
@@ -8544,7 +8598,7 @@ def spectral_build_descriptors_for_dataset(
             allowed_intensity_types=allowed_intensity_types,
             prefer_quantitative=prefer_quantitative,
             experimental_only=experimental_only,
-            descriptor_settings=descriptor_settings
+            descriptor_settings=descriptor_settings if legacy_boundaries else None
         )
 
         if spectrum_record is None:
@@ -8566,10 +8620,12 @@ def spectral_build_descriptors_for_dataset(
 
         processed_file = spectrum_record.get("processed_file", "")
 
-        cached_descriptor_row = spectral_find_cached_descriptor_row(
-            spectrum_record,
-            descriptor_settings=descriptor_settings
-        )
+        cached_descriptor_row = None
+        if legacy_boundaries:
+            cached_descriptor_row = spectral_find_cached_descriptor_row(
+                spectrum_record,
+                descriptor_settings=descriptor_settings,
+            )
 
         if cached_descriptor_row is not None:
             desc = spectral_prepare_cached_descriptor_row(
@@ -8666,7 +8722,7 @@ def spectral_build_descriptors_for_dataset(
 
         spectrum_df = spectral_load_processed_spectrum(
             processed_file,
-            spectrum_record=spectrum_record
+            spectrum_record=spectrum_record, legacy_boundaries=legacy_boundaries
         )
 
         if spectrum_df.empty:
@@ -8692,7 +8748,8 @@ def spectral_build_descriptors_for_dataset(
             spectrum_df,
             wn_min=wn_min,
             wn_max=wn_max,
-            step=step
+            step=step,
+            legacy_boundaries=legacy_boundaries
         )
 
         if len(grid) == 0:
@@ -8726,12 +8783,14 @@ def spectral_build_descriptors_for_dataset(
             processed_file
         )
 
+        metadata_columns = set(desc)
         if use_grid:
             desc.update(
                 spectral_make_grid_descriptors(
                     grid,
                     values_norm,
-                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_GRID"
+                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_GRID",
+                    legacy_boundaries=legacy_boundaries
                 )
             )
 
@@ -8742,7 +8801,8 @@ def spectral_build_descriptors_for_dataset(
                     values_norm,
                     window_size=binary_window,
                     threshold=binary_threshold,
-                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_BIN"
+                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_BIN",
+                    legacy_boundaries=legacy_boundaries
                 )
             )
 
@@ -8752,16 +8812,21 @@ def spectral_build_descriptors_for_dataset(
                     grid,
                     values_norm,
                     window_size=numeric_window,
-                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_BAND"
+                    prefix=f"{spectra_normalize_spectrum_type(spectrum_type)}_BAND",
+                    legacy_boundaries=legacy_boundaries
                 )
             )
 
+        if legacy_boundaries:
+            spectral_update_descriptor_cache(
+                desc, descriptor_settings, spectrum_type=spectrum_type,
+            )
+        else:
+            desc = {
+                key if key in metadata_columns else f"{key}@closed_v1": value
+                for key, value in desc.items()
+            }
         rows.append(desc)
-        spectral_update_descriptor_cache(
-            desc,
-            descriptor_settings,
-            spectrum_type=spectrum_type
-        )
 
         matrix_rows.append(values_norm)
         matrix_meta.append({
@@ -8821,6 +8886,7 @@ def spectral_build_descriptors_for_dataset(
 
     # SVD-компоненты
     if use_svd and len(matrix_rows) >= 2 and not descriptors_df.empty:
+        report["svd_scope"] = "exploratory_cohort_only"
         X_spec = np.vstack(matrix_rows)
 
         max_components = min(
@@ -8843,7 +8909,8 @@ def spectral_build_descriptors_for_dataset(
                 prefix = spectra_normalize_spectrum_type(spectrum_type)
 
                 for i in range(max_components):
-                    svd_df[f"{prefix}_SVD_{i + 1}"] = svd_values[:, i]
+                    suffix = "" if legacy_boundaries else "@closed_v1"
+                    svd_df[f"{prefix}_SVD_{i + 1}{suffix}"] = svd_values[:, i]
 
                 descriptors_df = descriptors_df.merge(
                     svd_df,

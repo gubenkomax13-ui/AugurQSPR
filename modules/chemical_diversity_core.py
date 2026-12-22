@@ -255,15 +255,13 @@ def _pairwise_sample(records: list[_MoleculeRecord], top_n: int, sample_pairs: i
     top_heap = []
     max_similarity = np.full(n, np.nan, dtype=float)
     nearest_index = np.full(n, -1, dtype=int)
-    seen = set()
+    row_starts = np.arange(n, dtype=np.int64)
+    row_starts = row_starts * (row_starts - 1) // 2
+    pair_ids = rng.choice(total_pairs, size=sample_pairs, replace=False, shuffle=False)
 
-    while len(seen) < sample_pairs:
-        i = int(rng.integers(1, n))
-        j = int(rng.integers(0, i))
-        key = (i, j)
-        if key in seen:
-            continue
-        seen.add(key)
+    for pair_id in pair_ids:
+        i = int(np.searchsorted(row_starts, pair_id, side="right") - 1)
+        j = int(pair_id - row_starts[i])
         sim = float(DataStructs.TanimotoSimilarity(records[i].fingerprint, records[j].fingerprint))
         sims.append(sim)
         _push_top_pair(top_heap, top_n, sim, i, j)
@@ -629,10 +627,12 @@ def build_similarity_edges(
             if key in seen:
                 continue
             seen.add(key)
-            rows.append({"source": key[0], "target": key[1], "tanimoto": round(sim, 4)})
+            rows.append({"source": key[0], "target": key[1], "tanimoto": sim})
     if not rows:
         return pd.DataFrame(columns=["source", "target", "tanimoto"])
-    return pd.DataFrame(rows).sort_values("tanimoto", ascending=False).head(int(max_edges)).reset_index(drop=True)
+    selected = pd.DataFrame(rows).sort_values("tanimoto", ascending=False).head(int(max_edges)).reset_index(drop=True)
+    selected["tanimoto"] = selected["tanimoto"].round(4)
+    return selected
 
 
 def compute_connected_components(edges: pd.DataFrame, n_nodes: int) -> tuple[list[int], int, int]:
@@ -652,7 +652,11 @@ def compute_connected_components(edges: pd.DataFrame, n_nodes: int) -> tuple[lis
 
     if isinstance(edges, pd.DataFrame) and not edges.empty:
         for _, edge in edges.iterrows():
-            union(int(edge["source"]), int(edge["target"]))
+            source, target = edge["source"], edge["target"]
+            if any(not np.isfinite(node) or node != int(node) or not 0 <= node < n_nodes
+                   for node in (source, target)):
+                raise ValueError("Similarity graph edge references an invalid node.")
+            union(int(source), int(target))
 
     roots = [find(i) for i in range(int(n_nodes))]
     root_to_id = {root: idx + 1 for idx, root in enumerate(sorted(set(roots)))}
@@ -1579,7 +1583,7 @@ def _descriptor_space_diagnostics(
         result["pca_coordinates"] = pd.DataFrame({
             "PC1": coords[:, 0],
             "PC2": coords[:, 1],
-        })
+        }, index=numeric.index.copy())
 
     return result
 

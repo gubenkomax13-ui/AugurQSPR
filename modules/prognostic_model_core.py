@@ -23,7 +23,8 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.metrics import r2_score
+
+from .rc2_prediction_policy import AD_MODES, exact_ipc_columns, voting_diagnostics
 from datetime import datetime
 import os
 
@@ -97,12 +98,21 @@ def safe_list(value):
 
 def _row_positions_for_iloc(indices, row_count, label="row positions"):
     values = pd.to_numeric(pd.Series(list(indices)), errors="coerce")
-    if values.isna().any() or not values.between(0, int(row_count) - 1).all():
+    if not values.between(0, int(row_count) - 1).all() or (values % 1 != 0).any():
         raise ValueError(f"Invalid {label} for the current table.")
     return values.astype(int).to_numpy()
 
 try:
     from .qspr_core import (
+        qspr_descriptor_record_ids,
+        qspr_descriptor_refusal_reasons,
+        qspr_has_rdkit_charge_features,
+        qspr_descriptor_numeric_profile,
+        qspr_descriptor_prediction_indicators,
+        qspr_read_rdkit_diagnostics,
+        qspr_ipc_version_for_schema,
+        IPC_LEGACY_VERSION,
+        XTB_GEOMETRY_VERSION,
         qspr_train_analysis_model,
         qspr_save_results_auto,
         qspr_rename_duplicate_columns,
@@ -112,6 +122,15 @@ try:
     )
 except Exception:  # fallback для прямого запуска файла вне пакета modules
     from qspr_core import (  # type: ignore
+        qspr_descriptor_record_ids,
+        qspr_descriptor_refusal_reasons,
+        qspr_has_rdkit_charge_features,
+        qspr_descriptor_numeric_profile,
+        qspr_descriptor_prediction_indicators,
+        qspr_read_rdkit_diagnostics,
+        qspr_ipc_version_for_schema,
+        IPC_LEGACY_VERSION,
+        XTB_GEOMETRY_VERSION,
         qspr_train_analysis_model,
         qspr_save_results_auto,
         qspr_rename_duplicate_columns,
@@ -358,18 +377,21 @@ def qspr_prog_descriptor_generator_versions():
     return versions
 
 
-def qspr_prog_descriptor_schema(desc_names, descriptor_source="", descriptor_mode="", desc_lists=None):
+def qspr_prog_descriptor_schema(desc_names, descriptor_source=None, descriptor_mode=None, desc_lists=None):
     names = [str(name) for name in safe_list(desc_names)]
     payload = "\n".join(names).encode("utf-8", errors="replace")
-    descriptor_source = st.session_state.get("custom_descriptor_source", "")
-    descriptor_mode = st.session_state.get(
-        "molecular_descriptor_calculation_mode",
-        st.session_state.get("descriptor_calculation_mode", ""),
-    )
+    if descriptor_source is None:
+        descriptor_source = st.session_state.get("custom_descriptor_source", "")
+    if descriptor_mode is None:
+        descriptor_mode = st.session_state.get(
+            "molecular_descriptor_calculation_mode",
+            st.session_state.get("descriptor_calculation_mode", ""),
+        )
     return {
         "schema_version": "1.0",
         "descriptor_names": names,
         "descriptor_count": len(names),
+        "ipc_algorithm_version": qspr_ipc_version_for_schema(names),
         "descriptor_order_sha256": hashlib.sha256(payload).hexdigest(),
         "descriptor_source": str(descriptor_source or ""),
         "descriptor_mode": str(descriptor_mode or ""),
@@ -385,6 +407,7 @@ def qspr_prog_validate_descriptor_schema(
     expected_schema=None,
     descriptor_source="",
     descriptor_mode="",
+    allow_missing=False,
 ):
     required = [str(name) for name in safe_list(required_desc)]
     if not required:
@@ -393,6 +416,8 @@ def qspr_prog_validate_descriptor_schema(
         raise ValueError("Матрица дескрипторов должна быть pandas.DataFrame перед прогнозом.")
 
     columns = [str(col) for col in X_df.columns]
+    if len(set(columns)) != len(columns) or len(set(required)) != len(required):
+        raise ValueError("Prediction descriptor names must be unique in the model and input.")
     if columns != required:
         missing = [name for name in required if name not in columns]
         extra = [name for name in columns if name not in required]
@@ -417,10 +442,12 @@ def qspr_prog_validate_descriptor_schema(
             )
         raise ValueError("Схема дескрипторов не соответствует модели; прогноз остановлен. " + "; ".join(detail))
 
+    raw_present = X_df.notna() & X_df.astype("string").apply(lambda col: col.str.strip().ne("").fillna(False))
     numeric = X_df.apply(pd.to_numeric, errors="coerce")
     invalid_cols = [
         col for col in numeric.columns
-        if numeric[col].isna().any() or np.isinf(numeric[col].to_numpy(dtype=float)).any()
+        if (numeric[col].isna() & (raw_present[col] | (not allow_missing))).any()
+        or np.isinf(numeric[col].to_numpy(dtype=float, na_value=np.nan)).any()
     ]
     if invalid_cols:
         raise ValueError(
@@ -435,6 +462,9 @@ def qspr_prog_validate_descriptor_schema(
     )
     if isinstance(expected_schema, dict) and expected_schema:
         expected_names = [str(name) for name in expected_schema.get("descriptor_names", [])]
+        expected_ipc = expected_schema.get("ipc_algorithm_version")
+        if expected_ipc and expected_ipc != actual_schema["ipc_algorithm_version"]:
+            raise ValueError("Ipc calculation version does not match the saved model.")
         expected_count = int(expected_schema.get("descriptor_count", len(expected_names)) or 0)
         expected_hash = str(expected_schema.get("descriptor_order_sha256", ""))
         if expected_names and expected_names != required:
@@ -486,16 +516,16 @@ def qspr_prog_nearest_distance_ad(X_train, X_query):
     if X_query.ndim == 1:
         X_query = X_query.reshape(1, -1)
 
-    train_diff = X_train[:, None, :] - X_train[None, :, :]
-    train_dist = np.sqrt(np.sum(train_diff * train_diff, axis=2))
-    np.fill_diagonal(train_dist, np.nan)
-    train_nn = np.nanmin(train_dist, axis=1)
-    threshold = float(np.nanpercentile(train_nn, 95))
+    from scipy.spatial.distance import cdist
 
-    query_diff = X_query[:, None, :] - X_train[None, :, :]
-    query_dist = np.sqrt(np.sum(query_diff * query_diff, axis=2))
-    nearest = np.min(query_dist, axis=1)
-    return nearest, threshold, nearest <= threshold
+    X_train = X_train[np.isfinite(X_train).all(axis=1)]
+    if len(X_train) < 2:
+        return np.full(len(X_query), np.nan), np.nan, np.full(len(X_query), np.nan)
+    train_dist = cdist(X_train, X_train)
+    np.fill_diagonal(train_dist, np.inf)
+    threshold = float(np.percentile(train_dist.min(axis=1), 95))
+    nearest = cdist(X_query, X_train).min(axis=1)
+    return nearest, threshold, np.where(np.isfinite(nearest), nearest <= threshold, np.nan)
 
 
 def qspr_prog_range_ad(X_train_raw, X_query_raw):
@@ -504,11 +534,17 @@ def qspr_prog_range_ad(X_train_raw, X_query_raw):
     if X_query_raw.ndim == 1:
         X_query_raw = X_query_raw.reshape(1, -1)
 
-    mins = np.nanmin(X_train_raw, axis=0)
-    maxs = np.nanmax(X_train_raw, axis=0)
-    inside_mask = (X_query_raw >= mins) & (X_query_raw <= maxs)
-    outside_fraction = 1.0 - np.mean(inside_mask, axis=1)
-    return outside_fraction, outside_fraction <= 0.0
+    if X_train_raw.ndim != 2 or X_query_raw.ndim != 2 or X_train_raw.shape[1] != X_query_raw.shape[1]:
+        raise ValueError("Descriptor-range AD requires matching training and query feature dimensions.")
+    finite_train = np.isfinite(X_train_raw)
+    available = finite_train.any(axis=0) & np.isfinite(X_query_raw)
+    mins = np.min(np.where(finite_train, X_train_raw, np.inf), axis=0)
+    maxs = np.max(np.where(finite_train, X_train_raw, -np.inf), axis=0)
+    outside = (available & ((X_query_raw < mins) | (X_query_raw > maxs))).sum(axis=1)
+    n_available = available.sum(axis=1)
+    fraction = np.divide(outside, n_available, out=np.full(len(outside), np.nan), where=n_available > 0)
+    inside = np.where(outside > 0, False, np.where(available.all(axis=1), 1.0, np.nan))
+    return fraction, inside
 
 
 def qspr_prog_density_ad(X_train_scaled, X_query_scaled, k=5, quantile=95):
@@ -519,25 +555,26 @@ def qspr_prog_density_ad(X_train_scaled, X_query_scaled, k=5, quantile=95):
         X_query_scaled = X_query_scaled.reshape(1, -1)
     if X_train_scaled.ndim != 2 or X_query_scaled.ndim != 2:
         raise ValueError("Density AD expects two-dimensional matrices.")
+    X_train_scaled = X_train_scaled[np.isfinite(X_train_scaled).all(axis=1)]
     if X_train_scaled.shape[0] < 3:
         n_query = X_query_scaled.shape[0]
-        return np.full(n_query, np.nan), np.nan, np.array([False] * n_query)
+        return np.full(n_query, np.nan), np.nan, np.full(n_query, np.nan)
 
     k = min(max(1, int(k)), X_train_scaled.shape[0] - 1)
-    train_delta = X_train_scaled[:, None, :] - X_train_scaled[None, :, :]
-    train_pairwise = np.sqrt(np.sum(train_delta * train_delta, axis=2))
+    from scipy.spatial.distance import cdist
+
+    train_pairwise = cdist(X_train_scaled, X_train_scaled)
     np.fill_diagonal(train_pairwise, np.nan)
     train_distances = np.sort(train_pairwise, axis=1)[:, :k]
     train_density_distance = np.mean(train_distances, axis=1)
     threshold = float(np.nanpercentile(train_density_distance, float(quantile)))
 
-    query_delta = X_query_scaled[:, None, :] - X_train_scaled[None, :, :]
-    query_pairwise = np.sqrt(np.sum(query_delta * query_delta, axis=2))
+    query_pairwise = cdist(X_query_scaled, X_train_scaled)
     query_density_distance = np.mean(np.sort(query_pairwise, axis=1)[:, :k], axis=1)
     return (
         query_density_distance,
         threshold,
-        query_density_distance <= threshold,
+        np.where(np.isfinite(query_density_distance), query_density_distance <= threshold, np.nan),
     )
 
 
@@ -572,7 +609,7 @@ def qspr_prog_tanimoto_similarity_ad(train_smiles, query_smiles, threshold=0.50)
         else:
             maximum.append(max(DataStructs.BulkTanimotoSimilarity(fp, train_fps)))
     maximum = np.asarray(maximum, dtype=float)
-    return maximum, float(threshold), maximum >= float(threshold)
+    return maximum, float(threshold), np.where(np.isfinite(maximum), maximum >= threshold, np.nan)
 
 
 def qspr_prog_build_ad_profile(
@@ -620,19 +657,9 @@ def qspr_prog_build_ad_profile(
                 train_scaled,
                 k=profile["density"]["k"],
             )
-            n_train, n_features = train_scaled.shape
-            rank_approx = min(n_features + 1, n_train)
-            leverage_threshold = 3.0 * float(rank_approx) / float(n_train)
+            leverage = qspr_prog_calculate_leverage_ad(train_scaled)
             profile["leverage"].update({
-                "threshold": float(leverage_threshold),
-                "n": int(n_train),
-                "p": int(n_features),
-                "rank": int(rank_approx),
-                "warnings": (
-                    ["LEVERAGE_THRESHOLD_GE_1_NOT_INFORMATIVE"]
-                    if leverage_threshold >= 1.0
-                    else []
-                ),
+                key: leverage[key] for key in ("threshold", "n", "p", "rank", "warnings", "informative")
             })
             profile["distance"]["threshold"] = float(distance_threshold)
             profile["density"]["threshold"] = float(density_threshold)
@@ -670,11 +697,15 @@ def qspr_prog_cosine_similarity_ad(X_train, X_query):
     if X_query.ndim == 1:
         X_query = X_query.reshape(1, -1)
 
-    eps = 1e-12
-    train_norm = np.linalg.norm(X_train, axis=1, keepdims=True)
-    query_norm = np.linalg.norm(X_query, axis=1, keepdims=True)
-    train_unit = X_train / np.maximum(train_norm, eps)
-    query_unit = X_query / np.maximum(query_norm, eps)
+    train_norm = np.linalg.norm(X_train, axis=1)
+    query_norm = np.linalg.norm(X_query, axis=1)
+    valid_train = np.isfinite(train_norm) & (train_norm > 0)
+    valid_query = np.isfinite(query_norm) & (query_norm > 0)
+    unavailable = np.full(len(X_query), np.nan)
+    if valid_train.sum() < 2:
+        return unavailable, np.nan, unavailable.copy()
+    train_unit = X_train[valid_train] / train_norm[valid_train, None]
+    query_unit = X_query[valid_query] / query_norm[valid_query, None]
 
     train_sim = train_unit @ train_unit.T
     np.fill_diagonal(train_sim, np.nan)
@@ -682,8 +713,9 @@ def qspr_prog_cosine_similarity_ad(X_train, X_query):
     threshold = float(np.nanpercentile(train_nn, 5))
 
     query_sim = query_unit @ train_unit.T
-    max_similarity = np.max(query_sim, axis=1)
-    return max_similarity, threshold, max_similarity >= threshold
+    max_similarity = unavailable.copy()
+    max_similarity[valid_query] = np.max(query_sim, axis=1)
+    return max_similarity, threshold, np.where(valid_query, max_similarity >= threshold, np.nan)
 
 
 def qspr_prog_calculate_subspace_ad(
@@ -740,9 +772,11 @@ def qspr_prog_calculate_subspace_ad(
         )
 
     leverage_inside = np.asarray(leverage_ad["leverage"]) <= float(leverage_ad["threshold"])
-    inside = leverage_inside & distance_inside & range_inside & similarity_inside
+    components = np.column_stack((leverage_inside, distance_inside, range_inside, similarity_inside))
+    outside = (components == 0).any(axis=1)
+    inside = (components == 1).all(axis=1)
     return {
-        "status": np.where(inside, "inside", "outside"),
+        "status": np.select([outside, inside], ["outside", "inside"], default="not_calculated"),
         "distance": distance,
         "distance_threshold": distance_threshold,
         "leverage": np.asarray(leverage_ad["leverage"], dtype=float),
@@ -849,6 +883,12 @@ def qspr_prog_get_train_matrix_for_ad(fallback_X_train_scaled=None):
     Возвращает scaled X_train для AD из session_state.
     Совместимо со старыми сохранениями, где X_train_scaled мог отсутствовать.
     """
+    model = st.session_state.get("prog_model")
+    raw = st.session_state.get("prog_X_train_raw")
+    scaler = st.session_state.get("prog_scaler")
+    if scaler is None and raw is not None and len(getattr(model, "steps", ())) > 1:
+        return np.asarray(model[:-1].transform(np.asarray(raw, dtype=float)), dtype=float)
+
     X_train_ad = st.session_state.get("prog_X_train_scaled", None)
 
     if X_train_ad is not None:
@@ -904,6 +944,8 @@ def qspr_prog_train_selected_model(
     desc_names,
     algorithm,
     params=None,
+    ipc_representation="exact",
+    ad_mode="warn",
 ):
     """
     Обучает финальную прогностическую модель на выбранных позициях текущей QSPR-матрицы.
@@ -922,8 +964,47 @@ def qspr_prog_train_selected_model(
         "training row positions",
     )
 
+    if X_all.ndim != 2 or y_all.ndim != 1 or len(X_all) != len(y_all) or len(X_all) != len(valid_indices):
+        raise ValueError("Training descriptors, targets and dataset rows must align.")
+    if not len(desc_names) or len(desc_names) != X_all.shape[1] or len(set(map(str, desc_names))) != len(desc_names):
+        raise ValueError("Unique training descriptor names must match the feature matrix.")
+    selected_positions = _row_positions_for_iloc(selected_positions, len(X_all), "selected training positions")
+    if len(set(selected_positions)) != len(selected_positions) or len(set(valid_indices)) != len(valid_indices):
+        raise ValueError("Final training requires unique dataset and selected row positions.")
+
+    record_ids = qspr_descriptor_record_ids(data)
+    selected_record_ids = [record_ids[i] for i in valid_indices[selected_positions]]
+    integrity = (st.session_state.get("descriptor_bundle") or {}).get("rdkit_charge_diagnostics")
+    if integrity is None and qspr_has_rdkit_charge_features(desc_names):
+        raise ValueError("RDKit charge provenance is unavailable for the training data.")
+    refusals = qspr_descriptor_refusal_reasons(selected_record_ids, desc_names, integrity)
+    if any(refusals):
+        count = sum(bool(reason) for reason in refusals)
+        raise ValueError(f"Fixed descriptor schema is inapplicable to {count}/{len(refusals)} training records.")
+    selected_diagnostics = (
+        integrity[integrity["record_id"].isin(selected_record_ids)].copy()
+        if isinstance(integrity, pd.DataFrame) and "record_id" in integrity else None
+    )
+
     X_prog = X_all[selected_positions]
     y_prog = y_all[selected_positions]
+
+    if ad_mode not in AD_MODES:
+        raise ValueError("Unknown applicability domain policy")
+    train_smiles = data[smiles_col].iloc[valid_indices[selected_positions]].astype(str).values
+    groups = None
+    if ipc_representation == "auto":
+        mols = [Chem.MolFromSmiles(value) for value in train_smiles]
+        if any(mol is None for mol in mols):
+            raise ValueError("Automatic Ipc selection requires valid training SMILES")
+        groups = [Chem.MolToSmiles(mol, isomericSmiles=False) for mol in mols]
+    descriptor_source = st.session_state.get("custom_descriptor_source") or (
+        qspr_prog_infer_descriptor_source_from_desc_names(desc_names)
+    )
+    descriptor_mode = st.session_state.get(
+        "molecular_descriptor_calculation_mode",
+        st.session_state.get("descriptor_calculation_mode", ""),
+    )
 
     result = qspr_train_analysis_model(
         X_prog,
@@ -931,10 +1012,12 @@ def qspr_prog_train_selected_model(
         algorithm,
         params=params,
         scale=True,
+        descriptor_names=list(desc_names),
+        ipc_representation=ipc_representation,
+        ipc_groups=groups,
     )
 
     y_pred = np.ravel(result["y_pred"])
-    train_smiles = data[smiles_col].iloc[valid_indices[selected_positions]].astype(str).values
 
     train_df = pd.DataFrame({
         "SMILES": train_smiles,
@@ -944,19 +1027,20 @@ def qspr_prog_train_selected_model(
     })
 
     scaler = result.get("scaler")
-    if scaler is not None:
-        X_train_scaled = np.asarray(scaler.transform(X_prog), dtype=float)
-    else:
-        X_train_scaled = np.asarray(X_prog, dtype=float)
+    X_train_scaled = result["X_scaled"]
 
     return {
         "model": result["model"],
         "scaler": scaler,
+        "ipc_representation": result["ipc_representation"],
+        "ad_mode": ad_mode,
         "y_pred": y_pred,
-        "r2_train": float(r2_score(y_prog, y_pred)),
+        "r2_train": result["metrics"]["R2"],
         "X_train_raw": np.asarray(X_prog, dtype=float),
         "X_train_scaled": X_train_scaled,
         "y_train": np.asarray(y_prog, dtype=float),
+        "train_record_ids": selected_record_ids,
+        "rdkit_charge_diagnostics": selected_diagnostics,
         "train_smiles": train_smiles,
         "ad_profile": qspr_prog_build_ad_profile(
             X_train_raw=np.asarray(X_prog, dtype=float),
@@ -969,12 +1053,13 @@ def qspr_prog_train_selected_model(
         "descriptor_groups": qspr_prog_build_descriptor_groups(desc_names),
         "descriptor_source": descriptor_source,
         "descriptor_mode": descriptor_mode,
-        "descriptor_schema": qspr_prog_descriptor_schema(
-            desc_names,
-            descriptor_source=descriptor_source,
-            descriptor_mode=descriptor_mode,
-            desc_lists=st.session_state.get("desc_lists"),
-        ),
+        "descriptor_schema": {
+            **qspr_prog_descriptor_schema(
+                desc_names, descriptor_source=descriptor_source, descriptor_mode=descriptor_mode,
+                desc_lists=st.session_state.get("desc_lists"),
+            ),
+            "geometry_settings": (st.session_state.get("descriptor_bundle") or {}).get("geometry_settings", {}),
+        },
         "target_col": target_col,
         "smiles_col": smiles_col,
         "algorithm": algorithm,
@@ -987,11 +1072,15 @@ def qspr_prog_store_model_in_session(package):
     """
     st.session_state.prog_model = package["model"]
     st.session_state.prog_scaler = package["scaler"]
+    st.session_state.prog_ad_mode = package.get("ad_mode", "warn")
+    st.session_state.prog_ipc_representation = package.get("ipc_representation")
     st.session_state.prog_desc_names = list(package["desc_names"])
     st.session_state.prog_model_name = package["algorithm"]
     st.session_state.prog_target_col = package["target_col"]
     st.session_state.prog_smiles_col = package["smiles_col"]
     st.session_state.prog_descriptor_mode = package.get("descriptor_mode", "")
+    st.session_state.prog_train_record_ids = package.get("train_record_ids")
+    st.session_state.prog_rdkit_charge_diagnostics = package.get("rdkit_charge_diagnostics")
     st.session_state.prog_X_train_raw = package["X_train_raw"]
     st.session_state.prog_X_train_scaled = package["X_train_scaled"]
     st.session_state.prog_y_train = package["y_train"]
@@ -1037,15 +1126,57 @@ def qspr_prog_load_saved_package_to_session(package):
         if key not in package:
             raise ValueError(f"В пакете модели нет обязательного поля: {key}")
 
+    names = [str(name) for name in safe_list(package["desc_names"])]
+    if not names or len(set(names)) != len(names):
+        raise ValueError("Saved model feature names must be present and unique.")
+    scaler = package.get("scaler")
+    input_estimator = scaler if scaler is not None else package["model"]
+    expected_count = getattr(input_estimator, "n_features_in_", None)
+    fitted_names = getattr(input_estimator, "feature_names_in_", None)
+    if expected_count is not None and expected_count != len(names):
+        raise ValueError("Saved feature count conflicts with the fitted model input.")
+    if fitted_names is not None and names != list(map(str, fitted_names)):
+        raise ValueError("Saved feature order conflicts with the fitted model input.")
+    shape_schema = qspr_prog_descriptor_schema(
+        names,
+        descriptor_source=package.get("descriptor_source") or "",
+        descriptor_mode=package.get("descriptor_mode") or "",
+        desc_lists=package.get("desc_lists"),
+    )
+    saved_schema = package.get("descriptor_schema")
+    if saved_schema is not None and not isinstance(saved_schema, dict):
+        raise ValueError("Malformed descriptor schema in the saved model.")
+    saved_schema = saved_schema or {}
+    for key in ("descriptor_names", "descriptor_count", "descriptor_order_sha256", "ipc_algorithm_version"):
+        if key in saved_schema and saved_schema[key] != shape_schema[key]:
+            raise ValueError(f"Saved model descriptor schema conflicts with its feature list: {key}.")
+    # Old packages have identifiable feature names but may have no producer versions.
+    loaded_schema = {**shape_schema, "descriptor_generator_versions": {}, **saved_schema}
+
+    ad_mode = package.get("ad_mode", "warn")
+    if ad_mode not in AD_MODES:
+        raise ValueError("Unknown applicability domain policy in model package")
+    ipc_metadata = package.get("ipc_representation")
+    ipc_step = getattr(package["model"], "named_steps", {}).get("ipc")
+    if ipc_metadata is not None and (
+        not isinstance(ipc_metadata, dict) or ipc_metadata.get("version") != 1
+        or ipc_step is None or ipc_step.columns != exact_ipc_columns(names)
+        or ipc_step.representation != ipc_metadata.get("selected")
+    ):
+        raise ValueError("Saved Ipc representation conflicts with the fitted model")
     st.session_state.prog_model = package["model"]
     st.session_state.prog_scaler = package.get("scaler", None)
-    st.session_state.prog_desc_names = list(package.get("desc_names", []))
+    st.session_state.prog_ad_mode = ad_mode
+    st.session_state.prog_ipc_representation = package.get("ipc_representation")
+    st.session_state.prog_desc_names = names
 
     st.session_state.prog_target_col = package.get("target_col", "property")
     st.session_state.prog_smiles_col = package.get("smiles_col", "SMILES")
     st.session_state.prog_model_name = package.get("model_name", "loaded_model")
-    st.session_state.prog_descriptor_mode = package.get("descriptor_mode", "")
+    st.session_state.prog_descriptor_mode = loaded_schema["descriptor_mode"]
 
+    st.session_state.prog_train_record_ids = package.get("train_record_ids")
+    st.session_state.prog_rdkit_charge_diagnostics = package.get("rdkit_charge_diagnostics")
     st.session_state.prog_X_train_raw = package.get(
         "X_train_raw",
         package.get("X_train", None),
@@ -1066,17 +1197,9 @@ def qspr_prog_load_saved_package_to_session(package):
         "descriptor_groups",
         qspr_prog_build_descriptor_groups(st.session_state.prog_desc_names),
     )
-    st.session_state.prog_descriptor_schema = package.get(
-        "descriptor_schema",
-        qspr_prog_descriptor_schema(
-            st.session_state.prog_desc_names,
-            descriptor_source=package.get("descriptor_source", ""),
-            descriptor_mode=package.get("descriptor_mode", ""),
-            desc_lists=package.get("desc_lists"),
-        ),
-    )
+    st.session_state.prog_descriptor_schema = loaded_schema
 
-    descriptor_source = package.get("descriptor_source", None)
+    descriptor_source = loaded_schema["descriptor_source"]
     if not descriptor_source:
         descriptor_source = qspr_prog_infer_descriptor_source_from_desc_names(
             st.session_state.prog_desc_names
@@ -1178,14 +1301,20 @@ def qspr_prog_make_save_package(target_col, smiles_col, desc_names, model_name):
     Полный пакет для joblib.dump.
     """
     package_desc_names = list(st.session_state.get("prog_desc_names", desc_names))
-    descriptor_source = st.session_state.get("custom_descriptor_source", "")
-    descriptor_mode = st.session_state.get(
-        "molecular_descriptor_calculation_mode",
-        st.session_state.get("descriptor_calculation_mode", ""),
-    )
+    saved_schema = st.session_state.get("prog_descriptor_schema")
+    if saved_schema is None:
+        saved_schema = qspr_prog_descriptor_schema(
+            package_desc_names,
+            descriptor_mode=st.session_state.get("prog_descriptor_mode"),
+            desc_lists=st.session_state.get("desc_lists"),
+        )
+    descriptor_source = saved_schema.get("descriptor_source") or qspr_prog_get_model_descriptor_source()
+    descriptor_mode = saved_schema.get("descriptor_mode", "")
     return {
         "model": st.session_state.prog_model,
         "scaler": st.session_state.prog_scaler,
+        "ad_mode": st.session_state.get("prog_ad_mode", "warn"),
+        "ipc_representation": st.session_state.get("prog_ipc_representation"),
         "target_col": st.session_state.get("prog_target_col", target_col),
         "smiles_col": st.session_state.get("prog_smiles_col", smiles_col),
         "desc_names": package_desc_names,
@@ -1194,13 +1323,10 @@ def qspr_prog_make_save_package(target_col, smiles_col, desc_names, model_name):
         ),
         "descriptor_source": descriptor_source,
         "descriptor_mode": descriptor_mode,
-        "descriptor_schema": qspr_prog_descriptor_schema(
-            package_desc_names,
-            descriptor_source=descriptor_source,
-            descriptor_mode=descriptor_mode,
-            desc_lists=st.session_state.get("desc_lists"),
-        ),
+        "descriptor_schema": dict(saved_schema),
         "model_name": st.session_state.get("prog_model_name", model_name),
+        "train_record_ids": st.session_state.get("prog_train_record_ids"),
+        "rdkit_charge_diagnostics": st.session_state.get("prog_rdkit_charge_diagnostics"),
         "X_train_raw": st.session_state.get("prog_X_train_raw", None),
         "X_train_scaled": st.session_state.get("prog_X_train_scaled", None),
         "y_train": st.session_state.get("prog_y_train", None),
@@ -1233,21 +1359,26 @@ def qspr_prog_prepare_ready_descriptor_matrix(new_df, required_desc):
     """
     work = new_df.copy()
     required_desc = [str(col) for col in safe_list(required_desc)]
+    if not work.columns.is_unique or len(set(required_desc)) != len(required_desc):
+        raise ValueError("Prediction descriptor names must be unique in the model and input.")
     missing = [col for col in required_desc if col not in work.columns]
     if missing:
         raise ValueError(
             "В файле прогноза отсутствуют дескрипторы модели; прогноз остановлен: "
             + ", ".join(missing[:20])
         )
-    X_df = work[required_desc].copy()
+    X_df, diagnostics = qspr_read_rdkit_diagnostics(work, required_desc, recalculate=True)
+    reasons = qspr_descriptor_refusal_reasons(
+        qspr_descriptor_record_ids(work), required_desc, diagnostics,
+    )
     X_df, _ = qspr_prog_validate_descriptor_schema(
-        X_df,
-        required_desc,
+        X_df, required_desc,
         expected_schema=st.session_state.get("prog_descriptor_schema"),
         descriptor_source=qspr_prog_get_model_descriptor_source(),
         descriptor_mode=st.session_state.get("prog_descriptor_mode", ""),
+        allow_missing=True,
     )
-    return X_df.values.astype(float)
+    return X_df.to_numpy(dtype=float), reasons
 
 
 def qspr_prog_uncertainty_model_entries(X_train, y_train):
@@ -1349,19 +1480,11 @@ def qspr_prog_uncertainty_neighbour_table(result, query_smiles=None):
     return pd.DataFrame(rows)
 
 
-def qspr_prog_bool_array(values, length):
-    if values is None:
-        return np.full(length, True, dtype=bool)
-    series = pd.Series(values)
-    if len(series) != length:
-        return np.full(length, True, dtype=bool)
-    return series.map(
-        lambda value: (
-            bool(value)
-            if isinstance(value, (bool, np.bool_))
-            else str(value).strip().lower() in {"true", "1", "yes", "inside", "in_ad", "в ad"}
-        )
-    ).to_numpy(dtype=bool)
+def _qspr_ad_signal(values):
+    states = values.astype("string").str.strip().str.lower()
+    inside = states.isin({"true", "1", "1.0", "yes", "inside", "in_ad", "в ad"}).to_numpy(dtype=bool)
+    outside = states.isin({"false", "0", "0.0", "no", "outside", "out_of_ad", "вне ad"}).to_numpy(dtype=bool)
+    return inside, outside
 
 
 def qspr_prog_add_descriptor_ad_columns(
@@ -1450,9 +1573,15 @@ def qspr_prog_add_final_ad_status(pred_df):
         if "AD-статус" in result.columns
         else pd.Series(["не оценено"] * n)
     )
+    leverage_informative = np.ones(n, dtype=bool)
+    if "Leverage AD informative" in result:
+        informative, uninformative = _qspr_ad_signal(result["Leverage AD informative"])
+        leverage_informative = informative
+        leverage_status = leverage_status.where(~uninformative, "не оценено")
     result["AD-статус"] = leverage_status.values
 
     hard_outside = leverage_status.eq("вне AD").to_numpy(dtype=bool)
+    assessed = hard_outside | leverage_status.eq("в AD").to_numpy(dtype=bool)
     borderline = np.zeros(n, dtype=bool)
 
     signal_columns = [
@@ -1466,7 +1595,9 @@ def qspr_prog_add_final_ad_status(pred_df):
     ]
     for column in signal_columns:
         if column in result.columns:
-            hard_outside |= ~qspr_prog_bool_array(result[column], n)
+            inside, outside = _qspr_ad_signal(result[column])
+            assessed |= inside | outside
+            hard_outside |= outside
 
     status_columns = [
         "molecular_ad_status",
@@ -1475,8 +1606,9 @@ def qspr_prog_add_final_ad_status(pred_df):
     ]
     for column in status_columns:
         if column in result.columns:
-            values = result[column].astype(str).str.lower()
-            hard_outside |= values.eq("outside").to_numpy(dtype=bool)
+            inside, outside = _qspr_ad_signal(result[column])
+            assessed |= inside | outside
+            hard_outside |= outside
 
     ratio_specs = [
         ("Leverage h", "Порог h*"),
@@ -1489,48 +1621,47 @@ def qspr_prog_add_final_ad_status(pred_df):
             continue
         values = pd.to_numeric(result[value_col], errors="coerce")
         thresholds = pd.to_numeric(result[threshold_col], errors="coerce")
-        zero_exceeded = thresholds.eq(0) & values.gt(0)
-        hard_outside |= zero_exceeded.fillna(False).to_numpy(dtype=bool)
+        hard_outside |= (values.gt(0) & thresholds.eq(0)).fillna(False).to_numpy(dtype=bool)
         ratio = values / thresholds.replace(0, np.nan)
+        if value_col == "Leverage h" and "Leverage AD informative" in result:
+            ratio = ratio.where(leverage_informative)
+        assessed |= np.isfinite(ratio.to_numpy(dtype=float))
         hard_outside |= ratio.gt(1.0).fillna(False).to_numpy(dtype=bool)
         borderline |= ratio.ge(0.85).fillna(False).to_numpy(dtype=bool)
 
-    similarity_col = next((col for col in ("Similarity AD: max Tanimoto", "Максимальное сходство Tanimoto") if col in result.columns), None)
-    if similarity_col is not None:
-        similarity = pd.to_numeric(
-            result[similarity_col],
-            errors="coerce",
-        )
-        threshold = 0.50
-        if "Similarity AD: порог" in result.columns:
-            threshold_values = pd.to_numeric(
-                result["Similarity AD: порог"],
-                errors="coerce",
-            )
-            if threshold_values.notna().any():
-                threshold = float(threshold_values.dropna().iloc[0])
-        borderline |= similarity.between(threshold, threshold + 0.10).fillna(False).to_numpy(dtype=bool)
+    similarity_col = next((col for col in (
+        "Similarity AD: max Tanimoto", "Максимальное сходство Tanimoto",
+    ) if col in result.columns), None)
+    if similarity_col:
+        similarity = pd.to_numeric(result[similarity_col], errors="coerce")
+        threshold = pd.to_numeric(result.get("Similarity AD: порог", 0.50), errors="coerce")
+        assessed |= (similarity.notna() & np.isfinite(threshold)).to_numpy(dtype=bool)
+        hard_outside |= similarity.lt(threshold).fillna(False).to_numpy(dtype=bool)
+        borderline |= (similarity.ge(threshold) & similarity.le(threshold + 0.10)).to_numpy(dtype=bool)
 
-    if "Надёжность" in result.columns:
-        reliability = result["Надёжность"].astype(str).str.lower()
-        hard_outside |= reliability.eq("низкая").to_numpy(dtype=bool)
-        borderline |= reliability.eq("средняя").to_numpy(dtype=bool)
+    if "descriptors_outside_training_range" in result:
+        outside = result["descriptors_outside_training_range"].gt(0).to_numpy(dtype=bool)
+        hard_outside |= outside
+        assessed |= outside
+    if "descriptor_range_complete" in result:
+        assessed |= result["descriptor_range_complete"].fillna(False).to_numpy(dtype=bool)
+    if "max_abs_descriptor_z" in result:
+        borderline |= result["max_abs_descriptor_z"].ge(5).to_numpy(dtype=bool)
 
-    final_status = np.where(
-        hard_outside,
-        "вне AD",
-        np.where(borderline, "погранично", "в AD"),
+    refused = result.get("prediction_status", pd.Series("", index=result.index)).eq("not_applicable")
+    final_status = np.select(
+        [refused, hard_outside, borderline, assessed],
+        ["прогноз неприменим", "вне AD", "погранично", "в AD"],
+        default="не оценено",
     )
     result["Итоговый AD-статус"] = final_status
-    result["Итоговый вывод прогноза"] = np.where(
-        final_status == "вне AD",
-        "вне AD: экстраполяция, прогноз менее надёжен",
-        np.where(
-            final_status == "погранично",
-            "погранично: близко к границе области применимости",
-            "в AD: интерполяционный прогноз в области модели",
-        ),
-    )
+    result["Итоговый вывод прогноза"] = pd.Series(final_status, index=result.index).map({
+        "прогноз неприменим": "Прогноз отсутствует; см. причину отказа.",
+        "вне AD": "вне AD: экстраполяция, прогноз менее надёжен",
+        "погранично": "погранично: близость к границе AD или экстремальный дескриптор",
+        "в AD": "в AD по рассчитанным критериям",
+        "не оценено": "Недостаточно данных для оценки области применимости.",
+    })
     return result
 
 
@@ -1571,6 +1702,9 @@ def qspr_prog_add_complete_uncertainty(X_new, pred_df):
         if "Порог h*" in pred_df.columns and len(pred_df)
         else None
     )
+
+    if "Leverage AD informative" in pred_df and not pred_df["Leverage AD informative"].all():
+        leverage, leverage_threshold = None, None
 
     confidence = float(
         st.session_state.get("prediction_uncertainty_confidence", 0.90)
@@ -1677,9 +1811,96 @@ def qspr_prog_add_complete_uncertainty(X_new, pred_df):
         },
         "consensus_models": result["consensus"]["names"],
         "consensus_weights": result.get("consensus_weights", {}),
+        "consensus_status": result.get("consensus_status"),
+        "calibration_status": result.get("calibration_status"),
         "consensus_cv_rmse": result.get("consensus_cv_rmse", {}),
     }
     return merged
+
+
+def qspr_prog_predict_with_refusals(X, rows, target_col, fallback_X_train_scaled=None, reasons=None):
+    """Predict against one fixed schema and return one result per input row."""
+    X = np.asarray(X, dtype=float)
+    if X.ndim != 2 or len(X) != len(rows):
+        raise ValueError("Prediction features do not align with the input records.")
+    output = rows.copy().reset_index(drop=True)
+    output["record_id"] = qspr_descriptor_record_ids(output)
+    reason = list(reasons if reasons is not None else [""] * len(output))
+    if len(reason) != len(output):
+        raise ValueError("Prediction refusal reasons must align with the input records.")
+    model = st.session_state.get("prog_model")
+    supports_imputation = "imputer" in getattr(model, "named_steps", {})
+    for i, row in enumerate(X):
+        if not reason[i] and not np.isfinite(row).any():
+            reason[i] = "all_required_descriptors_unavailable"
+        elif not reason[i] and (np.isinf(row).any() or (np.isnan(row).any() and not supports_imputation)):
+            reason[i] = "missing_or_nonfinite_required_descriptor"
+    valid = [i for i, item in enumerate(reason) if not item]
+    prediction = f"Прогноз_{st.session_state.get('prog_target_col', target_col)}"
+    derived_columns = {
+        "AD-статус", "Итоговый AD-статус", "Итоговый вывод прогноза",
+        "molecular_ad_status", "spectral_ad_status", "combined_ad_status",
+        "Leverage h", "Порог h*", "Leverage AD informative", "Надёжность по AD",
+        "Внутри distance AD", "Внутри диапазонов дескрипторов", "Внутри similarity AD",
+        "Расстояние до ближайшего аналога", "Порог distance AD", "Максимальное сходство Tanimoto",
+    }
+    stale = [col for col in output if col in derived_columns or str(col).startswith(
+        ("Distance AD:", "Density AD:", "Descriptor-range AD:", "Similarity AD:",
+         "Voting member", "prediction_", "descriptor_abs_z_", "PI ", "Consensus ",
+         "Query-bootstrap ", "GPR std")
+    )]
+    output = output.drop(columns=stale)
+    output[prediction] = np.nan
+    ad_done = False
+    st.session_state["prediction_uncertainty_result"] = {}
+    if valid:
+        predicted, ad_done = qspr_prog_predict_from_matrix(
+            X[valid], output.iloc[valid].copy(), target_col, fallback_X_train_scaled,
+        )
+        for column in predicted:
+            if column not in output or column == prediction:
+                output.loc[valid, column] = predicted[column].to_numpy()
+    train = st.session_state.get("prog_X_train_raw")
+    names = list(st.session_state.get("prog_desc_names", []))
+    if train is not None and np.ndim(train) == 2 and np.shape(train)[1] == X.shape[1] == len(names):
+        profile = qspr_descriptor_numeric_profile(train, names)
+        indicators = qspr_descriptor_prediction_indicators(X, names, profile)
+        for column in indicators:
+            output[column] = indicators[column].to_numpy()
+    for i in valid:
+        if not np.isfinite(output.at[i, prediction]):
+            reason[i] = "nonfinite_prediction"
+            output.at[i, prediction] = np.nan
+    output = qspr_prog_add_final_ad_status(output)
+    mode = st.session_state.get("prog_ad_mode", "warn")
+    domain = output.get("Итоговый AD-статус", pd.Series("", index=output.index))
+    warnings = domain.isin(["вне AD", "погранично", "не оценено"])
+    blocked = []
+    if mode == "strict":
+        domain_reasons = {"вне AD": "outside_applicability_domain",
+                          "погранично": "borderline_applicability_domain"}
+        for i in valid:
+            if not reason[i] and domain.iloc[i] != "в AD":
+                reason[i] = domain_reasons.get(domain.iloc[i], "applicability_domain_not_assessed")
+                blocked.append(i)
+        prediction_columns = [col for col in output if col == prediction or col.startswith((
+            "Voting member", "PI ", "Consensus ", "Query-bootstrap ", "GPR std",
+        ))]
+        output.loc[blocked, prediction_columns] = np.nan
+    output["prediction_status"] = ["not_applicable" if item else "ok" for item in reason]
+    output["prediction_ad_warning"] = warnings & pd.Series([not item for item in reason])
+    output["prediction_refusal_reason"] = reason
+    accepted = sum(not item for item in reason)
+    output["prediction_coverage"] = accepted / len(output) if len(output) else 0.0
+    output["prediction_refusal_count"] = len(output) - accepted
+    output["prediction_ad_mode"] = mode
+    if len(output):
+        output = qspr_prog_add_final_ad_status(output)
+        ad_done = ad_done or domain.isin(["в AD", "вне AD", "погранично"]).any()
+    payload = st.session_state.get("prediction_uncertainty_result") or {}
+    if mode == "strict" and "table" in payload:
+        payload["table"] = output.copy()
+    return output, ad_done
 
 
 def qspr_prog_predict_from_matrix(X_new, new_df, target_col, fallback_X_train_scaled=None):
@@ -1713,7 +1934,10 @@ def qspr_prog_predict_from_matrix(X_new, new_df, target_col, fallback_X_train_sc
     else:
         X_model = X_new
 
-    y_pred = np.ravel(model.predict(X_model))
+    raw_prediction = np.asarray(model.predict(X_model), dtype=float)
+    if raw_prediction.shape not in ((len(X_new),), (len(X_new), 1)):
+        raise ValueError("The model must return one scalar prediction per input record.")
+    y_pred = raw_prediction.reshape(-1)
 
     pred_df = new_df.copy()
     pred_col_name = f"Прогноз_{st.session_state.get('prog_target_col', target_col)}"
@@ -1722,16 +1946,27 @@ def qspr_prog_predict_from_matrix(X_new, new_df, target_col, fallback_X_train_sc
     X_train_ad = qspr_prog_get_train_matrix_for_ad(fallback_X_train_scaled)
     ad_done = False
 
-    if X_train_ad is not None:
+    X_query_ad = X_model
+    if scaler is None and len(getattr(model, "steps", ())) > 1:
+        X_query_ad = np.asarray(model[:-1].transform(X_new), dtype=float)
+    voting_estimator = model[-1] if getattr(model, "steps", None) else model
+    voting_input = X_query_ad
+    if scaler is not None and getattr(model, "steps", None):
+        voting_input = model[:-1].transform(X_model)
+    for name, value in voting_diagnostics(voting_estimator, voting_input).items():
+        pred_df[name] = value
+    if (X_train_ad is not None and X_train_ad.shape[1] == X_query_ad.shape[1]
+            and np.isfinite(X_train_ad).all() and np.isfinite(X_query_ad).all()):
         ad = qspr_prog_calculate_leverage_ad(
             X_train=X_train_ad,
-            X_query=X_model,
-            desc_names=required_desc,
+            X_query=X_query_ad,
+            desc_names=required_desc if len(required_desc) == X_query_ad.shape[1] else None,
         )
         pred_df["Leverage h"] = ad["leverage"]
         pred_df["Порог h*"] = ad["threshold"]
+        pred_df["Leverage AD informative"] = ad["informative"]
         pred_df["AD-статус"] = [
-            qspr_prog_normalize_leverage_status(value)
+            qspr_prog_normalize_leverage_status(value) if ad["informative"] else "не оценено"
             for value in ad["status"]
         ]
         pred_df["Надёжность по AD"] = pred_df["AD-статус"].map({
@@ -1741,13 +1976,13 @@ def qspr_prog_predict_from_matrix(X_new, new_df, target_col, fallback_X_train_sc
         pred_df = qspr_prog_add_descriptor_ad_columns(
             pred_df=pred_df,
             X_new_raw=X_new,
-            X_new_scaled=X_model,
+            X_new_scaled=X_query_ad,
             X_train_scaled=X_train_ad,
         )
         pred_df = qspr_prog_add_spectral_ad_columns(
             pred_df=pred_df,
             X_new_raw=X_new,
-            X_new_scaled=X_model,
+            X_new_scaled=X_query_ad,
         )
         ad_done = True
 
@@ -1781,81 +2016,8 @@ def qspr_prog_predict_from_smiles(
     добавляем временные dummy-молекулы только для расчёта/очистки.
     В прогноз они не попадают.
     """
-    work_df = new_df.copy().reset_index(drop=True)
-    original_n = len(work_df)
-
-    if original_n == 0:
-        raise ValueError("Нет новых веществ для прогноза.")
-
-    # Для одной молекулы добавляем временные валидные структуры,
-    # чтобы qspr_clean_numeric_dataframe не удалил все дескрипторы как константные.
-    if original_n == 1:
-        dummy_df = pd.DataFrame([
-            {smiles_col: "CC"},
-            {smiles_col: "c1ccccc1"},
-        ])
-
-        for col in work_df.columns:
-            if col not in dummy_df.columns:
-                dummy_df[col] = ""
-
-        for col in dummy_df.columns:
-            if col not in work_df.columns:
-                work_df[col] = ""
-
-        work_for_desc = pd.concat(
-            [work_df, dummy_df[work_df.columns]],
-            ignore_index=True,
-        )
-    else:
-        work_for_desc = work_df
-
-    bundle = qspr_calculate_molecular_descriptors(
-        data=work_for_desc,
-        smiles_col=smiles_col,
-        target_col=None,
-        mode=descriptor_mode,
-        desc_lists=desc_lists,
-        preserve_constant_columns=True,
-    )
-
-    desc_df_all = bundle["df_desc"].copy()
-    valid_indices_all = list(bundle["valid_indices"])
-
-    # Оставляем только реальные вещества, dummy-строки отбрасываем.
-    keep_positions = [
-        pos for pos, original_idx in enumerate(valid_indices_all)
-        if int(original_idx) < original_n
-    ]
-
-    if not keep_positions:
-        raise ValueError("Не удалось рассчитать дескрипторы для новых веществ.")
-
-    desc_df = desc_df_all.iloc[keep_positions].copy()
-    valid_indices = [
-        int(valid_indices_all[pos])
-        for pos in keep_positions
-    ]
-
-    for col in required_desc:
-        if col not in desc_df.columns:
-            desc_df[col] = 0.0
-
-    desc_df = desc_df[required_desc]
-    X_new = desc_df.values.astype(float)
-
-    row_positions = _row_positions_for_iloc(
-        valid_indices,
-        len(work_df),
-        "prediction row positions",
-    )
-    base_df = work_df.iloc[row_positions].copy()
-
-    return qspr_prog_predict_from_matrix(
-        X_new=X_new,
-        new_df=base_df,
-        target_col=target_col,
-        fallback_X_train_scaled=fallback_X_train_scaled,
+    return qspr_prog_predict_from_smiles_by_model_source(
+        new_df, smiles_col, required_desc, target_col, fallback_X_train_scaled,
     )
 
 def qspr_prog_detect_spectrum_type_from_required_desc(required_desc):
@@ -2061,6 +2223,7 @@ def qspr_prog_calculate_spectral_descriptors_for_prediction(
         allowed_intensity_types=settings["allowed_intensity_types"],
         prefer_quantitative=settings["prefer_quantitative"],
         experimental_only=settings["experimental_only"],
+        legacy_boundaries=not any(str(name).endswith("@closed_v1") for name in required_desc),
     )
 
     if descriptors_df is None or descriptors_df.empty:
@@ -2114,6 +2277,9 @@ def qspr_prog_get_model_descriptor_source():
     """
     Источник дескрипторов текущей прогностической модели.
     """
+    schema = st.session_state.get("prog_descriptor_schema") or {}
+    if schema.get("descriptor_source"):
+        return schema["descriptor_source"]
     return st.session_state.get(
         "custom_descriptor_source",
         st.session_state.get("molecular_descriptor_source", "molecular_calculated"),
@@ -2283,6 +2449,7 @@ def qspr_prog_prepare_descriptor_frame_for_model(
         expected_schema=st.session_state.get("prog_descriptor_schema"),
         descriptor_source=descriptor_source,
         descriptor_mode=descriptor_mode,
+        allow_missing=True,
     )
     return X_df, []
 
@@ -2315,6 +2482,7 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
         )
 
     work = new_df.copy().reset_index(drop=True)
+    work["record_id"] = qspr_descriptor_record_ids(work)
 
     canonical_smiles = []
     valid_rows = []
@@ -2330,13 +2498,52 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
         valid_rows.append(idx)
 
     if not valid_rows:
-        raise ValueError("Не удалось распознать ни одного SMILES для прогноза.")
+        return work.iloc[:0], pd.DataFrame(columns=required_desc), []
 
     base_df = work.iloc[valid_rows].copy().reset_index(drop=True)
     base_df[smiles_col] = canonical_smiles
     base_df["canonical_smiles"] = canonical_smiles
 
     desc_parts = []
+    diagnostic_reasons = [""] * len(base_df)
+    geometry_settings = (st.session_state.get("prog_descriptor_schema") or {}).get("geometry_settings") or {}
+
+    def recipe_for(source, fields):
+        settings = geometry_settings.get(source) if isinstance(geometry_settings, dict) else None
+        if not isinstance(settings, dict) or not set(fields) <= settings.keys():
+            raise ValueError(f"Model has no verified {source} calculation settings. Use ready descriptors or retrain.")
+        return {field: settings[field] for field in fields}
+
+    def append_geometry_result(frame, source):
+        required = [name for name in required_desc if str(name).startswith(f"{source}_")]
+        status_column = f"{source}_status"
+        if frame is None or frame.empty:
+            frame = pd.DataFrame(columns=["row_index", status_column])
+        positions = _row_positions_for_iloc(frame["row_index"], len(base_df), f"{source} result rows")
+        if len(set(positions)) != len(positions):
+            raise ValueError(f"{source} descriptor rows must be unique.")
+        aligned = frame.set_axis(positions).reindex(base_df.index)
+        values = aligned.reindex(columns=required).apply(pd.to_numeric, errors="coerce")
+        statuses = aligned[status_column].fillna("missing_result").astype(str)
+        for position, status in statuses.items():
+            component_failures = []
+            geometry_status = f"{source}_3d_status"
+            if geometry_status in aligned and str(aligned.at[position, geometry_status]) != "ok":
+                component_failures.append(f"geometry:{aligned.at[position, geometry_status]}")
+            for prefix, status_suffix in (("sasa", "sasa"), ("dispersion", "dispersion"), ("xtb", "xtb")):
+                status_name = f"{source}_{status_suffix}_status"
+                if status_name in aligned and any(name.startswith(f"{source}_{prefix}_") for name in required):
+                    component_status = aligned.at[position, status_name]
+                    if pd.isna(component_status) or component_status != "ok":
+                        component_failures.append(f"{prefix}:{component_status}")
+            if status not in {"ok", "partial"} or component_failures:
+                details = ", ".join(component_failures) if component_failures else status
+                diagnostic_reasons[position] = diagnostic_reasons[position] or f"{source}:{details}"
+                values.loc[position] = np.nan
+            elif not np.isfinite(values.loc[position].to_numpy(dtype=float)).all():
+                diagnostic_reasons[position] = diagnostic_reasons[position] or f"{source}:missing_required_descriptor"
+                values.loc[position] = np.nan
+        desc_parts.append(values)
 
     # ------------------------------------------------------------
     # Molecular RDKit/Mordred/PaDEL
@@ -2347,30 +2554,41 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
             smiles_col=smiles_col,
             descriptor_mode=descriptor_mode,
             desc_lists=desc_lists,
+            ipc_version=qspr_ipc_version_for_schema(required_desc) or IPC_LEGACY_VERSION,
         )
 
+        diagnostic_reasons = qspr_descriptor_refusal_reasons(
+            base_df["record_id"].tolist(), required_desc,
+            molecular_desc_df.attrs.get("rdkit_charge_diagnostics"),
+        )
+        missing = molecular_desc_df.attrs.get("missing_positions", [])
+        for position in missing:
+            diagnostic_reasons[position] = diagnostic_reasons[position] or "descriptor_calculation_failed"
+        molecular_desc_df.attrs.clear()
         desc_parts.append(molecular_desc_df.reset_index(drop=True))
 
     # ------------------------------------------------------------
     # xTB default
 
     if flags["need_xtb"]:
+        if any(str(name).startswith("xtb_") and not str(name).endswith(f"@{XTB_GEOMETRY_VERSION}")
+               for name in required_desc):
+            raise ValueError(
+                "Legacy xTB model requires its original descriptor table. "
+                "Recalculate descriptors and retrain to predict from SMILES with corrected xTB units."
+            )
         xtb_work = base_df.copy()
+        xtb_work["row_position"] = np.arange(len(base_df))
         xtb_work["_tmp_target"] = 0.0
 
         xtb_df, _ = qspr_calc_xtb_descriptors_dataframe(
             data=xtb_work,
             smiles_col=smiles_col,
             target_col="_tmp_target",
-            method="GFN2-xTB",
-            charge=0,
-            uhf=0,
-            accuracy=1.0,
-            electronic_temperature=300.0,
-            max_iterations=250,
-            random_seed=1,
-            optimize_with_rdkit=True,
             max_molecules=None,
+            **recipe_for("xtb", ("method", "charge", "uhf", "accuracy", "electronic_temperature",
+                                 "max_iterations", "random_seed", "optimize_with_rdkit", "max_embed_attempts",
+                                 "conformer_mode", "conformer_count")),
         )
 
         if xtb_df is None or xtb_df.empty:
@@ -2385,6 +2603,8 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
                     err = str(xtb_df["xtb_error"].iloc[0])
                 raise ValueError(f"xTB не смог рассчитать дескрипторы: {err}")
 
+            for position, status in xtb_df.loc[~ok_mask, ["row_position", "xtb_status"]].itertuples(index=False):
+                diagnostic_reasons[position] = diagnostic_reasons[position] or f"xtb:{status}"
             xtb_df = xtb_df.loc[ok_mask].copy()
 
         xtb_service_cols = {
@@ -2408,7 +2628,7 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
             if str(c).startswith("xtb_") and c not in xtb_service_cols
         ]
 
-        desc_parts.append(xtb_df[xtb_cols].reset_index(drop=True))
+        desc_parts.append(xtb_df.set_index("row_position")[xtb_cols].reindex(base_df.index))
 
     # ------------------------------------------------------------
     # morfeus default
@@ -2421,45 +2641,12 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
             df=base_df,
             smiles_col=smiles_col,
             id_col=None,
-            random_seed=42,
-            optimize=True,
-            calc_sasa=True,
-            calc_dispersion=True,
-            calc_xtb=True,
             max_molecules=None,
+            **recipe_for("morfeus", ("random_seed", "optimize", "calc_sasa", "calc_dispersion", "calc_xtb")),
             progress_callback=None,
         )
 
-        if morfeus_df is None or morfeus_df.empty:
-            raise ValueError("morfeus не вернул таблицу дескрипторов.")
-
-        if "morfeus_status" in morfeus_df.columns:
-            ok_mask = morfeus_df["morfeus_status"].astype(str).str.lower().str.strip() == "ok"
-
-            if not ok_mask.any():
-                err = ""
-                if "morfeus_error" in morfeus_df.columns:
-                    err = str(morfeus_df["morfeus_error"].iloc[0])
-                raise ValueError(f"morfeus не смог рассчитать дескрипторы: {err}")
-
-            morfeus_df = morfeus_df.loc[ok_mask].copy()
-
-        morfeus_service_cols = {
-            "morfeus_status",
-            "morfeus_error",
-            "morfeus_3d_status",
-            "morfeus_3d_message",
-            "morfeus_sasa_status",
-            "morfeus_dispersion_status",
-            "morfeus_xtb_status",
-        }
-
-        morfeus_cols = [
-            c for c in morfeus_df.columns
-            if str(c).startswith("morfeus_") and c not in morfeus_service_cols
-        ]
-
-        desc_parts.append(morfeus_df[morfeus_cols].reset_index(drop=True))
+        append_geometry_result(morfeus_df, "morfeus")
 
     # ------------------------------------------------------------
     # DScribe default
@@ -2472,42 +2659,12 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
             df=base_df,
             smiles_col=smiles_col,
             id_col=None,
-            random_seed=42,
-            optimize=True,
-            max_atoms=60,
-            calc_coulomb=True,
             max_molecules=None,
+            **recipe_for("dscribe", ("random_seed", "optimize", "max_atoms", "calc_coulomb")),
             progress_callback=None,
         )
 
-        if dscribe_df is None or dscribe_df.empty:
-            raise ValueError("DScribe не вернул таблицу дескрипторов.")
-
-        if "dscribe_status" in dscribe_df.columns:
-            ok_mask = dscribe_df["dscribe_status"].astype(str).str.lower().str.strip() == "ok"
-
-            if not ok_mask.any():
-                err = ""
-                if "dscribe_error" in dscribe_df.columns:
-                    err = str(dscribe_df["dscribe_error"].iloc[0])
-                raise ValueError(f"DScribe не смог рассчитать дескрипторы: {err}")
-
-            dscribe_df = dscribe_df.loc[ok_mask].copy()
-
-        dscribe_service_cols = {
-            "dscribe_status",
-            "dscribe_error",
-            "dscribe_3d_status",
-            "dscribe_3d_message",
-            "dscribe_coulomb_status",
-        }
-
-        dscribe_cols = [
-            c for c in dscribe_df.columns
-            if str(c).startswith("dscribe_") and c not in dscribe_service_cols
-        ]
-
-        desc_parts.append(dscribe_df[dscribe_cols].reset_index(drop=True))
+        append_geometry_result(dscribe_df, "dscribe")
 
     # ------------------------------------------------------------
     # Spectral descriptors
@@ -2530,9 +2687,11 @@ def qspr_prog_calculate_descriptors_for_smiles_by_model_source(
             "не найден автоматический расчёт по SMILES."
         )
 
-    min_len = min(len(part) for part in desc_parts)
-    desc_parts = [part.iloc[:min_len].reset_index(drop=True) for part in desc_parts]
-    result_df = base_df.iloc[:min_len].reset_index(drop=True)
+    if any(len(part) != len(base_df) for part in desc_parts):
+        raise ValueError("Descriptor source dropped prediction records; positional merge is unsafe.")
+    result_df = base_df.copy()
+    result_df["prediction_input_position"] = valid_rows
+    result_df["prediction_refusal_reason"] = diagnostic_reasons
 
     desc_all = pd.concat(desc_parts, axis=1)
     desc_all = qspr_rename_duplicate_columns(desc_all)
@@ -2557,70 +2716,34 @@ def qspr_prog_calculate_molecular_descriptors_for_prediction(
     smiles_col,
     descriptor_mode,
     desc_lists,
+    ipc_version=IPC_LEGACY_VERSION,
 ):
     """
     Молекулярные дескрипторы для прогноза.
     Для одной молекулы добавляет dummy-структуры, чтобы не потерять все колонки.
     """
     work_df = new_df.copy().reset_index(drop=True)
-    original_n = len(work_df)
-
-    if original_n == 0:
-        raise ValueError("Нет новых веществ для расчёта молекулярных дескрипторов.")
-
-    if original_n == 1:
-        dummy_df = pd.DataFrame([
-            {smiles_col: "CC"},
-            {smiles_col: "c1ccccc1"},
-        ])
-
-        for col in work_df.columns:
-            if col not in dummy_df.columns:
-                dummy_df[col] = ""
-
-        for col in dummy_df.columns:
-            if col not in work_df.columns:
-                work_df[col] = ""
-
-        work_for_desc = pd.concat(
-            [work_df, dummy_df[work_df.columns]],
-            ignore_index=True,
-        )
-    else:
-        work_for_desc = work_df
-
+    if work_df.empty:
+        raise ValueError("No compounds available for molecular descriptor calculation.")
     descriptor_mode = qspr_normalize_descriptor_mode(descriptor_mode)
-    allowed_modes = {
-        "rdkit_fast",
-        "mordred",
-        "mordred_padel_unique",
-        "max_coverage",
-    }
-
-    if descriptor_mode not in allowed_modes:
+    if descriptor_mode not in {"rdkit_fast", "mordred", "mordred_padel_unique", "max_coverage"}:
         descriptor_mode = "mordred"
 
     bundle = qspr_calculate_molecular_descriptors(
-        data=work_for_desc,
+        data=work_df,
         smiles_col=smiles_col,
         target_col=None,
         mode=descriptor_mode,
         desc_lists=desc_lists,
         preserve_constant_columns=True,
+        ipc_version=ipc_version,
     )
-
-    desc_df_all = bundle["df_desc"].copy()
-    valid_indices_all = list(bundle["valid_indices"])
-
-    keep_positions = [
-        pos for pos, original_idx in enumerate(valid_indices_all)
-        if int(original_idx) < original_n
-    ]
-
-    if not keep_positions:
-        raise ValueError("Не удалось рассчитать молекулярные дескрипторы.")
-
-    return desc_df_all.iloc[keep_positions].reset_index(drop=True)
+    frame = bundle["df_desc"].copy()
+    frame.index = bundle["valid_indices"]
+    result = frame.reindex(range(len(work_df)))
+    result.attrs["rdkit_charge_diagnostics"] = bundle["rdkit_charge_diagnostics"]
+    result.attrs["missing_positions"] = sorted(set(range(len(work_df))) - set(frame.index))
+    return result
 
 
 def qspr_prog_predict_from_smiles_by_model_source(
@@ -2635,12 +2758,9 @@ def qspr_prog_predict_from_smiles_by_model_source(
     """
     descriptor_source = qspr_prog_get_model_descriptor_source()
 
-    descriptor_mode = st.session_state.get(
+    descriptor_mode = st.session_state.get("prog_descriptor_mode") or st.session_state.get(
         "molecular_descriptor_calculation_mode",
-        st.session_state.get(
-            "descriptor_calculation_mode",
-            "👁️‍🗨️ Расширенный (Mordred)",
-        ),
+        st.session_state.get("descriptor_calculation_mode", "mordred"),
     )
 
     result_df, X_df, missing_desc = qspr_prog_calculate_descriptors_for_smiles_by_model_source(
@@ -2652,17 +2772,18 @@ def qspr_prog_predict_from_smiles_by_model_source(
         desc_lists=st.session_state.get("desc_lists"),
     )
 
-    pred_df, ad_done = qspr_prog_predict_from_matrix(
-        X_new=X_df.values.astype(float),
-        new_df=result_df,
-        target_col=target_col,
-        fallback_X_train_scaled=fallback_X_train_scaled,
+    n = len(new_df)
+    aligned = np.full((n, len(required_desc)), np.nan)
+    reasons = ["invalid_smiles"] * n
+    if len(result_df):
+        positions = result_df["prediction_input_position"].to_numpy(dtype=int)
+        aligned[positions] = X_df.to_numpy(dtype=float)
+        for position, reason in zip(positions, result_df["prediction_refusal_reason"]):
+            reasons[position] = reason
+    return qspr_prog_predict_with_refusals(
+        aligned, new_df, target_col, fallback_X_train_scaled, reasons,
     )
 
-    if missing_desc:
-        pred_df["Отсутствующих дескрипторов"] = len(missing_desc)
-
-    return pred_df, ad_done
 
 # ------------------------------------------------------------------
 # Streamlit UI blocks
@@ -2753,8 +2874,10 @@ def qspr_prog_show_ad_summary(pred_df):
         st.warning(
             t("prognostic.warning_new_outside_ad")
         )
-    else:
+    elif n_total and statuses.eq("в AD").all():
         st.success(t("prognostic.success_all_inside_ad"))
+    if statuses.isin(["не оценено", "прогноз неприменим"]).any():
+        st.info("AD was unavailable for some records or the prediction was refused.")
 
     with st.expander(t("prognostic.ad_explanation_title"), expanded=False):
         st.markdown(
@@ -2889,6 +3012,17 @@ def qspr_show_prognostic_training_section(
 
     selected_positions = edited.index[edited["Выбрать"] == True].tolist()
 
+    ipc_options = ["exact"]
+    if exact_ipc_columns(desc_names_current) is not None:
+        ipc_options += ["log1p", "avg_only", "exclude", "auto"]
+        if len(desc_names_current) == 2:
+            ipc_options.remove("exclude")
+    ipc_representation = st.selectbox("Ipc representation", ipc_options,
+                                     key="prog_training_ipc_representation")
+    ad_mode = st.selectbox("Applicability domain policy", AD_MODES,
+                           key="prog_training_ad_mode",
+                           help="Warn reports coverage with AD flags. Strict accepts only rows assessed inside AD.")
+
     if st.button(t("prognostic.train_selected_button"), type="primary", key=f"train_prog_{model_name_for_prog}"):
         try:
             package = qspr_prog_train_selected_model(
@@ -2902,6 +3036,8 @@ def qspr_show_prognostic_training_section(
                 desc_names=desc_names_current,
                 algorithm=model_name_for_prog,
                 params=get_model_params_from_session(),
+                ipc_representation=ipc_representation,
+                ad_mode=ad_mode,
             )
 
             qspr_save_results_auto(package["train_df"], "prognostic", target_col, len(package["y_train"]))
@@ -2909,6 +3045,9 @@ def qspr_show_prognostic_training_section(
 
             st.success(t("prognostic.training_success", count=len(package["y_train"])))
             st.metric(t("prognostic.metric_train_r2"), f"{package['r2_train']:.3f}")
+            ipc_metadata = package["ipc_representation"]
+            if ipc_metadata is not None:
+                st.caption(f"Ipc representation: {ipc_metadata['selected']} ({ipc_metadata['requested']})")
 
         except Exception as e:
             st.error(t("prognostic.training_error", error=e))
@@ -3351,11 +3490,12 @@ def qspr_prog_show_ready_descriptor_prediction_ui(new_df, required_desc, target_
         st.error(t("prediction_page.no_required_descriptors"))
         return
 
-    X_new = qspr_prog_prepare_ready_descriptor_matrix(new_df, required_desc)
-    pred_df, ad_done = qspr_prog_predict_from_matrix(
-        X_new=X_new,
-        new_df=new_df,
+    X_new, reasons = qspr_prog_prepare_ready_descriptor_matrix(new_df, required_desc)
+    pred_df, ad_done = qspr_prog_predict_with_refusals(
+        X=X_new,
+        rows=new_df,
         target_col=target_col,
+        reasons=reasons,
         fallback_X_train_scaled=fallback_X_train_scaled,
     )
 
@@ -3367,6 +3507,14 @@ def qspr_prog_show_prediction_result(pred_df, ad_done, download_key):
     Единый вывод результата прогноза.
     """
     st.success(t("prediction_page.prediction_done"))
+    if "prediction_refusal_count" in pred_df and len(pred_df):
+        count = int(pred_df["prediction_refusal_count"].iloc[0])
+        st.caption(f"Prediction coverage: {len(pred_df) - count}/{len(pred_df)} ({1 - count / len(pred_df):.1%})")
+        warnings = pred_df.get("prediction_ad_warning")
+        if warnings is not None and warnings.any():
+            st.warning(f"Applicability domain warning for {warnings.sum()} reported predictions.")
+        if count:
+            st.warning(f"Prediction unavailable for {count}/{len(pred_df)} records.")
 
     if ad_done:
         qspr_prog_show_ad_summary(pred_df)

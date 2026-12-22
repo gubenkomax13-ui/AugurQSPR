@@ -89,10 +89,12 @@ def dscribe_smiles_to_rdkit_3d(
 
         if optimize:
             try:
-                AllChem.UFFOptimizeMolecule(
+                optimize_status = AllChem.UFFOptimizeMolecule(
                     mol,
                     maxIters=int(max_uff_iters)
                 )
+                if optimize_status != 0:
+                    return mol, "uff_not_converged", f"UFF returned status {optimize_status}."
             except Exception as e:
                 return mol, "ok_with_uff_warning", f"UFF warning: {e}"
 
@@ -155,12 +157,15 @@ def calculate_dscribe_coulomb_descriptors_for_atoms(
     """
     Считает Coulomb Matrix eigenspectrum через DScribe.
     """
-    result = {}
-
+    if isinstance(max_atoms, (bool, np.bool_)) or int(max_atoms) != max_atoms or max_atoms < 1:
+        raise ValueError("DScribe max_atoms must be a positive integer.")
+    max_atoms = int(max_atoms)
     n_atoms = len(atoms)
-
-    result["dscribe_atom_count_with_H"] = int(n_atoms)
-    result["dscribe_max_atoms"] = int(max_atoms)
+    result = {"dscribe_atom_count_with_H": n_atoms, "dscribe_max_atoms": max_atoms}
+    if n_atoms == 0:
+        result["dscribe_coulomb_status"] = "empty_atomic_system"
+        result.update({f"dscribe_coulomb_eig_{i:03d}": np.nan for i in range(1, max_atoms + 1)})
+        return result
 
     if n_atoms > int(max_atoms):
         result["dscribe_coulomb_status"] = (
@@ -176,18 +181,11 @@ def calculate_dscribe_coulomb_descriptors_for_atoms(
         cm = calculator or dscribe_make_coulomb_matrix_descriptor(max_atoms=max_atoms)
         values = cm.create(atoms)
 
-        values = np.asarray(values, dtype=float).reshape(-1)
-
-        # На всякий случай приводим длину ровно к max_atoms.
-        if len(values) < int(max_atoms):
-            values = np.pad(
-                values,
-                (0, int(max_atoms) - len(values)),
-                mode="constant",
-                constant_values=0.0,
-            )
-        elif len(values) > int(max_atoms):
-            values = values[:int(max_atoms)]
+        values = np.asarray(values, dtype=float)
+        if values.shape != (max_atoms,):
+            raise ValueError("Unexpected Coulomb eigenspectrum shape.")
+        if not np.isfinite(values).all():
+            raise ValueError("Nonfinite Coulomb eigenspectrum.")
 
         for i, value in enumerate(values, start=1):
             result[f"dscribe_coulomb_eig_{i:03d}"] = float(value)
@@ -263,7 +261,9 @@ def calculate_dscribe_descriptors_for_smiles(
             result.get("dscribe_coulomb_status", "ok") == "ok"
             or not calc_coulomb
         ):
-            result["dscribe_status"] = "ok"
+            result["dscribe_status"] = "ok" if status == "ok" else "partial"
+            if status != "ok":
+                result["dscribe_error"] = message
         else:
             result["dscribe_status"] = result.get(
                 "dscribe_coulomb_status",
@@ -363,12 +363,13 @@ def dscribe_get_numeric_descriptor_columns(df):
         "dscribe_3d_status",
         "dscribe_3d_message",
         "dscribe_coulomb_status",
+        "dscribe_max_atoms",
     }
 
     numeric_cols = []
 
     for col in df.columns:
-        if col in service_cols:
+        if col in service_cols or str(col).endswith("_setting"):
             continue
 
         if not str(col).startswith("dscribe_"):
@@ -376,7 +377,7 @@ def dscribe_get_numeric_descriptor_columns(df):
 
         test = pd.to_numeric(df[col], errors="coerce")
 
-        if test.notna().any():
+        if np.isfinite(test.to_numpy(dtype=float, na_value=np.nan)).any():
             numeric_cols.append(col)
 
     return numeric_cols

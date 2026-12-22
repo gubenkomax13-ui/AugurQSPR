@@ -5567,15 +5567,20 @@ def saod2_evaluate_artificial_error_detection(
             SAOD_STATUS_STRUCTURAL_MISMATCH,
             SAOD_STATUS_PRIORITY_REVIEW,
         }
-    if not isinstance(suspicion, pd.DataFrame) or suspicion.empty:
+    if not isinstance(suspicion, pd.DataFrame):
         return pd.DataFrame()
     if not isinstance(injected_labels, pd.DataFrame) or injected_labels.empty:
         return pd.DataFrame()
 
     scored = suspicion.copy()
     identity_col = "record_id" if "record_id" in scored and "record_id" in injected_labels else "compound_id"
+    if scored.empty:
+        scored = scored.reindex(columns=scored.columns.union([identity_col, "final_status"], sort=False))
     scored[identity_col] = scored[identity_col].astype(str)
+    if not scored[identity_col].is_unique:
+        raise ValueError("Expected one scored row per identifier.")
     injected_ids = set(injected_labels[identity_col].astype(str))
+    missing_injected = injected_ids.difference(scored[identity_col])
     status_score = {
         SAOD_STATUS_UNCHECKABLE: 0.0,
         SAOD_STATUS_AGREED: 0.0,
@@ -5597,7 +5602,7 @@ def saod2_evaluate_artificial_error_detection(
     tp = int(((y_true == 1) & (y_pred == 1)).sum())
     tn = int(((y_true == 0) & (y_pred == 0)).sum())
     fp = int(((y_true == 0) & (y_pred == 1)).sum())
-    fn = int(((y_true == 1) & (y_pred == 0)).sum())
+    fn = int(((y_true == 1) & (y_pred == 0)).sum()) + len(missing_injected)
 
     sensitivity = tp / (tp + fn) if (tp + fn) else np.nan
     specificity = tn / (tn + fp) if (tn + fp) else np.nan
@@ -5609,6 +5614,10 @@ def saod2_evaluate_artificial_error_detection(
     return pd.DataFrame([{
         "injected_compounds": int(len(injected_ids)),
         "evaluated_compounds": int(len(scored)),
+        "evaluated_injected_compounds": len(injected_ids) - len(missing_injected),
+        "unevaluated_injected_compounds": len(missing_injected),
+        "injected_coverage": 1.0 - len(missing_injected) / len(injected_ids),
+        "roc_auc_scope": "evaluated_compounds",
         "tp": tp,
         "tn": tn,
         "fp": fp,

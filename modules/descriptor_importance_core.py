@@ -18,7 +18,6 @@ from sklearn.base import clone
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import get_scorer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 
 
 def _as_2d_float_array(X):
@@ -51,12 +50,16 @@ def descriptor_importance_model_feature_names(model, feature_names):
     those selected descriptors, while permutation importance for the complete
     Pipeline belongs to its original input columns.
     """
+    names = [str(name) for name in feature_names] if feature_names is not None else []
     if isinstance(model, Pipeline):
-        preselect = model.named_steps.get("preselect")
-        selected = getattr(preselect, "selected_names_", None)
-        if selected is not None and len(selected):
-            return [str(name) for name in selected]
-    return [str(name) for name in (feature_names if feature_names is not None else [])]
+        for _, transformer in model.steps[:-1]:
+            selected = getattr(transformer, "selected_names_", None)
+            kept = getattr(transformer, "keep_", None)
+            if selected is not None and len(selected):
+                names = [str(name) for name in selected]
+            elif kept is not None and len(names) == getattr(transformer, "n_features_in_", None):
+                names = [names[index] for index in kept]
+    return names
 
 
 def descriptor_coefficient_importance(model, feature_names):
@@ -233,6 +236,8 @@ def descriptor_grouped_permutation_importance(
 
     if len(y) != X.shape[0]:
         raise ValueError("X and y contain different numbers of rows.")
+    if X.shape[0] < 2:
+        raise ValueError("Grouped permutation importance requires at least two objects.")
 
     groups = descriptor_correlation_groups(
         X=X,
@@ -281,17 +286,15 @@ def descriptor_refit_for_holdout(
     """
     Clone and refit the current model specification on a hold-out train split.
 
-    Pipelines are cloned directly. For legacy models that keep their scaler
-    separately, a new StandardScaler + model Pipeline is constructed.
+    Preserve the fitted model specification, including any separately stored
+    scaler, while refitting its parameters only on the hold-out training rows.
     """
     X_train = _as_2d_float_array(X_train)
     y_train = np.ravel(np.asarray(y_train, dtype=float))
 
-    if isinstance(model, Pipeline):
-        validation_model = clone(model)
-    elif scaler is not None:
+    if scaler is not None:
         validation_model = Pipeline([
-            ("scale", StandardScaler()),
+            ("scale", clone(scaler)),
             ("model", clone(model)),
         ])
     else:
@@ -328,6 +331,7 @@ def descriptor_unified_importance_table(
         if frame["descriptor"].duplicated().any():
             raise ValueError(f"Duplicate descriptor names in {method_name} importance table.")
         values = pd.to_numeric(frame[value_column], errors="coerce")
+        values = values.where(np.isfinite(values))
         score_values = (
             np.abs(values)
             if use_absolute
@@ -339,7 +343,7 @@ def descriptor_unified_importance_table(
             else 0.0
         )
         frame[f"{method_name}_score"] = (
-            score_values / denominator if denominator > 0 else 0.0
+            score_values / denominator if denominator > 0 else score_values * 0.0
         )
         if signed_column and signed_column in table.columns:
             frame[f"{method_name}_signed"] = pd.to_numeric(

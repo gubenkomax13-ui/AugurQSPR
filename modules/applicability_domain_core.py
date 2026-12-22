@@ -26,10 +26,10 @@ def ad_build_williams_plot_df(
 
     residual_std = np.std(residuals, ddof=1)
 
-    if residual_std <= 0:
-        residual_std = 1.0
-
-    standardized_residuals = residuals / residual_std
+    standardized_residuals = (
+        residuals / residual_std if np.isfinite(residual_std) and residual_std > 0
+        else np.full_like(residuals, np.nan)
+    )
 
     df = pd.DataFrame({
         "Experimental": y_true,
@@ -41,9 +41,8 @@ def ad_build_williams_plot_df(
 
     df["Outside AD"] = df["Leverage h"] > h_star
 
-    df["High Residual"] = (
-        np.abs(df["Standardized Residual"]) > 3
-    )
+    standardized = df["Standardized Residual"]
+    df["High Residual"] = (standardized.abs() > 3).astype("boolean").where(standardized.notna())
 
     df["Critical Point"] = (
         df["Outside AD"]
@@ -145,7 +144,7 @@ def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     if X_query.ndim != 2:
         raise ValueError("X_query must be a 2D matrix.")
     n, p = X_train.shape
-    if not np.isfinite(X_train).all() or not np.isfinite(X_query).all():
+    if not np.isfinite(X_train).all():
         raise ValueError("Leverage AD requires finite descriptors.")
     if n < 2:
         raise ValueError("At least 2 training compounds are required for leverage AD.")
@@ -155,9 +154,12 @@ def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
         )
     X_train_aug = np.column_stack([np.ones(n), X_train])
     X_query_aug = np.column_stack([np.ones(X_query.shape[0]), X_query])
-    rank = int(np.linalg.matrix_rank(X_train_aug))
-    xtx_inv = np.linalg.pinv(X_train_aug.T @ X_train_aug)
-    leverage = np.sum((X_query_aug @ xtx_inv) * X_query_aug, axis=1)
+    _, singular_values, right_vectors = np.linalg.svd(X_train_aug, full_matrices=False)
+    tolerance = singular_values[0] * max(X_train_aug.shape) * np.finfo(float).eps
+    retained = singular_values > tolerance
+    rank = int(np.count_nonzero(retained))
+    coordinates = (X_query_aug @ right_vectors[retained].T) / singular_values[retained]
+    leverage = np.sum(coordinates**2, axis=1)
     p_eff = rank
     threshold = 3.0 * p_eff / n
     warnings = []
@@ -168,7 +170,7 @@ def qspr_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
     # A pseudoinverse discards directions absent from the training span.
     residual = np.linalg.norm(X_query_aug - (X_query_aug @ np.linalg.pinv(X_train_aug)) @ X_train_aug, axis=1)
     tolerance = 1e-8 * np.maximum(1.0, np.linalg.norm(X_query_aug, axis=1))
-    status = ["IN_AD" if h <= threshold and r <= tol else "OUT_OF_AD"
+    status = ["NOT_ASSESSED" if not np.isfinite(h) else "IN_AD" if h <= threshold and r <= tol else "OUT_OF_AD"
               for h, r, tol in zip(leverage, residual, tolerance)]
     return {
         "leverage": leverage,
@@ -218,7 +220,7 @@ def qspr_make_ad_table(
         table.insert(insert_pos, "SMILES", list(smiles))
 
     if y is not None:
-        table["Значение свойства"] = y
+        table["Значение свойства"] = np.asarray(y, dtype=float).reshape(-1)
 
     table["Надёжность по AD"] = table["AD-статус"].map({
         "IN_AD": "inside applicability domain",
@@ -251,6 +253,8 @@ def ad_williams_summary(
     williams_df
 ):
     return {
+        "residual_assessed": int(williams_df["High Residual"].notna().sum()),
+        "residual_unassessed": int(williams_df["High Residual"].isna().sum()),
         "total":
             len(williams_df),
 

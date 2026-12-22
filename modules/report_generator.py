@@ -270,14 +270,10 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
     data_parts.append(tpl['data']['final_size'].format(n_final=data.get('n_final', '?')))
     stats = data.get('target_stats', {})
     if stats:
-        data_parts.append(tpl['data']['stats'].format(
-            mean=stats.get('mean', 0),
-            median=stats.get('median', 0),
-            std=stats.get('std', 0),
-            min=stats.get('min', 0),
-            max=stats.get('max', 0),
-            skew=stats.get('skew', 0)
-        ))
+        data_parts.append(tpl['data']['stats'].replace(":.2f}", "}").format(**{
+            key: metric_text(stats.get(key), 2)
+            for key in ("mean", "median", "std", "min", "max", "skew")
+        }))
     if data.get('split_method') and data.get('test_size') is not None:
         data_parts.append(tpl['data']['split'].format(
             split_method=data['split_method'],
