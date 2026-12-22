@@ -46,7 +46,11 @@ def _as_matrix(X):
 
 
 def _as_vector(y):
-    vector = np.ravel(np.asarray(y, dtype=float))
+    vector = np.asarray(y, dtype=float)
+    if vector.ndim == 2 and vector.shape[1] == 1:
+        vector = vector[:, 0]
+    if vector.ndim != 1:
+        raise ValueError("Validation requires one scalar target per row.")
     if not np.isfinite(vector).all():
         raise ValueError("y contains NaN or infinite values.")
     return vector
@@ -57,7 +61,7 @@ def _normalise_optional_list(values, n, default=""):
         return [default] * n
     result = list(values)
     if len(result) != n:
-        return [default] * n
+        raise ValueError("Supplied row metadata must align with the validation data.")
     return result
 
 
@@ -188,7 +192,7 @@ def repeated_kfold_validation(
         summary_rows.append({
             "metric": metric,
             "mean": float(values.mean()) if len(values) else np.nan,
-            "std": float(values.std(ddof=1)) if len(values) > 1 else 0.0,
+            "std": float(values.std(ddof=1)) if len(values) > 1 else np.nan,
             "min": float(values.min()) if len(values) else np.nan,
             "max": float(values.max()) if len(values) else np.nan,
         })

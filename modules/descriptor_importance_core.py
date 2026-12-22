@@ -29,7 +29,7 @@ def _as_2d_float_array(X):
 
 
 def _feature_names(feature_names, n_features):
-    names = list(feature_names or [])
+    names = list(feature_names) if feature_names is not None else []
     if len(names) != n_features:
         names = [f"x{i}" for i in range(n_features)]
     return [str(name) for name in names]
@@ -53,10 +53,10 @@ def descriptor_importance_model_feature_names(model, feature_names):
     """
     if isinstance(model, Pipeline):
         preselect = model.named_steps.get("preselect")
-        selected = list(getattr(preselect, "selected_names_", []) or [])
-        if selected:
+        selected = getattr(preselect, "selected_names_", None)
+        if selected is not None and len(selected):
             return [str(name) for name in selected]
-    return [str(name) for name in list(feature_names or [])]
+    return [str(name) for name in (feature_names if feature_names is not None else [])]
 
 
 def descriptor_coefficient_importance(model, feature_names):

@@ -5305,10 +5305,7 @@ def qspr_loo_validation(
         "metrics": metrics,
         "result_table": result_table,
         "model_name": model_name,
-        "preprocessing_pipeline": (
-            "imputer -> preselect -> scale -> model"
-            if selector_config else "imputer -> scale -> model"
-        ),
+        "preprocessing_pipeline": " -> ".join(pipe.named_steps),
         "selector_config": selector_config or {},
     }
 
