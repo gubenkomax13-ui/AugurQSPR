@@ -58,7 +58,7 @@ TEMPLATES = {
             "intro": "Модель построена методом {algorithm}.",
             "params": "Гиперпараметры: {params}.",
             "tuning": "Подбор гиперпараметров выполнен с помощью {tuning_method} по {cv}-кратной кросс-валидации.",
-            "validation": "Внутренняя валидация проводилась с использованием {validation_method} ({k}-кратной кросс-валидации). Метрики: Q²_CV = {q2_cv:.3f}, RMSE_CV = {rmse_cv:.2f}, MAE_CV = {mae_cv:.2f}."
+            "validation": "Внутренняя валидация проводилась с использованием {validation_method} ({k}-кратной кросс-валидации). Метрики: Q²_CV = {q2_cv}, RMSE_CV = {rmse_cv}, MAE_CV = {mae_cv}."
         },
         "results": {
             "intro": "В таблице приведены метрики для обучающей, кросс-валидационной и тестовой выборок.",
@@ -68,7 +68,7 @@ TEMPLATES = {
             "mae": "MAE",
             "r0": "R₀² (Голбрайх–Тропше)",
             "k": "k (наклон через начало координат)",
-            "y_rand": "Y-рандомизация: среднее R²_rand = {r2_rand_mean:.3f}, среднее Q²_rand = {q2_rand_mean:.3f} (p-value = {p_value:.4f}), что подтверждает неслучайность модели."
+            "y_rand": "Y-рандомизация: среднее R²_rand = {r2_rand_mean}, среднее Q²_rand = {q2_rand_mean} (p-value = {p_value})."
         },
         "ad": {
             "intro": "Применимая область (AD) оценена методом {method}.",
@@ -115,7 +115,7 @@ TEMPLATES = {
             "intro": "The {algorithm} model was built.",
             "params": "Hyperparameters: {params}.",
             "tuning": "Hyperparameters were tuned using {tuning_method} with {cv}-fold cross-validation.",
-            "validation": "Internal validation used {validation_method} ({k}-fold cross-validation). Metrics: Q²_CV = {q2_cv:.3f}, RMSE_CV = {rmse_cv:.2f}, MAE_CV = {mae_cv:.2f}."
+            "validation": "Internal validation used {validation_method} ({k}-fold cross-validation). Metrics: Q²_CV = {q2_cv}, RMSE_CV = {rmse_cv}, MAE_CV = {mae_cv}."
         },
         "results": {
             "intro": "The table below shows metrics for training, cross-validation, and test sets.",
@@ -125,7 +125,7 @@ TEMPLATES = {
             "mae": "MAE",
             "r0": "R₀² (Golbraikh–Tropsha)",
             "k": "k (slope through origin)",
-            "y_rand": "Y-randomization: mean R²_rand = {r2_rand_mean:.3f}, mean Q²_rand = {q2_rand_mean:.3f} (p-value = {p_value:.4f}), confirming model non-randomness."
+            "y_rand": "Y-randomization: mean R²_rand = {r2_rand_mean}, mean Q²_rand = {q2_rand_mean} (p-value = {p_value})."
         },
         "ad": {
             "intro": "Applicability domain (AD) was assessed using {method}.",
@@ -162,6 +162,15 @@ def _format_list(items, max_items=5):
     if len(items) <= max_items:
         return ", ".join(str(x) for x in items)
     return ", ".join(str(x) for x in items[:max_items]) + f" и ещё {len(items)-max_items}"
+
+
+def metric_text(value, digits):
+    try:
+        import math
+        number = float(value)
+        return f"{number:.{digits}f}" if math.isfinite(number) else "—"
+    except (TypeError, ValueError):
+        return "—"
 
 
 def _get_quality_label(r2, language="ru"):
@@ -315,9 +324,9 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
         model_parts.append(tpl['model']['validation'].format(
             validation_method=model['validation_method'],
             k=model['k'],
-            q2_cv=model.get('q2_cv', 0),
-            rmse_cv=model.get('rmse_cv', 0),
-            mae_cv=model.get('mae_cv', 0)
+            q2_cv=metric_text(model.get('q2_cv'), 3),
+            rmse_cv=metric_text(model.get('rmse_cv'), 2),
+            mae_cv=metric_text(model.get('mae_cv'), 2)
         ))
     sections['model'] = " ".join(model_parts)
 
@@ -330,13 +339,6 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
                     ('Кросс-валидация', metrics.get('cv', {})),
                     ('Тестовая', metrics.get('test', {}))]:
         if m:
-            def metric_text(value, digits):
-                try:
-                    import math
-                    number = float(value)
-                    return f"{number:.{digits}f}" if math.isfinite(number) else "—"
-                except (TypeError, ValueError):
-                    return "—"
             table_html += f"<tr><td>{name}</td><td>{metric_text(m.get('r2'), 3)}</td><td>{metric_text(m.get('rmse'), 2)}</td><td>{metric_text(m.get('mae'), 2)}</td></tr>"
     table_html += "</table>"
     results_parts.append(table_html)
@@ -345,26 +347,26 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
     yrand = data.get('y_randomization')
     if yrand:
         results_parts.append(tpl['results']['y_rand'].format(
-            r2_rand_mean=yrand.get('r2_rand_mean', 0),
-            q2_rand_mean=yrand.get('q2_rand_mean', 0),
-            p_value=yrand.get('p_value', 1)
+            r2_rand_mean=metric_text(yrand.get('r2_rand_mean'), 3),
+            q2_rand_mean=metric_text(yrand.get('q2_rand_mean'), 3),
+            p_value=metric_text(yrand.get('p_value'), 4)
         ))
     sections['results'] = " ".join(results_parts)
 
     # ---- 6. Применимая область ----
     ad = data.get('ad')
     if ad:
-        ad_parts = [
-            tpl['ad']['intro'].format(method=ad.get('method', 'leverage')),
-            tpl['ad']['threshold'].format(threshold=ad.get('threshold', 0))
-        ]
-        if ad.get('n_out_test') is not None:
-            ad_parts.append(tpl['ad']['counts'].format(
-                n_out=ad.get('n_out_test', 0),
-                pct=ad.get('pct_test', 0),
-                n_out_train=ad.get('n_out_train', 0),
-                pct_train=ad.get('pct_train', 0)
-            ))
+        ad_parts = [tpl['ad']['intro'].format(method=ad.get('method', 'leverage'))]
+        if ad.get("threshold") is not None:
+            ad_parts.append(tpl['ad']['threshold'].format(threshold=ad["threshold"]))
+        labels = {"train": "Training", "test": "Test"} if language == "en" else {
+            "train": "Обучающая выборка", "test": "Тестовая выборка"}
+        for split, label in labels.items():
+            count = ad.get(f"n_out_{split}")
+            if count is not None:
+                outside = "outside AD" if language == "en" else "вне AD"
+                pct = metric_text(ad.get(f"pct_{split}"), 1)
+                ad_parts.append(f"{label} — {outside} {count} ({pct}%).")
         sections['ad'] = " ".join(ad_parts)
     else:
         sections['ad'] = "Применимая область не оценивалась."

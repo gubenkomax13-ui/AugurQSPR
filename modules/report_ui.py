@@ -2175,95 +2175,70 @@ def render_report_section(context):
         # Данные
         n_initial = len(st.session_state.get("data", [])) if st.session_state.get("data") is not None else 0
         n_final = len(y_vals) if y_vals is not None else 0
-        chemical_classes = ["алканы", "алкены", "ароматические"]  # Пример, можно взять из SAOD или диагностики
-        preprocessing_steps = ["удаление некорректных SMILES", "удаление дубликатов", "удаление выбросов по IQR"]
-    
-        # Дескрипторы
+        chemical_classes = []
+        preprocessing_steps = []
         desc_names = st.session_state.get("desc_names", [])
-        desc_used = st.session_state.get("model_used_descriptor_names", desc_names)
+        desc_used = st.session_state.get("model_used_descriptor_names") or desc_names
+        sources = {"xtb": "xTB", "morfeus": "Morfeus", "dscribe": "DScribe"}
+        software = sorted({sources.get(str(name).lower().split("_")[0], "—") for name in desc_used})
         desc_info = {
-            "software": "RDKit (версия 2023.09.1)",
-            "types": ["конституционные", "топологические", "электростатические", "E-State"],
+            "software": ", ".join(software) or "—",
             "n_initial": len(desc_names),
-            "n_const": 0,  # можно оценить, если храните
-            "n_corr": 0,
-            "corr_threshold": st.session_state.get("auto_corr_threshold", 0.95),
-            "selection_method": st.session_state.get("auto_feature_selection_method", "не применялся"),
-            "n_final": len(desc_used)
+            "selection_method": st.session_state.get("auto_feature_selection_method"),
+            "n_final": len(desc_used),
         }
-    
-        # Модель
+
         model_name = st.session_state.get("last_model_algorithm", "")
-        model_params = get_model_params_from_session()
-        auto_tune = st.session_state.get("auto_tuning_result", {})
+        auto_tune = st.session_state.get("auto_tuning_result") or {}
+        kf = kfold_current or {}
+        cv_metrics = kf.get("metrics") or {}
         model_info = {
             "algorithm": model_name,
-            "params": model_params,
-            "tuning_method": "GridSearch" if auto_tune else "ручная настройка",
-            "cv": auto_tune.get("cv", 5),
-            "validation_method": "K-Fold",
-            "k": auto_tune.get("cv", 5),
-            "q2_cv": 0.0,
-            "rmse_cv": 0.0,
-            "mae_cv": 0.0
+            "params": get_model_params_from_session(),
+            "tuning_method": auto_tune.get("method"),
+            "cv": auto_tune.get("cv"),
+            "validation_method": "K-Fold" if kf else None,
+            "k": kf.get("k"),
+            "q2_cv": cv_metrics.get("Q2", cv_metrics.get("R2")),
+            "rmse_cv": cv_metrics.get("RMSE"),
+            "mae_cv": cv_metrics.get("MAE"),
         }
-        if kfold_current is not None:
-            kf = kfold_current
-            model_info.update({
-                "q2_cv": kf.get("metrics", {}).get("R2", 0),
-                "rmse_cv": kf.get("metrics", {}).get("RMSE", 0),
-                "mae_cv": kf.get("metrics", {}).get("MAE", 0)
-            })
-    
-        # Метрики
         metrics = {}
-        if model_name in st.session_state.get("trained_models", {}):
-            train_m = st.session_state.trained_models[model_name].get("metrics", {})
-            metrics["train"] = {
-                "r2": train_m.get("R2", 0),
-                "rmse": train_m.get("RMSE", 0),
-                "mae": train_m.get("MAE", 0)
-            }
-        if kfold_current is not None:
-            cv_m = kfold_current.get("metrics", {})
-            metrics["cv"] = {
-                "r2": cv_m.get("R2", 0),
-                "rmse": cv_m.get("RMSE", 0),
-                "mae": cv_m.get("MAE", 0)
-            }
-        if holdout_current is not None:
-            test_m = holdout_current.get("metrics_test", {})
-            metrics["test"] = {
-                "r2": test_m.get("R2", 0),
-                "rmse": test_m.get("RMSE", 0),
-                "mae": test_m.get("MAE", 0)
-            }
-    
-        # Y-рандомизация (если есть)
+        trained = st.session_state.get("trained_models", {}).get(model_name, {})
+        for split, values in (
+            ("train", trained.get("metrics")),
+            ("cv", cv_metrics),
+            ("test", (holdout_current or {}).get("metrics_test")),
+        ):
+            if values:
+                metrics[split] = {key.lower(): values.get(key) for key in ("R2", "RMSE", "MAE")}
+
         yrand = None
-        if yrandom_current is not None:
-            yr = yrandom_current
+        if yrandom_current:
+            summary = yrandom_current.get("summary") or {}
             yrand = {
-                "r2_rand_mean": yr.get("summary", {}).get("mean_q2_permuted", 0),
-                "q2_rand_mean": yr.get("summary", {}).get("mean_q2_permuted", 0),
-                "p_value": yr.get("summary", {}).get("p_value", 1)
+                "r2_rand_mean": summary.get("mean_r2_permuted"),
+                "q2_rand_mean": summary.get("mean_q2_permuted"),
+                "p_value": summary.get("p_value"),
             }
-    
-        # AD (если сохранён)
+
         ad_info = st.session_state.get("ad_info")
         ad_data = None
         if ad_info:
             ad_data = {
-                "method": "leverage (рычаговое расстояние)",
-                "threshold": ad_info.get("threshold", 0),
-                "n_out_test": 0,  # можно посчитать по тестовым индексам, если есть
-                "pct_test": 0,
-                "n_out_train": sum(1 for s in ad_info.get("status", []) if s == "вне AD"),
-                "pct_train": 0
+                "method": "leverage",
+                "threshold": ad_info.get("threshold"),
+                "n_out_test": None,
+                "n_out_train": None,
             }
-            if ad_info.get("n", 0) > 0:
-                ad_data["pct_train"] = ad_data["n_out_train"] / ad_info["n"] * 100
-    
+            for split, info in (("train", ad_info), ("test", (holdout_current or {}).get("ad_test"))):
+                if isinstance(info, dict) and info.get("status") is not None:
+                    statuses = list(info["status"])
+                    if statuses:
+                        count = sum(value in ("вне AD", "OUT_OF_AD") for value in statuses)
+                        ad_data[f"n_out_{split}"] = count
+                        ad_data[f"pct_{split}"] = 100 * count / len(statuses)
+
         # Интерпретация
         coef_table = None
         if model_name in st.session_state.get("trained_models", {}):
