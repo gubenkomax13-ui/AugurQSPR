@@ -1112,6 +1112,8 @@ def _monotonic_direction(size, values, minimum=3):
         return "insufficient"
     grouped = frame.groupby("size", as_index=False)["value"].mean()
     differences = np.diff(grouped["value"].to_numpy(dtype=float))
+    if np.all(differences == 0):
+        return "flat"
     if np.all(differences >= 0):
         return "increasing"
     if np.all(differences <= 0):

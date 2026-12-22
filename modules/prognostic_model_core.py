@@ -236,6 +236,8 @@ def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
         )
 
     n, p = X_train.shape
+    if not np.isfinite(X_train).all() or not np.isfinite(X_query).all():
+        raise ValueError("Leverage AD requires finite descriptors.")
     center = np.nanmean(X_train, axis=0)
     scale = np.nanstd(X_train, axis=0, ddof=1)
     active = np.isfinite(scale) & (scale > 1e-12)
@@ -248,6 +250,12 @@ def qspr_prog_calculate_leverage_ad(X_train, X_query=None, desc_names=None):
             np.sum(z_query * z_query, axis=1) / max(float(n - 1), 1.0)
         )
         rank = min(int(np.sum(active)) + 1, n)
+    # Detect query components outside the affine training span, including constants.
+    train_aug = np.column_stack([np.ones(n), X_train])
+    query_aug = np.column_stack([np.ones(len(X_query)), X_query])
+    residual = np.linalg.norm(query_aug - query_aug @ np.linalg.pinv(train_aug) @ train_aug, axis=1)
+    outside_span = residual > 1e-8 * np.maximum(1.0, np.linalg.norm(query_aug, axis=1))
+    leverage = np.where(outside_span, np.inf, leverage)
     threshold = 3.0 * float(rank) / float(n)
     warnings = []
     if rank < p + 1:
@@ -1481,13 +1489,16 @@ def qspr_prog_add_final_ad_status(pred_df):
             continue
         values = pd.to_numeric(result[value_col], errors="coerce")
         thresholds = pd.to_numeric(result[threshold_col], errors="coerce")
+        zero_exceeded = thresholds.eq(0) & values.gt(0)
+        hard_outside |= zero_exceeded.fillna(False).to_numpy(dtype=bool)
         ratio = values / thresholds.replace(0, np.nan)
         hard_outside |= ratio.gt(1.0).fillna(False).to_numpy(dtype=bool)
         borderline |= ratio.ge(0.85).fillna(False).to_numpy(dtype=bool)
 
-    if "Максимальное сходство Tanimoto" in result.columns:
+    similarity_col = next((col for col in ("Similarity AD: max Tanimoto", "Максимальное сходство Tanimoto") if col in result.columns), None)
+    if similarity_col is not None:
         similarity = pd.to_numeric(
-            result["Максимальное сходство Tanimoto"],
+            result[similarity_col],
             errors="coerce",
         )
         threshold = 0.50

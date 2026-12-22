@@ -230,7 +230,7 @@ def murcko_scaffold_labels(smiles):
             mol=mol,
             includeChirality=False,
         )
-        labels.append(scaffold if scaffold else f"acyclic::{index}")
+        labels.append(scaffold if scaffold else ("acyclic::" + Chem.MolToSmiles(mol, canonical=True)))
     return np.asarray(labels, dtype=object)
 
 
@@ -435,6 +435,8 @@ def interpret_learning_curve_table(table, y=None):
     if usable.empty:
         raise ValueError("Learning-curve table contains no finite RMSE values.")
 
+    if "train_size" in usable.columns:
+        usable = usable.sort_values("train_size", kind="stable")
     final = usable.iloc[-1]
     train_rmse = float(final["train_rmse_mean"])
     cv_rmse = float(final["cv_rmse_mean"])

@@ -13,8 +13,8 @@ from typing import Any, Mapping
 ANALYSIS_BUNDLE_VERSION = "analysis_bundle_1"
 
 ALGORITHM_VERSIONS = {
-    "chemical_space": "chemical_space_1.3",
-    "saod": "saod_3.2",
+    "chemical_space": "chemical_space_1.4",
+    "saod": "saod_3.3",
     "descriptor_matrix": "descriptor_matrix_1.1",
     "validation_quality": "validation_quality_1.1",
     "xtb": "xtb_1.1",
@@ -195,7 +195,7 @@ def analysis_config_from_session(state: Mapping[str, Any]) -> AnalysisConfig:
     )
     split_method = "random" if _state_get(state, "holdout_random", True) else "manual"
     return AnalysisConfig(
-        random_seed=int(_state_get(state, "holdout_rs", _state_get(state, "random_state", 42)) or 42),
+        random_seed=int(_state_get(state, "holdout_rs", _state_get(state, "random_state", 42)) if _state_get(state, "holdout_rs", _state_get(state, "random_state", 42)) is not None else 42),
         split_method=str(split_method),
         test_size=float(_state_get(state, "holdout_test_size", 20) or 20) / 100.0,
         descriptor_mode=str(descriptor_mode),

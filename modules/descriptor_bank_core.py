@@ -79,7 +79,7 @@ def descriptor_bank_load(bank_file=DESCRIPTOR_BANK_FILE):
     """
     Загружает CSV-банк дескрипторов.
     """
-    os.makedirs(os.path.dirname(bank_file), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(bank_file)), exist_ok=True)
 
     if not os.path.exists(bank_file):
         return pd.DataFrame(columns=BANK_SERVICE_COLUMNS)
@@ -100,7 +100,7 @@ def descriptor_bank_save(bank_df, bank_file=DESCRIPTOR_BANK_FILE):
     """
     Сохраняет CSV-банк дескрипторов.
     """
-    os.makedirs(os.path.dirname(bank_file), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(bank_file)), exist_ok=True)
 
     bank_df = bank_df.copy()
     bank_df = qspr_rename_duplicate_columns(bank_df)

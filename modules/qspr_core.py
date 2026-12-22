@@ -3038,8 +3038,9 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
 
     def _mutate(self, expr, rng):
         path = self._all_paths(expr)[int(rng.integers(0, len(self._all_paths(expr))))]
-        subtree = self._random_expr(rng, max(1, int(self.max_depth) // 2))
-        return self._replace_subtree(expr, path, subtree)
+        subtree = self._random_expr(rng, max(0, int(self.max_depth) // 2 - 1))
+        child = self._replace_subtree(expr, path, subtree)
+        return child if self._depth(child) <= int(self.max_depth) else expr
 
     def _crossover(self, a, b, rng):
         paths_a = self._all_paths(a)
@@ -3047,7 +3048,8 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
         path_a = paths_a[int(rng.integers(0, len(paths_a)))]
         path_b = paths_b[int(rng.integers(0, len(paths_b)))]
         subtree_b = self._get_subtree(b, path_b)
-        return self._replace_subtree(a, path_a, subtree_b)
+        child = self._replace_subtree(a, path_a, subtree_b)
+        return child if self._depth(child) <= int(self.max_depth) else a
 
     def _tournament(self, population, fitnesses, rng):
         k = min(int(self.tournament_size), len(population))
@@ -3072,7 +3074,7 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
         self.max_depth = max_depth
 
         population = [
-            self._random_expr(rng, max_depth)
+            self._random_expr(rng, max_depth - 1)
             for _ in range(population_size)
         ]
 
@@ -3150,15 +3152,21 @@ class QSPRSymbolicRegressor(BaseEstimator, RegressorMixin):
             return f"x{idx}"
 
         if op == "const":
-            return f"{float(expr[1]):.4g}"
+            return repr(float(expr[1]))
 
         if op in ["add", "sub", "mul", "div"]:
             a = self._expr_to_string(expr[1], feature_names)
             b = self._expr_to_string(expr[2], feature_names)
-            symbol = {"add": "+", "sub": "-", "mul": "*", "div": "/"}[op]
+            if op == "div":
+                return f"protected_div({a}, {b})"
+            symbol = {"add": "+", "sub": "-", "mul": "*"}[op]
             return f"({a} {symbol} {b})"
 
         a = self._expr_to_string(expr[1], feature_names)
+        if op == "log":
+            return f"log1p(abs({a}))"
+        if op == "sqrt":
+            return f"sqrt(abs({a}))"
         return f"{op}({a})"
 
     def get_formula(self, feature_names=None):
@@ -5352,6 +5360,7 @@ def qspr_external_validation_simulator(
             for idx in indices:
                 d = distance_to_point(X_scaled, X_scaled[idx])
                 distances = np.minimum(distances, d)
+            distances[indices] = -np.inf
             next_idx = np.argmax(distances)
             indices.append(int(next_idx))
         return indices

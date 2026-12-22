@@ -220,6 +220,17 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
                 {'histogram': fig, 'scatter': fig, 'residuals': fig,
                  'williams': fig, 'y_rand_hist': fig}
     """
+    from html import escape
+    def escape_text(value):
+        if isinstance(value, str):
+            return escape(value)
+        if isinstance(value, dict):
+            return {escape(key) if isinstance(key, str) else key: escape_text(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [escape_text(item) for item in value]
+        return value
+    original_target = data.get("target_col")
+    data = {key: value if key == "plots" else escape_text(value) for key, value in data.items()}
     tpl = TEMPLATES.get(language, TEMPLATES["ru"])
     sections = {}
 
@@ -316,7 +327,14 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
                     ('Кросс-валидация', metrics.get('cv', {})),
                     ('Тестовая', metrics.get('test', {}))]:
         if m:
-            table_html += f"<tr><td>{name}</td><td>{m.get('r2', '—'):.3f}</td><td>{m.get('rmse', '—'):.2f}</td><td>{m.get('mae', '—'):.2f}</td></tr>"
+            def metric_text(value, digits):
+                try:
+                    import math
+                    number = float(value)
+                    return f"{number:.{digits}f}" if math.isfinite(number) else "—"
+                except (TypeError, ValueError):
+                    return "—"
+            table_html += f"<tr><td>{name}</td><td>{metric_text(m.get('r2'), 3)}</td><td>{metric_text(m.get('rmse'), 2)}</td><td>{metric_text(m.get('mae'), 2)}</td></tr>"
     table_html += "</table>"
     results_parts.append(table_html)
 
@@ -365,7 +383,9 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
         sections['interpretation'] = "Интерпретация модели не проводилась."
 
     # ---- 8. Выводы ----
-    r2_for_quality = metrics.get('test', {}).get('r2') or metrics.get('cv', {}).get('r2')
+    r2_for_quality = metrics.get('test', {}).get('r2')
+    if r2_for_quality is None:
+        r2_for_quality = metrics.get('cv', {}).get('r2')
     quality = _get_quality_label(r2_for_quality)
     conclusion_parts = [
         tpl['conclusion']['summary'].format(quality=quality)
@@ -434,7 +454,7 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
         'html': html,
         'sections': sections,
         'metadata': {
-            'target': data.get('target_col'),
+            'target': original_target,
             'n_final': data.get('n_final'),
             'r2_test': metrics.get('test', {}).get('r2'),
             'r2_cv': metrics.get('cv', {}).get('r2'),

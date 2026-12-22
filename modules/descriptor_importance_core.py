@@ -325,6 +325,8 @@ def descriptor_unified_importance_table(
 
         frame = table[["descriptor", value_column]].copy()
         frame["descriptor"] = frame["descriptor"].astype(str)
+        if frame["descriptor"].duplicated().any():
+            raise ValueError(f"Duplicate descriptor names in {method_name} importance table.")
         values = pd.to_numeric(frame[value_column], errors="coerce")
         score_values = (
             np.abs(values)
