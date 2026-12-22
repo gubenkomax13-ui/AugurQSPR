@@ -164,18 +164,21 @@ def _format_list(items, max_items=5):
     return ", ".join(str(x) for x in items[:max_items]) + f" и ещё {len(items)-max_items}"
 
 
-def _get_quality_label(r2):
+def _get_quality_label(r2, language="ru"):
     """Возвращает текстовую оценку качества по R²."""
-    if r2 is None:
-        return "неизвестной"
-    if r2 >= 0.85:
-        return "высокой"
-    elif r2 >= 0.70:
-        return "хорошей"
-    elif r2 >= 0.50:
-        return "умеренной"
-    else:
-        return "низкой"
+    import math
+
+    labels = {
+        "ru": ("неизвестной", "низкой", "умеренной", "хорошей", "высокой"),
+        "en": ("unknown", "low", "moderate", "good", "high"),
+    }.get(language, ("неизвестной", "низкой", "умеренной", "хорошей", "высокой"))
+    try:
+        value = float(r2)
+    except (TypeError, ValueError):
+        return labels[0]
+    if not math.isfinite(value):
+        return labels[0]
+    return labels[1 + sum(value >= threshold for threshold in (0.50, 0.70, 0.85))]
 
 
 def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str, Any]:
@@ -386,7 +389,7 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
     r2_for_quality = metrics.get('test', {}).get('r2')
     if r2_for_quality is None:
         r2_for_quality = metrics.get('cv', {}).get('r2')
-    quality = _get_quality_label(r2_for_quality)
+    quality = _get_quality_label(r2_for_quality, language)
     conclusion_parts = [
         tpl['conclusion']['summary'].format(quality=quality)
     ]
@@ -413,8 +416,8 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
     </head>
     <body>
     <h1>{sections['title']}</h1>
-    <div class="section"><h2>1. Цель и конечная точка</h2><p>{sections['purpose']}</p></div>
-    <div class="section"><h2>2. Данные</h2><p>{sections['data']}</p></div>
+    <div class="section"><h2>1. {"Purpose and endpoint" if language == "en" else "Цель и конечная точка"}</h2><p>{sections['purpose']}</p></div>
+    <div class="section"><h2>2. {"Data" if language == "en" else "Данные"}</h2><p>{sections['data']}</p></div>
     """
 
     # Вставка графиков, если есть
@@ -423,9 +426,9 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
         html += f'<img src="data:image/png;base64,{_fig_to_base64(plots["histogram"])}" alt="Гистограмма распределения свойства">'
 
     html += f"""
-    <div class="section"><h2>3. Дескрипторы</h2><p>{sections['descriptors']}</p></div>
-    <div class="section"><h2>4. Метод моделирования</h2><p>{sections['model']}</p></div>
-    <div class="section"><h2>5. Результаты и метрики</h2><p>{sections['results']}</p>
+    <div class="section"><h2>3. {"Descriptors" if language == "en" else "Дескрипторы"}</h2><p>{sections['descriptors']}</p></div>
+    <div class="section"><h2>4. {"Modeling method" if language == "en" else "Метод моделирования"}</h2><p>{sections['model']}</p></div>
+    <div class="section"><h2>5. {"Results and metrics" if language == "en" else "Результаты и метрики"}</h2><p>{sections['results']}</p>
     """
 
     if plots.get('scatter'):
@@ -437,14 +440,14 @@ def generate_full_report(data: Dict[str, Any], language: str = "ru") -> Dict[str
 
     html += f"""
     </div>
-    <div class="section"><h2>6. Применимая область</h2><p>{sections['ad']}</p>
+    <div class="section"><h2>6. {"Applicability domain" if language == "en" else "Применимая область"}</h2><p>{sections['ad']}</p>
     """
     if plots.get('williams'):
         html += f'<img src="data:image/png;base64,{_fig_to_base64(plots["williams"])}" alt="График Вильямса">'
     html += f"""
     </div>
-    <div class="section"><h2>7. Интерпретация модели</h2><p>{sections['interpretation']}</p></div>
-    <div class="section"><h2>8. Выводы</h2><p>{sections['conclusion']}</p></div>
+    <div class="section"><h2>7. {"Model interpretation" if language == "en" else "Интерпретация модели"}</h2><p>{sections['interpretation']}</p></div>
+    <div class="section"><h2>8. {"Conclusions" if language == "en" else "Выводы"}</h2><p>{sections['conclusion']}</p></div>
     <p><em>Отчёт сгенерирован {datetime.now().strftime("%Y-%m-%d %H:%M")}</em></p>
     </body>
     </html>

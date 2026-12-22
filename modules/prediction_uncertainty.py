@@ -77,7 +77,10 @@ def uncertainty_predict(model, X, scaler=None):
     """Predict with a fitted model and its optional external scaler."""
     X = _matrix(X, "X")
     X_model = scaler.transform(X) if scaler is not None else X
-    return np.ravel(np.asarray(model.predict(X_model), dtype=float))
+    values = np.asarray(model.predict(X_model), dtype=float)
+    if values.shape not in {(len(X),), (len(X), 1)} or not np.isfinite(values).all():
+        raise ValueError("Expected one finite prediction per query row.")
+    return values.ravel()
 
 
 def uncertainty_oof_predictions(
@@ -323,6 +326,13 @@ def uncertainty_similarity_ad(train_smiles, query_smiles, threshold=0.50):
 def uncertainty_gpr_std(model, X_query, scaler=None):
     """Return native GPR posterior std when the fitted estimator supports it."""
     X_query = _matrix(X_query, "X_query")
+    def checked_std(std):
+        values = np.asarray(std, dtype=float)
+        if values.shape not in {(len(X_query),), (len(X_query), 1)}:
+            return np.full(len(X_query), np.nan)
+        values = values.ravel()
+        return np.where(np.isfinite(values) & (values >= 0), values, np.nan)
+
     try:
         if isinstance(model, Pipeline):
             transformed = X_query
@@ -330,11 +340,11 @@ def uncertainty_gpr_std(model, X_query, scaler=None):
                 transformed = step.transform(transformed)
             final = model.steps[-1][1]
             _, std = final.predict(transformed, return_std=True)
-            return np.ravel(np.asarray(std, dtype=float))
+            return checked_std(std)
 
         transformed = scaler.transform(X_query) if scaler is not None else X_query
         _, std = model.predict(transformed, return_std=True)
-        return np.ravel(np.asarray(std, dtype=float))
+        return checked_std(std)
     except Exception:
         return np.full(X_query.shape[0], np.nan)
 
@@ -447,9 +457,14 @@ def uncertainty_reliability(
             scores[index] -= 20
             reasons[index].append("outside_descriptor_range")
 
-        if similarity_inside is not None and not bool(similarity_inside[index]):
-            scores[index] -= 25
-            reasons[index].append("low_structural_similarity")
+        if similarity_inside is not None:
+            similarity_status = similarity_inside[index]
+            if pd.isna(similarity_status):
+                scores[index] -= 30
+                reasons[index].append("unknown_structural_similarity")
+            elif not bool(similarity_status):
+                scores[index] -= 25
+                reasons[index].append("low_structural_similarity")
         if leverage_inside is not None and not bool(leverage_inside[index]):
             scores[index] -= 30
             reasons[index].append("outside_leverage_ad")

@@ -92,6 +92,10 @@ def _prediction_rows(
         dataset_label=dataset_label,
     )
     if extra:
+        reserved = table.columns.union(["predicted", "experimental", "residual"])
+        overlap = reserved.intersection(extra)
+        if len(overlap):
+            raise ValueError(f"Validation metadata would overwrite columns: {list(overlap)}")
         for key, value in extra.items():
             table[key] = value
     return table

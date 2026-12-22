@@ -47,6 +47,8 @@ def _qmrf_json_safe(value):
         return _qmrf_json_safe(value.to_dict())
     if isinstance(value, dict):
         return {str(key): _qmrf_json_safe(item) for key, item in value.items()}
+    if isinstance(value, np.ndarray):
+        return _qmrf_json_safe(value.tolist())
     if isinstance(value, (list, tuple, set)):
         return [_qmrf_json_safe(item) for item in value]
     if isinstance(value, (np.integer,)):
@@ -2280,15 +2282,11 @@ def render_report_section(context):
         report_data = {
             "target_col": target_col,
             "source": "не указан",
-            "units": "°C",
-            "accuracy": "±0.5 °C",
             "n_initial": n_initial,
             "n_final": n_final,
             "chemical_classes": chemical_classes,
             "preprocessing_steps": preprocessing_steps,
             "target_stats": target_stats,
-            "split_method": "случайное",
-            "test_size": 0.2,
             "descriptors": desc_info,
             "model": model_info,
             "metrics": metrics,
