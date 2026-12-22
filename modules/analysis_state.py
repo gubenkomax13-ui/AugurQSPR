@@ -15,8 +15,8 @@ ANALYSIS_BUNDLE_VERSION = "analysis_bundle_1"
 ALGORITHM_VERSIONS = {
     "chemical_space": "chemical_space_1.4",
     "saod": "saod_3.3",
-    "descriptor_matrix": "descriptor_matrix_1.1",
-    "validation_quality": "validation_quality_1.1",
+    "descriptor_matrix": "descriptor_matrix_1.2",
+    "validation_quality": "validation_quality_1.2",
     "xtb": "xtb_1.1",
 }
 
@@ -315,7 +315,10 @@ def dataset_signature(df, file_name: str = "", file_size: int | None = None) -> 
         content_hash = pd.util.hash_pandas_object(df.reset_index(drop=True), index=True)
         digest.update(content_hash.values.tobytes())
     except Exception:
-        digest.update(str(df.head(1000).to_dict()).encode("utf-8", errors="replace"))
+        for row in df.itertuples(index=False, name=None):
+            encoded = repr(row).encode("utf-8", errors="backslashreplace")
+            digest.update(len(encoded).to_bytes(8, "little"))
+            digest.update(encoded)
     return digest.hexdigest()
 
 
@@ -327,8 +330,8 @@ def descriptor_matrix_signature(
 ) -> str:
     digest = hashlib.sha256()
     payload = {
-        "desc_names": [str(name) for name in (desc_names or [])],
-        "valid_indices": [int(i) for i in (valid_indices or [])],
+        "desc_names": [str(name) for name in (desc_names if desc_names is not None else [])],
+        "valid_indices": [int(i) for i in (valid_indices if valid_indices is not None else [])],
     }
     digest.update(json.dumps(payload, sort_keys=True).encode("utf-8", errors="replace"))
     for value in [X, y]:
@@ -341,7 +344,13 @@ def descriptor_matrix_signature(
             arr = np.asarray(value)
             digest.update(str(arr.shape).encode("utf-8"))
             digest.update(str(arr.dtype).encode("utf-8"))
-            digest.update(np.ascontiguousarray(arr).tobytes())
+            if arr.dtype.hasobject:
+                for item in arr.flat:
+                    encoded = repr(item).encode("utf-8", errors="backslashreplace")
+                    digest.update(len(encoded).to_bytes(8, "little"))
+                    digest.update(encoded)
+            else:
+                digest.update(np.ascontiguousarray(arr).tobytes())
         except Exception:
             digest.update(str(value).encode("utf-8", errors="replace"))
     return digest.hexdigest()

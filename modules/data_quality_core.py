@@ -129,6 +129,7 @@ def _collapse_replicates(
     group_cols: list[str],
     policy: str,
     audit_rows: list[dict],
+    mergeable: pd.Series,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     if not group_cols:
         return work, pd.DataFrame()
@@ -137,7 +138,7 @@ def _collapse_replicates(
     output_rows = []
     policy = str(policy or "median").lower()
 
-    for _, group in work.groupby(group_cols, dropna=False, sort=False):
+    for _, group in work.loc[mergeable].groupby(group_cols, dropna=False, sort=False):
         values = pd.to_numeric(group[target_col], errors="coerce")
         finite = values.dropna()
         if len(group) <= 1:
@@ -195,7 +196,7 @@ def _collapse_replicates(
     if not replicate_rows:
         return work, pd.DataFrame()
 
-    return pd.DataFrame(output_rows).reset_index(drop=True), pd.DataFrame(replicate_rows)
+    return pd.DataFrame(output_rows).sort_index().reset_index(drop=True), pd.DataFrame(replicate_rows)
 
 
 def run_input_data_quality_control(
@@ -286,9 +287,18 @@ def run_input_data_quality_control(
 
         convertible = work[target_col].notna() & unit_factor.notna()
         original_values = work.loc[convertible, target_col].copy()
-        work.loc[convertible, target_col] = original_values * unit_factor.loc[convertible].astype(float) / target_factor
+        with np.errstate(over="ignore", invalid="ignore"):
+            converted_values = original_values * (unit_factor.loc[convertible].astype(float) / target_factor)
+        invalid_conversion = converted_values.index[~np.isfinite(converted_values)]
+        for idx in invalid_conversion:
+            exclude_mask.loc[idx] = True
+            exclude_reasons.loc[idx] = _join_reason(exclude_reasons.loc[idx], "nonfinite_unit_conversion")
+            _append_audit(audit_rows, work.loc[idx], int(idx), "excluded", "nonfinite_unit_conversion")
+        convertible.loc[invalid_conversion] = False
+        work.loc[convertible, target_col] = converted_values.loc[convertible]
         converted_col = f"{target_col}__unit_after_qc"
-        work[converted_col] = target_unit
+        work[converted_col] = pd.Series(pd.NA, index=work.index, dtype="object")
+        work.loc[convertible, converted_col] = target_unit
 
         changed_units = convertible & (unit_norm != normalize_unit(target_unit))
         for idx, row in work.loc[changed_units].iterrows():
@@ -372,13 +382,30 @@ def run_input_data_quality_control(
     cleaned = work.loc[~exclude_mask].copy()
 
     replicate_group_cols = _row_key_columns(cleaned, smiles_col, context_cols=context_cols)
+    mergeable = cleaned[censor_col].eq("")
+    if smiles_col in cleaned:
+        mergeable &= cleaned[smiles_col].fillna("").astype(str).str.strip().ne("")
+    else:
+        mergeable &= False
+    if unit_col and unit_col in cleaned:
+        unit_key = "_data_quality_replicate_unit"
+        while unit_key in cleaned:
+            unit_key += "_"
+        cleaned[unit_key] = cleaned[converted_col if convert_units else unit_col].map(normalize_unit)
+        mergeable &= cleaned[unit_key].ne("")
+        replicate_group_cols.append(unit_key)
+    else:
+        unit_key = None
     cleaned, replicates_df = _collapse_replicates(
         cleaned,
         target_col=target_col,
         group_cols=replicate_group_cols,
         policy=replicate_policy,
         audit_rows=audit_rows,
+        mergeable=mergeable,
     )
+    if unit_key is not None:
+        cleaned = cleaned.drop(columns=unit_key)
 
     merged_rows = [
         item["original_row"] - 1 for item in audit_rows

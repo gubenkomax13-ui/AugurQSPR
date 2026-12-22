@@ -671,8 +671,13 @@ def qspr_metrics(y_true, y_pred):
     """
     Возвращает основные метрики регрессии.
     """
-    y_true_raw = np.asarray(y_true, dtype=float).reshape(-1)
-    y_pred_raw = np.asarray(y_pred, dtype=float).reshape(-1)
+    y_true_raw = np.asarray(y_true, dtype=float)
+    y_pred_raw = np.asarray(y_pred, dtype=float)
+    for values in (y_true_raw, y_pred_raw):
+        if values.ndim not in (1, 2) or (values.ndim == 2 and values.shape[1] != 1):
+            raise ValueError("Regression metrics require one scalar per observation.")
+    y_true_raw = y_true_raw.reshape(-1)
+    y_pred_raw = y_pred_raw.reshape(-1)
     if len(y_true_raw) != len(y_pred_raw):
         raise ValueError(
             f"Cannot calculate regression metrics: y_true length ({len(y_true_raw)}) "
@@ -707,20 +712,32 @@ def qspr_metrics(y_true, y_pred):
             "N_raw": n_raw,
             "N_used": 0,
             "N_excluded_nonfinite": n_excluded_nonfinite,
+            "R2_reliability": "not_interpretable_n_lt_5",
+            **dict.fromkeys(("NRMSE_range", "NRMSE_sd", "MAE_IQR", "CCC",
+                             "Pearson_r", "Spearman_rho", "target_range",
+                             "target_sd", "target_iqr"), np.nan),
         }
 
-    errors = y_true - y_pred
-
-    mse = mean_squared_error(y_true, y_pred)
-    rmse = float(np.sqrt(mse))
-    mae = float(mean_absolute_error(y_true, y_pred))
+    with np.errstate(over="ignore", invalid="ignore"):
+        errors = y_true - y_pred
+        error_scale = np.max(np.abs(errors))
+        if error_scale == 0 or not np.isfinite(error_scale):
+            rmse = mae = float(error_scale)
+        else:
+            scaled_errors = errors / error_scale
+            rmse = float(error_scale * np.sqrt(np.mean(scaled_errors ** 2)))
+            mae = float(error_scale * np.mean(np.abs(scaled_errors)))
+        mse = float(np.square(np.float64(rmse)))
 
     n = int(len(y_true))
 
-    try:
-        r2 = float(r2_score(y_true, y_pred))
-    except Exception:
-        r2 = np.nan
+    constant_target = bool(np.all(y_true == y_true[0]))
+    r2 = np.nan
+    if n > 1 and not constant_target:
+        try:
+            r2 = float(r2_score(y_true, y_pred))
+        except Exception:
+            pass
 
     abs_y = np.abs(y_true)
     median_abs_y = float(np.nanmedian(abs_y)) if len(abs_y) else np.nan
@@ -751,7 +768,9 @@ def qspr_metrics(y_true, y_pred):
         mape_n_excluded = int(n - mape_n_used)
         mape_applicable = bool(np.isfinite(mape))
 
-    if n < 5:
+    if constant_target and n > 1:
+        r2_reliability = "not_interpretable_constant_target"
+    elif n < 5:
         r2_reliability = "not_interpretable_n_lt_5"
     elif n < 10:
         r2_reliability = "high_uncertainty_n_lt_10"
@@ -772,13 +791,14 @@ def qspr_metrics(y_true, y_pred):
 
     ccc = np.nan
     if n > 1:
-        mean_true = float(np.nanmean(y_true))
-        mean_pred = float(np.nanmean(y_pred))
-        var_true = float(np.nanvar(y_true, ddof=1))
-        var_pred = float(np.nanvar(y_pred, ddof=1))
-        covariance = float(np.cov(y_true, y_pred, ddof=1)[0, 1])
-        denom = var_true + var_pred + (mean_true - mean_pred) ** 2
-        ccc = float((2 * covariance) / denom) if denom > 1e-12 else np.nan
+        common_scale = max(abs_y.max(), np.abs(y_pred).max())
+        if common_scale > 0:
+            observed, calculated = y_true / common_scale, y_pred / common_scale
+            var_true = np.var(observed, ddof=1)
+            var_pred = np.var(calculated, ddof=1)
+            covariance = np.cov(observed, calculated, ddof=1)[0, 1]
+            denom = var_true + var_pred + (observed.mean() - calculated.mean()) ** 2
+            ccc = float(2 * covariance / denom) if denom > 0 else np.nan
 
     return {
         "R2": r2,
@@ -2778,18 +2798,33 @@ def qspr_prepare_custom_descriptors_from_file(
     if target_col not in data.columns:
         raise ValueError(f"Не найдена колонка свойства: {target_col}")
 
+    if not pd.Index(descriptor_cols).is_unique or not data.columns.is_unique:
+        raise ValueError("Duplicate descriptor or source column names.")
+    forbidden = {target_col, smiles_col, "row_position", "source_index",
+                 "record_id", "row_index", "_original_index"}
+    forbidden.update(f"{target_col}{suffix}" for suffix in (
+        "__raw_before_qc", "__censor", "__unit_after_qc",
+    ))
+    if forbidden.intersection(descriptor_cols):
+        raise ValueError("Target and service columns cannot be descriptors.")
+
     work = data.copy()
     work["row_position"] = np.arange(len(work), dtype=int)
     if "source_index" not in work.columns:
         work["source_index"] = list(data.index)
 
-    work[target_col] = qspr_to_numeric(work[target_col])
+    parsed = qspr_parse_numeric_series(work[target_col])
+    censored = parsed["censoring"].ne("")
+    saved = f"{target_col}__censor"
+    if saved in work:
+        censored |= work[saved].fillna("").astype(str).str.strip().ne("")
+    work[target_col] = parsed["value"].where(~censored)
 
     for col in descriptor_cols:
         if col not in work.columns:
             raise ValueError(f"Колонка-дескриптор не найдена: {col}")
 
-        work[col] = qspr_to_numeric(work[col])
+        work[col] = qspr_to_numeric(work[col]).replace([np.inf, -np.inf], np.nan)
 
     valid_mask = work[target_col].notna()
     valid_mask = valid_mask & work[descriptor_cols].notna().any(axis=1)
@@ -2802,7 +2837,8 @@ def qspr_prepare_custom_descriptors_from_file(
         )
 
     df_desc = work_valid[descriptor_cols].copy()
-    df_desc = qspr_clean_numeric_dataframe(df_desc)
+    # Fit missing-value statistics only in the training pipeline.
+    df_desc = df_desc.loc[:, df_desc.nunique(dropna=True) > 1]
 
     if df_desc.empty:
         raise ValueError(
@@ -4894,6 +4930,10 @@ def qspr_holdout_validation(
     X = np.asarray(X, dtype=float)
     y = np.asarray(y, dtype=float)
 
+    if y.ndim == 2 and y.shape[1] == 1:
+        y = y[:, 0]
+    if X.ndim != 2 or y.ndim != 1 or len(X) != len(y):
+        raise ValueError("Holdout descriptors and targets must contain the same number of rows.")
     n = len(y)
 
     if valid_indices is None:
@@ -4902,6 +4942,8 @@ def qspr_holdout_validation(
     if smiles is None:
         smiles = [""] * n
 
+    if len(valid_indices) != n or len(smiles) != n:
+        raise ValueError("Holdout metadata must match the number of rows.")
     if use_random:
         indices = np.arange(n)
         stratify_labels = None
@@ -4934,7 +4976,12 @@ def qspr_holdout_validation(
         if manual_indices is None:
             raise ValueError("Не указаны manual_indices для ручного Hold-out.")
 
+        if len(set(valid_indices)) != n:
+            raise ValueError("Manual holdout requires unique source row identifiers.")
         manual_indices_set = set(manual_indices)
+        unknown = manual_indices_set.difference(valid_indices)
+        if unknown:
+            raise ValueError(f"Unknown manual holdout row identifiers: {sorted(unknown, key=str)}")
 
         test_idx = [
             i for i, orig_idx in enumerate(valid_indices)
@@ -5032,10 +5079,7 @@ def qspr_holdout_validation(
         "metrics_test": metrics_test,
 
         "model_name": model_name,
-        "preprocessing_pipeline": (
-            "imputer -> preselect -> scale -> model"
-            if selector_config else "imputer -> scale -> model"
-        ),
+        "preprocessing_pipeline": " -> ".join(pipeline.named_steps),
         "selector_config": selector_config or {},
         "split_strategy": "stratified_y_quantiles" if stratify_y_quantiles and use_random else (
             "random" if use_random else "manual"
@@ -5193,10 +5237,7 @@ def qspr_kfold_validation(
         "metrics": metrics,
         "result_table": result_table,
         "model_name": model_name,
-        "preprocessing_pipeline": (
-            "imputer -> preselect -> scale -> model"
-            if selector_config else "imputer -> scale -> model"
-        ),
+        "preprocessing_pipeline": " -> ".join(pipe.named_steps),
         "selector_config": selector_config or {},
     }
 
