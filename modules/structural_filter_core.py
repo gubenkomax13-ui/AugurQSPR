@@ -13,6 +13,7 @@ Structural filter core for Augur QSPR.
 """
 
 import pandas as pd
+from modules.chemical_scope import ACID, ALDEHYDE, AMINE, ESTER, ETHER
 from rdkit import Chem
 from rdkit.Chem import Descriptors
 from rdkit.Chem import rdMolDescriptors
@@ -30,13 +31,13 @@ except Exception:
 FUNCTIONAL_GROUP_SMARTS = {
     "Гидроксил / спиртовая OH": "[OX2H]",
     "Карбонил C=O": "[CX3]=[OX1]",
-    "Альдегид": "[CX3H1](=O)[#6,#1]",
+    "Альдегид": ALDEHYDE,
     "Кетон": "[#6][CX3](=O)[#6]",
-    "Карбоксильная кислота COOH": "C(=O)[OX2H1]",
-    "Сложный эфир": "C(=O)O[#6]",
-    "Простой эфир C-O-C": "[OD2]([#6])[#6]",
+    "Карбоксильная кислота COOH": ACID,
+    "Сложный эфир": ESTER,
+    "Простой эфир C-O-C": ETHER,
     "Амид": "C(=O)N",
-    "Амин": "[NX3;H2,H1,H0;!$(NC=O)]",
+    "Амин": AMINE,
     "Нитро-группа": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
     "Нитрил C≡N": "C#N",
     "Алкен C=C": "C=C",
@@ -46,18 +47,18 @@ FUNCTIONAL_GROUP_SMARTS = {
     "Галоген": "[F,Cl,Br,I]",
     "Тиол SH": "[SX2H]",
     "Сульфонил SO2": "S(=O)(=O)",
-    "Фосфорсодержащий фрагмент": "P",
+    "Фосфорсодержащий фрагмент": "[#15]",
 }
 
 FUNCTIONAL_GROUP_SMARTS.update({
     "Alcohol OH (aliphatic)": "[OX2H][CX4;!$(C=[O,N,S])]",
     "Phenolic OH": "[OX2H][c]",
-    "Carboxylic acid OH": "[OX2H][CX3](=O)",
-    "Primary amine": "[NX3H2;!$(NC=O)]",
-    "Secondary amine": "[NX3H1;!$(NC=O)]",
-    "Tertiary amine": "[NX3H0;!$(NC=O)]",
-    "Aromatic amine": "[NX3;!$(NC=O)][c]",
-    "Aliphatic amine": "[NX3;!$(NC=O)][CX4]",
+    "Carboxylic acid OH": ACID,
+    "Primary amine": AMINE.replace("NX3", "NX3H2"),
+    "Secondary amine": AMINE.replace("NX3", "NX3H1"),
+    "Tertiary amine": AMINE.replace("NX3", "NX3H0"),
+    "Aromatic amine": AMINE + "[c]",
+    "Aliphatic amine": AMINE + "[CX4]",
 })
 
 FUNCTIONAL_GROUP_NOTES = {
@@ -335,7 +336,7 @@ def structural_filter_analyze_mol(mol):
     formal_charge = int(sum(atom.GetFormalCharge() for atom in mol.GetAtoms()))
     positive_atoms = int(sum(atom.GetFormalCharge() > 0 for atom in mol.GetAtoms()))
     negative_atoms = int(sum(atom.GetFormalCharge() < 0 for atom in mol.GetAtoms()))
-    if positive_atoms > 0 and negative_atoms > 0 and len(Chem.GetMolFrags(mol)) == 1:
+    if formal_charge == 0 and positive_atoms > 0 and negative_atoms > 0 and len(Chem.GetMolFrags(mol)) == 1:
         charge_class = "zwitterion"
     elif len(Chem.GetMolFrags(mol)) > 1 and positive_atoms > 0 and negative_atoms > 0:
         charge_class = "salt"
@@ -437,6 +438,13 @@ def structural_filter_apply(
 
     selected_elements = selected_elements or []
     selected_groups = selected_groups or []
+    unknown = set(selected_groups).difference(FUNCTIONAL_GROUP_SMARTS)
+    if group_count_name and group_count_name not in FUNCTIONAL_GROUP_SMARTS:
+        unknown.add(group_count_name)
+    if unknown:
+        raise ValueError(f"Unknown functional groups: {sorted(unknown)}")
+    if text_col is not None and str(text_query).strip() and text_col not in data.columns:
+        raise ValueError(f"Unknown text column: {text_col}")
 
     work = data.copy()
 

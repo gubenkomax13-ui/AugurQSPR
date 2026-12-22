@@ -11,6 +11,14 @@ from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
 
+# Shared by the structural filter and model scope matching.
+ALDEHYDE = "[CX3;H2,$([CX3H1][#6])](=O)"
+ESTER = "[CX3;H1,$([CX3][#6])](=O)[OX2][#6;!$(C=O)]"
+ACID = "[CX3;H1,$([CX3][#6])](=O)[OX2H1]"
+ETHER = "[OD2;!$([O]-[CX3](=O))]([#6])[#6]"
+AMINE = "[NX3+0;!$(N[!#6;!#1]);!$(NC=[O,S,N]);$(N[#6])]"
+
+
 def _has_substructure(mol, smarts: str) -> bool:
     patt = Chem.MolFromSmarts(smarts)
     return bool(patt is not None and mol.HasSubstructMatch(patt))
@@ -122,7 +130,7 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     substructure_tags = set()
     warnings = []
 
-    if carbon_count > 0:
+    if carbon_count > 0 and not _has_substructure(mol, "O=C=O"):
         class_tags.add("organic")
 
     aromatic = any(atom.GetIsAromatic() for atom in mol.GetAtoms())
@@ -145,25 +153,25 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
         bond.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)
         for bond in mol.GetBonds()
     )
-    if only_c_h and carbon_count > 0 and mol.GetRingInfo().NumRings() == 0 and len(Chem.GetMolFrags(mol)) == 1 and not aromatic and not has_multiple:
+    if only_c_h and all(a.GetNumRadicalElectrons() == 0 and a.GetFormalCharge() == 0 for a in mol.GetAtoms()) and carbon_count > 0 and mol.GetRingInfo().NumRings() == 0 and len(Chem.GetMolFrags(mol)) == 1 and not aromatic and not has_multiple:
         class_tags.add("alkane")
         class_tags.update(_alkane_branch_tags(mol, carbon_count))
 
     functional_smarts = {
         "alcohol": "[CX4][OX2H]",
         "phenol": "c[OX2H]",
-        "ether": "[OD2;!$([O]-[CX3](=O))]([#6])[#6]",
-        "aldehyde": "[CX3;H1,H2;!$([C](=O)[O,N,S])](=O)",
+        "ether": ETHER,
+        "aldehyde": ALDEHYDE,
         "ketone": "[#6][CX3](=O)[#6]",
-        "carboxylic_acid": "[CX3](=O)[OX2H1]",
-        "ester": "[CX3](=O)[OX2][#6]",
-        "amine": "[NX3;H2,H1,H0;!$(NC=O)]",
+        "carboxylic_acid": ACID,
+        "ester": ESTER,
+        "amine": AMINE,
         "amide": "[NX3][CX3](=O)",
         "nitrile": "[CX2]#N",
         "nitro": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
         "thiol": "[SX2H]",
-        "sulfide": "[#6][SX2][#6]",
-        "sulfoxide": "[SX3](=O)([#6])[#6]",
+        "sulfide": "[#6][SX2;!$(SC=O)][#6]",
+        "sulfoxide": "[$([SX3](=O)([#6])[#6]),$([S+X3]([O-])([#6])[#6])]",
         "sulfone": "[SX4](=O)(=O)([#6])[#6]",
     }
 
@@ -175,7 +183,7 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     if "sulfide" in class_tags:
         class_tags.add("thioether")
         substructure_tags.add("thioether")
-    if _has_substructure(mol, "[#6]-[#16]") or _has_substructure(mol, "[#6]=[#16]"):
+    if _has_substructure(mol, "[#6]~[#16]"):
         class_tags.add("organosulfur")
 
     halogens = {"F", "Cl", "Br", "I"}
@@ -194,7 +202,7 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     ):
         class_tags.add("heterocycle")
 
-    if _has_substructure(mol, "[c]-[SX2]-[#6]"):
+    if "sulfide" in class_tags and _has_substructure(mol, "[c]-[SX2]-[#6]"):
         class_tags.add("aryl_sulfide")
 
     # Count contiguous saturated, non-ring carbon atoms.
