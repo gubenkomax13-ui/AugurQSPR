@@ -40,11 +40,15 @@ except Exception:
     rdFingerprintGenerator = None
 
 
-def _matrix(values, name):
+def _has_imputer(model):
+    return isinstance(model, Pipeline) and model.named_steps.get("imputer") is not None
+
+
+def _matrix(values, name, *, allow_nan=False):
     array = np.asarray(values, dtype=float)
     if array.ndim != 2:
         raise ValueError(f"{name} must be a two-dimensional matrix.")
-    if not np.isfinite(array).all():
+    if np.isinf(array).any() or (not allow_nan and np.isnan(array).any()):
         raise ValueError(f"{name} contains NaN or infinite values.")
     return array
 
@@ -75,7 +79,7 @@ def uncertainty_make_estimator(model, scaler=None):
 
 def uncertainty_predict(model, X, scaler=None):
     """Predict with a fitted model and its optional external scaler."""
-    X = _matrix(X, "X")
+    X = _matrix(X, "X", allow_nan=_has_imputer(model))
     X_model = scaler.transform(X) if scaler is not None else X
     values = np.asarray(model.predict(X_model), dtype=float)
     if values.shape not in {(len(X),), (len(X), 1)} or not np.isfinite(values).all():
@@ -93,7 +97,7 @@ def uncertainty_oof_predictions(
     groups=None,
 ):
     """Return out-of-fold predictions using the complete preprocessing path."""
-    X = _matrix(X, "X")
+    X = _matrix(X, "X", allow_nan=_has_imputer(model))
     y = _vector(y, "y")
     if len(y) != X.shape[0]:
         raise ValueError("X and y contain different numbers of objects.")
@@ -158,8 +162,8 @@ def uncertainty_bootstrap_query(
     min_unique_fraction=0.35,
 ):
     """Refit the full model path on bootstrap samples and predict X_query."""
-    X_train = _matrix(X_train, "X_train")
-    X_query = _matrix(X_query, "X_query")
+    X_train = _matrix(X_train, "X_train", allow_nan=_has_imputer(model))
+    X_query = _matrix(X_query, "X_query", allow_nan=_has_imputer(model))
     y_train = _vector(y_train, "y_train")
     if X_train.shape[0] != len(y_train):
         raise ValueError("X_train and y_train lengths differ.")
@@ -179,9 +183,7 @@ def uncertainty_bootstrap_query(
         estimator = uncertainty_make_estimator(model, scaler)
         try:
             estimator.fit(X_train[indices], y_train[indices])
-            predictions.append(
-                np.ravel(np.asarray(estimator.predict(X_query), dtype=float))
-            )
+            predictions.append(uncertainty_predict(estimator, X_query))
         except Exception:
             failed += 1
 
@@ -277,10 +279,12 @@ def uncertainty_range_ad(X_train, X_query, tolerance=0.05):
     """Descriptor-range AD with a small tolerance around training ranges."""
     X_train = _matrix(X_train, "X_train")
     X_query = _matrix(X_query, "X_query")
+    if X_train.shape[1] != X_query.shape[1]:
+        raise ValueError("Descriptor-range AD requires matching feature dimensions.")
     minimum = np.min(X_train, axis=0)
     maximum = np.max(X_train, axis=0)
     span = maximum - minimum
-    margin = np.where(span > 1e-12, span * float(tolerance), 0.0)
+    margin = span * float(tolerance)
     outside = (X_query < minimum - margin) | (X_query > maximum + margin)
     fraction = np.mean(outside, axis=1)
     return {
@@ -330,7 +334,7 @@ def uncertainty_similarity_ad(train_smiles, query_smiles, threshold=0.50):
 
 def uncertainty_gpr_std(model, X_query, scaler=None):
     """Return native GPR posterior std when the fitted estimator supports it."""
-    X_query = _matrix(X_query, "X_query")
+    X_query = _matrix(X_query, "X_query", allow_nan=_has_imputer(model))
     def checked_std(std):
         values = np.asarray(std, dtype=float)
         if values.shape not in {(len(X_query),), (len(X_query), 1)}:
@@ -339,14 +343,6 @@ def uncertainty_gpr_std(model, X_query, scaler=None):
         return np.where(np.isfinite(values) & (values >= 0), values, np.nan)
 
     try:
-        if isinstance(model, Pipeline):
-            transformed = X_query
-            for _, step in model.steps[:-1]:
-                transformed = step.transform(transformed)
-            final = model.steps[-1][1]
-            _, std = final.predict(transformed, return_std=True)
-            return checked_std(std)
-
         transformed = scaler.transform(X_query) if scaler is not None else X_query
         _, std = model.predict(transformed, return_std=True)
         return checked_std(std)
@@ -360,7 +356,7 @@ def uncertainty_model_consensus(model_entries, X_query, weights=None):
 
     model_entries is {name: {"model": fitted_model, "scaler": optional_scaler}}.
     """
-    X_query = _matrix(X_query, "X_query")
+    X_query = _matrix(X_query, "X_query", allow_nan=True)
     names = list(model_entries)
     predictions = []
     used_names = []
@@ -488,6 +484,12 @@ def uncertainty_reliability(
 
     scores = np.clip(scores, 0.0, 100.0)
     status = np.where(scores >= 75, "high", np.where(scores >= 50, "medium", "low"))
+    if not np.isfinite(conformal_radius):
+        reason = "insufficient_calibration_size" if np.isposinf(conformal_radius) else "missing_calibration"
+        status = np.full(n_query, "not_assessed", dtype=object)
+        scores[:] = np.nan
+        for item in reasons:
+            item.append(reason)
     return {
         "score": scores,
         "status": status,
@@ -515,9 +517,16 @@ def uncertainty_full_analysis(
     random_state=42,
 ):
     """Run the complete Augur QSPR uncertainty workflow."""
-    X_train = _matrix(X_train, "X_train")
-    X_query = _matrix(X_query, "X_query")
+    X_train = _matrix(X_train, "X_train", allow_nan=_has_imputer(primary_model))
+    X_query = _matrix(X_query, "X_query", allow_nan=_has_imputer(primary_model))
     y_train = _vector(y_train, "y_train")
+
+    for name, values, expected in (
+        ("train_smiles", train_smiles, len(X_train)),
+        ("query_smiles", query_smiles, len(X_query)),
+    ):
+        if values is not None and len(values) != expected:
+            raise ValueError(f"{name} must contain one structure per row.")
 
     point = uncertainty_predict(primary_model, X_query, scaler=primary_scaler)
     oof = uncertainty_oof_predictions(
@@ -539,15 +548,16 @@ def uncertainty_full_analysis(
         n_bootstrap=n_bootstrap,
         random_state=random_state,
     )
-    local = uncertainty_local_neighbour_error(
-        X_train,
-        y_train,
-        oof,
-        X_query,
-        k=k_neighbors,
-    )
-    distance_ad = uncertainty_distance_ad(X_train, X_query)
-    range_ad = uncertainty_range_ad(X_train, X_query)
+    # OOF and bootstrap use raw rows so each clone fits its own imputer.
+    # Neighbour and range diagnostics use the already fitted training transform.
+    train_ad, query_ad = X_train, X_query
+    if np.isnan(X_train).any() or np.isnan(X_query).any():
+        imputer = primary_model.named_steps["imputer"]
+        train_ad = imputer.transform(X_train)
+        query_ad = imputer.transform(X_query)
+    local = uncertainty_local_neighbour_error(train_ad, y_train, oof, query_ad, k=k_neighbors)
+    distance_ad = uncertainty_distance_ad(train_ad, query_ad)
+    range_ad = uncertainty_range_ad(train_ad, query_ad)
     similarity_ad = uncertainty_similarity_ad(train_smiles, query_smiles)
     gpr_std = uncertainty_gpr_std(primary_model, X_query, primary_scaler)
 
@@ -649,7 +659,12 @@ def uncertainty_full_analysis(
     })
     for model_index, model_name in enumerate(consensus["names"]):
         safe_name = str(model_name).replace("\n", " ").strip()
-        table[f"prediction_{safe_name}"] = consensus["predictions"][model_index]
+        column = f"prediction_{safe_name}"
+        suffix = 2
+        while column in table:
+            column = f"prediction_{safe_name}_{suffix}"
+            suffix += 1
+        table[column] = consensus["predictions"][model_index]
     if similarity_ad is not None:
         table["maximum_tanimoto_similarity"] = similarity_ad["maximum_similarity"]
         table["similarity_ad_inside"] = similarity_ad["inside"]
