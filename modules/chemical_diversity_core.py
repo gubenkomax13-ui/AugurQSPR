@@ -43,7 +43,7 @@ except Exception:  # pragma: no cover - SAOD module is optional for this diagnos
     saod2_classify_alkane = None
 
 
-CHEMICAL_SPACE_ALGORITHM_VERSION = "chemical_space_1.3"
+CHEMICAL_SPACE_ALGORITHM_VERSION = "chemical_space_1.4"
 
 
 def coerce_boolean_series(values, default: bool = False) -> pd.Series:
@@ -165,7 +165,7 @@ def _build_records(
     if Chem is None or (rdFingerprintGenerator is None and AllChem is None):
         raise RuntimeError("RDKit недоступен: нельзя рассчитать Morgan/Tanimoto диагностику.")
 
-    for row_index, row in data.iterrows():
+    for row_index, (_, row) in enumerate(data.iterrows()):
         smiles = _safe_text(row.get(smiles_col, ""))
         if not smiles:
             invalid_rows.append(_invalid_structure_row(row, row_index, smiles, "empty_smiles"))
@@ -235,10 +235,10 @@ def _pairwise_full(records: list[_MoleculeRecord], top_n: int):
             sim = float(sim)
             sims.append(sim)
             _push_top_pair(top_heap, top_n, sim, i, j)
-            if sim > max_similarity[i]:
+            if nearest_index[i] < 0 or sim > max_similarity[i]:
                 max_similarity[i] = sim
                 nearest_index[i] = j
-            if sim > max_similarity[j]:
+            if nearest_index[j] < 0 or sim > max_similarity[j]:
                 max_similarity[j] = sim
                 nearest_index[j] = i
 
@@ -456,7 +456,7 @@ def _fingerprint_pca_map(
         }
         if target_col and target_col in data.columns:
             item["target"] = pd.to_numeric(
-                pd.Series([data.loc[record.row_index, target_col]]),
+                pd.Series([data.iloc[record.row_index][target_col]]),
                 errors="coerce",
             ).iloc[0]
         rows.append(item)
@@ -597,7 +597,7 @@ def _projection_quality(distance_matrix: np.ndarray, coords: np.ndarray, method:
                 trustworthiness(
                     distance_matrix,
                     coords,
-                    n_neighbors=max(1, min(5, n - 1)),
+                    n_neighbors=max(1, min(5, (n - 1) // 2)),
                     metric="precomputed",
                 )
             )
@@ -891,7 +891,7 @@ def _exact_pattern_hierarchy(
         }
         if target_col and target_col in data.columns:
             item["property"] = pd.to_numeric(
-                pd.Series([data.loc[record.row_index, target_col]]),
+                pd.Series([data.iloc[record.row_index][target_col]]),
                 errors="coerce",
             ).iloc[0]
         rows.append(item)
@@ -1298,7 +1298,7 @@ def _final_chemical_space(
         }
         if target_col and target_col in data.columns:
             item["experimental_value"] = pd.to_numeric(
-                pd.Series([data.loc[record.row_index, target_col]]),
+                pd.Series([data.iloc[record.row_index][target_col]]),
                 errors="coerce",
             ).iloc[0]
         rows.append(item)

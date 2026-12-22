@@ -335,8 +335,10 @@ def structural_filter_analyze_mol(mol):
     formal_charge = int(sum(atom.GetFormalCharge() for atom in mol.GetAtoms()))
     positive_atoms = int(sum(atom.GetFormalCharge() > 0 for atom in mol.GetAtoms()))
     negative_atoms = int(sum(atom.GetFormalCharge() < 0 for atom in mol.GetAtoms()))
-    if positive_atoms > 0 and negative_atoms > 0:
+    if positive_atoms > 0 and negative_atoms > 0 and len(Chem.GetMolFrags(mol)) == 1:
         charge_class = "zwitterion"
+    elif len(Chem.GetMolFrags(mol)) > 1 and positive_atoms > 0 and negative_atoms > 0:
+        charge_class = "salt"
     elif formal_charge > 0:
         charge_class = "cation"
     elif formal_charge < 0:
@@ -468,7 +470,7 @@ def structural_filter_apply(
                 element_hits.append(False)
                 continue
 
-            atom_symbols = set(atom.GetSymbol() for atom in mol.GetAtoms())
+            atom_symbols = set(atom.GetSymbol() for atom in Chem.AddHs(mol).GetAtoms())
 
             if structural_filter_normalize_match_mode(element_mode) == "all":
                 element_hits.append(
@@ -559,7 +561,7 @@ def structural_filter_apply(
             if mol is None:
                 counts.append(0)
             else:
-                counts.append(sum(atom.GetSymbol() == element_count_symbol for atom in mol.GetAtoms()))
+                counts.append(sum(atom.GetSymbol() == element_count_symbol for atom in Chem.AddHs(mol).GetAtoms()))
         count_col = f"element_count_{element_count_symbol}"
         work[count_col] = counts
         element_count_condition = pd.Series(True, index=work.index)

@@ -50,53 +50,46 @@ def _longest_carbon_chain(mol) -> int:
 def _alkane_branch_tags(mol, carbon_count: int) -> List[str]:
     if carbon_count == 0:
         return []
-
-    carbon_degrees = []
-    methyl_branches = 0
-    ethyl_like = False
-
-    for atom in mol.GetAtoms():
-        if atom.GetAtomicNum() != 6:
-            continue
-        carbon_neighbors = [
-            nbr
-            for nbr in atom.GetNeighbors()
-            if nbr.GetAtomicNum() == 6
-        ]
-        carbon_degrees.append(len(carbon_neighbors))
-        if len(carbon_neighbors) >= 3:
-            terminal_carbons = [
-                nbr
-                for nbr in carbon_neighbors
-                if sum(
-                    1
-                    for nn in nbr.GetNeighbors()
-                    if nn.GetAtomicNum() == 6
-                ) == 1
-            ]
-            methyl_branches += len(terminal_carbons)
-
-    longest_chain = _longest_carbon_chain(mol)
-    side_chain_carbons = max(carbon_count - longest_chain, 0)
-    if side_chain_carbons >= 2:
-        ethyl_like = True
-
-    tags = []
-    if all(deg <= 2 for deg in carbon_degrees):
-        tags.append("linear_alkane")
-    else:
-        tags.append("branched_alkane")
-        if methyl_branches == 1:
-            tags.append("monomethyl_alkane")
-        elif methyl_branches == 2:
-            tags.append("dimethyl_alkane")
-        elif methyl_branches == 3:
-            tags.append("trimethyl_alkane")
-        elif methyl_branches > 3:
-            tags.append("highly_branched_alkane")
-        if ethyl_like:
-            tags.append("ethyl_substituted_alkane")
-
+    graph = {a.GetIdx(): [n.GetIdx() for n in a.GetNeighbors() if n.GetAtomicNum() == 6]
+             for a in mol.GetAtoms() if a.GetAtomicNum() == 6}
+    def farthest(start):
+        parents = {start: None}
+        queue = [start]
+        for node in queue:
+            for neighbor in graph[node]:
+                if neighbor not in parents:
+                    parents[neighbor] = node
+                    queue.append(neighbor)
+        return queue[-1], parents
+    endpoint, _ = farthest(next(iter(graph)))
+    other, parents = farthest(endpoint)
+    chain = set()
+    while other is not None:
+        chain.add(other)
+        other = parents[other]
+    branches = []
+    for atom in chain:
+        for neighbor in graph[atom]:
+            if neighbor in chain:
+                continue
+            seen, todo = set(chain), [neighbor]
+            size = 0
+            while todo:
+                node = todo.pop()
+                if node in seen:
+                    continue
+                seen.add(node)
+                size += 1
+                todo.extend(graph[node])
+            branches.append(size)
+    if not branches:
+        return ["linear_alkane"]
+    tags = ["branched_alkane"]
+    methyl_count = branches.count(1)
+    if methyl_count:
+        tags.append({1: "monomethyl_alkane", 2: "dimethyl_alkane", 3: "trimethyl_alkane"}.get(methyl_count, "highly_branched_alkane"))
+    if 2 in branches:
+        tags.append("ethyl_substituted_alkane")
     return tags
 
 
@@ -105,9 +98,11 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     smiles = str(smiles or "").strip()
     mol = Chem.MolFromSmiles(smiles) if smiles else None
 
-    if mol is None:
+    if mol is None or mol.GetNumAtoms() == 0 or len(Chem.GetMolFrags(mol)) != 1:
         return {
             "valid": False,
+            "class_tags": [],
+            "substructure_tags": [],
             "input_smiles": smiles,
             "error": "Invalid SMILES",
         }
@@ -150,20 +145,20 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
         bond.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)
         for bond in mol.GetBonds()
     )
-    if only_c_h and not aromatic and not has_multiple:
+    if only_c_h and carbon_count > 0 and mol.GetRingInfo().NumRings() == 0 and len(Chem.GetMolFrags(mol)) == 1 and not aromatic and not has_multiple:
         class_tags.add("alkane")
         class_tags.update(_alkane_branch_tags(mol, carbon_count))
 
     functional_smarts = {
         "alcohol": "[CX4][OX2H]",
         "phenol": "c[OX2H]",
-        "ether": "[OD2]([#6])[#6]",
-        "aldehyde": "[CX3H1](=O)[#6]",
+        "ether": "[OD2;!$([O]-[CX3](=O))]([#6])[#6]",
+        "aldehyde": "[CX3;H1,H2;!$([C](=O)[O,N,S])](=O)",
         "ketone": "[#6][CX3](=O)[#6]",
         "carboxylic_acid": "[CX3](=O)[OX2H1]",
         "ester": "[CX3](=O)[OX2][#6]",
         "amine": "[NX3;H2,H1,H0;!$(NC=O)]",
-        "amide": "[NX3][CX3](=O)[#6]",
+        "amide": "[NX3][CX3](=O)",
         "nitrile": "[CX2]#N",
         "nitro": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
         "thiol": "[SX2H]",
@@ -180,7 +175,7 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     if "sulfide" in class_tags:
         class_tags.add("thioether")
         substructure_tags.add("thioether")
-    if any(atom.GetAtomicNum() == 16 for atom in mol.GetAtoms()):
+    if _has_substructure(mol, "[#6]-[#16]") or _has_substructure(mol, "[#6]=[#16]"):
         class_tags.add("organosulfur")
 
     halogens = {"F", "Cl", "Br", "I"}
@@ -188,7 +183,7 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
         class_tags.add("halogenated")
         if aromatic:
             class_tags.add("halogenated_aromatic")
-        if any(atom.GetSymbol() == "F" for atom in mol.GetAtoms()) and aromatic:
+        if _has_substructure(mol, "[c]-[F]"):
             class_tags.add("fluoro_aromatic")
             substructure_tags.add("aryl_fluoride")
 
@@ -199,10 +194,32 @@ def classify_smiles_scope(smiles: str) -> Dict[str, Any]:
     ):
         class_tags.add("heterocycle")
 
-    if aromatic and "sulfide" in class_tags:
+    if _has_substructure(mol, "[c]-[SX2]-[#6]"):
         class_tags.add("aryl_sulfide")
 
-    longest_chain = _longest_carbon_chain(mol)
+    # Count contiguous saturated, non-ring carbon atoms.
+    saturated_ids = {a.GetIdx() for a in mol.GetAtoms()
+                     if a.GetAtomicNum() == 6 and a.GetHybridization() == Chem.HybridizationType.SP3
+                     and not a.IsInRing()}
+    adjacency = {i: [n.GetIdx() for n in mol.GetAtomWithIdx(i).GetNeighbors()
+                     if n.GetIdx() in saturated_ids] for i in saturated_ids}
+    def farthest_distance(start):
+        distances = {start: 1}
+        queue = [start]
+        for node in queue:
+            for neighbor in adjacency[node]:
+                if neighbor not in distances:
+                    distances[neighbor] = distances[node] + 1
+                    queue.append(neighbor)
+        endpoint = max(distances, key=distances.get)
+        return endpoint, distances[endpoint], set(distances)
+    remaining = set(adjacency)
+    longest_chain = 0
+    while remaining:
+        endpoint, _, component = farthest_distance(next(iter(remaining)))
+        _, length, _ = farthest_distance(endpoint)
+        longest_chain = max(longest_chain, length)
+        remaining.difference_update(component)
     if longest_chain >= 4:
         class_tags.add("alkyl_chain")
         substructure_tags.add(f"alkyl_chain_C{longest_chain}")
@@ -263,7 +280,7 @@ def find_applicable_models(
             continue
 
         chemical_scope = card.get("chemical_scope")
-        if not isinstance(chemical_scope, dict):
+        if not isinstance(chemical_scope, dict) or not chemical_scope:
             card_result["reasons"].append("chemical_scope модели не задан")
             results.append(card_result)
             continue
