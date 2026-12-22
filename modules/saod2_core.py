@@ -42,7 +42,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.2"
+SAOD_VERSION = "3.3"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -80,12 +80,9 @@ def _saod_experimental_context_id(row):
         "source",
         "batch",
     ]
-    assay = _saod_clean_identifier(row.get("assay_id", ""), "")
-    if assay:
-        return assay
     digest = hashlib.sha1()
     any_value = False
-    for field in fields[1:]:
+    for field in fields:
         value = row.get(field, "")
         text = "" if pd.isna(value) else str(value).strip()
         if text:
@@ -934,15 +931,10 @@ def saod2_check_exact_pattern_smiles_invariance(smiles, n_random=20, random_seed
         }
     rng = np.random.default_rng(int(random_seed))
     smiles_variants = {Chem.MolToSmiles(mol, canonical=True, isomericSmiles=True)}
-    for _ in range(int(max(1, n_random))):
-        smiles_variants.add(
-            Chem.MolToSmiles(
-                mol,
-                canonical=False,
-                doRandom=True,
-                isomericSmiles=True,
-            )
-        )
+    smiles_variants.update(Chem.MolToRandomSmilesVect(
+        mol, int(max(1, n_random)), randomSeed=int(rng.integers(1, 2**31 - 1)),
+        isomericSmiles=True,
+    ))
     rows = []
     for variant in sorted(smiles_variants):
         variant_mol = Chem.MolFromSmiles(variant)
@@ -1105,6 +1097,13 @@ def saod2_detect_functional_class(mol):
                 if neighbor.GetIdx() not in ring_set:
                     attachments.append(neighbor.GetIdx())
         if len(set(attachments)) == 1:
+            attachment = attachments[0]
+            side = saod2_collect_branch(saod2_carbon_graph(mol), attachment,
+                                        next(iter(ring_set)), ring_set)
+            if any(b.GetBondType() != Chem.BondType.SINGLE
+                   for b in mol.GetBonds()
+                   if b.GetBeginAtomIdx() in side and b.GetEndAtomIdx() in side):
+                return "unsupported", {**base_details, "series_reason": "unsaturated side chain"}
             return "alkylbenzene", {
                 **base_details,
                 "ring": benzene_rings[0],
@@ -1229,7 +1228,7 @@ def saod2_general_series_passport(mol):
     elif chemical_class in ["alcohol", "amine", "haloalkane"]:
         match = details.get("match")
         if chemical_class == "haloalkane":
-            hetero = details["atom"]
+            hetero = mol.GetAtomWithIdx(int(details["atom"]))
             carbon_neighbors = [
                 atom for atom in hetero.GetNeighbors()
                 if atom.GetAtomicNum() == 6
@@ -1242,6 +1241,13 @@ def saod2_general_series_passport(mol):
             functional_label = f"{symbol}-{{locant}}"
         else:
             carbon_id = int(match[0])
+            if chemical_class == "amine":
+                hetero = mol.GetAtomWithIdx(int(match[0]))
+                carbons = [a.GetIdx() for a in hetero.GetNeighbors() if a.GetAtomicNum() == 6]
+                if len(carbons) != 1:
+                    result["series_reason"] = "ambiguous functional carbon"
+                    return result
+                carbon_id = carbons[0]
             functional_label = (
                 "OH-{locant}" if chemical_class == "alcohol"
                 else "amine-{locant}"
@@ -1438,6 +1444,10 @@ def saod2_prepare_structures(
         rows.append(base)
 
     desc = pd.DataFrame(rows)
+    # Recomputed columns replace stale derived values from earlier exports.
+    if smiles_col in desc.columns and smiles_col not in {"record_id", "compound_id", "measurement_id", "assay_id", "experimental_context_id", "source_row", "name"}:
+        df = df.drop(columns=[smiles_col])
+    df = df.drop(columns=[col for col in desc.columns if col in df.columns and col not in {property_col, "record_id", "compound_id", "measurement_id", "assay_id", "experimental_context_id", "source_row", "name", "property_value"}])
 
     out = pd.concat(
         [
@@ -1476,16 +1486,11 @@ def saod2_prepare_structures(
     valid = out[key_column].astype(str).str.len() > 0
 
     if valid.any():
-        counts = (
-            out.loc[valid]
-            .groupby(key_column, dropna=False)[key_column]
-            .transform("count")
-        )
-
-        out.loc[valid, "duplicate_structure"] = counts > 1
+        context_counts = out.loc[valid].groupby([key_column, "experimental_context_id"], dropna=False)[key_column].transform("count")
+        out.loc[valid, "duplicate_structure"] = context_counts > 1
         out.loc[valid, "duplicate_key"] = out.loc[valid, key_column].astype(str)
 
-        for _, group in out.loc[valid].groupby(key_column, dropna=False):
+        for _, group in out.loc[valid].groupby([key_column, "experimental_context_id"], dropna=False):
             vals = group["property_value"].dropna().astype(float).values
 
             if len(vals) > 1:
@@ -1554,7 +1559,8 @@ def saod2_replicate_measurement_report(
         return pd.DataFrame()
 
     work = processed.copy()
-    work["_replicate_key"] = work[structure_col].astype(str)
+    context_cols = [c for c in ("experimental_context_id", "assay_id", "activity_unit", "temperature", "endpoint_type", "phase", "laboratory", "source", "batch") if c in work.columns]
+    work["_replicate_key"] = work[structure_col].fillna("").astype(str)
     work = work[work["_replicate_key"].str.len() > 0].copy()
     work[property_value_col] = pd.to_numeric(
         work[property_value_col],
@@ -1565,7 +1571,8 @@ def saod2_replicate_measurement_report(
         return pd.DataFrame()
 
     rows = []
-    for key, group in work.groupby("_replicate_key", dropna=False):
+    for group_key, group in work.groupby(["_replicate_key"] + context_cols, dropna=False):
+        key = group_key[0] if isinstance(group_key, tuple) else group_key
         values = group[property_value_col].astype(float)
         if len(values) < 2:
             continue
@@ -1662,6 +1669,13 @@ def saod2_order_patterns_for_direction(record_a, record_b):
 # Checkability
 
 def saod2_checkability_table(df):
+    if "experimental_context_id" in df and df["experimental_context_id"].nunique(dropna=False) > 1:
+        tables = [saod2_checkability_table(group) for _, group in df.groupby("experimental_context_id", dropna=False)]
+        return pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
+    return _saod2_checkability_table_single_context(df)
+
+
+def _saod2_checkability_table_single_context(df):
     """
     Оценивает проверяемость каждого вещества в SAOD v2.
 
@@ -1956,6 +1970,8 @@ def saod2_checkability_table(df):
     }).fillna("Проверяемость ограничена; требуется ручная интерпретация.")
 
     cols = [
+        "record_id",
+        "experimental_context_id",
         "compound_id",
         "name",
         "canonical_smiles",
@@ -2019,7 +2035,9 @@ def saod2_build_edge_table(df):
 
     rows = []
 
-    for formula, g in alk.groupby("molecular_formula", dropna=False):
+    context_cols = ["experimental_context_id"] if "experimental_context_id" in alk else []
+    for group_key, g in alk.groupby(["molecular_formula"] + context_cols, dropna=False):
+        formula = group_key[0] if isinstance(group_key, tuple) else group_key
         if len(g) < 2:
             continue
 
@@ -2036,13 +2054,6 @@ def saod2_build_edge_table(df):
             pattern_a = reference["exact_pattern"]
             pattern_b = derived["exact_pattern"]
 
-            # Фиксируем порядок паттернов, чтобы edge_label был одинаковым
-            # по всем формулам.
-            if False and pattern_a > pattern_b:
-                a, b = b, a
-                pattern_a = a["exact_pattern"]
-                pattern_b = b["exact_pattern"]
-
             delta = derived["property_value"] - reference["property_value"]
 
             try:
@@ -2054,6 +2065,7 @@ def saod2_build_edge_table(df):
 
             rows.append({
                 "formula": formula,
+                "experimental_context_id": g["experimental_context_id"].iloc[0] if context_cols else "CTX_DEFAULT",
                 "carbon_count": c_count,
                 "edge_label": edge_label,
                 "canonical_pair_id": canonical_pair_id,
@@ -2079,7 +2091,7 @@ def saod2_build_edge_table(df):
                 "value_a": reference.get("property_value", np.nan),
                 "value_b": derived.get("property_value", np.nan),
 
-                "delta_a_minus_b": delta,
+                "delta_a_minus_b": -delta,
                 "delta_derived_minus_reference": delta,
 
                 "is_n_alkane_edge": (
@@ -2134,6 +2146,8 @@ def saod2_aggregate_edge_table_by_formula(raw_edge_table):
         "is_n_alkane_edge",
         "same_substituent_family"
     ]
+    if "experimental_context_id" in raw_edge_table:
+        group_cols.append("experimental_context_id")
 
     for keys, group in raw_edge_table.groupby(group_cols, dropna=False):
         key_dict = dict(zip(group_cols, keys))
@@ -2192,7 +2206,7 @@ def saod2_aggregate_edge_table_by_formula(raw_edge_table):
             "value_b": "; ".join(values_b),
 
             "delta_a_minus_b": median_delta,
-            "delta_derived_minus_reference": median_delta,
+            "delta_derived_minus_reference": -median_delta,
 
             "mean_delta_within_formula": mean_delta,
             "min_delta_within_formula": min_delta,
@@ -2367,7 +2381,11 @@ def saod2_discover_rules(
     rule_rows = []
     edge_detail_rows = []
 
-    for edge_label, g in edge_table.groupby("edge_label", dropna=False):
+    rule_group_cols = ["edge_label"]
+    if "experimental_context_id" in edge_table:
+        rule_group_cols.append("experimental_context_id")
+    for rule_key, g in edge_table.groupby(rule_group_cols, dropna=False):
+        edge_label = rule_key[0] if isinstance(rule_key, tuple) else rule_key
         g = g.sort_values("carbon_count").copy()
 
         if len(g) < min_points:
@@ -2539,6 +2557,7 @@ def saod2_discover_rules(
                     delta_change_text = "разность не изменилась"
 
             edge_detail_rows.append({
+                "experimental_context_id": row.get("experimental_context_id", "CTX_DEFAULT"),
                 "edge_label": edge_label,
                 "formula": row["formula"],
                 "carbon_count": row["carbon_count"],
@@ -2621,6 +2640,7 @@ def saod2_discover_rules(
             recommendation = "Использовать осторожно или не использовать как правило."
 
         rule_rows.append({
+            "experimental_context_id": g["experimental_context_id"].iloc[0] if "experimental_context_id" in g else "CTX_DEFAULT",
             "edge_label": edge_label,
             "pattern_a": g["pattern_a"].iloc[0],
             "pattern_b": g["pattern_b"].iloc[0],
@@ -4019,6 +4039,7 @@ def saod3_aggregate_series_points(memberships):
             "series_domain",
             "coordinate_type",
             "series_coordinate",
+            "experimental_context_id",
         ],
         dropna=False,
     ):
@@ -4593,6 +4614,8 @@ def saod3_analyze_own_series(series_points, min_points=3):
 
 
 def saod3_compare_ordered_series(candidate, reference, min_points=3):
+    candidate = candidate.drop_duplicates("series_coordinate", keep=False)
+    reference = reference.drop_duplicates("series_coordinate", keep=False)
     merged = candidate.merge(
         reference,
         on="series_coordinate",
@@ -4657,7 +4680,11 @@ def saod3_build_reference_hierarchy(series_points, own_summary, min_points=3):
         row["series_id"]: row.to_dict()
         for _, row in own_summary.iterrows()
     }
-    for domain, domain_points in series_points.groupby("series_domain", dropna=False):
+    domain_cols = ["series_domain"]
+    if "experimental_context_id" in series_points:
+        domain_cols.append("experimental_context_id")
+    for domain_key, domain_points in series_points.groupby(domain_cols, dropna=False):
+        domain = domain_key[0] if isinstance(domain_key, tuple) else domain_key
         candidates = []
         for series_id, group in domain_points.groupby("series_id", dropna=False):
             info = own_map.get(series_id)
@@ -4773,6 +4800,7 @@ def saod3_build_transformation_table(memberships):
             rows.append({
                 "transformation_id": f"{va}>>{vb}",
                 "series_id": series_id,
+                "experimental_context_id": a.get("experimental_context_id", "CTX_DEFAULT"),
                 "core_smiles": a["core_smiles"],
                 "variable_a": va,
                 "variable_b": vb,
@@ -4795,10 +4823,11 @@ def saod3_analyze_transformations(transformations, min_contexts=3):
     if transformations.empty:
         return pd.DataFrame(), pd.DataFrame()
 
-    for transformation_id, group in transformations.groupby(
-        "transformation_id",
-        dropna=False,
-    ):
+    group_cols = ["transformation_id"]
+    if "experimental_context_id" in transformations:
+        group_cols.append("experimental_context_id")
+    for group_key, group in transformations.groupby(group_cols, dropna=False):
+        transformation_id = group_key[0] if isinstance(group_key, tuple) else group_key
         contexts = group["core_smiles"].nunique()
         if contexts < min_contexts:
             continue
@@ -4821,6 +4850,7 @@ def saod3_analyze_transformations(transformations, min_contexts=3):
             })
         rules.append({
             "transformation_id": transformation_id,
+            "experimental_context_id": group["experimental_context_id"].iloc[0] if "experimental_context_id" in group else "CTX_DEFAULT",
             "n_contexts": int(contexts),
             "n_pairs": int(len(group)),
             "median_delta": median,
@@ -4860,6 +4890,8 @@ def saod3_build_hierarchical_suspicion(
         for compound_id in str(compound_ids).split(";"):
             compound_id = compound_id.strip()
             if not compound_id:
+                continue
+            if lineage_key and str(lineage_key) in evidence[compound_id]["_lineage"]:
                 continue
             evidence[compound_id][kind] += 1
             if np.isfinite(score):
@@ -4974,6 +5006,7 @@ def saod3_build_hierarchical_suspicion(
 
 def saod3_merge_suspicion(base, hierarchical, processed, checkability):
     identity_columns = [
+        "experimental_context_id",
         "record_id",
         "compound_id",
         "measurement_id",
@@ -5006,7 +5039,9 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
         out["merge_conflict_columns"] = ""
 
     if not hierarchical.empty:
-        out = out.merge(hierarchical, on="compound_id", how="left")
+        if hierarchical["compound_id"].duplicated().any():
+            raise ValueError("Hierarchical SAOD results require unique compound_id")
+        out = out.merge(hierarchical, on="compound_id", how="left", validate="many_to_one")
     if not checkability.empty:
         checkability_columns = [
             "compound_id",
@@ -5025,11 +5060,19 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
             "model_residual_outlier",
             "data_quality_issue",
         ]
-        out = out.merge(
-            checkability[[col for col in checkability_columns if col in checkability.columns]],
-            on="compound_id",
-            how="left",
-        )
+        if "record_id" in checkability and "record_id" in out:
+            checkability_columns.remove("compound_id")
+            checkability_columns.insert(0, "record_id")
+            join_key = "record_id"
+        else:
+            join_key = "compound_id"
+        cols = [col for col in checkability_columns if col in checkability.columns]
+        if checkability[join_key].duplicated().any():
+            relevant = checkability[cols].drop_duplicates()
+            if relevant[join_key].duplicated().any():
+                raise ValueError("Conflicting SAOD checkability for compound_id")
+            checkability = relevant
+        out = out.merge(checkability[cols], on=join_key, how="left", validate="many_to_one")
 
     def status_priority(status):
         text = str(status or "")
@@ -5096,10 +5139,6 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
 
 def saod3_universal_checkability(processed, memberships, hierarchy):
     rows = []
-    membership_counts = (
-        memberships.groupby("compound_id", dropna=False)["series_id"].nunique().to_dict()
-        if not memberships.empty else {}
-    )
     reference_series = set()
     if not hierarchy.empty:
         reference_series = set(
@@ -5113,11 +5152,13 @@ def saod3_universal_checkability(processed, memberships, hierarchy):
 
     for _, row in processed.iterrows():
         compound_id = str(row.get("compound_id", ""))
+        member_key = "record_id" if "record_id" in memberships and "record_id" in row.index else "compound_id"
+        member_value = row.get(member_key, "")
         member_rows = (
-            memberships[memberships["compound_id"] == compound_id]
+            memberships[memberships[member_key].astype(str) == str(member_value)]
             if not memberships.empty else pd.DataFrame()
         )
-        n_series = int(membership_counts.get(compound_id, 0))
+        n_series = int(member_rows["series_id"].nunique()) if not member_rows.empty else 0
         n_reference = (
             int(member_rows["series_id"].isin(reference_series).sum())
             if not member_rows.empty else 0
@@ -5135,6 +5176,7 @@ def saod3_universal_checkability(processed, memberships, hierarchy):
             overall = "почти непроверяемое"
             score = 1
         rows.append({
+            **({"record_id": row["record_id"]} if "record_id" in row.index else {}),
             "compound_id": compound_id,
             "name": row.get("name", ""),
             "canonical_smiles": row.get("canonical_smiles", ""),
@@ -5196,28 +5238,26 @@ def saod3_universal_checkability(processed, memberships, hierarchy):
 
 def saod3_universal_checkability_independent(processed, memberships, hierarchy):
     rows = []
-    membership_counts = (
-        memberships.groupby("compound_id", dropna=False)["series_id"].nunique().to_dict()
-        if not memberships.empty else {}
-    )
     reference_series = set()
     if not hierarchy.empty:
         reference_series = set(
             hierarchy[
                 hierarchy["reference_status"].isin([
-                    "Р±Р°Р·РѕРІС‹Р№ СЂРµС„РµСЂРµРЅС‚РЅС‹Р№ СЂСЏРґ",
-                    "РїРѕРґС‚РІРµСЂР¶РґС‘РЅРЅС‹Р№ СЂРµС„РµСЂРµРЅС‚РЅС‹Р№ СЂСЏРґ",
+                    "базовый референтный ряд",
+                    "подтверждённый референтный ряд",
                 ])
             ]["series_id"]
         )
 
     for _, row in processed.iterrows():
         compound_id = str(row.get("compound_id", ""))
+        member_key = "record_id" if "record_id" in memberships and "record_id" in row.index else "compound_id"
+        member_value = row.get(member_key, "")
         member_rows = (
-            memberships[memberships["compound_id"] == compound_id].copy()
+            memberships[memberships[member_key].astype(str) == str(member_value)].copy()
             if not memberships.empty else pd.DataFrame()
         )
-        n_series = int(membership_counts.get(compound_id, 0))
+        n_series = int(member_rows["series_id"].nunique()) if not member_rows.empty else 0
         n_reference = (
             int(member_rows["series_id"].isin(reference_series).sum())
             if not member_rows.empty else 0
@@ -5271,16 +5311,16 @@ def saod3_universal_checkability_independent(processed, memberships, hierarchy):
         )
 
         if effective_reference_contexts >= 2:
-            overall = "С…РѕСЂРѕС€Рѕ РїСЂРѕРІРµСЂСЏРµРјРѕРµ"
+            overall = "хорошо проверяемое"
             score = 7
         elif effective_reference_contexts == 1:
-            overall = "СѓРјРµСЂРµРЅРЅРѕ РїСЂРѕРІРµСЂСЏРµРјРѕРµ"
+            overall = "умеренно проверяемое"
             score = 5
         elif n_independent_contexts >= 2:
-            overall = "СЃР»Р°Р±Рѕ РїСЂРѕРІРµСЂСЏРµРјРѕРµ"
+            overall = "слабо проверяемое"
             score = 3
         else:
-            overall = "РїРѕС‡С‚Рё РЅРµРїСЂРѕРІРµСЂСЏРµРјРѕРµ"
+            overall = "почти непроверяемое"
             score = 1
 
         structural_support = (
@@ -5300,6 +5340,7 @@ def saod3_universal_checkability_independent(processed, memberships, hierarchy):
         )
 
         rows.append({
+            **({"record_id": row["record_id"]} if "record_id" in row.index else {}),
             "compound_id": compound_id,
             "name": row.get("name", ""),
             "canonical_smiles": row.get("canonical_smiles", ""),
@@ -5325,9 +5366,9 @@ def saod3_universal_checkability_independent(processed, memberships, hierarchy):
             "has_same_pattern_neighbors": n_series > 0,
             "has_formula_isomers": False,
             "has_positional_analogs": n_independent_contexts > 1,
-            "series_checkability": f"РЅР°Р№РґРµРЅРѕ СЂСЏРґРѕРІ: {n_series}",
-            "formula_checkability": "СѓРЅРёРІРµСЂСЃР°Р»СЊРЅР°СЏ СЃС‚СЂСѓРєС‚СѓСЂРЅР°СЏ РїСЂРѕРІРµСЂРєР°",
-            "network_checkability": f"РЅРµР·Р°РІРёСЃРёРјС‹С… РєРѕРЅС‚РµРєСЃС‚РѕРІ: {n_reference_contexts}",
+            "series_checkability": f"найдено рядов: {n_series}",
+            "formula_checkability": "универсальная структурная проверка",
+            "network_checkability": f"независимых контекстов: {n_reference_contexts}",
             "overall_checkability": overall,
             "universal_series_checkability": overall,
             "universal_series_checkability_code": overall_code,
@@ -5345,14 +5386,14 @@ def saod3_universal_checkability_independent(processed, memberships, hierarchy):
             "model_residual_outlier": "not_evaluated",
             "data_quality_issue": "none",
             "checkability_comment": (
-                f"РЎРѕРµРґРёРЅРµРЅРёРµ РІС…РѕРґРёС‚ РІ {n_series} Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РЅР°Р№РґРµРЅРЅС‹С… "
-                f"СЂСЏРґРѕРІ; РЅРµР·Р°РІРёСЃРёРјС‹С… СЃРµРјРµР№СЃС‚РІ: {n_independent_families}; "
-                f"РЅРµР·Р°РІРёСЃРёРјС‹С… СЃС‚СЂСѓРєС‚СѓСЂРЅС‹С… РєРѕРЅС‚РµРєСЃС‚РѕРІ: {n_independent_contexts}."
+                f"Соединение входит в {n_series} автоматически найденных рядов; "
+                f"независимых семейств: {n_independent_families}; "
+                f"независимых структурных контекстов: {n_independent_contexts}."
             ),
             "checkability_recommendation": (
-                "РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РЅРµР·Р°РІРёСЃРёРјС‹Рµ СЃС‚СЂСѓРєС‚СѓСЂРЅС‹Рµ РєРѕРЅС‚РµРєСЃС‚С‹ РґР»СЏ РїСЂРѕРІРµСЂРєРё."
+                "Использовать независимые структурные контексты для проверки."
                 if n_independent_contexts else
-                "РЎС‚СЂСѓРєС‚СѓСЂР° РїР»РѕС…Рѕ РїСЂРѕРІРµСЂСЏРµРјР° РІРЅСѓС‚СЂРё СЌС‚РѕРіРѕ РґР°С‚Р°СЃРµС‚Р°; СЌС‚Рѕ РЅРµ РґРѕРєР°Р·Р°С‚РµР»СЊСЃС‚РІРѕ С€СѓРјР° РґР°РЅРЅС‹С…."
+                "Структура плохо проверяема внутри этого датасета; это не доказательство шума данных."
             ),
         })
     return pd.DataFrame(rows)
@@ -5384,6 +5425,10 @@ def saod2_inject_artificial_errors(
     if n_rows == 0:
         return work, pd.DataFrame()
 
+    if not 0 <= float(fraction) <= 1:
+        raise ValueError("fraction must be between 0 and 1")
+    if float(fraction) == 0:
+        return work, pd.DataFrame()
     n_select = max(1, int(round(float(fraction) * n_rows)))
     n_select = min(n_select, n_rows)
     selected = rng.choice(np.arange(n_rows), size=n_select, replace=False)

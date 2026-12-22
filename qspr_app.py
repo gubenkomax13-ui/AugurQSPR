@@ -238,7 +238,9 @@ def qspr_infer_property_interpretation(property_col):
             "interpretation": QSPR_INTERPRET_HIGHER_ACTIVITY,
             "message": t("property_interpretation.message_higher_activity", col=property_col),
         }
-    if any(marker in compact for marker in lower_markers):
+    import re
+    tokens = re.findall(r"[a-z]+[0-9]*|[0-9]+", norm.lower())
+    if any(marker in tokens for marker in lower_markers):
         return {
             "kind": "activity",
             "label": t("property_interpretation.label_activity"),
@@ -352,13 +354,6 @@ def qspr_context_columns(df, detected=None):
         if field not in detected or detected[field] not in df.columns:
             continue
         col = detected[field]
-        if field != "activity_unit":
-            numeric_share = pd.to_numeric(
-                df[col].astype(str).str.replace(",", ".", regex=False),
-                errors="coerce",
-            ).notna().mean()
-            if numeric_share >= 0.7:
-                continue
         context[field] = col
     return context
 
@@ -415,7 +410,8 @@ def qspr_make_experimental_group_key(df, context_cols):
     cols = [col for col in context_cols.values() if col in df.columns]
     if not cols:
         return pd.Series(["all"] * len(df), index=df.index)
-    return df[cols].fillna("").astype(str).agg(" | ".join, axis=1)
+    import json
+    return df[cols].fillna("").astype(str).apply(lambda row: json.dumps(row.tolist(), ensure_ascii=False), axis=1)
 
 
 def qspr_unit_factor_to_molar(unit):
@@ -8749,8 +8745,26 @@ def saod2_make_review_dataset(original_df, processed, checkability, suspicion):
     ]
 
     proc_small = proc[useful_processed_cols].copy()
-    proc_small["SAOD_row_id"] = range(len(proc_small))
+    if "row_index" in proc.columns and proc["row_index"].is_unique and proc["row_index"].isin(original_df.index).all():
+        proc_small["SAOD_row_id"] = pd.Index(original_df.index).get_indexer(proc["row_index"])
+    elif "canonical_smiles" in proc and proc["canonical_smiles"].is_unique:
+        candidates = [col for col in original_df.columns
+                      if original_df[col].astype(str).tolist() == proc["canonical_smiles"].astype(str).tolist()]
+        if candidates:
+            proc_small["SAOD_row_id"] = range(len(proc_small))
+        else:
+            matches = [col for col in original_df.columns
+                       if original_df[col].is_unique and set(original_df[col].astype(str)) == set(proc["canonical_smiles"].astype(str))]
+            if len(matches) != 1:
+                raise ValueError("SAOD processed rows require an unambiguous source identity")
+            positions = pd.Index(original_df[matches[0]].astype(str)).get_indexer(proc["canonical_smiles"].astype(str))
+            proc_small["SAOD_row_id"] = positions
+    elif len(proc_small) == len(review):
+        proc_small["SAOD_row_id"] = range(len(proc_small))
+    else:
+        raise ValueError("SAOD processed rows require an unambiguous source identity")
 
+    proc = proc.assign(SAOD_row_id=proc_small["SAOD_row_id"].values)
     review = review.merge(
         proc_small,
         on="SAOD_row_id",
@@ -8773,18 +8787,20 @@ def saod2_make_review_dataset(original_df, processed, checkability, suspicion):
 
         chk_cols = [c for c in chk_cols if c in chk.columns]
 
-        if "canonical_smiles" in chk_cols:
-            chk_small = chk[chk_cols].drop_duplicates(
-                subset=["canonical_smiles"],
-                keep="first"
-            )
-
-            review = review.merge(
-                chk_small,
-                on="canonical_smiles",
-                how="left",
-                suffixes=("", "_checkability")
-            )
+        join_key = next((key for key in ("record_id", "compound_id", "canonical_smiles")
+                         if key in chk.columns and key in proc.columns
+                         and chk[key].is_unique and proc[key].is_unique), None)
+        if join_key:
+            lookup = chk.set_index(join_key)
+            for col in chk_cols:
+                if col != join_key:
+                    review[col if col not in review else col + "_checkability"] = review["SAOD_row_id"].map(pd.Series(proc[join_key].map(lookup[col]).values, index=proc["SAOD_row_id"]))
+        elif len(chk) == len(proc) and "canonical_smiles" in chk and "canonical_smiles" in proc and chk["canonical_smiles"].reset_index(drop=True).equals(proc["canonical_smiles"].reset_index(drop=True)):
+            for col in chk_cols:
+                if col != "canonical_smiles":
+                    review[col if col not in review else col + "_checkability"] = review["SAOD_row_id"].map(pd.Series(chk[col].values, index=proc["SAOD_row_id"]))
+        else:
+            raise ValueError("Ambiguous SAOD checkability identity")
 
     if suspicion is not None and not suspicion.empty:
         susp = suspicion.copy()
@@ -8801,18 +8817,20 @@ def saod2_make_review_dataset(original_df, processed, checkability, suspicion):
 
         susp_cols = [c for c in susp_cols if c in susp.columns]
 
-        if "canonical_smiles" in susp_cols:
-            susp_small = susp[susp_cols].drop_duplicates(
-                subset=["canonical_smiles"],
-                keep="first"
-            )
-
-            review = review.merge(
-                susp_small,
-                on="canonical_smiles",
-                how="left",
-                suffixes=("", "_suspicion")
-            )
+        join_key = next((key for key in ("record_id", "compound_id", "canonical_smiles")
+                         if key in susp.columns and key in proc.columns
+                         and susp[key].is_unique and proc[key].is_unique), None)
+        if join_key:
+            lookup = susp.set_index(join_key)
+            for col in susp_cols:
+                if col != join_key:
+                    review[col if col not in review else col + "_suspicion"] = review["SAOD_row_id"].map(pd.Series(proc[join_key].map(lookup[col]).values, index=proc["SAOD_row_id"]))
+        elif len(susp) == len(proc) and "canonical_smiles" in susp and "canonical_smiles" in proc and susp["canonical_smiles"].reset_index(drop=True).equals(proc["canonical_smiles"].reset_index(drop=True)):
+            for col in susp_cols:
+                if col != "canonical_smiles":
+                    review[col if col not in review else col + "_suspicion"] = review["SAOD_row_id"].map(pd.Series(susp[col].values, index=proc["SAOD_row_id"]))
+        else:
+            raise ValueError("Ambiguous SAOD suspicion identity")
 
     def auto_decision(row):
         if _qspr_bool_setting(row.get("valid_structure")) is False:
