@@ -1376,7 +1376,7 @@ def saod2_prepare_structures(
 
     rows = []
 
-    for idx, row in df.iterrows():
+    for source_position, (idx, row) in enumerate(df.iterrows()):
         smiles = row.get(smiles_col, "")
 
         mol, canonical_smiles, inchikey, structure_status = saod2_standardize_smiles(
@@ -1387,6 +1387,7 @@ def saod2_prepare_structures(
 
         base = {
             "row_index": idx,
+            "_saod_source_position": source_position,
             "record_id": row.get("record_id", ""),
             "compound_id": row.get("compound_id", ""),
             "measurement_id": row.get("measurement_id", ""),
@@ -1454,7 +1455,6 @@ def saod2_prepare_structures(
             df.reset_index(drop=True),
             desc.drop(
                 columns=[
-                    "row_index",
                     "record_id",
                     "compound_id",
                     "measurement_id",
@@ -5028,7 +5028,10 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
     if base.empty:
         out = identity.copy()
     else:
-        out = identity.merge(base, on="compound_id", how="left", suffixes=("", "_old"))
+        join_key = "record_id" if "record_id" in identity and "record_id" in base else "compound_id"
+        out = identity.merge(
+            base, on=join_key, how="left", suffixes=("", "_old"), validate="many_to_one"
+        )
         merge_conflicts = _saod_conflicting_old_columns(out)
         out.attrs["merge_conflicts"] = merge_conflicts
         out["merge_conflict_count"] = int(sum(item["n_conflicts"] for item in merge_conflicts))
@@ -5664,6 +5667,7 @@ def run_saod2_analysis(
             failed_df["compound_id"] = failed_df["record_id"].astype(str)
         if "name" not in failed_df.columns:
             failed_df["name"] = ""
+        failed_df["_saod_source_position"] = np.arange(len(failed_df))
         failed_df["input_smiles"] = failed_df.get(smiles_col, "")
         failed_df["canonical_smiles"] = ""
         failed_df["property_value"] = np.nan

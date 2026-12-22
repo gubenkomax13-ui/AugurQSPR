@@ -8745,7 +8745,12 @@ def saod2_make_review_dataset(original_df, processed, checkability, suspicion):
     ]
 
     proc_small = proc[useful_processed_cols].copy()
-    if "row_index" in proc.columns and proc["row_index"].is_unique and proc["row_index"].isin(original_df.index).all():
+    if "_saod_source_position" in proc.columns:
+        positions = proc["_saod_source_position"]
+        if not positions.is_unique or not positions.isin(range(len(review))).all():
+            raise ValueError("Invalid SAOD source row positions")
+        proc_small["SAOD_row_id"] = positions.astype(int)
+    elif "row_index" in proc.columns and original_df.index.is_unique and proc["row_index"].is_unique and proc["row_index"].isin(original_df.index).all():
         proc_small["SAOD_row_id"] = pd.Index(original_df.index).get_indexer(proc["row_index"])
     elif "canonical_smiles" in proc and proc["canonical_smiles"].is_unique:
         candidates = [col for col in original_df.columns
@@ -8833,13 +8838,13 @@ def saod2_make_review_dataset(original_df, processed, checkability, suspicion):
             raise ValueError("Ambiguous SAOD suspicion identity")
 
     def auto_decision(row):
-        if _qspr_bool_setting(row.get("valid_structure")) is False:
+        if _qspr_bool_setting(row.get("valid_structure_saod", row.get("valid_structure"))) is False:
             return t('saod2_review.auto_exclude_invalid')
 
-        if _qspr_bool_setting(row.get("duplicate_conflict")) is True:
+        if _qspr_bool_setting(row.get("duplicate_conflict_saod", row.get("duplicate_conflict"))) is True:
             return t('saod2_review.auto_check_exclude_conflict')
 
-        status = str(row.get("final_status", "")).strip().lower()
+        status = str(row.get("final_status_suspicion", row.get("final_status", ""))).strip().lower()
 
         if status in [
             t('saod2_review.status_critical'),
