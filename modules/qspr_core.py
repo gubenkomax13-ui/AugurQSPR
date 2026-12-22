@@ -2181,7 +2181,7 @@ def qspr_calc_xtb_descriptors_dataframe(
             accuracy=accuracy,
             electronic_temperature=electronic_temperature,
             max_iterations=max_iterations,
-            random_seed=random_seed + int(local_i),
+            random_seed=random_seed,
             max_embed_attempts=max_embed_attempts,
             conformer_mode=conformer_mode,
             conformer_count=conformer_count,
@@ -2232,6 +2232,7 @@ def qspr_calc_xtb_descriptors_dataframe(
 
     xtb_service_cols = {
         "xtb_status",
+        "xtb_charge_status",
         "xtb_error",
         "xtb_message",
         "xtb_gradient_norm",

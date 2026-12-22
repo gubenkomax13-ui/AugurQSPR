@@ -5546,15 +5546,18 @@ def qspr_connect_spectral_descriptors_to_session(
 def _qspr_descriptor_table_row_positions(work, source_name):
     if work is None or not isinstance(work, pd.DataFrame) or work.empty:
         return pd.Series(dtype="Int64")
+    positions = None
     for column in ("_original_index", "row_index", "row_position"):
-        if column in work.columns:
-            values = pd.to_numeric(work[column], errors="coerce")
-            if values.notna().all():
-                return values.astype(int)
-            raise ValueError(
-                f"{source_name} descriptor table contains invalid {column} values."
-            )
-    return pd.Series(np.arange(len(work), dtype=int), index=work.index)
+        if column not in work:
+            continue
+        values = pd.to_numeric(work[column], errors="coerce")
+        if not np.isfinite(values).all() or not values.ge(0).all() or not values.mod(1).eq(0).all() or not values.is_unique:
+            raise ValueError(f"{source_name} descriptor table contains invalid {column} values.")
+        values = values.astype(int)
+        if positions is not None and not positions.equals(values):
+            raise ValueError(f"{source_name} descriptor table contains inconsistent row positions.")
+        positions = values
+    return positions if positions is not None else pd.Series(np.arange(len(work), dtype=int), index=work.index)
 
 
 def qspr_descriptor_row_set(df, source_name):
@@ -6164,9 +6167,12 @@ def qspr_make_morfeus_bundle_from_dataframe(morfeus_df, target_col):
         c for c in work.columns
         if str(c).startswith("morfeus_")
         and c not in service_cols
+        and not str(c).endswith("_setting")
     ]
 
-    work[target_col] = qspr_core.qspr_to_numeric(work[target_col])
+    work[target_col] = work[target_col].map(lambda value: data_quality_core.parse_target_value(value)).map(
+        lambda parsed: parsed.value if not parsed.censor else np.nan
+    )
 
     for col in descriptor_cols:
         work[col] = pd.to_numeric(work[col], errors="coerce")
@@ -6187,16 +6193,8 @@ def qspr_make_morfeus_bundle_from_dataframe(morfeus_df, target_col):
     if work.empty:
         raise ValueError(t('morfeus.bundle_no_valid_rows', statuses=status_counts))
 
+    # Preserve missing values for the imputer fitted inside each training fold.
     df_desc = work[descriptor_cols].copy()
-
-    # Заполняем оставшиеся NaN медианами колонок.
-    for col in descriptor_cols:
-        median_value = df_desc[col].median()
-
-        if pd.isna(median_value):
-            median_value = 0.0
-
-        df_desc[col] = df_desc[col].fillna(median_value)
 
     return {
         "X_all": df_desc.values.astype(float),
@@ -6232,9 +6230,14 @@ def qspr_append_morfeus_to_bundle(base_bundle, morfeus_df, target_col):
     morfeus_desc = morfeus_bundle["df_desc"].copy()
     morfeus_desc["_original_index"] = list(morfeus_bundle["valid_indices"])
 
+    overlap = set(base_bundle["desc_names"]) & set(morfeus_bundle["desc_names"])
+    if overlap:
+        raise ValueError(f"Descriptor sources contain overlapping feature names: {sorted(overlap)}")
+
     merged = base_desc.merge(
         morfeus_desc,
         on="_original_index",
+        validate="one_to_one",
         how="inner"
     )
 
@@ -6305,6 +6308,7 @@ def qspr_make_dscribe_bundle_from_dataframe(dscribe_df, target_col):
         "dscribe_3d_status",
         "dscribe_3d_message",
         "dscribe_coulomb_status",
+        "dscribe_max_atoms",
         target_col,
     }
 
@@ -6312,9 +6316,12 @@ def qspr_make_dscribe_bundle_from_dataframe(dscribe_df, target_col):
         c for c in work.columns
         if str(c).startswith("dscribe_")
         and c not in service_cols
+        and not str(c).endswith("_setting")
     ]
 
-    work[target_col] = qspr_core.qspr_to_numeric(work[target_col])
+    work[target_col] = work[target_col].map(lambda value: data_quality_core.parse_target_value(value)).map(
+        lambda parsed: parsed.value if not parsed.censor else np.nan
+    )
 
     for col in descriptor_cols:
         work[col] = pd.to_numeric(work[col], errors="coerce")
@@ -6335,15 +6342,8 @@ def qspr_make_dscribe_bundle_from_dataframe(dscribe_df, target_col):
     if work.empty:
         raise ValueError(t('dscribe.bundle_no_valid_rows', statuses=status_counts))
 
+    # Preserve missing values for the imputer fitted inside each training fold.
     df_desc = work[descriptor_cols].copy()
-
-    for col in descriptor_cols:
-        median_value = df_desc[col].median()
-
-        if pd.isna(median_value):
-            median_value = 0.0
-
-        df_desc[col] = df_desc[col].fillna(median_value)
 
     return {
         "X_all": df_desc.values.astype(float),
@@ -6379,9 +6379,14 @@ def qspr_append_dscribe_to_bundle(base_bundle, dscribe_df, target_col):
     dscribe_desc = dscribe_bundle["df_desc"].copy()
     dscribe_desc["_original_index"] = list(dscribe_bundle["valid_indices"])
 
+    overlap = set(base_bundle["desc_names"]) & set(dscribe_bundle["desc_names"])
+    if overlap:
+        raise ValueError(f"Descriptor sources contain overlapping feature names: {sorted(overlap)}")
+
     merged = base_desc.merge(
         dscribe_desc,
         on="_original_index",
+        validate="one_to_one",
         how="inner"
     )
 
@@ -6441,6 +6446,7 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
 
     xtb_service_cols = {
         "xtb_status",
+        "xtb_charge_status",
         "xtb_error",
         "xtb_message",
         "xtb_gradient_norm",
@@ -6457,6 +6463,7 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
     descriptor_cols = [
         c for c in work.columns
         if str(c).startswith("xtb_") and c not in xtb_service_cols
+        and not str(c).endswith("_setting")
     ]
 
     if not descriptor_cols:
@@ -6475,7 +6482,9 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
     if work.empty:
         raise ValueError(t('xtb.bundle_no_ok_rows', statuses=status_counts))
 
-    work[target_col] = qspr_core.qspr_to_numeric(work[target_col])
+    work[target_col] = work[target_col].map(lambda value: data_quality_core.parse_target_value(value)).map(
+        lambda parsed: parsed.value if not parsed.censor else np.nan
+    )
 
     for col in descriptor_cols:
         work[col] = pd.to_numeric(work[col], errors="coerce")
@@ -6509,16 +6518,8 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
     if work.empty:
         raise ValueError(t('xtb.bundle_no_valid_rows', statuses=status_counts))
 
+    # Preserve missing values for the imputer fitted inside each training fold.
     df_desc = work[descriptor_cols].copy()
-
-    # Заполняем оставшиеся NaN медианами колонок, чтобы модель могла обучаться.
-    for col in descriptor_cols:
-        median_value = df_desc[col].median()
-
-        if pd.isna(median_value):
-            median_value = 0.0
-
-        df_desc[col] = df_desc[col].fillna(median_value)
 
     return {
         "X_all": df_desc.values.astype(float),
@@ -6557,9 +6558,14 @@ def qspr_append_xtb_to_bundle(base_bundle, xtb_df, target_col, merge_policy="inn
     if merge_policy not in {"inner", "left"}:
         raise ValueError(f"Unsupported descriptor merge policy: {merge_policy}")
 
+    overlap = set(base_bundle["desc_names"]) & set(xtb_bundle["desc_names"])
+    if overlap:
+        raise ValueError(f"Descriptor sources contain overlapping feature names: {sorted(overlap)}")
+
     merged = base_desc.merge(
         xtb_desc,
         on="_original_index",
+        validate="one_to_one",
         how=merge_policy
     )
 
@@ -8055,6 +8061,8 @@ def validate_descriptor_bundle(bundle):
         raise ValueError("Descriptor bundle df_desc must be a DataFrame.")
     if X_all.ndim != 2:
         raise ValueError("Descriptor matrix X_all must be two-dimensional.")
+    if y_all.ndim != 1:
+        raise ValueError("Descriptor bundle expects a one-dimensional target.")
     if len(df_desc) != X_all.shape[0]:
         raise ValueError("Descriptor bundle mismatch: len(df_desc) != len(X_all).")
     if X_all.shape[0] != len(y_all):
@@ -8065,6 +8073,14 @@ def validate_descriptor_bundle(bundle):
         raise ValueError("Descriptor bundle mismatch: X_all.shape[1] != len(desc_names).")
     if [str(col) for col in df_desc.columns] != desc_names:
         raise ValueError("Descriptor bundle mismatch: df_desc columns do not match desc_names.")
+
+    positions = bundle.get("row_positions", valid_indices)
+    identity = pd.DataFrame({"row_index": valid_indices, "row_position": positions})
+    _qspr_descriptor_table_row_positions(identity, "Descriptor bundle")
+    if not df_desc.columns.is_unique:
+        raise ValueError("Descriptor bundle contains duplicate descriptor names.")
+    if not np.array_equal(df_desc.to_numpy(dtype=float), X_all.astype(float), equal_nan=True):
+        raise ValueError("Descriptor bundle mismatch: df_desc values differ from X_all.")
 
     return {
         "df_desc": df_desc.copy(),
