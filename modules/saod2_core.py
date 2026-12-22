@@ -4064,6 +4064,8 @@ def saod3_aggregate_series_points(memberships):
             "n_replicates": int(len(values)),
             "coordinate_metric_role": str(group["coordinate_metric_role"].iloc[0]),
             "experimental_context_id": str(group["experimental_context_id"].iloc[0]),
+            "_record_identity": tuple(sorted(set(group["record_id"].astype(str)) - {""})),
+            "_compound_identity": tuple(sorted(set(group["compound_id"].astype(str)) - {""})),
             "record_ids": "; ".join(
                 sorted(set(group["record_id"].astype(str)))
             ),
@@ -4368,6 +4370,9 @@ def saod3_analyze_own_series(series_points, min_points=3):
             group["_compound_ids_text"] = group.get("compound_ids", "").astype(str)
             agg_map = {col: "first" for col in group.columns if col != "series_coordinate"}
             agg_map["property_value"] = "mean"
+            for column in ("_record_identity", "_compound_identity"):
+                if column in group:
+                    agg_map[column] = lambda values: tuple(sorted({item for group_ids in values for item in group_ids}))
             agg_map["_compound_ids_text"] = (
                 lambda values: ";".join(
                     sorted({str(value) for value in values if str(value).strip()})
@@ -4643,6 +4648,7 @@ def saod3_compare_ordered_series(candidate, reference, min_points=3):
         "candidate_series_id": merged["series_id_candidate"],
         "reference_series_id": merged["series_id_reference"],
         "candidate_compound_ids": merged["compound_ids_candidate"],
+        "_candidate_record_identity": merged.get("_record_identity_candidate", None),
         "reference_compound_ids": merged["compound_ids_reference"],
         "candidate_names": merged["names_candidate"],
         "reference_names": merged["names_reference"],
@@ -4805,6 +4811,8 @@ def saod3_build_transformation_table(memberships):
                 "variable_a": va,
                 "variable_b": vb,
                 "compound_a_id": a["compound_id"],
+                "_record_a_id": (a["record_id"],) if a.get("record_id") else (),
+                "_record_b_id": (b["record_id"],) if b.get("record_id") else (),
                 "compound_b_id": b["compound_id"],
                 "name_a": a["name"],
                 "name_b": b["name"],
@@ -4886,24 +4894,30 @@ def saod3_build_hierarchical_suspicion(
         "_lineage": set(),
     })
 
-    def add(compound_ids, kind, score, text, lineage_key=""):
-        for compound_id in str(compound_ids).split(";"):
+    def add(compound_ids, kind, score, text, lineage_key="", record_ids=None):
+        use_records = isinstance(record_ids, (list, tuple)) and bool(record_ids)
+        identifiers = record_ids if use_records else compound_ids
+        if not isinstance(identifiers, (list, tuple)):
+            identifiers = str(identifiers).split("; ") if kind != "transformation_breaks" else [identifiers]
+        identity_col = "record_id" if use_records else "compound_id"
+        for compound_id in identifiers:
             compound_id = compound_id.strip()
             if not compound_id:
                 continue
-            if lineage_key and str(lineage_key) in evidence[compound_id]["_lineage"]:
+            key = (identity_col, compound_id)
+            if lineage_key and str(lineage_key) in evidence[key]["_lineage"]:
                 continue
-            evidence[compound_id][kind] += 1
+            evidence[key][kind] += 1
             if np.isfinite(score):
                 score = float(score)
-                evidence[compound_id]["_scores"].append(score)
-                evidence[compound_id]["max_hierarchical_score"] = max(
-                    evidence[compound_id]["max_hierarchical_score"],
+                evidence[key]["_scores"].append(score)
+                evidence[key]["max_hierarchical_score"] = max(
+                    evidence[key]["max_hierarchical_score"],
                     score,
                 )
             if lineage_key:
-                evidence[compound_id]["_lineage"].add(str(lineage_key))
-            evidence[compound_id]["hierarchical_evidence"].append(str(text))
+                evidence[key]["_lineage"].add(str(lineage_key))
+            evidence[key]["hierarchical_evidence"].append(str(text))
 
     if not own_details.empty:
         own_breaks = own_details[
@@ -4911,10 +4925,11 @@ def saod3_build_hierarchical_suspicion(
         ]
         for _, row in own_breaks.iterrows():
             add(
-                row.get("compound_ids", ""),
+                row.get("_compound_identity", row.get("compound_ids", "")),
                 "own_series_breaks",
                 row.get("own_series_score", np.nan),
                 f"own_series {row.get('series_id', '')}",
+                record_ids=row.get("_record_identity", (row["record_ids"],) if row.get("record_ids") else ()),
                 lineage_key=f"own::{row.get('series_id', '')}::{row.get('compound_ids', '')}",
             )
 
@@ -4928,6 +4943,7 @@ def saod3_build_hierarchical_suspicion(
                 "reference_breaks",
                 row.get("combined_score", np.nan),
                 f"reference {row.get('candidate_series_id', '')} vs {row.get('reference_series_id', '')}",
+                record_ids=row.get("_candidate_record_identity"),
                 lineage_key=(
                     f"reference::{row.get('candidate_series_id', '')}"
                     f"::{row.get('reference_series_id', '')}"
@@ -4946,6 +4962,7 @@ def saod3_build_hierarchical_suspicion(
                     "transformation_breaks",
                     row.get("transformation_score", np.nan),
                     f"transformation {row.get('transformation_id', '')}",
+                    record_ids=row.get("_" + column.replace("compound", "record")),
                     lineage_key=(
                         f"transformation::{row.get('transformation_id', '')}"
                         f"::{row.get('core_smiles', '')}"
@@ -4954,7 +4971,7 @@ def saod3_build_hierarchical_suspicion(
                 )
 
     rows = []
-    for compound_id, item in evidence.items():
+    for (identity_col, compound_id), item in evidence.items():
         independent_types = sum([
             item["own_series_breaks"] > 0,
             item["reference_breaks"] > 0,
@@ -4992,7 +5009,7 @@ def saod3_build_hierarchical_suspicion(
             if not str(key).startswith("_")
         }
         rows.append({
-            "compound_id": compound_id,
+            identity_col: compound_id,
             **public_item,
             "hierarchical_breaks_total": total,
             "independent_evidence_types": independent_types,
@@ -5042,9 +5059,11 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
         out["merge_conflict_columns"] = ""
 
     if not hierarchical.empty:
-        if hierarchical["compound_id"].duplicated().any():
-            raise ValueError("Hierarchical SAOD results require unique compound_id")
-        out = out.merge(hierarchical, on="compound_id", how="left", validate="many_to_one")
+        join_key = "record_id" if "record_id" in hierarchical and "record_id" in out else "compound_id"
+        evidence_rows = hierarchical.dropna(subset=[join_key])
+        other_key = "compound_id" if join_key == "record_id" else "record_id"
+        out = out.merge(evidence_rows.drop(columns=[other_key], errors="ignore"),
+                        on=join_key, how="left", validate="many_to_one")
     if not checkability.empty:
         checkability_columns = [
             "compound_id",
@@ -5414,8 +5433,8 @@ def saod2_inject_artificial_errors(
     """
     Creates a labelled SAOD stress-test dataset by injecting controlled errors.
 
-    The returned labels table uses compound_id so detection quality can be
-    measured after SAOD standardisation and aggregation.
+    Labels carry record_id for measurement-level evaluation and compound_id
+    for compatibility with older evaluation tables.
     """
     work = input_df.copy().reset_index(drop=True)
     if "compound_id" not in work.columns:
@@ -5434,12 +5453,15 @@ def saod2_inject_artificial_errors(
         return work, pd.DataFrame()
     n_select = max(1, int(round(float(fraction) * n_rows)))
     n_select = min(n_select, n_rows)
+    if "record_id" not in work:
+        work["record_id"] = [f"stress_record_{idx}" for idx in range(n_rows)]
     selected = rng.choice(np.arange(n_rows), size=n_select, replace=False)
     labels = []
 
-    def add_label(idx, original_value, mutated_value, original_smiles=None, mutated_smiles=None):
+    def add_label(idx, original_value, mutated_value, original_smiles=None, mutated_smiles=None, record_id=None):
         labels.append({
             "row_index": int(idx),
+            "record_id": str(work.loc[idx, "record_id"] if record_id is None else record_id),
             "compound_id": str(work.loc[idx, "compound_id"]),
             "error_type": error_type,
             "original_value": original_value,
@@ -5456,6 +5478,8 @@ def saod2_inject_artificial_errors(
             if not np.isfinite(old):
                 continue
             new = float(old) * factor
+            if not np.isfinite(new) or new == old:
+                continue
             work.loc[idx, property_col] = new
             add_label(idx, old, new)
 
@@ -5464,14 +5488,17 @@ def saod2_inject_artificial_errors(
             values = work.loc[selected, property_col].to_numpy(copy=True)
             rotated = np.roll(values, 1)
             for idx, old, new in zip(selected, values, rotated):
+                if pd.isna(old) or pd.isna(new) or old == new:
+                    continue
                 work.loc[idx, property_col] = new
                 add_label(idx, old, new)
 
     elif error_type == "replace_smiles":
         smiles_values = work[smiles_col].astype(str).to_numpy(copy=True)
         donors = np.arange(n_rows)
+        canonical = np.array([saod2_standardize_smiles(value)[1] for value in smiles_values])
         for idx in selected:
-            donor_pool = donors[donors != idx]
+            donor_pool = donors[(canonical != canonical[idx]) & (canonical != "")]
             if len(donor_pool) == 0:
                 continue
             donor = int(rng.choice(donor_pool))
@@ -5490,9 +5517,16 @@ def saod2_inject_artificial_errors(
                 continue
             duplicate = work.loc[idx].copy()
             new = float(old) * factor
+            if not np.isfinite(new) or new == old:
+                continue
             duplicate[property_col] = new
+            used_record_ids = set(work["record_id"].astype(str)) | {str(row["record_id"]) for row in duplicates}
+            duplicate_id = f"{duplicate['record_id']}_stress_duplicate"
+            while duplicate_id in used_record_ids:
+                duplicate_id += "_"
+            duplicate["record_id"] = duplicate_id
             duplicates.append(duplicate)
-            add_label(idx, old, new, work.loc[idx, smiles_col], work.loc[idx, smiles_col])
+            add_label(idx, old, new, work.loc[idx, smiles_col], work.loc[idx, smiles_col], record_id=duplicate_id)
         if duplicates:
             work = pd.concat([work, pd.DataFrame(duplicates)], ignore_index=True)
 
@@ -5539,8 +5573,9 @@ def saod2_evaluate_artificial_error_detection(
         return pd.DataFrame()
 
     scored = suspicion.copy()
-    scored["compound_id"] = scored["compound_id"].astype(str)
-    injected_ids = set(injected_labels["compound_id"].astype(str))
+    identity_col = "record_id" if "record_id" in scored and "record_id" in injected_labels else "compound_id"
+    scored[identity_col] = scored[identity_col].astype(str)
+    injected_ids = set(injected_labels[identity_col].astype(str))
     status_score = {
         SAOD_STATUS_UNCHECKABLE: 0.0,
         SAOD_STATUS_AGREED: 0.0,
@@ -5548,7 +5583,7 @@ def saod2_evaluate_artificial_error_detection(
         SAOD_STATUS_STRUCTURAL_MISMATCH: 2.0,
         SAOD_STATUS_PRIORITY_REVIEW: 3.0,
     }
-    scored["_truth"] = scored["compound_id"].isin(injected_ids).astype(int)
+    scored["_truth"] = scored[identity_col].isin(injected_ids).astype(int)
     scored["_detected"] = scored["final_status"].isin(detected_statuses).astype(int)
     scored["_score"] = scored["final_status"].map(status_score).fillna(0.0)
     if "max_edge_score" in scored.columns:

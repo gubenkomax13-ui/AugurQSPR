@@ -41,7 +41,7 @@ DISPLAY_UNITS = ["M", "mM", "uM", "nM", "pM"]
 
 
 def normalize_unit(value) -> str:
-    text = str(value or "").strip()
+    text = "" if pd.isna(value) else str(value).strip()
     if not text or text.lower() in {"nan", "none", "null"}:
         return ""
     text = text.replace("μ", "u").replace("µ", "u")
@@ -86,7 +86,7 @@ def parse_target_value(value) -> ParsedTarget:
         censor = match.group(1)
         text = match.group(2)
 
-    number_match = re.search(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", text)
+    number_match = re.fullmatch(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?", text.strip())
     if not number_match:
         return ParsedTarget(np.nan, censor, raw)
 
@@ -94,7 +94,7 @@ def parse_target_value(value) -> ParsedTarget:
         numeric = float(number_match.group(0))
     except Exception:
         numeric = np.nan
-    return ParsedTarget(numeric, censor, raw)
+    return ParsedTarget(numeric if np.isfinite(numeric) else np.nan, censor, raw)
 
 
 def _safe_numeric_series(series: pd.Series) -> tuple[pd.Series, pd.Series]:
@@ -144,9 +144,10 @@ def _collapse_replicates(
             output_rows.append(group.iloc[0].copy())
             continue
 
-        mean_value = float(finite.mean()) if len(finite) else np.nan
-        median_value = float(finite.median()) if len(finite) else np.nan
-        std_value = float(finite.std(ddof=1)) if len(finite) > 1 else 0.0 if len(finite) == 1 else np.nan
+        scale = float(finite.abs().max()) if len(finite) else 0.0
+        mean_value = float((finite / scale).mean() * scale) if scale else 0.0 if len(finite) else np.nan
+        median_value = float((finite / scale).median() * scale) if scale else mean_value
+        std_value = float((finite / scale).std(ddof=1) * scale) if len(finite) > 1 and scale else 0.0 if len(finite) > 1 else 0.0 if len(finite) == 1 else np.nan
         min_value = float(finite.min()) if len(finite) else np.nan
         max_value = float(finite.max()) if len(finite) else np.nan
         range_value = float(max_value - min_value) if np.isfinite(min_value) and np.isfinite(max_value) else np.nan
@@ -225,6 +226,13 @@ def run_input_data_quality_control(
         }
     if target_col not in df.columns:
         raise ValueError(f"Target column not found: {target_col}")
+
+    censored_policy = str(censored_policy).strip().lower()
+    replicate_policy = str(replicate_policy).strip().lower()
+    if censored_policy not in {"exclude", "keep_boundary"}:
+        raise ValueError(f"Unsupported censored policy: {censored_policy}")
+    if replicate_policy not in {"median", "mean", "keep_all"}:
+        raise ValueError(f"Unsupported replicate policy: {replicate_policy}")
 
     work = df.copy().reset_index(drop=True)
     audit_rows: list[dict] = []
@@ -361,7 +369,6 @@ def run_input_data_quality_control(
 
     work["_data_quality_excluded"] = exclude_mask
     work["_data_quality_exclusion_reason"] = exclude_reasons
-    excluded_df = work.loc[exclude_mask].copy().reset_index(drop=True)
     cleaned = work.loc[~exclude_mask].copy()
 
     replicate_group_cols = _row_key_columns(cleaned, smiles_col, context_cols=context_cols)
@@ -372,6 +379,14 @@ def run_input_data_quality_control(
         policy=replicate_policy,
         audit_rows=audit_rows,
     )
+
+    merged_rows = [
+        item["original_row"] - 1 for item in audit_rows
+        if item["reason"] == "repeated_measurement_merged"
+    ]
+    work.loc[merged_rows, "_data_quality_excluded"] = True
+    work.loc[merged_rows, "_data_quality_exclusion_reason"] = "repeated_measurement_merged"
+    excluded_df = work.loc[work["_data_quality_excluded"]].copy()
 
     cleaned = cleaned.drop(columns=["_data_quality_excluded", "_data_quality_exclusion_reason"], errors="ignore")
     summary_df = pd.DataFrame(

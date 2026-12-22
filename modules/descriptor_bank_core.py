@@ -260,10 +260,7 @@ def descriptor_bank_get_cached_and_missing(
             )
 
         # Удаляем дублирующиеся bank-колонки после merge.
-        drop_cols = [
-            c for c in cached_df.columns
-            if c.endswith("_bank")
-        ]
+        drop_cols = ["canonical_smiles_bank", "inchikey_bank"]
 
         cached_df = cached_df.drop(columns=drop_cols, errors="ignore")
 
@@ -273,9 +270,7 @@ def descriptor_bank_get_cached_and_missing(
         ~key_table["bank_key"].astype(str).isin(cached_keys)
     ].copy()
 
-    missing_indices = missing_key_rows["_original_index"].tolist()
-
-    missing_df = df.loc[missing_indices].copy()
+    missing_df = df.iloc[missing_key_rows.index.to_numpy()].copy()
 
     report = {
         "bank_total": int(len(key_table)),
