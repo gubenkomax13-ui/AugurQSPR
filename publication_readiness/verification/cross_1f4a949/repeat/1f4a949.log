@@ -1,0 +1,900 @@
+test_rc2_artifact_repairs (unittest.loader._FailedTest.test_rc2_artifact_repairs) ... ERROR
+test_rc2_assembly_schema_repairs (unittest.loader._FailedTest.test_rc2_assembly_schema_repairs) ... ERROR
+test_adapter_aligns_rows_preserves_successes_and_uses_the_profile (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_adapter_aligns_rows_preserves_successes_and_uses_the_profile) ... FAIL
+test_dscribe_rejects_malformed_spectrum_and_empty_system (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_dscribe_rejects_malformed_spectrum_and_empty_system) ... FAIL
+test_feature_discovery_excludes_run_metadata_and_infinity_only (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_feature_discovery_excludes_run_metadata_and_infinity_only) ... FAIL
+test_morfeus_reports_partial_calculations_and_never_shifts_targets (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_morfeus_reports_partial_calculations_and_never_shifts_targets) ... FAIL
+test_prediction_disallows_no_evidence_or_wrong_model_output_shape (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_prediction_disallows_no_evidence_or_wrong_model_output_shape) ... ERROR
+test_real_uff_nonconvergence_is_visible_in_both_adapters (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_real_uff_nonconvergence_is_visible_in_both_adapters) ... FAIL
+test_object_matrix_signature_depends_on_content (test_rc2_holdout_and_cache_integrity.HoldoutAndCacheIntegrity.test_object_matrix_signature_depends_on_content) ... ok
+test_repeated_holdout_has_one_status_per_trial_and_reports_coverage (test_rc2_holdout_and_cache_integrity.HoldoutAndCacheIntegrity.test_repeated_holdout_has_one_status_per_trial_and_reports_coverage) ... FAIL
+test_global_importance_is_not_a_direction_of_effect (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_global_importance_is_not_a_direction_of_effect) ... FAIL
+test_grouped_permutation_requires_at_least_two_rows (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_grouped_permutation_requires_at_least_two_rows) ... ERROR
+test_invalid_importance_cannot_normalize_other_descriptors (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_invalid_importance_cannot_normalize_other_descriptors) ... FAIL
+test_refit_preserves_the_supplied_scaler_specification (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_refit_preserves_the_supplied_scaler_specification) ... FAIL
+test_curve_only_calls_a_plateau_when_supported (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_curve_only_calls_a_plateau_when_supported) ... FAIL
+test_grid_never_invents_unrequested_pls_or_knn_parameter (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_grid_never_invents_unrequested_pls_or_knn_parameter) ... FAIL
+test_imputer_preserves_feature_identity_for_selector (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_imputer_preserves_feature_identity_for_selector) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\impute\_base.py:598: UserWarning: Skipping features without any observed values: [0]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+FAIL
+test_nested_validation_adapts_to_outer_training_size (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_nested_validation_adapts_to_outer_training_size) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\context.py", line 282, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+ERROR: Access denied
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py:63: UserWarning: Failed to kill subprocesses on this platform. Please installpsutil: https://github.com/giampaolo/psutil
+Details:
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 58, in _kill_process_tree_without_psutil
+    _windows_taskkill_process_tree(process.pid)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 81, in _windows_taskkill_process_tree
+    subprocess.check_output(
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskkill', '/F', '/T', '/PID', '372']' returned non-zero exit status 1.
+
+  warnings.warn(
+ERROR: Access denied
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py:63: UserWarning: Failed to kill subprocesses on this platform. Please installpsutil: https://github.com/giampaolo/psutil
+Details:
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 58, in _kill_process_tree_without_psutil
+    _windows_taskkill_process_tree(process.pid)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 81, in _windows_taskkill_process_tree
+    subprocess.check_output(
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskkill', '/F', '/T', '/PID', '9336']' returned non-zero exit status 1.
+
+  warnings.warn(
+ERROR: Access denied
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py:63: UserWarning: Failed to kill subprocesses on this platform. Please installpsutil: https://github.com/giampaolo/psutil
+Details:
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 58, in _kill_process_tree_without_psutil
+    _windows_taskkill_process_tree(process.pid)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\joblib\externals\loky\backend\utils.py", line 81, in _windows_taskkill_process_tree
+    subprocess.check_output(
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskkill', '/F', '/T', '/PID', '744']' returned non-zero exit status 1.
+
+  warnings.warn(
+FAIL
+test_selector_validates_choice_and_prediction_schema (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_selector_validates_choice_and_prediction_schema) ... FAIL
+test_stress_test_preserves_text_ids_and_checks_input_before_fitting (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_stress_test_preserves_text_ids_and_checks_input_before_fitting) ... ERROR
+test_rc2_numeric_and_row_integrity (unittest.loader._FailedTest.test_rc2_numeric_and_row_integrity) ... ERROR
+test_ad_range_and_saved_leverage_agree_with_live_estimator (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_ad_range_and_saved_leverage_agree_with_live_estimator) ... FAIL
+test_constant_r2_is_undefined_and_empty_seed_list_is_diagnosed (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_constant_r2_is_undefined_and_empty_seed_list_is_diagnosed) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\nanops.py:1632: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+ERROR
+test_padel_dependency_status_is_machine_readable (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_padel_dependency_status_is_machine_readable) ... ERROR
+test_prediction_consensus_rejects_nonfinite_and_reports_equal_fallback (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_prediction_consensus_rejects_nonfinite_and_reports_equal_fallback) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:173: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+FAIL
+test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) ... 
+  test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[-1, 0], names=['x']) ... ERROR
+  test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[1.9, 0], names=['x']) ... ERROR
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\nanops.py:1632: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+  test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 0], names=['x']) ... ERROR
+  test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 1], names=['a', 'b']) ... ERROR
+  test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 1], names=['x']) ... ERROR
+test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) ... ERROR
+test_rc2_prediction_policy (unittest.loader._FailedTest.test_rc2_prediction_policy) ... ERROR
+test_charge_diagnostics_are_explicit_and_unambiguous (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_charge_diagnostics_are_explicit_and_unambiguous) ... ERROR
+test_tautomer_cache_requires_canonical_identity_and_success (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_tautomer_cache_requires_canonical_identity_and_success) ... FAIL
+test_xTB_conformer_failures_and_settings_are_recorded (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_conformer_failures_and_settings_are_recorded) ... FAIL
+test_xTB_rejects_bad_charge_spin_and_bad_orbital_data (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_rejects_bad_charge_spin_and_bad_orbital_data) ... FAIL
+test_xTB_sampling_is_positional_with_duplicate_index (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_sampling_is_positional_with_duplicate_index) ... FAIL
+test_calibration_rank_and_unavailable_finite_interval (test_rc2_reproduced_workflows.ScientificResults.test_calibration_rank_and_unavailable_finite_interval) ... ok
+test_empty_structures_and_invalid_bootstrap (test_rc2_reproduced_workflows.ScientificResults.test_empty_structures_and_invalid_bootstrap) ... ok
+test_failed_oof_does_not_fall_back_to_equal_weights (test_rc2_reproduced_workflows.ScientificResults.test_failed_oof_does_not_fall_back_to_equal_weights) ... ERROR
+test_quality_conversion_and_replicate_identity (test_rc2_reproduced_workflows.ScientificResults.test_quality_conversion_and_replicate_identity) ... ERROR
+test_target_join_metrics_and_error_summary (test_rc2_reproduced_workflows.ScientificResults.test_target_join_metrics_and_error_summary) ... FAIL
+test_validation_checks_dimensions_before_fitting (test_rc2_reproduced_workflows.ScientificResults.test_validation_checks_dimensions_before_fitting) ... ERROR
+test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) ... 
+  test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(with_mean=False), step=1.0) ... FAIL
+  test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(with_std=False), step=1.0) ... ERROR
+  test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=RobustScaler(), step=1.0) ... FAIL
+  test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=RobustScaler(with_centering=False), step=1.0) ... FAIL
+  test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(), step=1e-13) ... FAIL
+test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) ... FAIL
+test_saod_counts_unscored_injections_and_rejects_duplicate_scores (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_saod_counts_unscored_injections_and_rejects_duplicate_scores) ... FAIL
+test_spectral_svd_imputes_from_the_training_partition (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_spectral_svd_imputes_from_the_training_partition) ... ERROR
+test_spectrum_and_pca_preserve_physical_or_row_identity (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_spectrum_and_pca_preserve_physical_or_row_identity) ... FAIL
+test_decimal_comma_import (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_decimal_comma_import) ... FAIL
+test_fractional_grid_names_and_duplicate_axes (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_fractional_grid_names_and_duplicate_axes) ... FAIL
+test_jcamp_uncompressed_tables_and_metadata_boundaries (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_jcamp_uncompressed_tables_and_metadata_boundaries) ... FAIL
+test_msp_and_mixed_mona_peak_lists (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_msp_and_mixed_mona_peak_lists) ... ERROR
+test_processed_loader_preserves_conflicts_for_the_versioned_grid (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_processed_loader_preserves_conflicts_for_the_versioned_grid) ... ERROR
+test_bootstrap_trial_has_one_status_and_respects_text_identifiers (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_bootstrap_trial_has_one_status_and_respects_text_identifiers) ... FAIL
+test_methodology_preserves_missing_values_and_labels_stress_test (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_methodology_preserves_missing_values_and_labels_stress_test) ... FAIL
+test_oof_rejects_overlapping_and_incomplete_partitions (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_oof_rejects_overlapping_and_incomplete_partitions) ... ERROR
+test_y_randomization_requires_full_coverage_of_all_trials (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_y_randomization_requires_full_coverage_of_all_trials) ... FAIL
+
+======================================================================
+ERROR: test_rc2_artifact_repairs (unittest.loader._FailedTest.test_rc2_artifact_repairs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rc2_artifact_repairs
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_artifact_repairs.py", line 20, in <module>
+    from modules import descriptor_project as project
+ImportError: cannot import name 'descriptor_project' from 'modules' (C:\Temp\tmpj7k5w_5w\modules\__init__.py)
+
+
+======================================================================
+ERROR: test_rc2_assembly_schema_repairs (unittest.loader._FailedTest.test_rc2_assembly_schema_repairs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rc2_assembly_schema_repairs
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_assembly_schema_repairs.py", line 11, in <module>
+    from modules import rc2_prediction_policy as ipc
+ImportError: cannot import name 'rc2_prediction_policy' from 'modules' (C:\Temp\tmpj7k5w_5w\modules\__init__.py)
+
+
+======================================================================
+ERROR: test_prediction_disallows_no_evidence_or_wrong_model_output_shape (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_prediction_disallows_no_evidence_or_wrong_model_output_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 59, in test_prediction_disallows_no_evidence_or_wrong_model_output_shape
+    result, _ = prediction.qspr_prog_predict_with_refusals(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modules.prognostic_model_core' has no attribute 'qspr_prog_predict_with_refusals'
+
+======================================================================
+ERROR: test_grouped_permutation_requires_at_least_two_rows (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_grouped_permutation_requires_at_least_two_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_importance_interpretation_integrity.py", line 44, in test_grouped_permutation_requires_at_least_two_rows
+    importance.descriptor_grouped_permutation_importance(
+  File "C:\Temp\tmpj7k5w_5w\modules\descriptor_importance_core.py", line 243, in descriptor_grouped_permutation_importance
+    baseline = float(scorer(model, X, y))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\metrics\_scorer.py", line 279, in __call__
+    return self._score(partial(_cached_call, None), estimator, X, y_true, **_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\metrics\_scorer.py", line 370, in _score
+    response_method = _check_response_method(estimator, self._response_method)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\utils\validation.py", line 2145, in _check_response_method
+    raise AttributeError(
+AttributeError: NoneType has none of the following attributes: predict.
+
+======================================================================
+ERROR: test_stress_test_preserves_text_ids_and_checks_input_before_fitting (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_stress_test_preserves_text_ids_and_checks_input_before_fitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 69, in test_stress_test_preserves_text_ids_and_checks_input_before_fitting
+    result = simulate(self.X, self.y, "Ridge", valid_indices=ids, n_repeats=1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\qspr_core.py", line 5467, in qspr_external_validation_simulator
+    test_selection_frequency = pd.DataFrame([
+                                            ^
+  File "C:\Temp\tmpj7k5w_5w\modules\qspr_core.py", line 5470, in <listcomp>
+    "original_index": int(valid_indices[idx]) if idx < len(valid_indices) else int(idx),
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'cmp0'
+
+======================================================================
+ERROR: test_rc2_numeric_and_row_integrity (unittest.loader._FailedTest.test_rc2_numeric_and_row_integrity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rc2_numeric_and_row_integrity
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_numeric_and_row_integrity.py", line 6, in <module>
+    from modules import descriptor_project as project
+ImportError: cannot import name 'descriptor_project' from 'modules' (C:\Temp\tmpj7k5w_5w\modules\__init__.py)
+
+
+======================================================================
+ERROR: test_constant_r2_is_undefined_and_empty_seed_list_is_diagnosed (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_constant_r2_is_undefined_and_empty_seed_list_is_diagnosed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 54, in test_constant_r2_is_undefined_and_empty_seed_list_is_diagnosed
+    core.qspr_seed_stability_holdout(np.ones((4, 1)), np.arange(4.), "Ridge", seeds=[])
+  File "C:\Temp\tmpj7k5w_5w\modules\qspr_core.py", line 5143, in qspr_seed_stability_holdout
+    ok = results_df[results_df["status"] == "ok"].copy()
+                    ~~~~~~~~~~^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\frame.py", line 4102, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\indexes\range.py", line 417, in get_loc
+    raise KeyError(key)
+KeyError: 'status'
+
+======================================================================
+ERROR: test_padel_dependency_status_is_machine_readable (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_padel_dependency_status_is_machine_readable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 78, in test_padel_dependency_status_is_machine_readable
+    self.assertEqual(diagnostics[0]["source"], "PaDEL")
+                     ~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[-1, 0], names=['x'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 29, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    prediction.qspr_prog_train_selected_model(
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 970, in qspr_prog_train_selected_model
+    "descriptor_source": descriptor_source,
+                         ^^^^^^^^^^^^^^^^^
+NameError: name 'descriptor_source' is not defined
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[1.9, 0], names=['x'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 29, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    prediction.qspr_prog_train_selected_model(
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 925, in qspr_prog_train_selected_model
+    X_prog = X_all[selected_positions]
+             ~~~~~^^^^^^^^^^^^^^^^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 0], names=['x'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 29, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    prediction.qspr_prog_train_selected_model(
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 970, in qspr_prog_train_selected_model
+    "descriptor_source": descriptor_source,
+                         ^^^^^^^^^^^^^^^^^
+NameError: name 'descriptor_source' is not defined
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 1], names=['a', 'b'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 29, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    prediction.qspr_prog_train_selected_model(
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 970, in qspr_prog_train_selected_model
+    "descriptor_source": descriptor_source,
+                         ^^^^^^^^^^^^^^^^^
+NameError: name 'descriptor_source' is not defined
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting) (selected=[0, 1], names=['x'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 29, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    prediction.qspr_prog_train_selected_model(
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 970, in qspr_prog_train_selected_model
+    "descriptor_source": descriptor_source,
+                         ^^^^^^^^^^^^^^^^^
+NameError: name 'descriptor_source' is not defined
+
+======================================================================
+ERROR: test_training_rejects_invalid_selection_or_schema_before_fitting (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_training_rejects_invalid_selection_or_schema_before_fitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 32, in test_training_rejects_invalid_selection_or_schema_before_fitting
+    trained = prediction.qspr_prog_train_selected_model(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\prognostic_model_core.py", line 970, in qspr_prog_train_selected_model
+    "descriptor_source": descriptor_source,
+                         ^^^^^^^^^^^^^^^^^
+NameError: name 'descriptor_source' is not defined
+
+======================================================================
+ERROR: test_rc2_prediction_policy (unittest.loader._FailedTest.test_rc2_prediction_policy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rc2_prediction_policy
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_policy.py", line 17, in <module>
+    from modules.rc2_prediction_policy import IpcRepresentation, voting_diagnostics
+ModuleNotFoundError: No module named 'modules.rc2_prediction_policy'
+
+
+======================================================================
+ERROR: test_charge_diagnostics_are_explicit_and_unambiguous (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_charge_diagnostics_are_explicit_and_unambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_quantum_provenance_repairs.py", line 48, in test_charge_diagnostics_are_explicit_and_unambiguous
+    reasons = core.qspr_descriptor_refusal_reasons(["a", "b"], ["MOL_PEOE_VSA14"], diagnostic)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modules.qspr_core' has no attribute 'qspr_descriptor_refusal_reasons'
+
+======================================================================
+ERROR: test_failed_oof_does_not_fall_back_to_equal_weights (test_rc2_reproduced_workflows.ScientificResults.test_failed_oof_does_not_fall_back_to_equal_weights)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_reproduced_workflows.py", line 91, in test_failed_oof_does_not_fall_back_to_equal_weights
+    result = uncertainty.uncertainty_full_analysis(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\prediction_uncertainty.py", line 591, in uncertainty_full_analysis
+    consensus = uncertainty_model_consensus(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\prediction_uncertainty.py", line 389, in uncertainty_model_consensus
+    raise ValueError("Consensus weights must be finite, nonnegative and have positive sum.")
+ValueError: Consensus weights must be finite, nonnegative and have positive sum.
+
+======================================================================
+ERROR: test_quality_conversion_and_replicate_identity (test_rc2_reproduced_workflows.ScientificResults.test_quality_conversion_and_replicate_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_reproduced_workflows.py", line 52, in test_quality_conversion_and_replicate_identity
+    clean(["C", "C"], [1, "<9"], censored_policy="keep"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_reproduced_workflows.py", line 41, in clean
+    return quality.run_input_data_quality_control(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\data_quality_core.py", line 234, in run_input_data_quality_control
+    raise ValueError(f"Unsupported censored policy: {censored_policy}")
+ValueError: Unsupported censored policy: keep
+
+======================================================================
+ERROR: test_validation_checks_dimensions_before_fitting (test_rc2_reproduced_workflows.ScientificResults.test_validation_checks_dimensions_before_fitting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_reproduced_workflows.py", line 68, in test_validation_checks_dimensions_before_fitting
+    validation.fixed_holdout_permutation_test(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modules.validation_extensions_core' has no attribute 'fixed_holdout_permutation_test'
+
+======================================================================
+ERROR: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(with_std=False), step=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 29, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    result = mechanism.raw_scale_linear_equation(model, None, np.array(["x"]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\descriptor_mechanism_core.py", line 262, in raw_scale_linear_equation
+    if len(scale) != len(coef_scaled):
+       ^^^^^^^^^^
+TypeError: len() of unsized object
+
+======================================================================
+ERROR: test_spectral_svd_imputes_from_the_training_partition (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_spectral_svd_imputes_from_the_training_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 39, in test_spectral_svd_imputes_from_the_training_partition
+    pipeline = core.qspr_make_model_pipeline(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: qspr_make_model_pipeline() got an unexpected keyword argument 'spectral_svd_columns'
+
+======================================================================
+ERROR: test_msp_and_mixed_mona_peak_lists (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_msp_and_mixed_mona_peak_lists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_spectral_import_repairs.py", line 15, in test_msp_and_mixed_mona_peak_lists
+    self.assertEqual(spectrum.spectra_mona_parse_msp_peaks(msp).values.tolist(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Temp\tmpj7k5w_5w\modules\spectra_core.py", line 3775, in spectra_mona_parse_msp_peaks
+    df = df.drop_duplicates(subset=["mz"], keep="max")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\frame.py", line 6818, in drop_duplicates
+    result = self[-self.duplicated(subset, keep=keep)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\frame.py", line 6954, in duplicated
+    result = self[subset[0]].duplicated(keep)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 2604, in duplicated
+    res = self._duplicated(keep=keep)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\base.py", line 1369, in _duplicated
+    return algorithms.duplicated(arr, keep=keep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\algorithms.py", line 1020, in duplicated
+    return htable.duplicated(values, keep=keep, mask=mask)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas\\_libs\\hashtable_func_helper.pxi", line 2655, in pandas._libs.hashtable.__pyx_fuse_9duplicated
+  File "pandas\\_libs\\hashtable_func_helper.pxi", line 2678, in pandas._libs.hashtable.duplicated
+  File "pandas\\_libs\\hashtable_func_helper.pxi", line 494, in pandas._libs.hashtable.duplicated_float64
+ValueError: keep must be either "first", "last" or False
+
+======================================================================
+ERROR: test_processed_loader_preserves_conflicts_for_the_versioned_grid (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_processed_loader_preserves_conflicts_for_the_versioned_grid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_spectral_import_repairs.py", line 42, in test_processed_loader_preserves_conflicts_for_the_versioned_grid
+    legacy = spectrum.spectral_load_processed_spectrum(path, legacy_boundaries=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: spectral_load_processed_spectrum() got an unexpected keyword argument 'legacy_boundaries'
+
+======================================================================
+ERROR: test_oof_rejects_overlapping_and_incomplete_partitions (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_oof_rejects_overlapping_and_incomplete_partitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_validation_reporting_integrity.py", line 54, in test_oof_rejects_overlapping_and_incomplete_partitions
+    split = qspr_split = core._qspr_cross_validation_with_coverage
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modules.qspr_core' has no attribute '_qspr_cross_validation_with_coverage'
+
+======================================================================
+FAIL: test_adapter_aligns_rows_preserves_successes_and_uses_the_profile (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_adapter_aligns_rows_preserves_successes_and_uses_the_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 39, in test_adapter_aligns_rows_preserves_successes_and_uses_the_profile
+    self.assertEqual(x[name].tolist(), [10., 30.])
+AssertionError: Lists differ: [30.0, 10.0] != [10.0, 30.0]
+
+First differing element 0:
+30.0
+10.0
+
+- [30.0, 10.0]
++ [10.0, 30.0]
+
+======================================================================
+FAIL: test_dscribe_rejects_malformed_spectrum_and_empty_system (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_dscribe_rejects_malformed_spectrum_and_empty_system)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 80, in test_dscribe_rejects_malformed_spectrum_and_empty_system
+    self.assertTrue(output["dscribe_coulomb_status"].startswith("error"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_feature_discovery_excludes_run_metadata_and_infinity_only (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_feature_discovery_excludes_run_metadata_and_infinity_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 97, in test_feature_discovery_excludes_run_metadata_and_infinity_only
+    self.assertEqual(available(columns), [f"{source}_feature"])
+AssertionError: Lists differ: ['dscribe_feature', 'dscribe_optimize_3d_setting', 'dscribe_bad'] != ['dscribe_feature']
+
+First list contains 2 additional elements.
+First extra element 1:
+'dscribe_optimize_3d_setting'
+
+- ['dscribe_feature', 'dscribe_optimize_3d_setting', 'dscribe_bad']
++ ['dscribe_feature']
+
+======================================================================
+FAIL: test_morfeus_reports_partial_calculations_and_never_shifts_targets (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_morfeus_reports_partial_calculations_and_never_shifts_targets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 100, in test_morfeus_reports_partial_calculations_and_never_shifts_targets
+    with self.assertRaisesRegex(ValueError, "coordinate per atom"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_real_uff_nonconvergence_is_visible_in_both_adapters (test_rc2_geometry_prediction_repairs.GeometryPredictionRepairs.test_real_uff_nonconvergence_is_visible_in_both_adapters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_geometry_prediction_repairs.py", line 73, in test_real_uff_nonconvergence_is_visible_in_both_adapters
+    self.assertEqual(status, "uff_not_converged")
+AssertionError: 'ok' != 'uff_not_converged'
+- ok
++ uff_not_converged
+
+
+======================================================================
+FAIL: test_repeated_holdout_has_one_status_per_trial_and_reports_coverage (test_rc2_holdout_and_cache_integrity.HoldoutAndCacheIntegrity.test_repeated_holdout_has_one_status_per_trial_and_reports_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_holdout_and_cache_integrity.py", line 45, in test_repeated_holdout_has_one_status_per_trial_and_reports_coverage
+    self.assertEqual(len(rows), 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_global_importance_is_not_a_direction_of_effect (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_global_importance_is_not_a_direction_of_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_importance_interpretation_integrity.py", line 37, in test_global_importance_is_not_a_direction_of_effect
+    self.assertEqual(mechanism.mechanism_effect_direction(pd.Series({source: 3.})), "mixed")
+AssertionError: 'positive' != 'mixed'
+- positive
++ mixed
+
+
+======================================================================
+FAIL: test_invalid_importance_cannot_normalize_other_descriptors (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_invalid_importance_cannot_normalize_other_descriptors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_importance_interpretation_integrity.py", line 31, in test_invalid_importance_cannot_normalize_other_descriptors
+    self.assertEqual(result.at["a", "combined_score"], 1.)
+AssertionError: 0.0 != 1.0
+
+======================================================================
+FAIL: test_refit_preserves_the_supplied_scaler_specification (test_rc2_importance_interpretation_integrity.ImportanceInterpretationIntegrity.test_refit_preserves_the_supplied_scaler_specification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_importance_interpretation_integrity.py", line 20, in test_refit_preserves_the_supplied_scaler_specification
+    self.assertIsInstance(refitted.named_steps["scale"], RobustScaler)
+AssertionError: StandardScaler() is not an instance of <class 'sklearn.preprocessing._data.RobustScaler'>
+
+======================================================================
+FAIL: test_curve_only_calls_a_plateau_when_supported (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_curve_only_calls_a_plateau_when_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 59, in test_curve_only_calls_a_plateau_when_supported
+    self.assertEqual(validation.interpret_learning_curve_table(curve)["primary_diagnosis"],
+AssertionError: 'curve_plateau' != 'worsening_validation_error'
+- curve_plateau
++ worsening_validation_error
+
+
+======================================================================
+FAIL: test_grid_never_invents_unrequested_pls_or_knn_parameter (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_grid_never_invents_unrequested_pls_or_knn_parameter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 51, in test_grid_never_invents_unrequested_pls_or_knn_parameter
+    with self.assertRaisesRegex(ValueError, "No requested"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_imputer_preserves_feature_identity_for_selector (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_imputer_preserves_feature_identity_for_selector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 32, in test_imputer_preserves_feature_identity_for_selector
+    self.assertEqual(result["selected_indices"], [1, 2])
+AssertionError: Lists differ: [0, 1] != [1, 2]
+
+First differing element 0:
+0
+1
+
+- [0, 1]
++ [1, 2]
+
+======================================================================
+FAIL: test_nested_validation_adapts_to_outer_training_size (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_nested_validation_adapts_to_outer_training_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 21, in test_nested_validation_adapts_to_outer_training_size
+    self.assertEqual(result["cv_status"], "ok")
+AssertionError: 'failed' != 'ok'
+- failed
++ ok
+
+
+======================================================================
+FAIL: test_selector_validates_choice_and_prediction_schema (test_rc2_model_selection_and_stress_integrity.SelectionAndStressIntegrity.test_selector_validates_choice_and_prediction_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_model_selection_and_stress_integrity.py", line 38, in test_selector_validates_choice_and_prediction_schema
+    with self.assertRaisesRegex(ValueError, "Unknown"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ad_range_and_saved_leverage_agree_with_live_estimator (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_ad_range_and_saved_leverage_agree_with_live_estimator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 41, in test_ad_range_and_saved_leverage_agree_with_live_estimator
+    self.assertEqual(saved["threshold"], .5)
+AssertionError: 0.75 != 0.5
+
+======================================================================
+FAIL: test_prediction_consensus_rejects_nonfinite_and_reports_equal_fallback (test_rc2_prediction_diagnostic_integrity.PredictionDiagnosticIntegrity.test_prediction_consensus_rejects_nonfinite_and_reports_equal_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_prediction_diagnostic_integrity.py", line 62, in test_prediction_consensus_rejects_nonfinite_and_reports_equal_fallback
+    with self.assertRaisesRegex(RuntimeError, "finite consensus prediction"):
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_tautomer_cache_requires_canonical_identity_and_success (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_tautomer_cache_requires_canonical_identity_and_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_quantum_provenance_repairs.py", line 33, in test_tautomer_cache_requires_canonical_identity_and_success
+    self.assertEqual(cached["x"].tolist(), [-21])
+AssertionError: Lists differ: [-21.0, -21.0] != [-21]
+
+First list contains 1 additional elements.
+First extra element 1:
+-21.0
+
+- [-21.0, -21.0]
++ [-21]
+
+======================================================================
+FAIL: test_xTB_conformer_failures_and_settings_are_recorded (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_conformer_failures_and_settings_are_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_quantum_provenance_repairs.py", line 117, in test_xTB_conformer_failures_and_settings_are_recorded
+    self.assertEqual(recovered["xtb_status"], "partial")
+AssertionError: 'failed' != 'partial'
+- failed
++ partial
+
+
+======================================================================
+FAIL: test_xTB_rejects_bad_charge_spin_and_bad_orbital_data (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_rejects_bad_charge_spin_and_bad_orbital_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_quantum_provenance_repairs.py", line 66, in test_xTB_rejects_bad_charge_spin_and_bad_orbital_data
+    self.assertFalse(core.qspr_xtb_validate_charge_uhf(*case)[0])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_xTB_sampling_is_positional_with_duplicate_index (test_rc2_quantum_provenance_repairs.QuantumProvenanceRepairs.test_xTB_sampling_is_positional_with_duplicate_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_quantum_provenance_repairs.py", line 132, in test_xTB_sampling_is_positional_with_duplicate_index
+    self.assertEqual(sample["row_position"].tolist(), [0, 3])
+AssertionError: Lists differ: [0, 1, 2, 3] != [0, 3]
+
+First differing element 1:
+1
+3
+
+First list contains 2 additional elements.
+First extra element 2:
+2
+
+- [0, 1, 2, 3]
++ [0, 3]
+
+======================================================================
+FAIL: test_target_join_metrics_and_error_summary (test_rc2_reproduced_workflows.ScientificResults.test_target_join_metrics_and_error_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_reproduced_workflows.py", line 105, in test_target_join_metrics_and_error_summary
+    with self.assertRaisesRegex(ValueError, "identifiers"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(with_mean=False), step=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 32, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    np.testing.assert_allclose(intercept + transform.ravel() * coefficient, model.predict(transform))
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference: 4.5
+Max relative difference: 0.64285714
+ x: array([ 2.5,  5.5,  8.5, 11.5])
+ y: array([ 7., 10., 13., 16.])
+
+======================================================================
+FAIL: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=RobustScaler(), step=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 32, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    np.testing.assert_allclose(intercept + transform.ravel() * coefficient, model.predict(transform))
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference: 9.
+Max relative difference: 0.64285714
+ x: array([11.5, 16. , 20.5, 25. ])
+ y: array([ 7., 10., 13., 16.])
+
+======================================================================
+FAIL: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=RobustScaler(with_centering=False), step=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 32, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    np.testing.assert_allclose(intercept + transform.ravel() * coefficient, model.predict(transform))
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 3 / 4 (75%)
+Max absolute difference: 4.5
+Max relative difference: 0.28125
+ x: array([ 7. , 11.5, 16. , 20.5])
+ y: array([ 7., 10., 13., 16.])
+
+======================================================================
+FAIL: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options) (scaler=StandardScaler(), step=1e-13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 32, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    np.testing.assert_allclose(intercept + transform.ravel() * coefficient, model.predict(transform))
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\testing\_private\utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+
+Mismatched elements: 4 / 4 (100%)
+Max absolute difference: 4.5
+Max relative difference: 0.64285714
+ x: array([11.5, 11.5, 11.5, 11.5])
+ y: array([ 7., 10., 13., 16.])
+
+======================================================================
+FAIL: test_raw_equation_reproduces_fitted_prediction_across_scaler_options (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_raw_equation_reproduces_fitted_prediction_across_scaler_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 33, in test_raw_equation_reproduces_fitted_prediction_across_scaler_options
+    self.assertTrue(mechanism.mechanism_observed_range(
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_saod_counts_unscored_injections_and_rejects_duplicate_scores (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_saod_counts_unscored_injections_and_rejects_duplicate_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 59, in test_saod_counts_unscored_injections_and_rejects_duplicate_scores
+    self.assertEqual((metrics["tp"], metrics["fn"], metrics["sensitivity"]), (1, 1, .5))
+AssertionError: Tuples differ: (1.0, 0.0, 1.0) != (1, 1, 0.5)
+
+First differing element 1:
+0.0
+1
+
+- (1.0, 0.0, 1.0)
++ (1, 1, 0.5)
+
+======================================================================
+FAIL: test_spectrum_and_pca_preserve_physical_or_row_identity (test_rc2_scientific_diagnostics_repairs.ScientificDiagnosticsRepairs.test_spectrum_and_pca_preserve_physical_or_row_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_scientific_diagnostics_repairs.py", line 49, in test_spectrum_and_pca_preserve_physical_or_row_identity
+    self.assertEqual(peaks.values.tolist(), [[45., 15.]])
+AssertionError: Lists differ: [[-31.0, 100.0], [0.0, 20.0], [45.0, 15.0]] != [[45.0, 15.0]]
+
+First differing element 0:
+[-31.0, 100.0]
+[45.0, 15.0]
+
+First list contains 2 additional elements.
+First extra element 1:
+[0.0, 20.0]
+
+- [[-31.0, 100.0], [0.0, 20.0], [45.0, 15.0]]
++ [[45.0, 15.0]]
+
+======================================================================
+FAIL: test_decimal_comma_import (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_decimal_comma_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_spectral_import_repairs.py", line 33, in test_decimal_comma_import
+    self.assertEqual(spectrum.spectra_read_numeric_table_file(stream)[0].values.tolist(),
+AssertionError: Lists differ: [[100, 2], [101, 4]] != [[100.5, 1.2], [101.5, 3.4]]
+
+First differing element 0:
+[100, 2]
+[100.5, 1.2]
+
+- [[100, 2], [101, 4]]
++ [[100.5, 1.2], [101.5, 3.4]]
+?      ++  ++        ++  ++
+
+
+======================================================================
+FAIL: test_fractional_grid_names_and_duplicate_axes (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_fractional_grid_names_and_duplicate_axes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_spectral_import_repairs.py", line 51, in test_fractional_grid_names_and_duplicate_axes
+    self.assertEqual(list(lookup), ["IR_GRID_100", "IR_GRID_100.25", "IR_GRID_100.5"])
+AssertionError: Lists differ: ['IR_GRID_100'] != ['IR_GRID_100', 'IR_GRID_100.25', 'IR_GRID_100.5']
+
+Second list contains 2 additional elements.
+First extra element 1:
+'IR_GRID_100.25'
+
+- ['IR_GRID_100']
++ ['IR_GRID_100', 'IR_GRID_100.25', 'IR_GRID_100.5']
+
+======================================================================
+FAIL: test_jcamp_uncompressed_tables_and_metadata_boundaries (test_rc2_spectral_import_repairs.SpectralImportRepairs.test_jcamp_uncompressed_tables_and_metadata_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_spectral_import_repairs.py", line 23, in test_jcamp_uncompressed_tables_and_metadata_boundaries
+    self.assertEqual(spectrum.spectra_parse_simple_jcamp_xy(peaks)[0].values.tolist(),
+AssertionError: Lists differ: [[1.0, 2.0], [2.0, 3.0], [3.0, -1.0], [4.0, 105.0], [5.0, 2.0], [200.0, 9.0]] != [[100.0, 0.3], [105.0, 2.0]]
+
+First differing element 0:
+[1.0, 2.0]
+[100.0, 0.3]
+
+First list contains 4 additional elements.
+First extra element 2:
+[3.0, -1.0]
+
+- [[1.0, 2.0], [2.0, 3.0], [3.0, -1.0], [4.0, 105.0], [5.0, 2.0], [200.0, 9.0]]
++ [[100.0, 0.3], [105.0, 2.0]]
+
+======================================================================
+FAIL: test_bootstrap_trial_has_one_status_and_respects_text_identifiers (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_bootstrap_trial_has_one_status_and_respects_text_identifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_validation_reporting_integrity.py", line 67, in test_bootstrap_trial_has_one_status_and_respects_text_identifiers
+    self.assertEqual(len(complete["iterations_table"]), 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_methodology_preserves_missing_values_and_labels_stress_test (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_methodology_preserves_missing_values_and_labels_stress_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_validation_reporting_integrity.py", line 91, in test_methodology_preserves_missing_values_and_labels_stress_test
+    self.assertIn("Internal distance-based hold-out stress test", result)
+AssertionError: 'Internal distance-based hold-out stress test' not found in 'A dataset of ? compounds with known values of свойства was used for modeling.\n\nA модель regression model was built.\n\nOn the test set (20% fraction), the following metrics were obtained: R² = 0.600, RMSE = 0.00, MAE = 0.00. Distance-based hold-out stress test (fraction 20%) gave R² = 0.800 ± 0.100. This is not strict external validation on an independent dataset.\n\nThe model quality should be assessed based on the overall metrics and applicability domain.'
+
+======================================================================
+FAIL: test_y_randomization_requires_full_coverage_of_all_trials (test_rc2_validation_reporting_integrity.ValidationReportingIntegrity.test_y_randomization_requires_full_coverage_of_all_trials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Temp\tmpj7k5w_5w\tests\test_rc2_validation_reporting_integrity.py", line 45, in test_y_randomization_requires_full_coverage_of_all_trials
+    self.assertEqual(output["permutation_table"].at[1, "y_randomization.status"], expected_status)
+AssertionError: 'ok' != 'undefined_statistic'
+- ok
++ undefined_statistic
+
+
+----------------------------------------------------------------------
+Ran 51 tests in 14.141s
+
+FAILED (failures=34, errors=24)
