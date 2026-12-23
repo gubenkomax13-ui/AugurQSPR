@@ -1,0 +1,18 @@
+options ['1. y | LinearRegression_A | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated']
+selected A 1::C:\Temp\tmp39eichxa\prognostic_models\model_prognostic_A.pkl ['1. y | LinearRegression_A | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated']
+result A {'Прогноз_y': {0: 5.0}} []
+2026-12-23 10:10:29.419 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:10:29.490 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+selected B 1::C:\Temp\tmp39eichxa\prognostic_models\model_prognostic_B.pkl ['1. y | LinearRegression_A | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated', '1. y | LinearRegression_A | molecular_calculated']
+2026-12-23 10:10:29.558 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+result B {'Прогноз_y': {0: 50.0}} []
+2026-12-23 10:10:29.830 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:10:29.904 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+selected B 1::C:\Temp\tmp39eichxa\prognostic_models\model_prognostic_B.pkl ['1. y | LinearRegression_A | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated']
+2026-12-23 10:10:29.965 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+result B {'Прогноз_y': {0: 50.0}} []
+2026-12-23 10:10:30.199 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:10:30.263 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+selected A 1::C:\Temp\tmp39eichxa\prognostic_models\model_prognostic_A.pkl ['1. y | LinearRegression_A | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated', '1. y | LinearRegression_B | molecular_calculated']
+2026-12-23 10:10:30.327 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+result A {'Прогноз_y': {0: 5.0}} []

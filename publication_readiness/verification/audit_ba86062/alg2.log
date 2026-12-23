@@ -1,0 +1,20 @@
+metrics 1.0 0.5 1.0
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\metrics\_regression.py:1220: RuntimeWarning: overflow encountered in square
+  numerator = xp.sum(weight * (y_true - y_pred) ** 2, axis=0)
+metrics 1e-170 1.0 1e-170
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\metrics\_regression.py:1222: RuntimeWarning: overflow encountered in square
+  weight * (y_true - _average(y_true, axis=0, weights=sample_weight, xp=xp)) ** 2,
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\metrics\_regression.py:886: RuntimeWarning: invalid value encountered in divide
+  numerator[valid_score] / denominator[valid_score]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\nanfunctions.py:1746: RuntimeWarning: overflow encountered in multiply
+  sqr = np.multiply(arr, arr, out=arr, where=where)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+metrics 1e+160 nan 1e+160
+consensus ['a', 'b'] {'pred_a': 1.0, 'pred_b': 7.0, 'Consensus_mean': 4.0, 'Consensus_std': 4.242640687119285}
+consensus ['a', 'b', 'a'] {'pred_a': 1.0, 'pred_b': 7.0, 'Consensus_mean': 3.0, 'Consensus_std': 3.4641016151377544}
+consensus ['a'] {'pred_a': 1.0, 'Consensus_mean': 1.0, 'Consensus_std': 0.0, 'Intermodel_disagreement': 0.0}
+interval 8 insufficient_calibration_size inf 1.0 0.09999999999999998
+interval 24 available 87.53983868139588 0.8 -0.09999999999999998
