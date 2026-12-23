@@ -189,11 +189,8 @@ def render_auto_selection_settings(context):
                 key="auto_rfe_step_slider"
             )
 
-        show_markdown_help(
-            t('auto_select.help_title'),
-            os.path.join(HELP_DIR, "auto_feature_selection_workflow_help.md"),
-            expanded=False
-        )
+        with st.popover(t('auto_select.help_title')):
+            st.markdown(load_markdown_help(os.path.join(HELP_DIR, "auto_feature_selection_workflow_help.md")))
 
         st.caption(t('auto_select.application_caption'))
 
@@ -311,11 +308,8 @@ def render_hyperparameter_optimization_settings(context, model_name, sample_coun
         else:
             st.caption(t('hyperparameter_optimization.disabled_caption'))
 
-        show_markdown_help(
-            t('hyperparameter_optimization.help_title'),
-            os.path.join(HELP_DIR, "hyperparameter_optimization_help.md"),
-            expanded=False,
-        )
+        with st.popover(t('hyperparameter_optimization.help_title')):
+            st.markdown(load_markdown_help(os.path.join(HELP_DIR, "hyperparameter_optimization_help.md")))
 
 
 def render_training_section(context):

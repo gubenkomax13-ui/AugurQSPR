@@ -1790,6 +1790,15 @@
     "row_quality_details_deferred": "The detailed row-quality table is not rendered automatically. The CSV can be downloaded below."
   },
   "descriptor_coverage": {
+    "compare_error": "Could not determine coverage for {source}: {error}. This source is excluded from the comparison.",
+    "compare_title": "Dataset composition options",
+    "compare_explanation": "Comparison of calculated sources. Counts require a target and at least one finite value in each selected source. Final assembly may exclude additional rows.",
+    "compare_sources": "Sources",
+    "compare_select": "Choose an option",
+    "compare_included": "Included in option",
+    "compare_download": "Download option rows CSV",
+    "compare_apply": "Apply source selection",
+    "compare_recalculate": "After applying, run Calculate selected descriptors. Previously trained models are cleared.",
     "title": "Selected descriptor coverage by compound",
     "metric_total": "Total compounds",
     "metric_included": "In model",

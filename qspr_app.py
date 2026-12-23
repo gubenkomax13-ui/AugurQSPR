@@ -865,6 +865,7 @@ import seaborn as sns
 from sklearn.linear_model import LinearRegression
 from modules import applicability_domain_core
 from modules import data_quality_core
+from modules import descriptor_coverage_options
 from modules.methodology_generator import generate_methodology_text
 from modules.module_explain_ui import render_module_explanation
 from modules.module_registry import module_overview_markdown
@@ -5680,6 +5681,17 @@ def qspr_add_spectral_sparring_columns(descriptors_df):
     )
 
 
+def qspr_comparison_spectral_positions(frame, source):
+    if frame is None or not isinstance(frame, pd.DataFrame) or frame.empty:
+        return set()
+    try:
+        positions = frame["row_position"] if "row_position" in frame else _qspr_descriptor_table_row_positions(frame, source)
+        return descriptor_coverage_options.spectral_available_positions(frame, positions)
+    except (TypeError, ValueError, KeyError) as exc:
+        st.warning(t("descriptor_coverage.compare_error", source=source, error=str(exc)))
+        return None
+
+
 def qspr_auto_calculate_spectral_descriptors_for_dataset(
     current_df,
     smiles_col_current,
@@ -5799,16 +5811,19 @@ def qspr_auto_calculate_spectral_descriptors_for_dataset(
             progress_callback=update_typed_progress,
         )
 
+    st.session_state.descriptor_comparison_spectral_parts = {}
     if len(selected_descriptor_configs) == 1:
         descriptors_df, spectral_report = run_one_spectral_descriptor_builder(
             selected_descriptor_configs[0]
         )
+        st.session_state.descriptor_comparison_spectral_parts[selected_descriptor_configs[0]["spectrum_type"]] = qspr_comparison_spectral_positions(descriptors_df, selected_descriptor_configs[0]["spectrum_type"])
     else:
         partial_results = []
         partial_reports = {}
 
         for cfg in selected_descriptor_configs:
             part_df, part_report = run_one_spectral_descriptor_builder(cfg)
+            st.session_state.descriptor_comparison_spectral_parts[cfg["spectrum_type"]] = qspr_comparison_spectral_positions(part_df, cfg["spectrum_type"])
             partial_reports[cfg["spectrum_type"]] = part_report
             partial_results.append(
                 (
@@ -5948,7 +5963,7 @@ def qspr_build_descriptor_coverage_table(
         reasons = []
         out = {
             "row_position": int(row_position),
-            "source_index": source_row.get("index", row_position),
+            "source_index": source_row.get("source_index", source_row.get("index", row_position)),
             "name": source_row.get("name", source_row.get("Name", "")),
             "SMILES": source_row.get(smiles_col, ""),
             "InChIKey": source_row.get("inchikey", source_row.get("InChIKey", "")),
@@ -9290,6 +9305,10 @@ def reset_project_state_for_new_file():
         "pending_selected_model",
 
         # Spectra
+        "descriptor_comparison",
+        "descriptor_comparison_spectral_parts",
+        "descriptor_comparison_build_error",
+        "descriptor_comparison_choice",
         "spectra_search_results",
         "spectral_descriptors_df",
         "spectral_descriptors_report",
@@ -15888,16 +15907,19 @@ def render_spectra_descriptor_workbench():
                         progress_callback=update_typed_progress,
                     )
 
+                st.session_state.descriptor_comparison_spectral_parts = {}
                 if len(selected_descriptor_configs) == 1:
                     descriptors_df, spectral_report = run_one_spectral_descriptor_builder(
                         selected_descriptor_configs[0]
                     )
+                    st.session_state.descriptor_comparison_spectral_parts[selected_descriptor_configs[0]["spectrum_type"]] = qspr_comparison_spectral_positions(descriptors_df, selected_descriptor_configs[0]["spectrum_type"])
                 else:
                     partial_results = []
                     partial_reports = {}
 
                     for cfg in selected_descriptor_configs:
                         part_df, part_report = run_one_spectral_descriptor_builder(cfg)
+                        st.session_state.descriptor_comparison_spectral_parts[cfg["spectrum_type"]] = qspr_comparison_spectral_positions(part_df, cfg["spectrum_type"])
                         partial_reports[cfg["spectrum_type"]] = part_report
                         partial_results.append(
                             (
@@ -16557,6 +16579,70 @@ else:
     st.subheader(t("descriptor_settings.matrix_builder_title"))
     st.caption(t("descriptor_settings.matrix_builder_caption"))
 
+    comparison = st.session_state.get("descriptor_comparison")
+    if (isinstance(comparison, dict) and comparison.get("signature") == st.session_state.get("dataset_signature")
+            and comparison.get("target") == target_col and comparison.get("smiles") == smiles_col_current):
+        comparison_data = comparison["data"]
+        comparison_sources = comparison["sources"]
+        scenarios = descriptor_coverage_options.compare_source_combinations(
+            comparison_data, target_col, smiles_col_current, comparison_sources
+        )
+        source_labels = {"molecular": t("descriptor_coverage.source_molecular"), "xTB": "xTB",
+                         "Morfeus": "Morfeus", "DScribe": "DScribe", "IR": "IR", "Mass": "Mass"}
+        with st.expander(t("descriptor_coverage.compare_title"), expanded=True):
+            st.caption(t("descriptor_coverage.compare_explanation"))
+            if st.session_state.get("descriptor_comparison_build_error"):
+                st.warning(st.session_state.descriptor_comparison_build_error)
+            summary = pd.DataFrame([
+                {t("descriptor_coverage.compare_sources"): " + ".join(source_labels[n] for n in item["sources"]),
+                 t("descriptor_coverage.summary_rows"): item["count"]}
+                for item in scenarios
+            ])
+            st.dataframe(summary, hide_index=True, width="stretch")
+            scenario_index = st.selectbox(
+                t("descriptor_coverage.compare_select"), range(len(scenarios)),
+                format_func=lambda i: " + ".join(source_labels[n] for n in scenarios[i]["sources"])
+                                      + f" — {scenarios[i]['count']}",
+                key="descriptor_comparison_choice",
+            )
+            selected_scenario = scenarios[scenario_index]
+            positions = set(selected_scenario["positions"])
+            view = pd.DataFrame({"row_position": np.arange(len(comparison_data)),
+                                 "SMILES": comparison_data[smiles_col_current].to_numpy(),
+                                 target_col: comparison_data[target_col].to_numpy()})
+            for field in ("record_id", "source_index", "name"):
+                if field in comparison_data and field not in view:
+                    view[field] = comparison_data[field].to_numpy()
+            for name in selected_scenario["sources"]:
+                view[source_labels[name]] = [i in comparison_sources[name] for i in range(len(view))]
+            view[t("descriptor_coverage.compare_included")] = [i in positions for i in range(len(view))]
+            numeric_targets = qspr_core.qspr_to_numeric(comparison_data[target_col]).to_numpy(dtype=float)
+            view[t("descriptor_coverage.reason_column")] = [
+                "; ".join(([t("descriptor_coverage.reason_target_missing")] if not np.isfinite(numeric_targets[i]) else [])
+                          + [t("descriptor_coverage.reason_source_missing", source=source_labels[name])
+                             for name in selected_scenario["sources"] if i not in comparison_sources[name]])
+                for i in range(len(view))
+            ]
+            st.dataframe(view, hide_index=True, width="stretch")
+            st.download_button(t("descriptor_coverage.compare_download"), qspr_core.qspr_csv_download_bytes(view),
+                               "descriptor_variant.csv", "text/csv", key="download_descriptor_variant")
+            def apply_descriptor_comparison():
+                chosen = set(scenarios[st.session_state.descriptor_comparison_choice]["sources"])
+                st.session_state.use_molecular_descriptors_source = "molecular" in chosen
+                st.session_state.use_quantum_descriptors_source = bool(chosen & {"xTB", "Morfeus", "DScribe"})
+                for source, key in (("xTB", "use_xtb_descriptors_source"),
+                                    ("Morfeus", "use_morfeus_descriptors_source"),
+                                    ("DScribe", "use_dscribe_descriptors_source")):
+                    st.session_state[key] = source in chosen
+                st.session_state.use_spectral_descriptors_source = bool(chosen & {"IR", "Mass"})
+                if chosen & {"IR", "Mass"}:
+                    st.session_state.spectral_descriptor_type = ("IR + Mass" if {"IR", "Mass"} <= chosen
+                                                                 else "IR" if "IR" in chosen else "Mass")
+                invalidate_descriptor_state()
+            st.button(t("descriptor_coverage.compare_apply"), on_click=apply_descriptor_comparison,
+                      disabled=not selected_scenario["count"], key="apply_descriptor_comparison")
+            st.caption(t("descriptor_coverage.compare_recalculate"))
+
     spectral_ready_for_source = (
         st.session_state.get("spectral_descriptors_transferred_ready", False)
         or (
@@ -17014,7 +17100,9 @@ if (
                 type="primary",
                 disabled=online_heavy_descriptor_mode,
             ):
+                comparison_created = False
                 try:
+                    st.session_state.pop("descriptor_comparison_build_error", None)
                     invalidate_descriptor_state()
                     current_df = data.copy()
                     bundle = None
@@ -18002,10 +18090,31 @@ if (
                         and isinstance(spectral_df_for_coverage, pd.DataFrame)
                         and not spectral_df_for_coverage.empty
                     ):
-                        descriptor_source_row_sets[spectral_source_label] = qspr_descriptor_row_set(
-                            spectral_df_for_coverage,
-                            spectral_source_label,
+                        spectral_positions = (spectral_df_for_coverage["row_position"]
+                                              if "row_position" in spectral_df_for_coverage
+                                              else _qspr_descriptor_table_row_positions(spectral_df_for_coverage, spectral_source_label))
+                        descriptor_source_row_sets[spectral_source_label] = descriptor_coverage_options.spectral_available_positions(
+                            spectral_df_for_coverage, spectral_positions
                         )
+
+                    # Keep each calculated source separately, including before an empty intersection fails.
+                    comparison_sets = {}
+                    molecular_name = t("descriptor_coverage.source_molecular")
+                    if descriptor_source_selection.get(molecular_name):
+                        comparison_sets["molecular"] = set(descriptor_source_row_sets.get(molecular_name, set()))
+                    for source in ("xTB", "Morfeus", "DScribe"):
+                        if descriptor_source_selection.get(source):
+                            comparison_sets[source] = set(descriptor_source_row_sets.get(source, set()))
+                    if use_spectral_descriptors_source:
+                        for source, positions in st.session_state.get("descriptor_comparison_spectral_parts", {}).items():
+                            if source in ("IR", "Mass") and positions is not None:
+                                comparison_sets[source] = set(positions)
+                    if comparison_sets:
+                        st.session_state.descriptor_comparison = {
+                            "data": current_df.copy(), "target": target_col, "smiles": smiles_col_current,
+                            "sources": comparison_sets, "signature": st.session_state.get("dataset_signature"),
+                        }
+                        comparison_created = True
 
                     if bundle is None and spectral_only_source:
                         spectral_df_for_bundle = st.session_state.get("spectral_descriptors_df")
@@ -18015,6 +18124,9 @@ if (
                             or not isinstance(spectral_df_for_bundle, pd.DataFrame)
                             or spectral_df_for_bundle.empty
                         ):
+                            st.session_state.descriptor_comparison_build_error = t('descriptor_calc.spectral_not_found_warning')
+                            if comparison_sets:
+                                st.rerun()
                             st.warning(t('descriptor_calc.spectral_not_found_warning'))
                             st.stop()
 
@@ -18046,6 +18158,9 @@ if (
                             or not isinstance(spectral_df_for_bundle, pd.DataFrame)
                             or spectral_df_for_bundle.empty
                         ):
+                            st.session_state.descriptor_comparison_build_error = t('descriptor_calc.spectral_not_found_warning')
+                            if comparison_sets:
+                                st.rerun()
                             st.warning(t('descriptor_calc.spectral_not_found_warning'))
                             st.stop()
                         else:
@@ -18181,8 +18296,13 @@ if (
                         source=source_label,
                         n_desc=len(bundle['desc_names'])
                     ))
+                    if comparison_sets:
+                        st.rerun()
 
                 except Exception as e:
+                    if comparison_created:
+                        st.session_state.descriptor_comparison_build_error = t('descriptor_calc.error_calculation', error=e)
+                        st.rerun()
                     st.error(t('descriptor_calc.error_calculation', error=e))
 
 
