@@ -1,0 +1,16 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\nanfunctions.py:1746: RuntimeWarning: overflow encountered in multiply
+  sqr = np.multiply(arr, arr, out=arr, where=where)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\nanfunctions.py:1746: RuntimeWarning: overflow encountered in multiply
+  sqr = np.multiply(arr, arr, out=arr, where=where)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:173: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+1.0 {'CCC': 0.8333333333333334, 'Pearson_r': 0.9999999999999999, 'NRMSE_sd': 0.6324555320336759, 'target_sd': 1.5811388300841898, 'NRMSE_range': 0.25, 'R2': 0.5}
+1e-180 {'CCC': 0.8333333333333334, 'Pearson_r': nan, 'NRMSE_sd': nan, 'target_sd': 0.0, 'NRMSE_range': nan, 'R2': 0.5}
+1e+160 {'CCC': 0.8333333333333335, 'Pearson_r': nan, 'NRMSE_sd': nan, 'target_sd': inf, 'NRMSE_range': 0.25, 'R2': 0.4999999999999999}
+expected 4.0000000000000004e+307 8.944271909999158e+307 actual inf inf

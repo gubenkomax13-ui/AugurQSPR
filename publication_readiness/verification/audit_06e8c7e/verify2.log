@@ -1,0 +1,23 @@
+diag entries 4
+base [0, 1, 2, 3] ['aa', 'bb', 'cc', 'dd'] [10, 20, 30, 40] ['RDKit::MolWt', 'RDKit::MaxPartialCharge']
+['complete', 'complete', 'complete', 'complete'] [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788]
+input y ['RDKit::MolWt', 'RDKit::MaxPartialCharge'] [11. 22. 33. 44.] [11.0, 22.0, 33.0, 44.0]
+joined y [11. 22. 33. 44.] [46.069, 30.07, 44.096999999999994, 58.123999999999995]
+input RDKit::MolWt ['RDKit::MolWt', 'RDKit::MaxPartialCharge'] [11. 22. 33. 44.] [11.0, 22.0, 33.0, 44.0]
+joined RDKit::MolWt [11. 22. 33. 44.] [11.0, 22.0, 33.0, 44.0]
+_original_index ValueError Target column '_original_index' conflicts with xTB output. Rename the target.
+xtb_energy_hartree@bohr_v1 ValueError Target column 'xtb_energy_hartree@bohr_v1' conflicts with xTB output. Rename the target.
+consensus 1.0 3.0 expected 2.0 1.414213562373095 actual 2.0 1.4142135623730951
+consensus 1e-180 3e-180 expected 2e-180 1.414213562373095e-180 actual 2e-180 0.0
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:176: RuntimeWarning: overflow encountered in multiply
+  x = um.multiply(x, x, out=x)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:118: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+consensus 1e+160 3e+160 expected 2e+160 1.4142135623730948e+160 actual 2e+160 inf
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:152: RuntimeWarning: overflow encountered in reduce
+  arrmean = umr_sum(arr, axis, dtype, keepdims=True, where=where)
+consensus 1e+308 1e+308 expected 1e+308 0.0 actual inf inf
+source ['01', '02', '03', '04'] ['01', '02', '03', '04'] ['01', '02', '03', '04']
+[11. 22. 33. 44.]
+source [10, 20, 30, 40] [10, 20, 30, 40] [10, 20, 30, 40]
+[11. 22. 33. 44.]
