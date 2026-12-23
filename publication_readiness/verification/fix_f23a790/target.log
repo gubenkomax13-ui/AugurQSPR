@@ -1,0 +1,12 @@
+test_decimal_quantile_rank (test_local_audit_89176f4.LocalAuditTests.test_decimal_quantile_rank) ... ok
+test_failed_cv_member_excluded_from_consensus_statistics (test_local_audit_89176f4.LocalAuditTests.test_failed_cv_member_excluded_from_consensus_statistics) ... ok
+test_leverage_length_checked_before_fit (test_local_audit_89176f4.LocalAuditTests.test_leverage_length_checked_before_fit) ... ok
+test_session_model_launch_without_package_file (test_local_audit_89176f4.LocalAuditTests.test_session_model_launch_without_package_file) ... ok
+test_xtb_bundle_excludes_target (test_local_audit_89176f4.LocalAuditTests.test_xtb_bundle_excludes_target) ... ok
+test_xtb_output_collision_rejected (test_local_audit_89176f4.LocalAuditTests.test_xtb_output_collision_rejected) ... ok
+test_xtb_prefixed_target_preserved (test_local_audit_89176f4.LocalAuditTests.test_xtb_prefixed_target_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.429s
+
+OK

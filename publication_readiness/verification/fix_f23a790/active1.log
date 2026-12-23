@@ -1,0 +1,19 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator LinearRegression from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+errors [] []
+table [[{'Молекула': 1, 'Свойство': 'Bp exp', 'Модель': 'Множественная линейная регрессия (MLR)', 'Применимость': 'неопределённо', 'Причина': 'chemical_scope модели не задан; дескрипторы можно рассчитать по SMILES', 'R² CV': '', 'RMSE CV': '', 'n train': 0, 'Ед. изм.': '', 'Дескрипторы': 'molecular_calculated', 'Действие': 'Прогноз'}]]
+buttons [('prediction_capability_run', 'Определить доступные прогнозы'), ('prediction_capability_launch_prediction', 'Запустить прогноз')] info []
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator LinearRegression from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[09:55:30] DEPRECATION WARNING: please use MorganGenerator
+[09:55:30] DEPRECATION WARNING: please use MorganGenerator
+[09:55:30] DEPRECATION WARNING: please use MorganGenerator
+session prediction {'SMILES': {0: 'CCCC'}, 'record_id': {0: 'record_000001'}, 'Прогноз_Bp exp': {0: 5.144907922891548}, 'AD-статус': {0: 'не оценено'}, 'Итоговый AD-статус': {0: 'не оценено'}, 'Итоговый вывод прогноза': {0: 'Недостаточно данных для оценки области применимости.'}, 'prediction_status': {0: 'ok'}, 'prediction_ad_warning': {0: True}, 'prediction_refusal_reason': {0: ''}, 'prediction_coverage': {0: 1.0}, 'prediction_refusal_count': {0: 0}, 'prediction_ad_mode': {0: 'warn'}}

@@ -1,0 +1,13 @@
+bundle y [123. 456. 789.] False []
+bundle xtb_reference [123. 456. 789.] False []
+xtb_energy_hartree ValueError Target column 'xtb_energy_hartree' conflicts with xTB output. Rename the target.
+xtb_gradient_norm ValueError Target column 'xtb_gradient_norm' conflicts with xTB output. Rename the target.
+xtb_energy_hartree@bohr_v1 ValueError Target column 'xtb_energy_hartree@bohr_v1' conflicts with xTB output. Rename the target.
+charge {} ['complete', 'complete']
+charge {'charge_col': 'charge'} ['formal_charge_mismatch: rdkit=1, requested=0', 'complete']
+mult {} ['complete', 'complete']
+mult {'multiplicity_col': 'mult'} ['complete', 'complete']
+cv weights {'a': 1000000000000.0} spread [nan] [2.66453526e-15]
+cv weights {'a': 1000000000000.0, 'b': 0.0} spread [nan] [2.66453526e-15]
+lev ValueError Expected one leverage value per query row.
+lev ValueError Expected one leverage value per query row.

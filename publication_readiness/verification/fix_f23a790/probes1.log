@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\audit_89176f4\probes.py", line 8, in <module>
+    t,r=c.qspr_calc_xtb_descriptors_dataframe(df.rename(columns={'xtb_reference':name}),'SMILES',target_col=name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\modules\qspr_core.py", line 2589, in qspr_calc_xtb_descriptors_dataframe
+    raise ValueError(f"Target column {target_col!r} conflicts with xTB output. Rename the target.")
+ValueError: Target column 'xtb_energy_hartree' conflicts with xTB output. Rename the target.
+target xtb_reference present True features [('xtb_energy_hartree@bohr_v1', [-11.393351579087563, -7.3361826328898205])] {'complete': 2}
+target y present True features [('xtb_energy_hartree@bohr_v1', [-11.393351579087563, -7.3361826328898205])] {'complete': 2}
+calibration {'prediction': {0: 0.0}, 'conformal_lower': {0: 0.0}, 'conformal_upper': {0: 0.0}, 'conformal_confidence': {0: 0.9}} grouped errors [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+weight None {'names': ['a'], 'weights': array([1.]), 'predictions': array([[1.]]), 'mean': array([1.]), 'median': array([1.]), 'std': array([nan]), 'minimum': array([1.]), 'maximum': array([1.])}
+weight 0 {'names': ['a'], 'weights': array([1.]), 'predictions': array([[1.]]), 'mean': array([1.]), 'median': array([1.]), 'std': array([nan]), 'minimum': array([1.]), 'maximum': array([1.])}
+methods GFN1-xTB [-12.162419900495653, -7.469852421774472] ['xtb_energy_hartree@bohr_v1', 'xtb_singlepoint_gradient_norm_on_rdkit_geometry@bohr_v1', 'xtb_charge_min@bohr_v1']
+methods GFN2-xTB [-11.393351579087563, -7.3361826328898205] ['xtb_energy_hartree@bohr_v1', 'xtb_singlepoint_gradient_norm_on_rdkit_geometry@bohr_v1', 'xtb_charge_min@bohr_v1']
