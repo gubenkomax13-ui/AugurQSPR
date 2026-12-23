@@ -1,0 +1,6 @@
+spectrum CC value 0.00142956490471
+spectrum CCO value 0.001322803716086
+spectrum CCC value 0.0013956180558219
+spectrum CCCC value 0.0014305955261404
+real xtb ['complete', 'complete', 'complete', 'complete'] charge diagnostics before 4 spectra 4
+assembled [0, 1, 2, 3] [1.0, 2.0, 3.0, 4.0] charge diagnostics after None shape (4, 21)
