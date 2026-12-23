@@ -1,0 +1,10 @@
+1 FIRST_DONE complete -11.393351579087563
+1 SECOND_WAIT
+killed 1 bank_exists False
+after_crash cached 0 missing 2
+after_restart ['complete', 'complete'] cached 2 missing 0
+2 FIRST_DONE complete -11.393351579087563
+2 SECOND_WAIT
+killed 1 bank_exists False
+after_crash cached 0 missing 2
+after_restart ['complete', 'complete'] cached 2 missing 0
