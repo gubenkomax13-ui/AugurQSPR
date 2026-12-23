@@ -1,0 +1,24 @@
+None
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\matrix_62b856e\engines.py", line 7, in <module>
+    r=fn(df,'SMILES')
+      ^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\modules\dscribe_descriptor_core.py", line 310, in calculate_dscribe_descriptors_for_dataframe
+    dscribe_make_coulomb_matrix_descriptor(max_atoms=max_atoms)
+  File "C:\codex\AugurQSPR\modules\dscribe_descriptor_core.py", line 143, in dscribe_make_coulomb_matrix_descriptor
+    from dscribe.descriptors import CoulombMatrix
+ModuleNotFoundError: No module named 'dscribe'
+calculate_morfeus_descriptors_for_dataframe (2, 40) [{'row_index': 't', 'morfeus_status': 'partial', 'morfeus_error': 'Unavailable or incomplete components: sasa, dispersion', 'morfeus_3d_status': 'ok', 'morfeus_sasa_status': "error: No module named 'morfeus'", 'morfeus_dispersion_status': "error: No module named 'morfeus'"}, {'row_index': 't', 'morfeus_status': 'partial', 'morfeus_error': 'Unavailable or incomplete components: sasa, dispersion', 'morfeus_3d_status': 'ok', 'morfeus_sasa_status': "error: No module named 'morfeus'", 'morfeus_dispersion_status': "error: No module named 'morfeus'"}]
+qspr_calc_xtb_descriptors_dataframe (2, 46) [{'_original_index': 17, 'row_position': 17, 'source_index': 't', 'SMILES': 'CCO', 'xtb_energy_hartree@bohr_v1': -11.393351579087563, 'xtb_frontier_orbital_assignment_status': 'closed_shell_like', 'xtb_status': 'complete', 'xtb_charge_status': 'ok'}, {'_original_index': 29, 'row_position': 29, 'source_index': 't', 'SMILES': 'CC', 'xtb_energy_hartree@bohr_v1': -7.3361826328898205, 'xtb_frontier_orbital_assignment_status': 'closed_shell_like', 'xtb_status': 'complete', 'xtb_charge_status': 'ok'}]
+mult 0 [{'xtb_energy_hartree@bohr_v1': nan, 'xtb_status': 'invalid_uhf_negative'}]
+mult 1 [{'xtb_energy_hartree@bohr_v1': -11.393351579087563, 'xtb_status': 'complete'}]
+mult 1.5 [{'xtb_energy_hartree@bohr_v1': nan, 'xtb_status': 'charge_and_uhf_must_be_integers'}]
+mult bogus [{'xtb_energy_hartree@bohr_v1': nan, 'xtb_status': 'charge_and_uhf_must_be_integers'}]
+PADEL ({}, [{'source': 'PaDEL', 'descriptor_name': '', 'status': 'failed', 'error_type': 'ReferenceError', 'error_message': 'Java executable not found on PATH (required by PaDEL-Descriptor).'}])
+RDKit CCO {'MolWt': 46.069}
+Mordred CCO ({'nAcid': 0, 'nBase': 0, 'SpAbs_A': 2.82842712474619, 'SpMax_A': 1.414213562373095, 'SpDiam_A': 2.82842712474619, 'SpAD_A': 2.82842712474619, 'SpMAD_A': 0.94280904158206
+RDKit c1ccccc1 {'MolWt': 78.11399999999999}
+Mordred c1ccccc1 ({'nAcid': 0, 'nBase': 0, 'SpAbs_A': 8.000000000000004, 'SpMax_A': 2.0, 'SpDiam_A': 4.0, 'SpAD_A': 8.000000000000004, 'SpMAD_A': 1.333333333333334, 'LogEE_A': 2.687623926
+RDKit CC(=O)O {'MolWt': 60.05200000000001}
+Mordred CC(=O)O ({'nAcid': 1, 'nBase': 0, 'SpAbs_A': 3.4641016151377544, 'SpMax_A': 1.7320508075688772, 'SpDiam_A': 3.4641016151377544, 'SpAD_A': 3.4641016151377544, 'SpMAD_A': 0.8660254
+models OrderedDict([('Линейные и регуляризованные методы', ['linear_regression', 'pls_regression', 'ridge_regression', 'lasso_regression', 'elastic_net']), ('Методы сходства и ядерные методы', ['svr', 'gpr', 'knn_regression']), ('Кусочно-линейные и сплайновые методы', ['mars_like', 'spline_regression', 'gam_regression']), ('Деревья решений', ['cart_regression']), ('Ансамбли деревьев', ['random_forest', 'extra_trees']), ('Бустинговые методы', ['adaboost', 'hist_gradient_boosting', 'xgboost', 'lightgbm', 'catboost']), ('Нейросетевые методы', ['mlp_regression']), ('Метаансамбли', ['voting_regressor', 'stacking_regressor']), ('Символическая и эволюционная регрессия', ['gep_symbolic', 'genetic_programming'])])

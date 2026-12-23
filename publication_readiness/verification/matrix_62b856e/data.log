@@ -1,0 +1,22 @@
+rename ['A', 'A', 'A_2']    A  A__duplicate_2  A_2
+0  1               2    3
+rename ['A', 'A_2', 'A']    A  A_2  A__duplicate_2
+0  1    2               3
+rename ['a', 'a', 'a__2']    a  a__duplicate_2  a__2
+0  1               2     3
+numeric ['1,25', '-0,1', '1e-2', '1.5'] [1.25, -0.1, 0.01, 1.5]
+numeric ['001', '-2', '0', '3'] [1.0, -2.0, 0.0, 3.0]
+table (2, 2) (4, 4)
+table (4, 1) (4, 4)
+100 passed
+rename ['A', 'A', 'A_2']    A  A__duplicate_2  A_2
+0  1               2    3
+rename ['A', 'A_2', 'A']    A  A_2  A__duplicate_2
+0  1    2               3
+rename ['a', 'a', 'a__2']    a  a__duplicate_2  a__2
+0  1               2     3
+numeric ['1,25', '-0,1', '1e-2', '1.5'] [1.25, -0.1, 0.01, 1.5]
+numeric ['001', '-2', '0', '3'] [1.0, -2.0, 0.0, 3.0]
+table (2, 2) (4, 4)
+table (4, 1) (4, 4)
+100 passed

@@ -1,0 +1,437 @@
+START model_analysis_package.pkl
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator LinearRegression from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:18] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+[12:57:19] DEPRECATION WARNING: please use MorganGenerator
+RDKit missing 0 (2, 63)
+DIRECT [ 1.02255029e+06 -8.86000000e+01]
+2026-12-23 12:57:19.734 WARNING streamlit.runtime.state.session_state_proxy: Session state does not function when running a script without `streamlit run`
+LOADED molecular_calculated
+APP {'id': {0: 0, 1: 1}, 'Прогноз_Bp exp': {0: 1022550.2863682007, 1: -88.60000000089562}, 'AD-статус': {0: 'не оценено', 1: 'не оценено'}, 'Итоговый AD-статус': {0: 'не оценено', 1: 'не оценено'}}
+START model_incremental.pkl
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator Ridge from version 1.6.1 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+RIDGE ['C1', 'C2', 'C3', 'C4'] 4 [-40.07140175 -45.28399053]
+START prognostic_models\model_prognostic_Bp_exp_GEP_Symbolic_Regression_20260612_230644.pkl
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+DIRECT [159.82216673  84.28863719]
+LOADED spectral_only
+APP {'id': {0: 0, 1: 1}, 'Прогноз_Bp exp': {0: 159.8221667262932, 1: 84.28863718773428}, 'Leverage h': {0: 0.9999999999999873, 1: 0.9999999999999856}, 'Порог h*': {0: 2.898876404494382, 1: 2.898876404494382}}
+START prognostic_models\model_prognostic_Bp_exp_Stacking_20260612_152631.pkl
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeRegressor from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator RandomForestRegressor from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator Ridge from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\xgboost\core.py:158: UserWarning: [12:57:22] WARNING: C:\buildkite-agent\builds\buildkite-windows-cpu-autoscaling-group-i-0015a694724fa8361-1\xgboost\xgboost-ci-windows\src\data\../common/error_msg.h:80: If you are loading a serialized model (like pickle in Python, RDS in R) or
+configuration generated by an older version of XGBoost, please export the model by calling
+`Booster.save_model` from that version first, then load it back in current version. See:
+
+    https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html
+
+for more details about differences between saving model and serializing.
+
+  warnings.warn(smsg, UserWarning)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StackingRegressor from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+DIRECT [170.88765749  64.82694667]
+LOADED xtb_quantum_descriptors_plus_morfeus_plus_dscribe
+APP {'id': {0: 0, 1: 1}, 'Прогноз_Bp exp': {0: 170.8876574858738, 1: 64.82694666763678}, 'Leverage h': {0: 0.9922283301025604, 1: 0.5078357745115962}, 'Порог h*': {0: 1.5209302325581395, 1: 1.5209302325581395}}
+START prognostic_models\model_prognostic_latest.pkl
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+DIRECT [159.82216673  84.28863719]
+LOADED spectral_only
+APP {'id': {0: 0, 1: 1}, 'Прогноз_Bp exp': {0: 159.8221667262932, 1: 84.28863718773428}, 'Leverage h': {0: 0.9999999999999873, 1: 0.9999999999999856}, 'Порог h*': {0: 2.898876404494382, 1: 2.898876404494382}}

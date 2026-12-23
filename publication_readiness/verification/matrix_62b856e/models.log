@@ -1,0 +1,41 @@
+k ['y', 'y_pred_cv', 'valid_indices', 'smiles', 'k', 'metrics', 'result_table', 'fold_table', 'predicted_n', 'refused_n', 'coverage', 'model_name', 'preprocessing_pipeline', 'selector_config']
+k y 2.488298004098775
+k y_pred_cv 0.0
+loo ['y', 'y_pred_loo', 'valid_indices', 'smiles', 'metrics', 'result_table', 'fold_table', 'predicted_n', 'refused_n', 'coverage', 'model_name', 'preprocessing_pipeline', 'selector_config']
+loo y 2.562065627354126
+loo y_pred_loo 0.0
+repeat ['method', 'model_name', 'predicted_n', 'refused_n', 'coverage', 'k', 'n_repeats', 'metrics', 'summary_table', 'split_table', 'prediction_table', 'aggregate_prediction_table', 'y', 'y_pred_cv_mean']
+hold ['model', 'scaler', 'train_idx', 'test_idx', 'train_orig_indices', 'test_orig_indices', 'train_smiles', 'test_smiles', 'y_train', 'y_test', 'y_pred_train', 'y_pred_test', 'train_table', 'test_table', 'metrics_train', 'metrics_test', 'model_name', 'preprocessing_pipeline', 'selector_config', 'split_strategy', 'stratification_note']
+perm {'observed': {'predictions': array([-2.16829234,  0.08408515, -1.23998377,  1.87490188, -0.81371229,
+        0.79711266]), 'rmse': 1.4239005043627744, 'parameters': {'alpha': 1.0}}, 'permutations': [{'mapping': array([16
+grid 1 10.0 0.0
+grid 2 10.0 0.0
+grid 3 9.0 0.0
+grid 0.1 10.0 0.0
+grid 0.3 9.9 0.0
+model linear_regression 30 True 0.0 0.013
+model pls_regression 30 True 0.0 0.024
+model ridge_regression 30 True 0.0 0.013
+model lasso_regression 30 True 0.0 0.015
+model elastic_net 30 True 0.0 0.012
+model svr 30 True 0.0 0.017
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\gaussian_process\kernels.py:442: ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-05. Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+model gpr 30 True 0.0 0.267
+model knn_regression 30 True 0.0 0.023
+model mars_like 30 True 0.0 0.019
+model spline_regression 30 True 0.0 0.027
+model gam_regression 30 True 0.0 0.022
+model cart_regression 30 True 0.0 0.015
+model random_forest 30 True 4.440892098500626e-16 1.682
+model extra_trees 30 True 0.0 1.456
+model adaboost 30 True 0.0 2.232
+model hist_gradient_boosting 30 True 0.0 0.738
+model xgboost 30 True 0.0 0.39
+model lightgbm 30 True 0.0 0.063
+model catboost 30 True 0.0 0.804
+model mlp_regression 30 True 0.0 0.242
+model voting_regressor 30 True 2.220446049250313e-16 9.538
+model stacking_regressor 30 True 0.0 13.226
+model gep_symbolic 30 True 0.0 0.066
+model genetic_programming 30 True 0.0 0.06
