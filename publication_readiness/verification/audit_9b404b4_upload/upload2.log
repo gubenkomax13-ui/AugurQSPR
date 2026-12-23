@@ -1,0 +1,2 @@
+FIRST {'SMILES': {0: 'CC'}, 'y': {0: 10}, 'row_position': {0: 0}, 'source_index': {0: 0}, 'source_row': {0: 0}, 'record_id': {0: 'record_000001'}, 'compound_id': {0: 'record_000001'}} errors []
+SECOND {'SMILES': {0: 'CC'}, 'y': {0: 10}, 'row_position': {0: 0}, 'source_index': {0: 0}, 'source_row': {0: 0}, 'record_id': {0: 'record_000001'}, 'compound_id': {0: 'record_000001'}} errors []
