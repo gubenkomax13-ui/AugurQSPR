@@ -6462,7 +6462,7 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
     }
     descriptor_cols = [
         c for c in work.columns
-        if str(c).startswith("xtb_") and c not in xtb_service_cols
+        if str(c).startswith("xtb_") and c != target_col and c not in xtb_service_cols
         and not str(c).endswith("_setting")
     ]
 

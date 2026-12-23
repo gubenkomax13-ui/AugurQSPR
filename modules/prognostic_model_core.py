@@ -20,6 +20,8 @@ import hashlib
 from importlib import metadata as importlib_metadata
 
 import joblib
+from decimal import Decimal
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -1697,7 +1699,7 @@ def qspr_prog_add_complete_uncertainty(X_new, pred_df):
         query_smiles=query_smiles,
         leverage=np.asarray(leverage, dtype=float) if leverage is not None else None,
         leverage_threshold=leverage_threshold,
-        alpha=1.0 - confidence,
+        alpha=float(1 - Decimal(str(confidence))),
         cv=int(st.session_state.get("prediction_uncertainty_cv", 5)),
         n_bootstrap=int(
             st.session_state.get("prediction_uncertainty_bootstrap", 100)
@@ -4100,8 +4102,9 @@ def qspr_show_prediction_capability_tool():
             }
             all_rows.append(row)
 
-            if action_available and card.get("package_path"):
-                option_id = f"{query_index}::{card.get('package_path')}"
+            session_model = card.get("model_id") == "current_session_model"
+            if action_available and (session_model or card.get("package_path")):
+                option_id = f"{query_index}::{card.get('package_path') or 'current_session_model'}"
                 runnable_options[option_id] = {
                     "label": (
                         f"{query_index}. {match.get('property_label', '')} | "
@@ -4141,8 +4144,9 @@ def qspr_show_prediction_capability_tool():
 
     option = runnable_options[selected_option]
     try:
-        package = joblib.load(option["package_path"])
-        qspr_prog_load_saved_package_to_session(package)
+        if option["package_path"]:
+            package = joblib.load(option["package_path"])
+            qspr_prog_load_saved_package_to_session(package)
     except Exception as e:
         st.error(t("prediction_page.model_load_error", error=e))
         return

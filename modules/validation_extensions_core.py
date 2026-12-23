@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import numpy as np
 import pandas as pd
 
@@ -592,7 +594,7 @@ def prediction_interval_holdout_coverage(
     y = _as_vector(y)
     if len(y) != X.shape[0]:
         raise ValueError("X and y contain different numbers of rows.")
-    alpha = 1.0 - float(confidence)
+    alpha = float(1 - Decimal(str(confidence)))
     if not 0.0 < alpha < 1.0:
         raise ValueError("confidence must be between 0 and 1.")
 

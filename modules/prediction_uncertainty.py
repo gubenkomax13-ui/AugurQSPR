@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import copy
 import math
+from decimal import Decimal
 
 import numpy as np
 import pandas as pd
@@ -131,7 +132,8 @@ def uncertainty_conformal_quantile(absolute_residuals, alpha=0.10):
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be between 0 and 1.")
 
-    rank = math.ceil((len(residuals) + 1) * (1.0 - alpha))
+    # A decimal confidence at an integer boundary must not round up twice.
+    rank = math.ceil((len(residuals) + 1) * (1 - Decimal(str(alpha))))
     if rank > len(residuals):
         return np.inf
     return float(np.partition(residuals, rank - 1)[rank - 1])
@@ -387,6 +389,10 @@ def uncertainty_model_consensus(model_entries, X_query, weights=None):
         )
         if not np.isfinite(weight_values).all() or (weight_values < 0).any() or not weight_values.any():
             raise ValueError("Consensus weights must be finite, nonnegative and have positive sum.")
+        active = weight_values > 0
+        used_names = [name for name, keep in zip(used_names, active) if keep]
+        values = values[active]
+        weight_values = weight_values[active]
         weight_values /= weight_values.max()
     weight_values = weight_values / np.sum(weight_values)
 
@@ -528,6 +534,10 @@ def uncertainty_full_analysis(
         if values is not None and len(values) != expected:
             raise ValueError(f"{name} must contain one structure per row.")
 
+    if leverage is not None:
+        leverage = np.asarray(leverage, dtype=float)
+        if leverage.shape not in {(len(X_query),), (len(X_query), 1)}:
+            raise ValueError("Expected one leverage value per query row.")
     point = uncertainty_predict(primary_model, X_query, scaler=primary_scaler)
     oof = uncertainty_oof_predictions(
         primary_model,

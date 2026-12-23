@@ -2581,6 +2581,12 @@ def qspr_calc_xtb_descriptors_dataframe(
             out["canonical_smiles"] = ""
             out["inchikey"] = ""
 
+        if target_col is not None and target_col in row.index:
+            # Neither raw outputs nor their versioned names may overwrite observations.
+            if (target_col in desc or target_col in {"canonical_smiles", "inchikey", "SMILES",
+                                                    "source_index", "row_position", "_original_index"}
+                    or any(target_col == f"{key}@{XTB_GEOMETRY_VERSION}" for key in desc)):
+                raise ValueError(f"Target column {target_col!r} conflicts with xTB output. Rename the target.")
         out.update(desc)
         rows.append(out)
 
@@ -2613,7 +2619,7 @@ def qspr_calc_xtb_descriptors_dataframe(
     }
     descriptor_cols = [
         c for c in df_desc.columns
-        if c.startswith("xtb_") and c not in xtb_service_cols
+        if c.startswith("xtb_") and c != target_col and c not in xtb_service_cols
     ]
 
     complete_mask = (
