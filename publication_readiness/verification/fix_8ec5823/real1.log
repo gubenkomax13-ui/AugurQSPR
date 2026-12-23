@@ -1,0 +1,14 @@
+diag entries 4
+base [0, 1, 2, 3] ['aa', 'bb', 'cc', 'dd'] [10, 20, 30, 40] ['RDKit::MolWt', 'RDKit::MaxPartialCharge']
+energy [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788] ['complete', 'complete', 'complete', 'complete']
+ok y [11. 22. 33. 44.] energies [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788] ids ['aa', 'bb', 'cc', 'dd'] src [10, 20, 30, 40] diagnostics 4 rows_inner 4
+subset y [11. 22. 33. 44.] energies [-11.393351579087563, nan, -10.500602251016703, nan] ids ['aa', 'bb', 'cc', 'dd'] src [10, 20, 30, 40] diagnostics 4 rows_inner 2
+other y [11. 22. 33. 44.] energies [-11.393351579087563, nan, nan, -13.66481388580788] ids ['aa', 'bb', 'cc', 'dd'] src [10, 20, 30, 40] diagnostics 4 rows_inner 2
+bad_y ValueError xTB and molecular target values disagree for a shared row.
+shuffle y [11. 22. 33. 44.] energies [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788] ids ['aa', 'bb', 'cc', 'dd'] src [10, 20, 30, 40] diagnostics 4 rows_inner 4
+disjoint y [11. 22. 33. 44.] energies [nan, nan, nan, nan] ids ['aa', 'bb', 'cc', 'dd'] src [10, 20, 30, 40] diagnostics 4 rows_inner 0
+training after imputation [-11.39335158 -11.39335158]
+training after imputation [-11.39335158 -11.39335158]
+equal y [10, 20, 30, 40] [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788]
+equal y [40, 30, 20, 10] [-11.393351579087563, -7.3361826328898205, -10.500602251016703, -13.66481388580788]
+PASS

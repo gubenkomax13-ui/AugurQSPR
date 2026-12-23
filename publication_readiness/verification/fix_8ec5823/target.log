@@ -1,0 +1,20 @@
+test_duplicate_consensus_member_rejected (test_local_ba86062.LocalModelTests.test_duplicate_consensus_member_rejected) ... ok
+test_identically_named_models_can_be_selected (test_local_ba86062.LocalModelTests.test_identically_named_models_can_be_selected) ... 2026-12-23 10:23:27.923 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:23:27.970 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:23:28.020 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:23:28.284 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:23:28.361 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 10:23:28.417 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column n train with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+ok
+test_r2_is_scale_invariant (test_local_ba86062.LocalModelTests.test_r2_is_scale_invariant) ... ok
+test_charge_diagnostics_follow_inner_join (test_local_ba86062.MolecularJoinTests.test_charge_diagnostics_follow_inner_join) ... ok
+test_conflicting_targets (test_local_ba86062.MolecularJoinTests.test_conflicting_targets) ... ok
+test_holdout_cannot_change_training_imputation (test_local_ba86062.MolecularJoinTests.test_holdout_cannot_change_training_imputation) ... ok
+test_left_join_counts_only_matches (test_local_ba86062.MolecularJoinTests.test_left_join_counts_only_matches) ... ok
+test_record_ids_follow_inner_join (test_local_ba86062.MolecularJoinTests.test_record_ids_follow_inner_join) ... ok
+test_reordered_sources_with_identical_targets (test_local_ba86062.MolecularJoinTests.test_reordered_sources_with_identical_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.715s
+
+OK
