@@ -1,0 +1,39 @@
+test_cons_mean (test_local_b6cdbd0.DefectTests.test_cons_mean) ... ok
+test_cons_spread (test_local_b6cdbd0.DefectTests.test_cons_spread) ... ok
+test_join_leak (test_local_b6cdbd0.DefectTests.test_join_leak) ... ok
+test_pearson (test_local_b6cdbd0.DefectTests.test_pearson) ... ok
+test_residual (test_local_b6cdbd0.DefectTests.test_residual) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\core\_methods.py:173: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+ok
+test_table_shape (test_local_b6cdbd0.DefectTests.test_table_shape) ... ok
+test_target_sd (test_local_b6cdbd0.DefectTests.test_target_sd) ... ok
+test_upload_and_ui (test_local_b6cdbd0.DefectTests.test_upload_and_ui) ... C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Temp\tmpg5d0ky2c\c5e5a89c2ee5c60ba94e585e9fd19b4e:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\codex\\AugurQSPR\\qspr_app.py' mode='r' encoding='utf-8-sig'>
+  exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding='utf-8-sig').read(),'C:\\codex\\AugurQSPR\\qspr_app.py','exec'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-23 13:32:10.430 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 13:32:11.431 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.977s
+
+OK
