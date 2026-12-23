@@ -1748,7 +1748,7 @@
     "xtb_sampling_property_range": "Равномерно по диапазону целевого свойства",
     "xtb_merge_policy": "Политика объединения xTB",
     "xtb_merge_inner": "INNER: оставить только строки с xTB",
-    "xtb_merge_left": "LEFT: сохранить молекулярные строки и заполнить пропуски xTB",
+    "xtb_merge_left": "LEFT: сохранить молекулярные строки и заполнить пропуски xTB при обучении",
     "xtb_help_title": "ℹ️ Справка по настройкам xTB",
     "morfeus_title": "### 😎 Настройки morfeus",
     "morfeus_sasa_checkbox": "SASA: solvent accessible surface area / volume",

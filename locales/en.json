@@ -1748,7 +1748,7 @@
     "xtb_sampling_property_range": "Uniform across target-property range",
     "xtb_merge_policy": "xTB merge policy",
     "xtb_merge_inner": "INNER: keep only rows with xTB",
-    "xtb_merge_left": "LEFT: keep molecular rows and impute missing xTB",
+    "xtb_merge_left": "LEFT: keep molecular rows and impute missing xTB during training",
     "xtb_help_title": "ℹ️ Help on xTB settings",
     "morfeus_title": "### 🧬 morfeus settings",
     "morfeus_sasa_checkbox": "SASA: solvent accessible surface area / volume",

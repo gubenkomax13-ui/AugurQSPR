@@ -1748,7 +1748,7 @@
     "xtb_sampling_property_range": "Мақсатты қасиет диапазоны бойынша біркелкі",
     "xtb_merge_policy": "xTB біріктіру саясаты",
     "xtb_merge_inner": "INNER: тек xTB бар жолдарды қалдыру",
-    "xtb_merge_left": "LEFT: молекулалық жолдарды сақтау және xTB бос мәндерін толтыру",
+    "xtb_merge_left": "LEFT: молекулалық жолдарды сақтау және xTB бос мәндерін оқыту кезінде толтыру",
     "xtb_help_title": "ℹ️ xTB параметрлері бойынша анықтама",
     "morfeus_title": "### 🧬 morfeus параметрлері",
     "morfeus_sasa_checkbox": "SASA: еріткішке қолжетімді бет ауданы / көлем",

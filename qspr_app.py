@@ -6093,6 +6093,8 @@ def qspr_filter_bundle_to_required_descriptor_rows(bundle, selected_sources, sou
         for i in keep_positions
     ]
 
+    if "canonical_smiles" in bundle:
+        filtered["canonical_smiles"] = [bundle["canonical_smiles"][i] for i in keep_positions]
     if "source_indices" in bundle:
         source_indices_source = list(bundle.get("source_indices", []))
         filtered["source_indices"] = [
@@ -6213,7 +6215,7 @@ def qspr_make_morfeus_bundle_from_dataframe(morfeus_df, target_col):
 def qspr_append_morfeus_to_bundle(base_bundle, morfeus_df, target_col):
     """
     Добавляет morfeus-дескрипторы к уже рассчитанному bundle.
-    Сшивка идёт по _original_index.
+    Сопоставляет исходные индексы и проверяет структуры и целевые значения.
     """
     if base_bundle is None:
         return qspr_make_morfeus_bundle_from_dataframe(morfeus_df, target_col)
@@ -6362,7 +6364,7 @@ def qspr_make_dscribe_bundle_from_dataframe(dscribe_df, target_col):
 def qspr_append_dscribe_to_bundle(base_bundle, dscribe_df, target_col):
     """
     Добавляет DScribe-дескрипторы к уже рассчитанному bundle.
-    Сшивка идёт по _original_index.
+    Сопоставляет исходные индексы и проверяет структуры и целевые значения.
     """
     if base_bundle is None:
         return qspr_make_dscribe_bundle_from_dataframe(dscribe_df, target_col)
@@ -6539,36 +6541,62 @@ def qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col):
 def qspr_append_xtb_to_bundle(base_bundle, xtb_df, target_col, merge_policy="inner"):
     """
     Добавляет xTB-дескрипторы к уже рассчитанному molecular bundle.
-    Сшивка идёт по _original_index.
+    Сопоставляет исходные индексы и проверяет структуры и целевые значения.
     """
     if base_bundle is None:
         return qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col)
 
+    from rdkit import Chem
+
     xtb_bundle = qspr_make_xtb_bundle_from_dataframe(xtb_df, target_col)
-
-    base_desc = base_bundle["df_desc"].copy()
-    base_desc["_original_index"] = list(base_bundle["valid_indices"])
-    base_desc[target_col] = list(base_bundle["y_all"])
-
-    xtb_desc = xtb_bundle["df_desc"].copy()
-    xtb_desc["_original_index"] = list(xtb_bundle["valid_indices"])
-    base_row_count = len(base_desc)
-    xtb_valid_row_count = len(xtb_desc)
+    base_rows = pd.Index(base_bundle["valid_indices"])
+    xtb_rows = pd.Index(xtb_bundle["valid_indices"])
+    if not base_rows.is_unique or base_rows.hasnans:
+        raise ValueError("Molecular row positions must be present and unique.")
+    base_row_count = len(base_rows)
+    xtb_valid_row_count = len(xtb_rows)
     merge_policy = str(merge_policy or "inner").strip().lower()
     if merge_policy not in {"inner", "left"}:
         raise ValueError(f"Unsupported descriptor merge policy: {merge_policy}")
+
+    # xTB positions can be local to a separately sampled or reordered frame.
+    meta = xtb_df.set_index(_qspr_descriptor_table_row_positions(xtb_df, "xTB")).loc[xtb_rows]
+    if "source_indices" in base_bundle and "source_index" in meta:
+        source = pd.Index(base_bundle["source_indices"])
+        incoming = pd.Index(meta["source_index"])
+        if len(source) != len(base_rows):
+            raise ValueError("Molecular source indices do not match row count.")
+        if source.is_unique and not source.hasnans and not incoming.hasnans:
+            if not incoming.is_unique:
+                raise ValueError("Ambiguous xTB source identifiers.")
+            # Source identifiers take precedence over local positions.
+            locations = source.get_indexer(incoming)
+            xtb_rows = pd.Index([base_rows[k] if k >= 0 else None for k in locations])
+        else:
+            for pos, label in zip(xtb_rows, incoming):
+                if pos in base_rows and source[base_rows.get_loc(pos)] != label:
+                    raise ValueError("Inconsistent xTB source index at shared position.")
+
+    shared = xtb_rows.isin(base_rows)
+    row_ids = xtb_rows[shared]
+    offsets = base_rows.get_indexer(row_ids)
+    if "canonical_smiles" in base_bundle and "SMILES" in meta:
+        for offset, smiles in zip(offsets, meta.loc[shared, "SMILES"]):
+            mol = Chem.MolFromSmiles(str(smiles).strip())
+            if mol is None or Chem.MolToSmiles(mol) != base_bundle["canonical_smiles"][offset]:
+                raise ValueError("xTB and molecular structures disagree for a shared row.")
+    if not np.array_equal(np.asarray(base_bundle["y_all"])[offsets], xtb_bundle["y_all"][shared]):
+        raise ValueError("xTB and molecular target values disagree for a shared row.")
+    base_desc = base_bundle["df_desc"].set_axis(base_rows)
+    xtb_desc = xtb_bundle["df_desc"].loc[shared].set_axis(row_ids)
+    base_desc[target_col] = base_bundle["y_all"]
 
     overlap = set(base_bundle["desc_names"]) & set(xtb_bundle["desc_names"])
     if overlap:
         raise ValueError(f"Descriptor sources contain overlapping feature names: {sorted(overlap)}")
 
-    merged = base_desc.merge(
-        xtb_desc,
-        on="_original_index",
-        validate="one_to_one",
-        how=merge_policy
-    )
-
+    merged = base_desc.join(xtb_desc, how=merge_policy, validate="one_to_one")
+    merged["_original_index"] = merged.index
     if merged.empty:
         raise ValueError(t('xtb.append_merge_failed'))
 
@@ -6587,28 +6615,39 @@ def qspr_append_xtb_to_bundle(base_bundle, xtb_df, target_col, merge_policy="inn
     if merged.empty:
         raise ValueError(t('xtb.append_no_valid_rows'))
 
-    for col in desc_names:
-        median_value = merged[col].median()
-
-        if pd.isna(median_value):
-            median_value = 0.0
-
-        merged[col] = merged[col].fillna(median_value)
-
+    # Fit all missing-value statistics inside the training fold.
+    kept = base_rows.get_indexer(merged.index)
+    metadata = {}
+    for field in ("record_ids", "source_indices", "row_positions", "canonical_smiles"):
+        if field in base_bundle:
+            values = list(base_bundle[field])
+            if len(values) != len(base_rows):
+                raise ValueError(f"{field} must align with molecular rows.")
+            metadata[field] = [values[k] for k in kept]
+    for field in ("rdkit_charge_diagnostics", "descriptor_quality",
+                  "mordred_descriptor_errors", "padel_descriptor_warnings"):
+        table = base_bundle.get(field)
+        if isinstance(table, pd.DataFrame):
+            if "row_position" in table:
+                table = table.loc[table["row_position"].isin(merged.index)]
+            metadata[field] = table.reset_index(drop=True)
     return {
+        **metadata,
+        "descriptor_provenance": qspr_core.qspr_descriptor_provenance_table(desc_names),
         "X_all": merged[desc_names].values.astype(float),
         "y_all": merged[target_col].values.astype(float),
         "valid_indices": merged["_original_index"].astype(int).tolist(),
         "desc_names": desc_names,
-        "df_desc": merged[desc_names].copy(),
+        "df_desc": merged[desc_names].reset_index(drop=True),
         "report": {
             "descriptor_source": "molecular_plus_xtb",
             "molecular_rows_before_xtb_join": int(base_row_count),
             "xtb_valid_rows_before_join": int(xtb_valid_row_count),
             "rows_after_xtb_join": int(len(merged)),
             "rows_lost_by_xtb_join": int(max(0, base_row_count - len(merged))),
-            "rows_after_xtb_inner_join": int(len(merged)),
-            "rows_lost_by_xtb_inner_join": int(max(0, base_row_count - len(merged))),
+            "xtb_matched_positions": row_ids.astype(int).tolist(),
+            "rows_after_xtb_inner_join": len(row_ids),
+            "rows_lost_by_xtb_inner_join": base_row_count - len(row_ids),
             "xtb_join_type": merge_policy,
             "descriptor_merge_policy": merge_policy.upper(),
         }
@@ -17197,13 +17236,6 @@ if (
                                 )
 
                             if use_molecular_descriptors_source:
-                                xtb_coverage_bundle = qspr_make_xtb_bundle_from_dataframe(
-                                    xtb_df=xtb_df,
-                                    target_col=target_col
-                                )
-                                descriptor_source_row_sets["xTB"] = set(
-                                    int(pos) for pos in xtb_coverage_bundle.get("valid_indices", [])
-                                )
 
                                 bundle = qspr_append_xtb_to_bundle(
                                     base_bundle=bundle,
@@ -17212,6 +17244,7 @@ if (
                                     merge_policy=str(xtb_merge_policy),
                                 )
                                 join_report = bundle.get("report", {})
+                                descriptor_source_row_sets["xTB"] = set(join_report["xtb_matched_positions"])
                                 lost_rows = int(join_report.get("rows_lost_by_xtb_join", 0) or 0)
                                 if lost_rows > 0:
                                     st.warning(
@@ -17278,13 +17311,6 @@ if (
                                 )
 
                             if use_molecular_descriptors_source:
-                                xtb_coverage_bundle = qspr_make_xtb_bundle_from_dataframe(
-                                    xtb_df=xtb_df,
-                                    target_col=target_col
-                                )
-                                descriptor_source_row_sets["xTB"] = set(
-                                    int(pos) for pos in xtb_coverage_bundle.get("valid_indices", [])
-                                )
 
                                 bundle = qspr_append_xtb_to_bundle(
                                     base_bundle=bundle,
@@ -17293,6 +17319,7 @@ if (
                                     merge_policy=str(xtb_merge_policy),
                                 )
                                 join_report = bundle.get("report", {})
+                                descriptor_source_row_sets["xTB"] = set(join_report["xtb_matched_positions"])
                                 lost_rows = int(join_report.get("rows_lost_by_xtb_join", 0) or 0)
                                 if lost_rows > 0:
                                     st.warning(

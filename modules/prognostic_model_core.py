@@ -4108,7 +4108,8 @@ def qspr_show_prediction_capability_tool():
                 runnable_options[option_id] = {
                     "label": (
                         f"{query_index}. {match.get('property_label', '')} | "
-                        f"{match.get('model_name', '')} | {card.get('descriptor_set', '')}"
+                        f"{match.get('model_name', '')} | {card.get('descriptor_set', '')} | "
+                        f"{card['filename']}"
                     ),
                     "smiles": scope.get("canonical_smiles", smiles),
                     "package_path": card.get("package_path"),

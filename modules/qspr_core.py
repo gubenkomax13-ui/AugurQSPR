@@ -752,7 +752,10 @@ def qspr_metrics(y_true, y_pred):
     r2 = np.nan
     if n > 1 and not constant_target:
         try:
-            r2 = float(r2_score(y_true, y_pred))
+            # A common power of two keeps squared residuals in range without
+            # changing relative precision or the dimensionless score.
+            exponent = int(np.frexp(max(np.max(np.abs(y_true)), np.max(np.abs(y_pred))))[1])
+            r2 = float(r2_score(np.ldexp(y_true, -exponent), np.ldexp(y_pred, -exponent)))
         except Exception:
             pass
 
@@ -2873,6 +2876,8 @@ def qspr_calculate_molecular_descriptors(
     timing_totals = {"rdkit": 0.0, "mordred": 0.0, "padel": 0.0}
 
     smiles_list = data[smiles_col].astype(str).tolist()
+    structures_by_position = {}
+    source_indices = data["source_index"].tolist() if "source_index" in data else list(data.index)
 
     for idx, smiles in enumerate(smiles_list):
         mol = Chem.MolFromSmiles(str(smiles).strip())
@@ -2913,7 +2918,7 @@ def qspr_calculate_molecular_descriptors(
             if charge_diagnostic["status"] != "not_requested" or charge_diagnostic["blocked_descriptors"]:
                 rdkit_charge_rows.append({
                     "row_position": idx,
-                    "source_index": data.index[idx],
+                    "source_index": source_indices[idx],
                     "record_id": record_ids[idx],
                     **charge_diagnostic,
                 })
@@ -2940,7 +2945,7 @@ def qspr_calculate_molecular_descriptors(
                         continue
                     mordred_descriptor_error_rows.append({
                         "row_position": int(idx),
-                        "source_index": data.index[idx],
+                        "source_index": source_indices[idx],
                         "record_id": str(data.iloc[idx].get("record_id", f"record_{idx + 1:06d}")),
                         **diagnostic,
                     })
@@ -2969,7 +2974,7 @@ def qspr_calculate_molecular_descriptors(
             for diagnostic in padel_diagnostics:
                 padel_descriptor_warning_rows.append({
                     "row_position": int(idx),
-                    "source_index": data.index[idx],
+                    "source_index": source_indices[idx],
                     "record_id": str(data.iloc[idx].get("record_id", f"record_{idx + 1:06d}")),
                     **diagnostic,
                 })
@@ -2986,9 +2991,10 @@ def qspr_calculate_molecular_descriptors(
         all_desc.append(desc_combined)
         guarded_counts.append(guarded_count)
         valid_indices.append(idx)
+        structures_by_position[idx] = Chem.MolToSmiles(mol)
         descriptor_quality_rows.append({
             "row_position": int(idx),
-            "source_index": data.index[idx],
+            "source_index": source_indices[idx],
             "record_id": str(data.iloc[idx].get("record_id", f"record_{idx + 1:06d}")),
             "structure_valid": True,
             "descriptor_calculation_success": descriptor_calculation_success,
@@ -3132,10 +3138,11 @@ def qspr_calculate_molecular_descriptors(
         "valid_indices": valid_indices,
         "row_positions": valid_indices,
         "source_indices": [
-            data.index[idx]
+            source_indices[idx]
             for idx in valid_indices
         ],
         "record_ids": [record_ids[idx] for idx in valid_indices],
+        "canonical_smiles": [structures_by_position[idx] for idx in valid_indices],
         "desc_names": desc_names,
         "descriptor_provenance": qspr_descriptor_provenance_table(desc_names),
         "descriptor_quality": descriptor_quality_df.reset_index(drop=True),
@@ -6103,7 +6110,9 @@ def qspr_consensus_predictions(
     if not models_scalers_dict:
         raise ValueError("Нет моделей для консенсуса.")
 
-    names = model_names or list(models_scalers_dict.keys())
+    names = list(models_scalers_dict if model_names is None else model_names)
+    if not names or len(set(map(str, names))) != len(names):
+        raise ValueError("Consensus requires a nonempty list of unique model names.")
     X = np.asarray(X, dtype=float)
 
     preds = []
