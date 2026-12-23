@@ -19,6 +19,7 @@ Augur QSPR
 """
 
 import os
+import hashlib
 import glob
 import re
 import sys
@@ -6589,6 +6590,8 @@ def qspr_append_xtb_to_bundle(base_bundle, xtb_df, target_col, merge_policy="inn
         raise ValueError("xTB and molecular target values disagree for a shared row.")
     base_desc = base_bundle["df_desc"].set_axis(base_rows)
     xtb_desc = xtb_bundle["df_desc"].loc[shared].set_axis(row_ids)
+    if target_col in base_bundle["desc_names"] or target_col in xtb_bundle["desc_names"]:
+        raise ValueError("Target column conflicts with a descriptor name.")
     base_desc[target_col] = base_bundle["y_all"]
 
     overlap = set(base_bundle["desc_names"]) & set(xtb_bundle["desc_names"])
@@ -9599,7 +9602,9 @@ if uploaded_file is not None:
         )
         st.stop()
 
+    uploaded_file_digest = hashlib.sha256(uploaded_file.getvalue()).hexdigest()
     file_changed = (
+        st.session_state.get("uploaded_file_digest") != uploaded_file_digest or
         st.session_state.get("uploaded_file_name") != uploaded_file.name or
         st.session_state.get("uploaded_file_size") != uploaded_file_size or
         st.session_state.get("delimiter") != delimiter
@@ -9673,6 +9678,7 @@ if uploaded_file is not None:
         st.session_state.data = data
         st.session_state.uploaded_file_name = uploaded_file.name
         st.session_state.uploaded_file_size = uploaded_file_size
+        st.session_state.uploaded_file_digest = uploaded_file_digest
         st.session_state.delimiter = delimiter
         st.session_state.dataset_signature = new_dataset_signature
         update_analysis_bundle(
@@ -10689,7 +10695,8 @@ st.header(t("structural_audit.header"))
 render_module_explanation("structural_audit")
 
 render_tool_badge()
-with st.expander(t('struct_filter.expander_title'), expanded=False):
+with st.container():
+    st.subheader(t('struct_filter.expander_title'))
     show_markdown_help(
         t('struct_filter.help_title_structural'),
         os.path.join(HELP_DIR, "structural_filter_help.md"),
@@ -11373,7 +11380,8 @@ if filtered_result is not None:
 # ------------------------------------------------------------------
 # SAOD UI
 render_tool_badge()
-with st.expander(t('saod_ui.expander_title'), expanded=False):
+with st.container():
+    st.subheader(t('saod_ui.expander_title'))
     st.markdown(t('saod_ui.description'))
 
     saod2_source_legacy = {
@@ -18182,7 +18190,8 @@ if (
 # Пользовательские дескрипторы / МНК
 
 render_tool_badge()
-with st.expander(t('incremental.expander_title'), expanded=False):
+with st.container():
+    st.subheader(t('incremental.expander_title'))
     st.markdown(t('incremental.description'))
 
     if data is None or data.empty:

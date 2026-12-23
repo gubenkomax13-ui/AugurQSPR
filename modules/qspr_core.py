@@ -737,13 +737,21 @@ def qspr_metrics(y_true, y_pred):
 
     with np.errstate(over="ignore", invalid="ignore"):
         errors = y_true - y_pred
-        error_scale = np.max(np.abs(errors))
-        if error_scale == 0 or not np.isfinite(error_scale):
-            rmse = mae = float(error_scale)
+        scale = max(np.max(np.abs(y_true)), np.max(np.abs(y_pred)))
+        if scale == 0:
+            rmse = mae = 0.0
+        elif np.isfinite(errors).all():
+            error_scale = np.max(np.abs(errors))
+            if error_scale == 0:
+                rmse = mae = 0.0
+            else:
+                scaled_errors = errors / error_scale
+                rmse = float(error_scale * np.sqrt(np.mean(scaled_errors ** 2)))
+                mae = float(error_scale * np.mean(np.abs(scaled_errors)))
         else:
-            scaled_errors = errors / error_scale
-            rmse = float(error_scale * np.sqrt(np.mean(scaled_errors ** 2)))
-            mae = float(error_scale * np.mean(np.abs(scaled_errors)))
+            scaled_errors = y_true / scale - y_pred / scale
+            rmse = float(scale * np.sqrt(np.mean(scaled_errors ** 2)))
+            mae = float(scale * np.mean(np.abs(scaled_errors)))
         mse = float(np.square(np.float64(rmse)))
 
     n = int(len(y_true))
@@ -762,7 +770,7 @@ def qspr_metrics(y_true, y_pred):
     abs_y = np.abs(y_true)
     median_abs_y = float(np.nanmedian(abs_y)) if len(abs_y) else np.nan
     y_range = float(np.nanmax(y_true) - np.nanmin(y_true)) if len(y_true) else np.nan
-    y_sd = float(np.nanstd(y_true, ddof=1)) if len(y_true) > 1 else np.nan
+    y_sd = float(np.max(abs_y) * np.std(y_true / np.max(abs_y), ddof=1)) if len(y_true) > 1 and np.max(abs_y) > 0 else (0.0 if len(y_true) > 1 else np.nan)
     q75, q25 = np.nanpercentile(y_true, [75, 25]) if len(y_true) else (np.nan, np.nan)
     y_iqr = float(q75 - q25) if np.isfinite(q75) and np.isfinite(q25) else np.nan
 
@@ -801,7 +809,7 @@ def qspr_metrics(y_true, y_pred):
     spearman_rho = np.nan
     if n > 1:
         try:
-            pearson_r = float(pd.Series(y_true).corr(pd.Series(y_pred), method="pearson"))
+            pearson_r = float(pd.Series(y_true / (np.max(abs_y) or 1)).corr(pd.Series(y_pred / (np.max(np.abs(y_pred)) or 1)), method="pearson"))
         except Exception as exc:
             pearson_r = np.nan
         try:
@@ -865,8 +873,13 @@ def qspr_prediction_table(
     if dataset_label is not None and not isinstance(dataset_label, str):
         raise TypeError("dataset_label must be a string or None.")
 
-    y_true = np.asarray(y_true, dtype=float).reshape(-1)
-    y_pred = np.asarray(y_pred, dtype=float).reshape(-1)
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    for values in (y_true, y_pred):
+        if values.ndim not in (1, 2) or (values.ndim == 2 and values.shape[1] != 1):
+            raise ValueError("Prediction table requires one scalar per row.")
+    y_true = y_true.reshape(-1)
+    y_pred = y_pred.reshape(-1)
 
     n = len(y_true)
     if len(y_pred) != n:
@@ -6134,6 +6147,10 @@ def qspr_consensus_predictions(
     n_models = int(preds.shape[0])
     method = str(method or "equal_mean").strip().lower()
 
+    prediction_scale = np.max(np.abs(preds), axis=0)
+    safe_scale = np.where(prediction_scale == 0, 1, prediction_scale)
+    preds = preds / safe_scale
+
     if method == "median":
         mean_pred = np.nanmedian(preds, axis=0)
         consensus_method = "median"
@@ -6170,6 +6187,9 @@ def qspr_consensus_predictions(
     else:
         std_pred = np.zeros(preds.shape[1], dtype=float)
 
+    mean_pred = mean_pred * safe_scale
+    std_pred = std_pred * safe_scale
+    preds = preds * safe_scale
     df = pd.DataFrame()
     for i, name in enumerate(names):
         df[f'pred_{name}'] = preds[i]
