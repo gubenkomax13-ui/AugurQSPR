@@ -1,0 +1,9 @@
+target xtb_reference present False features [('xtb_reference@bohr_v1', [123.0, 456.0]), ('xtb_energy_hartree@bohr_v1', [-11.393351579087563, -7.3361826328898205])] {'complete': 2}
+target xtb_energy_hartree present False features [('xtb_energy_hartree@bohr_v1', [-11.393351579087563, -7.3361826328898205])] {'complete': 2}
+target y present True features [('xtb_energy_hartree@bohr_v1', [-11.393351579087563, -7.3361826328898205])] {'complete': 2}
+calibration {'prediction': {0: 0.0}, 'conformal_lower': {0: 0.0}, 'conformal_upper': {0: 0.0}, 'conformal_confidence': {0: 0.9}} grouped errors [1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1.]
+weight None {'names': ['a'], 'weights': array([1.]), 'predictions': array([[1.]]), 'mean': array([1.]), 'median': array([1.]), 'std': array([nan]), 'minimum': array([1.]), 'maximum': array([1.])}
+weight 0 {'names': ['a', 'b'], 'weights': array([1., 0.]), 'predictions': array([[  1.],
+       [101.]]), 'mean': array([1.]), 'median': array([51.]), 'std': array([0.]), 'minimum': array([1.]), 'maximum': array([101.])}
+methods GFN1-xTB [-12.162419900495653, -7.469852421774472] ['xtb_energy_hartree@bohr_v1', 'xtb_singlepoint_gradient_norm_on_rdkit_geometry@bohr_v1', 'xtb_charge_min@bohr_v1']
+methods GFN2-xTB [-11.393351579087563, -7.3361826328898205] ['xtb_energy_hartree@bohr_v1', 'xtb_singlepoint_gradient_norm_on_rdkit_geometry@bohr_v1', 'xtb_charge_min@bohr_v1']

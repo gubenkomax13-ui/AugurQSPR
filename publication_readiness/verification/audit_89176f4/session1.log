@@ -1,0 +1,9 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator LinearRegression from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+errors [] []
+table [[{'Молекула': 1, 'Свойство': 'Bp exp', 'Модель': 'Множественная линейная регрессия (MLR)', 'Применимость': 'неопределённо', 'Причина': 'chemical_scope модели не задан; дескрипторы можно рассчитать по SMILES', 'R² CV': '', 'RMSE CV': '', 'n train': 0, 'Ед. изм.': '', 'Дескрипторы': 'molecular_calculated', 'Действие': 'Прогноз'}]]
+buttons [('prediction_capability_run', 'Определить доступные прогнозы')] info ['Для найденных моделей нет доступного запуска прогноза по SMILES. Используйте ручной режим или файл готовых дескрипторов.']

@@ -1,0 +1,13 @@
+bundle y [123. 456. 789.] False []
+bundle xtb_reference [123. 456. 789.] True ['xtb_reference']
+xtb_energy_hartree ValueError xtb.bundle_target_missing
+bundle xtb_gradient_norm [0.01957074 0.01433664 0.01898077] False ['xtb_singlepoint_gradient_norm_on_rdkit_geometry@bohr_v1']
+bundle xtb_energy_hartree@bohr_v1 [-11.39335158  -7.33618263  -5.07020801] True ['xtb_energy_hartree@bohr_v1']
+charge {} ['complete', 'complete']
+charge {'charge_col': 'charge'} ['formal_charge_mismatch: rdkit=1, requested=0', 'complete']
+mult {} ['complete', 'complete']
+mult {'multiplicity_col': 'mult'} ['complete', 'complete']
+cv weights {'a': 1000000000000.0} spread [nan] [2.66453526e-15]
+cv weights {'a': 1000000000000.0, 'b': 0.0} spread [0.0] [5.5]
+lev IndexError index 1 is out of bounds for axis 0 with size 1
+lev IndexError index 1 is out of bounds for axis 0 with size 1
