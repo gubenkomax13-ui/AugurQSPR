@@ -1,0 +1,15 @@
+2026-12-23 18:23:57.793 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:23:58.842 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post qc exceptions []
+data ['CC', 'CO', 'CCC', 'CCCC'] 800f697f45d95d8b9a11259bdd5e13e39fd33a2ba5f0d6fc635095eb4e3f956d
+2026-12-23 18:23:59.770 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:24:00.742 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+exceptions []
+options ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1']
+2026-12-23 18:24:01.717 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:24:02.671 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+selected 6
+2026-12-23 18:24:03.649 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:24:04.618 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+applied True False True IR + Mass
+exceptions []

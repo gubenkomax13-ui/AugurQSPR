@@ -1,0 +1,59 @@
+2026-12-23 18:36:48.003 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:48.943 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:49.787 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:50.654 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:51.499 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:52.369 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:54.870 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:55.832 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+[18:36:57] DEPRECATION WARNING: please use MorganGenerator
+2026-12-23 18:36:58.815 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:36:59.794 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+exceptions []
+errors []
+snapshot {'data':   SMILES     y  row_position  ...  source_row      record_id    compound_id
+0     CC  10.0             0  ...           0  record_000001  record_000001
+1     CO  20.0             1  ...           1  record_000002  record_000002
+2    CCC  30.0             2  ...           2  record_000003  record_000003
+3   CCCC  40.0             3  ...           3  record_000004  record_000004
+
+[4 rows x 7 columns], 'target': 'y', 'smiles': 'SMILES', 'sources': {'molecular': {0, 1, 2, 3}, 'IR': {0, 2}, 'Mass': {1, 2}}, 'signature': '800f697f45d95d8b9a11259bdd5e13e39fd33a2ba5f0d6fc635095eb4e3f956d'}
+select [('descriptor_comparison_choice', ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1'])]
+2026-12-23 18:37:02.818 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:03.969 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+after rerun errors []
+select2 [('descriptor_comparison_choice', ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1'])]
+exceptions []
+2026-12-23 18:37:07.384 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:08.386 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:11.315 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:12.290 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+chosen Mass True True
+2026-12-23 18:37:15.156 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:17.453 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+[18:37:19] DEPRECATION WARNING: please use MorganGenerator
+2026-12-23 18:37:21.175 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:37:22.996 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+rebuilt [1, 2] [20.0, 30.0] [] []

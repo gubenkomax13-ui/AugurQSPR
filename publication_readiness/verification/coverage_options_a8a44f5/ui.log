@@ -1,0 +1,33 @@
+2026-12-23 18:23:18.665 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:23:19.896 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post qc exceptions []
+data ['CC', 'CO', 'CCC', 'CCCC'] 800f697f45d95d8b9a11259bdd5e13e39fd33a2ba5f0d6fc635095eb4e3f956d
+2026-12-23 18:23:20.828 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:23:21.796 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+exceptions []
+options ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1']
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\coverage_options_a8a44f5\ui.py", line 20, in <module>
+    sel.select_index(6).run(timeout=120)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 152, in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 1835, in run
+    widget_states = self.get_widget_states()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 1818, in get_widget_states
+    w = get_widget_state(node)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 1761, in get_widget_state
+    return node._widget_state
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 977, in _widget_state
+    if self.index is not None:
+       ^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 936, in index
+    return self.options.index(self.format_func(self.value))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\qspr_app.py", line 16587, in <lambda>
+    format_func=lambda i: " + ".join(source_labels[n] for n in scenarios[i]["sources"])
+                                                               ~~~~~~~~~^^^
+TypeError: list indices must be integers or slices, not str

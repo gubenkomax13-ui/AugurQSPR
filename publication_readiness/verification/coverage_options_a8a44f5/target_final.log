@@ -1,0 +1,38 @@
+test_calculate_compare_and_rebuild (test_descriptor_coverage_options.CoverageEndToEndTests.test_calculate_compare_and_rebuild) ... ok
+test_choose_combination_and_apply (test_descriptor_coverage_options.CoverageInterfaceTests.test_choose_combination_and_apply) ... C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\matplotlib\mpl-data\stylelib\classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\mordred\_base\descriptor.py:46: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  dict["since"] = StrictVersion(dict["since"])
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\mordred\AdjacencyMatrix.py:10: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  _version_remove_SM1_A = StrictVersion("1.1.0")
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\mordred\AtomCount.py:20: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  _version_add_Nhetero = StrictVersion("1.1.0")
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\mordred\DistanceMatrix.py:10: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  _version_remove_SM1_D = StrictVersion("1.1.0")
+<frozen importlib._bootstrap>:241: RuntimeWarning: numpy.ufunc size changed, may indicate binary incompatibility. Expected 216 from C header, got 232 from PyObject
+2026-12-23 18:40:18.359 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:19.216 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:20.066 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:20.934 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:21.833 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:22.721 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:23.620 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-23 18:40:24.474 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+ok
+test_combinations_and_missing_target (test_descriptor_coverage_options.CoverageOptionsTests.test_combinations_and_missing_target) ... ok
+test_coverage_preserves_source_index (test_descriptor_coverage_options.CoverageOptionsTests.test_coverage_preserves_source_index) ... ok
+test_lengths (test_descriptor_coverage_options.CoverageOptionsTests.test_lengths) ... ok
+test_real_spectrum_columns_and_empty_rows (test_descriptor_coverage_options.CoverageOptionsTests.test_real_spectrum_columns_and_empty_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 77.280s
+
+OK
