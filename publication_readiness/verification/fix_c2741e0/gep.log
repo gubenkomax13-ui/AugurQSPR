@@ -1,0 +1,20 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\base.py:376: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.5.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-12-23 00:55:40.230 WARNING streamlit.runtime.state.session_state_proxy: Session state does not function when running a script without `streamlit run`
+fit 1 3.899979499999972
+fit 10 35.35778489999939
+fit 20 72.38539609999862
+fit 30 118.67587420000018
+fit 40 159.6403811
+fit 50 202.83477799999855
+fit 60 244.5014014999997
+fit 70 283.5225558000002
+fit 80 321.00194349999947
+fit 90 362.6279548000002
+fit 100 416.96224959999927
+bootstrap 100 0
+   prediction  conformal_lower  conformal_upper  conformal_confidence  consensus_mean  consensus_std  bootstrap_mean  bootstrap_std  bootstrap_p05  bootstrap_p95  local_mae  local_rmse  local_bias  nearest_distance  distance_ad_threshold  distance_ad_inside  descriptor_range_outside_fraction  descriptor_range_inside  gpr_std  leverage  reliability_score reliability_status reliability_reasons  prediction_GEP Symbolic Regression
+0  159.822167       144.336889       175.307444                   0.9      159.822167            NaN      156.112679       3.099921     152.679642     160.781946   7.665045    8.554135   -7.665045      1.430511e-06              20.158174                True                                0.0                     True      NaN       NaN              100.0               high    no_major_warning                          159.822167
+1   84.288637        68.803360        99.773915                   0.9       84.288637            NaN       88.402314       6.113187      79.736279      99.173950   3.895373    4.633138    1.873559      6.743496e-07              20.158174                True                                0.0                     True      NaN       NaN              100.0               high    no_major_warning                           84.288637
+total 105 450.3423654999988 {'id': {0: 0, 1: 1}, 'Прогноз_Bp exp': {0: 159.8221667262932, 1: 84.28863718773428}, 'Leverage h': {0: 0.9999999999999873, 1: 0.9999999999999856}, 'Порог h*': {0: 2.898876404494382, 1: 2.898876404494382}} None
