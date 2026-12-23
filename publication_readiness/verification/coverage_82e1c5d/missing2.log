@@ -1,0 +1,4 @@
+row_set [0, 1] actual [0]
+ row_position  source_index name SMILES InChIKey                      spectral    descriptor_coverage.final_column   descriptor_coverage.reason_column
+            0             0          CC          descriptor_coverage.status_ok descriptor_coverage.status_included   descriptor_coverage.reason_passed
+            1             1         CCC          descriptor_coverage.status_ok descriptor_coverage.status_excluded descriptor_coverage.reason_filtered

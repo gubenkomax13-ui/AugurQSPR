@@ -1,0 +1,10 @@
+has_xtb True
+xtb ['complete', 'complete', 'complete', 'complete'] indices [0, 2] y [1.0, 3.0] shape (2, 20)
+ row_position  source_index name SMILES InChIKey                         RDKit                           xTB                           spectral    descriptor_coverage.final_column                  descriptor_coverage.reason_column
+            0           100          CC          descriptor_coverage.status_ok descriptor_coverage.status_ok      descriptor_coverage.status_ok descriptor_coverage.status_included                  descriptor_coverage.reason_passed
+            1           101         CCO          descriptor_coverage.status_ok descriptor_coverage.status_ok descriptor_coverage.status_missing descriptor_coverage.status_excluded descriptor_coverage.reason_source_missing:spectral
+            2           102         CCC          descriptor_coverage.status_ok descriptor_coverage.status_ok      descriptor_coverage.status_ok descriptor_coverage.status_included                  descriptor_coverage.reason_passed
+            3           103        CCCC          descriptor_coverage.status_ok descriptor_coverage.status_ok descriptor_coverage.status_missing descriptor_coverage.status_excluded descriptor_coverage.reason_source_missing:spectral
+summary [{'descriptor_coverage.summary_source': 'descriptor_coverage.summary_total', 'descriptor_coverage.summary_rows': 4, 'descriptor_coverage.summary_percent': 100.0}, {'descriptor_coverage.summary_source': 'RDKit', 'descriptor_coverage.summary_rows': 4, 'descriptor_coverage.summary_percent': 100.0}, {'descriptor_coverage.summary_source': 'xTB', 'descriptor_coverage.summary_rows': 4, 'descriptor_coverage.summary_percent': 100.0}, {'descriptor_coverage.summary_source': 'spectral', 'descriptor_coverage.summary_rows': 2, 'descriptor_coverage.summary_percent': 50.0}, {'descriptor_coverage.summary_source': 'descriptor_coverage.summary_intersection', 'descriptor_coverage.summary_rows': 2, 'descriptor_coverage.summary_percent': 50.0}]
+expected source_index ['orig-A', 'orig-B', 'orig-C', 'orig-D'] reported [100, 101, 102, 103]
+empty intersection descriptor_coverage.error_no_full_intersection
