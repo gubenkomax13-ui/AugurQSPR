@@ -1,0 +1,131 @@
+{
+  "revision": "88552fd",
+  "protocol_sha256": "822fc2d9b098d07f2eb843a7a2862fc2764a18b7ada82b99214a56978b579151",
+  "python": "3.11.15",
+  "rdkit": "2024.03.5",
+  "pandas": "2.2.2",
+  "panels": {
+    "amine": {
+      "source": "FreeSolv",
+      "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+      "positions": [
+        75,
+        630,
+        249,
+        540,
+        569,
+        233,
+        60
+      ],
+      "series": "profile::CTX_DEFAULT::amine|amine-1|degree-1|branches:unbranched",
+      "series_ids": [
+        "FreeSolv_00075",
+        "FreeSolv_00630",
+        "FreeSolv_00249",
+        "FreeSolv_00540",
+        "FreeSolv_00569",
+        "FreeSolv_00233",
+        "FreeSolv_00060"
+      ],
+      "targets": [
+        "FreeSolv_00249",
+        "FreeSolv_00540"
+      ],
+      "iqr": 0.4449999999999994,
+      "base_status": {
+        "NO_ALERT": 7
+      }
+    },
+    "acid": {
+      "source": "FreeSolv",
+      "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+      "positions": [
+        460,
+        283,
+        213,
+        201,
+        157
+      ],
+      "series": "profile::CTX_DEFAULT::carboxylic_acid|carbonyl-1|branches:unbranched",
+      "series_ids": [
+        "FreeSolv_00460",
+        "FreeSolv_00283",
+        "FreeSolv_00213",
+        "FreeSolv_00201",
+        "FreeSolv_00157"
+      ],
+      "targets": [
+        "FreeSolv_00283",
+        "FreeSolv_00213"
+      ],
+      "iqr": 0.25,
+      "base_status": {
+        "NO_ALERT": 5
+      }
+    },
+    "ketone_ESOL": {
+      "source": "ESOL",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+      "positions": [
+        148,
+        59,
+        1009,
+        757,
+        978,
+        948,
+        244
+      ],
+      "series": "profile::CTX_DEFAULT::ketone|carbonyl-3|branches:unbranched",
+      "series_ids": [
+        "ESOL_00059",
+        "ESOL_01009",
+        "ESOL_00757",
+        "ESOL_00978",
+        "ESOL_00948",
+        "ESOL_00244"
+      ],
+      "targets": [
+        "ESOL_00757",
+        "ESOL_00978"
+      ],
+      "iqr": 1.4849999999999999,
+      "base_status": {
+        "NO_ALERT": 6,
+        "UNCHECKABLE": 1
+      }
+    },
+    "ketone_FreeSolv": {
+      "source": "FreeSolv",
+      "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+      "positions": [
+        487,
+        457,
+        611,
+        112,
+        73,
+        248,
+        342,
+        315
+      ],
+      "series": "profile::CTX_DEFAULT::ketone|carbonyl-3|branches:unbranched",
+      "series_ids": [
+        "FreeSolv_00457",
+        "FreeSolv_00611",
+        "FreeSolv_00112",
+        "FreeSolv_00073",
+        "FreeSolv_00248",
+        "FreeSolv_00342",
+        "FreeSolv_00315"
+      ],
+      "targets": [
+        "FreeSolv_00112",
+        "FreeSolv_00073"
+      ],
+      "iqr": 0.7450000000000001,
+      "base_status": {
+        "NO_ALERT": 7,
+        "UNCHECKABLE": 1
+      }
+    }
+  }
+}
