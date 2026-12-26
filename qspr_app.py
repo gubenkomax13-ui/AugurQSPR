@@ -16669,6 +16669,7 @@ else:
             value=True,
             key="use_molecular_descriptors_source"
         )
+        molecular_mode_container = st.container()
 
     with col_desc_source_2:
         use_quantum_descriptors_source = st.checkbox(
@@ -17006,7 +17007,7 @@ if (
     or use_spectral_descriptors_source
 ):
     online_heavy_descriptor_mode = False
-    with descriptor_tab_molecular:
+    with molecular_mode_container:
         if use_molecular_descriptors_source:
             DESCRIPTOR_MODE_OPTIONS = {
                 "rdkit_fast": "descriptor_mode.speed",
@@ -17063,6 +17064,8 @@ if (
             if online_heavy_descriptor_mode:
                 qspr_online_lock_notice(t("descriptor_settings.online_heavy_descriptor_modes"))
 
+    with descriptor_tab_molecular:
+        if use_molecular_descriptors_source:
             (
                 allowed_rdkit_names,
                 allowed_mordred_names,
