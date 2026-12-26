@@ -1,0 +1,11 @@
+test_assembly_validates_column_identity_and_preserves_requested_subset (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_assembly_validates_column_identity_and_preserves_requested_subset) ... ok
+test_ipc_pipeline_can_be_used_repeatedly_without_hidden_transformation (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_ipc_pipeline_can_be_used_repeatedly_without_hidden_transformation) ... ok
+test_model_package_checks_fitted_feature_order_before_session_update (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_model_package_checks_fitted_feature_order_before_session_update) ... ok
+test_prefixed_spectral_metadata_remains_outside_feature_matrix (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_prefixed_spectral_metadata_remains_outside_feature_matrix) ... ok
+test_reject_malformed_rows_and_identity_conflicts (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_reject_malformed_rows_and_identity_conflicts) ... ok
+test_versioned_cohort_projection_and_missing_spectra_excluded (test_rc2_assembly_schema_repairs.AssemblySchemaRepairs.test_versioned_cohort_projection_and_missing_spectra_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.541s
+
+OK

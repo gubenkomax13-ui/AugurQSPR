@@ -1,0 +1,2 @@
+historical required feature: SPEC_IR_row_position
+observed rejection: Рассчитанный набор дескрипторов не совпадает с моделью; прогноз остановлен. Отсутствуют: SPEC_IR_row_position

@@ -1,0 +1,26 @@
+2026-12-26 17:09:36.512 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:37.634 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:38.592 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:39.549 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:40.573 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:41.595 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:44.387 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:45.435 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:48.467 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:49.533 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+[17:09:51] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 17:09:52.529 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:53.671 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:09:55.660 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+diagnostic Ошибка расчёта дескрипторов: Для IR рассчитаны только SVD-компоненты, обученные на всём наборе. Они предназначены для исследования и не допускаются в матрицу обучения из-за утечки данных. Выберите GRID, BIN или BAND и повторите расчёт.

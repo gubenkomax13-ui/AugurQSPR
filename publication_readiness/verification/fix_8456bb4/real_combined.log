@@ -1,0 +1,72 @@
+2026-12-26 17:17:16.791 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:18.253 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:19.564 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:20.682 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:21.769 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:22.955 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+before mode= rdkit_fast molecular= True exceptions= [] errors= [] warnings= ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Спектральный источник включён. Готовый банк спектральных дескрипторов может уже быть рассчитан, но таблица для текущего датасета ещё не подключена. Нажмите «Использовать готовые спектральные дескрипторы».']
+2026-12-26 17:17:26.702 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:28.283 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+[17:17:30] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 17:17:42.588 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:43.713 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+after_first mode= rdkit_fast molecular= True exceptions= [] errors= [] warnings= ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Спектральный источник включён. Готовый банк спектральных дескрипторов может уже быть рассчитан, но таблица для текущего датасета ещё не подключена. Нажмите «Использовать готовые спектральные дескрипторы».', 'Для модели Linear Regression поисковая сетка гиперпараметров пока не определена. Автоматическая оптимизация недоступна; будут использованы параметры, заданные выше.']
+after_first rows [0, 2, 3] n 1827 families {'RDKit::': 210, 'Mordred::': 0, 'PaDEL': 0, 'IR_GRID': 813, 'Mass_GRID': 300} report None
+options ['Молекулярные — 4', 'IR — 4', 'Mass — 3', 'Молекулярные + IR — 4', 'Молекулярные + Mass — 3', 'IR + Mass — 3', 'Молекулярные + IR + Mass — 3']
+2026-12-26 17:17:53.808 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:17:54.907 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+2026-12-26 17:18:04.807 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:18:06.131 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+spectral_only mode= rdkit_fast molecular= False exceptions= [] errors= [] warnings= ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'The widget with key "use_molecular_descriptors_source" was created with a default value but also had its value set via the Session State API.', 'Спектральный источник включён. Готовый банк спектральных дескрипторов может уже быть рассчитан, но таблица для текущего датасета ещё не подключена. Нажмите «Использовать готовые спектральные дескрипторы».']
+2026-12-26 17:18:09.115 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:18:10.206 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+restored mode= rdkit_fast molecular= True exceptions= [] errors= [] warnings= ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Спектральный источник включён. Готовый банк спектральных дескрипторов может уже быть рассчитан, но таблица для текущего датасета ещё не подключена. Нажмите «Использовать готовые спектральные дескрипторы».']
+2026-12-26 17:18:14.342 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:18:16.077 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+[17:18:18] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 17:18:27.988 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 17:18:29.292 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+after_rebuild mode= rdkit_fast molecular= True exceptions= [] errors= [] warnings= ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Спектральный источник включён. Готовый банк спектральных дескрипторов может уже быть рассчитан, но таблица для текущего датасета ещё не подключена. Нажмите «Использовать готовые спектральные дескрипторы».', 'Для модели Linear Regression поисковая сетка гиперпараметров пока не определена. Автоматическая оптимизация недоступна; будут использованы параметры, заданные выше.']
+after_rebuild rows [0, 2, 3] n 752 families {'RDKit::': 210, 'Mordred::': 0, 'PaDEL': 0, 'IR_GRID': 0, 'Mass_GRID': 300} report None
