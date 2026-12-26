@@ -1,0 +1,32 @@
+{
+  "dataset": "FreeSolv_alcohol",
+  "n": 9,
+  "unique_structures": 9,
+  "saod_status": "success",
+  "saod_errors": [],
+  "saod_series_members": 9,
+  "saod_series_pairs": 36,
+  "legacy_edge_members": 0,
+  "legacy_edge_pairs": 0,
+  "series_or_legacy_members": 9,
+  "candidate_vs_series_or_legacy_common_records": 9,
+  "candidate_only_vs_series_or_legacy": 0,
+  "series_or_legacy_only_vs_candidate": 0,
+  "candidate_pairs": 29,
+  "candidate_ge1": 9,
+  "candidate_ge2_distinct": 8,
+  "saod_candidate_common_pairs": 29,
+  "both_records": 9,
+  "candidate_only_records": 0,
+  "saod_only_records": 0,
+  "empty_signature_pairs": 0,
+  "classes": {
+    "alcohol": {
+      "n": 9,
+      "candidate_ge1": 9,
+      "candidate_ge2_distinct": 8,
+      "saod_member": 9
+    }
+  },
+  "permutation_pair_difference": 0
+}

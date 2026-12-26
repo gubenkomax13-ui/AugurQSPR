@@ -1,0 +1,13 @@
+PROTOCOL_SHA256 c88dba78acfa102b6dd9f83d55ab7cfe9a6d191e67524f2b60c8f96f4629a0d2
+ESOL200 candidate {'returncode': 0, 'timeout': False}
+ESOL200 saod {'returncode': 0, 'timeout': False}
+FreeSolv200 candidate {'returncode': 0, 'timeout': False}
+FreeSolv200 saod {'returncode': 0, 'timeout': False}
+Lipophilicity200 candidate {'returncode': 0, 'timeout': False}
+Lipophilicity200 saod {'returncode': 0, 'timeout': False}
+ESOL_alcohol candidate {'returncode': 0, 'timeout': False}
+ESOL_alcohol saod {'returncode': 0, 'timeout': False}
+FreeSolv_alcohol candidate {'returncode': 0, 'timeout': False}
+FreeSolv_alcohol saod {'returncode': 0, 'timeout': False}
+Alkane153 candidate {'returncode': 0, 'timeout': False}
+Alkane153 saod {'returncode': 0, 'timeout': False}

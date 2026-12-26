@@ -399,3 +399,5 @@ SAOD-B0-CONVERGENCE,completed,Предупреждения о несходимо
 SAOD-B0-FIX,completed,Пять воспроизведённых дефектов SAOD,../verification/saod_fix_9222d12/REPORT.md
 SAOD-B99-EMPTY-SERIES,open,Отсутствие кандидатов рядов вызывает partial_success при построении трансформаций,publication_readiness/verification/saod_logic_b99f706/REPORT.md
 SAOD-B99-CHECKABILITY-CONTRADICTION,open,Умеренная проверяемость и итог почти непроверяемое противоречат друг другу,publication_readiness/verification/saod_logic_b99f706/REPORT.md
+SAOD-ANALOG-EXPLORATION,completed,Сравнение графовых кандидатов с рядами и изомерными связями SAOD на реальных данных,publication_readiness/verification/saod_analog_b601eff/REPORT.md
+SAOD-ANALOG-INDEPENDENT-VALIDATION,pending,Независимая разметка пригодности пар и разделение настройки критериев и оценки,publication_readiness/verification/saod_analog_b601eff/REPORT.md

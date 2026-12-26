@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "failed_stage": "",
+  "errors": [],
+  "warnings": [],
+  "member_rows": 10,
+  "member_records": 10,
+  "legacy_rows": 0,
+  "dataset": "ESOL_alcohol",
+  "mode": "saod",
+  "input_path": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+  "input_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "source_positions": [
+    25,
+    152,
+    435,
+    460,
+    520,
+    540,
+    613,
+    924,
+    983,
+    1062
+  ],
+  "revision": "b601eff",
+  "python": "3.11.15",
+  "rdkit": "2024.03.5",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "elapsed_s": 0.4498260999971535,
+  "smarts": null
+}

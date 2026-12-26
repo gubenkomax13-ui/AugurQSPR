@@ -1,0 +1,12 @@
+{
+  "dataset": "Alkane153",
+  "kind": "bit_stereo",
+  "pairs": 395,
+  "records_ge1": 111,
+  "records_ge2_distinct": 100,
+  "overlap_original": 395,
+  "new_pairs": 0,
+  "lost_pairs": 0,
+  "permutation_difference": 0,
+  "elapsed_s": 0.24907340000208933
+}

@@ -1,0 +1,7 @@
+ESOL200 same input and positions; permutation checks pass; nearest <=3; status success
+FreeSolv200 same input and positions; permutation checks pass; nearest <=3; status success
+Lipophilicity200 same input and positions; permutation checks pass; nearest <=3; status partial_success
+ESOL_alcohol same input and positions; permutation checks pass; nearest <=3; status success
+FreeSolv_alcohol same input and positions; permutation checks pass; nearest <=3; status success
+Alkane153 same input and positions; permutation checks pass; nearest <=3; status success
+protocol SHA256 c88dba78acfa102b6dd9f83d55ab7cfe9a6d191e67524f2b60c8f96f4629a0d2

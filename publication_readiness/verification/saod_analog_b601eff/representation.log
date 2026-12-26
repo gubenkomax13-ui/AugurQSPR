@@ -1,0 +1,15 @@
+PROTOCOL_REPRESENTATION_SHA256 8a23efac41e0aeea5c5fd44ea7ced63ae9fd79b29089997daa39228e2680ad8d
+{"dataset": "ESOL200", "kind": "bit_stereo", "pairs": 39, "records_ge1": 53, "records_ge2_distinct": 16, "overlap_original": 39, "new_pairs": 0, "lost_pairs": 1, "permutation_difference": 0, "elapsed_s": 0.17126760000246577}
+{"dataset": "ESOL200", "kind": "count_stereo", "pairs": 53, "records_ge1": 55, "records_ge2_distinct": 23, "overlap_original": 25, "new_pairs": 28, "lost_pairs": 15, "permutation_difference": 0, "elapsed_s": 0.15511070000502514}
+{"dataset": "FreeSolv200", "kind": "bit_stereo", "pairs": 45, "records_ge1": 67, "records_ge2_distinct": 19, "overlap_original": 45, "new_pairs": 0, "lost_pairs": 2, "permutation_difference": 0, "elapsed_s": 0.13460619999386836}
+{"dataset": "FreeSolv200", "kind": "count_stereo", "pairs": 42, "records_ge1": 55, "records_ge2_distinct": 22, "overlap_original": 28, "new_pairs": 14, "lost_pairs": 19, "permutation_difference": 0, "elapsed_s": 0.11298930000339169}
+{"dataset": "Lipophilicity200", "kind": "bit_stereo", "pairs": 22, "records_ge1": 35, "records_ge2_distinct": 5, "overlap_original": 22, "new_pairs": 0, "lost_pairs": 0, "permutation_difference": 0, "elapsed_s": 0.3095004999995581}
+{"dataset": "Lipophilicity200", "kind": "count_stereo", "pairs": 25, "records_ge1": 37, "records_ge2_distinct": 9, "overlap_original": 21, "new_pairs": 4, "lost_pairs": 1, "permutation_difference": 0, "elapsed_s": 0.31058840000332566}
+{"dataset": "ESOL_alcohol", "kind": "bit_stereo", "pairs": 37, "records_ge1": 10, "records_ge2_distinct": 9, "overlap_original": 37, "new_pairs": 0, "lost_pairs": 0, "permutation_difference": 0, "elapsed_s": 0.004571299999952316}
+{"dataset": "ESOL_alcohol", "kind": "count_stereo", "pairs": 25, "records_ge1": 10, "records_ge2_distinct": 9, "overlap_original": 25, "new_pairs": 0, "lost_pairs": 12, "permutation_difference": 0, "elapsed_s": 0.005033800000092015}
+{"dataset": "FreeSolv_alcohol", "kind": "bit_stereo", "pairs": 29, "records_ge1": 9, "records_ge2_distinct": 8, "overlap_original": 29, "new_pairs": 0, "lost_pairs": 0, "permutation_difference": 0, "elapsed_s": 0.003878600000462029}
+{"dataset": "FreeSolv_alcohol", "kind": "count_stereo", "pairs": 20, "records_ge1": 9, "records_ge2_distinct": 8, "overlap_original": 20, "new_pairs": 0, "lost_pairs": 9, "permutation_difference": 0, "elapsed_s": 0.006249500002013519}
+{"dataset": "Alkane153", "kind": "bit_stereo", "pairs": 395, "records_ge1": 111, "records_ge2_distinct": 100, "overlap_original": 395, "new_pairs": 0, "lost_pairs": 0, "permutation_difference": 0, "elapsed_s": 0.24907340000208933}
+{"dataset": "Alkane153", "kind": "count_stereo", "pairs": 390, "records_ge1": 114, "records_ge2_distinct": 109, "overlap_original": 283, "new_pairs": 107, "lost_pairs": 112, "permutation_difference": 0, "elapsed_s": 0.11930130000109784}
+example E_Z bit 1.0 bit_stereo 0.375 count_stereo 0.444444 
+example alcohol_C8_C9 bit 1.0 bit_stereo 1.0 count_stereo 0.892857 

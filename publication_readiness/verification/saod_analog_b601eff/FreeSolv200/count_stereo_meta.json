@@ -1,0 +1,12 @@
+{
+  "dataset": "FreeSolv200",
+  "kind": "count_stereo",
+  "pairs": 42,
+  "records_ge1": 55,
+  "records_ge2_distinct": 22,
+  "overlap_original": 28,
+  "new_pairs": 14,
+  "lost_pairs": 19,
+  "permutation_difference": 0,
+  "elapsed_s": 0.11298930000339169
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "Lipophilicity200",
+  "kind": "count_stereo",
+  "pairs": 25,
+  "records_ge1": 37,
+  "records_ge2_distinct": 9,
+  "overlap_original": 21,
+  "new_pairs": 4,
+  "lost_pairs": 1,
+  "permutation_difference": 0,
+  "elapsed_s": 0.31058840000332566
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "ESOL200",
+  "kind": "count_stereo",
+  "pairs": 53,
+  "records_ge1": 55,
+  "records_ge2_distinct": 23,
+  "overlap_original": 25,
+  "new_pairs": 28,
+  "lost_pairs": 15,
+  "permutation_difference": 0,
+  "elapsed_s": 0.15511070000502514
+}

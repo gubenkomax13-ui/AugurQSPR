@@ -1,0 +1,82 @@
+{
+  "dataset": "Lipophilicity200",
+  "n": 200,
+  "unique_structures": 200,
+  "saod_status": "partial_success",
+  "saod_errors": [
+    "TRANSFORMATIONS: 'series_source'"
+  ],
+  "saod_series_members": 0,
+  "saod_series_pairs": 0,
+  "legacy_edge_members": 0,
+  "legacy_edge_pairs": 0,
+  "series_or_legacy_members": 0,
+  "candidate_vs_series_or_legacy_common_records": 0,
+  "candidate_only_vs_series_or_legacy": 35,
+  "series_or_legacy_only_vs_candidate": 0,
+  "candidate_pairs": 22,
+  "candidate_ge1": 35,
+  "candidate_ge2_distinct": 5,
+  "saod_candidate_common_pairs": 0,
+  "both_records": 0,
+  "candidate_only_records": 35,
+  "saod_only_records": 0,
+  "empty_signature_pairs": 0,
+  "classes": {
+    "acid": {
+      "n": 26,
+      "candidate_ge1": 6,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "ester": {
+      "n": 12,
+      "candidate_ge1": 2,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "amide": {
+      "n": 93,
+      "candidate_ge1": 17,
+      "candidate_ge2_distinct": 1,
+      "saod_member": 0
+    },
+    "amine": {
+      "n": 134,
+      "candidate_ge1": 27,
+      "candidate_ge2_distinct": 5,
+      "saod_member": 0
+    },
+    "alcohol": {
+      "n": 25,
+      "candidate_ge1": 4,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "phenol": {
+      "n": 27,
+      "candidate_ge1": 8,
+      "candidate_ge2_distinct": 4,
+      "saod_member": 0
+    },
+    "nitrile": {
+      "n": 17,
+      "candidate_ge1": 6,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "halogen": {
+      "n": 96,
+      "candidate_ge1": 14,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "aromatic": {
+      "n": 199,
+      "candidate_ge1": 35,
+      "candidate_ge2_distinct": 5,
+      "saod_member": 0
+    }
+  },
+  "permutation_pair_difference": 0
+}

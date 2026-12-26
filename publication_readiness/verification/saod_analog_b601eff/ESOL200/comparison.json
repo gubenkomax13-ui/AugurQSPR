@@ -1,0 +1,80 @@
+{
+  "dataset": "ESOL200",
+  "n": 200,
+  "unique_structures": 199,
+  "saod_status": "success",
+  "saod_errors": [],
+  "saod_series_members": 3,
+  "saod_series_pairs": 3,
+  "legacy_edge_members": 2,
+  "legacy_edge_pairs": 1,
+  "series_or_legacy_members": 5,
+  "candidate_vs_series_or_legacy_common_records": 3,
+  "candidate_only_vs_series_or_legacy": 52,
+  "series_or_legacy_only_vs_candidate": 2,
+  "candidate_pairs": 40,
+  "candidate_ge1": 55,
+  "candidate_ge2_distinct": 16,
+  "saod_candidate_common_pairs": 0,
+  "both_records": 2,
+  "candidate_only_records": 53,
+  "saod_only_records": 1,
+  "empty_signature_pairs": 3,
+  "classes": {
+    "ester": {
+      "n": 24,
+      "candidate_ge1": 6,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "amide": {
+      "n": 33,
+      "candidate_ge1": 8,
+      "candidate_ge2_distinct": 2,
+      "saod_member": 0
+    },
+    "amine": {
+      "n": 24,
+      "candidate_ge1": 0,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "alcohol": {
+      "n": 18,
+      "candidate_ge1": 5,
+      "candidate_ge2_distinct": 1,
+      "saod_member": 0
+    },
+    "phenol": {
+      "n": 18,
+      "candidate_ge1": 5,
+      "candidate_ge2_distinct": 1,
+      "saod_member": 0
+    },
+    "nitrile": {
+      "n": 4,
+      "candidate_ge1": 0,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "halogen": {
+      "n": 60,
+      "candidate_ge1": 14,
+      "candidate_ge2_distinct": 4,
+      "saod_member": 3
+    },
+    "aromatic": {
+      "n": 126,
+      "candidate_ge1": 30,
+      "candidate_ge2_distinct": 13,
+      "saod_member": 0
+    },
+    "empty": {
+      "n": 26,
+      "candidate_ge1": 6,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    }
+  },
+  "permutation_pair_difference": 0
+}

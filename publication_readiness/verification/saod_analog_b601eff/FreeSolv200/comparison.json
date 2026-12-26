@@ -1,0 +1,86 @@
+{
+  "dataset": "FreeSolv200",
+  "n": 200,
+  "unique_structures": 200,
+  "saod_status": "success",
+  "saod_errors": [],
+  "saod_series_members": 26,
+  "saod_series_pairs": 37,
+  "legacy_edge_members": 6,
+  "legacy_edge_pairs": 7,
+  "series_or_legacy_members": 31,
+  "candidate_vs_series_or_legacy_common_records": 22,
+  "candidate_only_vs_series_or_legacy": 48,
+  "series_or_legacy_only_vs_candidate": 9,
+  "candidate_pairs": 47,
+  "candidate_ge1": 70,
+  "candidate_ge2_distinct": 20,
+  "saod_candidate_common_pairs": 18,
+  "both_records": 20,
+  "candidate_only_records": 50,
+  "saod_only_records": 6,
+  "empty_signature_pairs": 11,
+  "classes": {
+    "acid": {
+      "n": 3,
+      "candidate_ge1": 0,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "ester": {
+      "n": 22,
+      "candidate_ge1": 9,
+      "candidate_ge2_distinct": 1,
+      "saod_member": 0
+    },
+    "amide": {
+      "n": 4,
+      "candidate_ge1": 0,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "amine": {
+      "n": 31,
+      "candidate_ge1": 12,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 4
+    },
+    "alcohol": {
+      "n": 19,
+      "candidate_ge1": 12,
+      "candidate_ge2_distinct": 4,
+      "saod_member": 5
+    },
+    "phenol": {
+      "n": 14,
+      "candidate_ge1": 2,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "nitrile": {
+      "n": 4,
+      "candidate_ge1": 0,
+      "candidate_ge2_distinct": 0,
+      "saod_member": 0
+    },
+    "halogen": {
+      "n": 56,
+      "candidate_ge1": 17,
+      "candidate_ge2_distinct": 7,
+      "saod_member": 7
+    },
+    "aromatic": {
+      "n": 73,
+      "candidate_ge1": 21,
+      "candidate_ge2_distinct": 1,
+      "saod_member": 0
+    },
+    "empty": {
+      "n": 49,
+      "candidate_ge1": 15,
+      "candidate_ge2_distinct": 7,
+      "saod_member": 10
+    }
+  },
+  "permutation_pair_difference": 0
+}

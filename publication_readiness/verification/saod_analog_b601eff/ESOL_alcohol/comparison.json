@@ -1,0 +1,32 @@
+{
+  "dataset": "ESOL_alcohol",
+  "n": 10,
+  "unique_structures": 10,
+  "saod_status": "success",
+  "saod_errors": [],
+  "saod_series_members": 10,
+  "saod_series_pairs": 45,
+  "legacy_edge_members": 0,
+  "legacy_edge_pairs": 0,
+  "series_or_legacy_members": 10,
+  "candidate_vs_series_or_legacy_common_records": 10,
+  "candidate_only_vs_series_or_legacy": 0,
+  "series_or_legacy_only_vs_candidate": 0,
+  "candidate_pairs": 37,
+  "candidate_ge1": 10,
+  "candidate_ge2_distinct": 9,
+  "saod_candidate_common_pairs": 37,
+  "both_records": 10,
+  "candidate_only_records": 0,
+  "saod_only_records": 0,
+  "empty_signature_pairs": 0,
+  "classes": {
+    "alcohol": {
+      "n": 10,
+      "candidate_ge1": 10,
+      "candidate_ge2_distinct": 9,
+      "saod_member": 10
+    }
+  },
+  "permutation_pair_difference": 0
+}

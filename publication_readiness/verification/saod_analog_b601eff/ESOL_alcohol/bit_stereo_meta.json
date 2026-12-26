@@ -1,0 +1,12 @@
+{
+  "dataset": "ESOL_alcohol",
+  "kind": "bit_stereo",
+  "pairs": 37,
+  "records_ge1": 10,
+  "records_ge2_distinct": 9,
+  "overlap_original": 37,
+  "new_pairs": 0,
+  "lost_pairs": 0,
+  "permutation_difference": 0,
+  "elapsed_s": 0.004571299999952316
+}

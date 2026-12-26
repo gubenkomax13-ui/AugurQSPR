@@ -1,0 +1,33 @@
+{
+  "dataset": "Alkane153",
+  "n": 116,
+  "unique_structures": 116,
+  "saod_status": "success",
+  "saod_errors": [],
+  "saod_series_members": 73,
+  "saod_series_pairs": 191,
+  "legacy_edge_members": 110,
+  "legacy_edge_pairs": 1396,
+  "series_or_legacy_members": 116,
+  "candidate_vs_series_or_legacy_common_records": 111,
+  "candidate_only_vs_series_or_legacy": 0,
+  "series_or_legacy_only_vs_candidate": 5,
+  "candidate_pairs": 395,
+  "candidate_ge1": 111,
+  "candidate_ge2_distinct": 100,
+  "saod_candidate_common_pairs": 119,
+  "both_records": 72,
+  "candidate_only_records": 39,
+  "saod_only_records": 1,
+  "empty_signature_pairs": 395,
+  "classes": {
+    "empty": {
+      "n": 116,
+      "candidate_ge1": 111,
+      "candidate_ge2_distinct": 100,
+      "saod_member": 73
+    }
+  },
+  "permutation_pair_difference": 0,
+  "previous_member_set_equal": true
+}

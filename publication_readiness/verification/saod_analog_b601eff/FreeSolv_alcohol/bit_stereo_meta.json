@@ -1,0 +1,12 @@
+{
+  "dataset": "FreeSolv_alcohol",
+  "kind": "bit_stereo",
+  "pairs": 29,
+  "records_ge1": 9,
+  "records_ge2_distinct": 8,
+  "overlap_original": 29,
+  "new_pairs": 0,
+  "lost_pairs": 0,
+  "permutation_difference": 0,
+  "elapsed_s": 0.003878600000462029
+}

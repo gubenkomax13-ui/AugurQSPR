@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "failed_stage": "",
+  "errors": [],
+  "warnings": [],
+  "member_rows": 9,
+  "member_records": 9,
+  "legacy_rows": 0,
+  "dataset": "FreeSolv_alcohol",
+  "mode": "saod",
+  "input_path": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+  "input_sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+  "source_positions": [
+    4,
+    37,
+    204,
+    217,
+    368,
+    429,
+    437,
+    572,
+    619
+  ],
+  "revision": "b601eff",
+  "python": "3.11.15",
+  "rdkit": "2024.03.5",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "elapsed_s": 0.4772090000042226,
+  "smarts": null
+}
