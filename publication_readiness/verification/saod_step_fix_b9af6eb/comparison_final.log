@@ -1,0 +1,6 @@
+identical LOO rankings in 32 cases
+control experiments 4 targets 0 old_target 0 new_target 0 old_other 0 new_other 0
+double_same experiments 4 targets 8 old_target 0 new_target 6 old_other 0 new_other 6
+double_opposite experiments 4 targets 8 old_target 0 new_target 0 old_other 0 new_other 0
+swap experiments 4 targets 8 old_target 0 new_target 0 old_other 0 new_other 0
+PASS

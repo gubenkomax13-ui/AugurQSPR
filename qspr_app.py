@@ -11715,6 +11715,7 @@ with st.container():
                 st.stop()
 
             from modules.saod_analog_ui import show as show_saod_analogs
+            from modules.saod_diagnostic_ui import show as show_saod_step_diagnostic
             if saod2_result_data.get("grouped"):
                 if saod2_result_data.get("errors"):
                     for err in saod2_result_data["errors"]:
@@ -11754,6 +11755,7 @@ with st.container():
 
                 for group_name, group_result in grouped_results.items():
                     st.subheader(t("saod_ui.group_expander", group=group_name))
+                    show_saod_step_diagnostic(group_result, f"saod_steps_{group_name}")
                     show_saod_analogs(group_result, f"saod_analogs_{group_name}")
                     with st.container():
                         for err in group_result.get("errors", []):
@@ -11777,6 +11779,7 @@ with st.container():
                                 st.dataframe(group_exclusions, width="stretch", hide_index=True)
                 st.stop()
 
+            show_saod_step_diagnostic(saod2_result_data, "saod_steps")
             show_saod_analogs(saod2_result_data, "saod_analogs")
             if saod2_result_data.get("status") == "failed":
                 st.error(
@@ -12345,7 +12348,8 @@ with st.container():
                         suspicious_only = suspicion[suspicion["final_status"].isin([
                             t('saod_suspicion.status_needs_check'),
                             t('saod_suspicion.status_highly_suspicious'),
-                            t('saod_suspicion.status_critical')
+                            t('saod_suspicion.status_critical'),
+                            saod2_core.SAOD_STATUS_STEP_REVIEW,
                         ])].copy()
                         if not suspicious_only.empty:
                             st.subheader(t('saod_tabs.manual_check_subheader'))

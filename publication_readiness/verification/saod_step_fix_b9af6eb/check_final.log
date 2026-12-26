@@ -1,0 +1,5 @@
+revision base b9af6eb python 3.11.15 rdkit 2024.03.5 input sha ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72 protocol sha 952782cd47ab3948cf2e75eb7e77587131197a0f56ce6297bfeb88c5ddb8584a
+control statuses {'NO_ALERT': 7} edges {'согласовано': 6} warnings []
+double statuses {'SERIES_STEP_REVIEW': 4, 'NO_ALERT': 3} edges {'согласовано': 4, 'нарушение шага ряда': 2} warnings []
+double_permuted statuses {'SERIES_STEP_REVIEW': 4, 'NO_ALERT': 3} edges {'согласовано': 4, 'нарушение шага ряда': 2} warnings []
+REAL DATA PASS

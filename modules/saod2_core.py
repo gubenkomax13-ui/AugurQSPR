@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.5"
+SAOD_VERSION = "3.6"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -164,6 +164,7 @@ SAOD_ANALYSIS_STATUS_FAILED = "failed"
 
 SAOD_STATUS_AGREED = "согласовано"
 SAOD_STATUS_NO_ALERT = "нарушений не выявлено"
+SAOD_STATUS_STEP_REVIEW = "нарушение шага ряда — проверить пару"
 SAOD_STATUS_UNCHECKABLE = "почти непроверяемое"
 SAOD_STATUS_NEEDS_CHECK = "требует проверки"
 SAOD_STATUS_STRUCTURAL_MISMATCH = "сильное структурное несоответствие"
@@ -225,6 +226,8 @@ def saod_checkability_code(value=None, score=None):
 
 def saod_status_code(value):
     text = str(value or "").strip()
+    if text == SAOD_STATUS_STEP_REVIEW:
+        return "SERIES_STEP_REVIEW"
     if text == SAOD_STATUS_NO_ALERT:
         return "NO_ALERT"
     if text == SAOD_STATUS_PRIORITY_REVIEW:
@@ -5173,6 +5176,49 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
     return out
 
 
+def saod3_step_review(suspicion, points, details, edges):
+    """Expose affected endpoints without attributing a broken step to either one."""
+    out = suspicion.copy()
+    detail = details.copy()
+    if out.empty or "record_id" not in out:
+        return out, detail
+    counts = defaultdict(int)
+    if not edges.empty and not points.empty:
+        lookup = {}
+        for _, row in points.iterrows():
+            ids = row.get("_record_identity", ())
+            if not isinstance(ids, (tuple, list)):
+                ids = ()
+            lookup[(row["series_id"], row["series_coordinate"])] = ids
+        for _, edge in edges[edges["edge_status"].eq("нарушение шага ряда")].iterrows():
+            for coordinate in (edge["coordinate_from"], edge["coordinate_to"]):
+                for rid in lookup.get((edge["series_id"], coordinate), ()):
+                    counts[str(rid)] += 1
+    out["adjacent_broken_steps"] = out["record_id"].astype(str).map(counts).fillna(0).astype(int)
+    eligible = out["adjacent_broken_steps"].gt(0) & out["final_status"].isin(
+        [SAOD_STATUS_NO_ALERT, SAOD_STATUS_AGREED, SAOD_STATUS_UNCHECKABLE]
+    )
+    out.loc[eligible, "final_status"] = SAOD_STATUS_STEP_REVIEW
+    out.loc[eligible, "final_status_code"] = "SERIES_STEP_REVIEW"
+    out.loc[eligible, "final_status_source"] = "adjacent_broken_step"
+    out.loc[eligible, "recommendation"] = (
+        "Проверить обе записи нарушенного шага и условия измерений; источник отклонения не установлен."
+    )
+    if not detail.empty:
+        detail["adjacent_broken_steps"] = [
+            max((counts.get(str(rid), 0) for rid in ids), default=0)
+            if isinstance(ids, (tuple, list)) else 0
+            for ids in detail["_record_identity"]
+        ]
+        masked = detail["adjacent_broken_steps"].gt(0) & detail["own_series_status"].eq("согласовано")
+        detail.loc[masked, "own_series_status"] = "связано с нарушением шага"
+        detail["loo_abs_residual"] = pd.to_numeric(detail["loo_own_series_residual"], errors="coerce").abs()
+        detail["loo_rank_in_series"] = detail.groupby("series_id")["loo_abs_residual"].rank(
+            method="min", ascending=False, na_option="keep"
+        )
+    return out, detail
+
+
 def saod3_universal_checkability(processed, memberships, hierarchy):
     rows = []
     reference_series = set()
@@ -6059,6 +6105,23 @@ def run_saod2_analysis(
             processed,
             checkability,
         )
+        suspicion, own_series_details = saod3_step_review(
+            suspicion, series_points, own_series_details, own_series_edges
+        )
+        if not own_series_summary.empty:
+            step_counts = (
+                own_series_edges[own_series_edges["edge_status"].eq("нарушение шага ряда")]
+                .groupby("series_id").size()
+                if not own_series_edges.empty else pd.Series(dtype=int)
+            )
+            own_series_summary["broken_step_count"] = (
+                own_series_summary["series_id"].map(step_counts).fillna(0).astype(int)
+            )
+            has_steps = own_series_summary["broken_step_count"].gt(0)
+            own_series_summary.loc[has_steps, "internal_status"] = (
+                own_series_summary.loc[has_steps, "internal_status"].astype(str)
+                + "; есть нарушенные шаги"
+            )
 
         summary = saod2_dataset_summary(
             processed=processed,
@@ -6086,13 +6149,18 @@ def run_saod2_analysis(
         )
     universal_summary = pd.DataFrame([
         {
+            "Показатель": "Записей рядом с нарушенными шагами ряда",
+            "Значение": int(suspicion["adjacent_broken_steps"].gt(0).sum())
+            if "adjacent_broken_steps" in suspicion else 0,
+        },
+        {
             "Показатель": "Автоматически найденных химических рядов",
             "Значение": int(
                 series_memberships["series_id"].nunique()
             ) if not series_memberships.empty else 0,
         },
         {
-            "Показатель": "Внутренне согласованных рядов",
+            "Показатель": "Согласованных рядов по критерию точек",
             "Значение": int(
                 own_series_summary["internally_consistent"].sum()
             ) if not own_series_summary.empty else 0,
