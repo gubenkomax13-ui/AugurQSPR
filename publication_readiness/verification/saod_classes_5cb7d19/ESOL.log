@@ -1,0 +1,9 @@
+status success errors [] warnings []
+TARGET_TRENDS     context   change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT *C → *CC      3   -0.56    -0.61    -0.46   0     3      0
+EXAMPLES *C → *O []
+EXAMPLES *C → *N []
+EXAMPLES *C → *F []
+EXAMPLES *C → *Cl [{'smiles_a': 'Cc1ccccc1', 'smiles_b': 'Clc1ccccc1', 'groups_a': 'ароматическое кольцо', 'groups_b': 'галоген, ароматическое кольцо', 'value_a': -2.21, 'value_b': -2.38, 'delta': -0.16999999999999993, 'core': '*c1ccccc1'}]
+EXAMPLES *C → *CC [{'smiles_a': 'C=CCCCCCCC', 'smiles_b': 'C=CCCCCCCCC', 'groups_a': 'алкен', 'groups_b': 'алкен', 'value_a': -5.05, 'value_b': -5.51, 'delta': -0.45999999999999996, 'core': '*CCCCCCC=C'}, {'smiles_a': 'CCCC(C)=O', 'smiles_b': 'CCCCC(C)=O', 'groups_a': 'кетон', 'groups_b': 'кетон', 'value_a': -0.19, 'value_b': -0.8, 'delta': -0.6100000000000001, 'core': '*CCC(C)=O'}, {'smiles_a': 'Cc1ccccc1', 'smiles_b': 'CCc1ccccc1', 'groups_a': 'ароматическое кольцо', 'groups_b': 'ароматическое кольцо', 'value_a': -2.21, 'value_b': -2.77, 'delta': -0.56, 'core': '*c1ccccc1'}]
+PASS

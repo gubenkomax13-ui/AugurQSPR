@@ -1,0 +1,11 @@
+status success errors [] warnings []
+TARGET_TRENDS     context   change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT *C → *CC     11   0.220    -0.15     0.92  10     1      0
+CTX_DEFAULT  *C → *O      2  -6.065    -6.95    -5.18   0     2      0
+CTX_DEFAULT *C → *Cl      2  -2.095    -2.46    -1.73   0     2      0
+EXAMPLES *C → *O [{'smiles_a': 'CCCC', 'smiles_b': 'CCCO', 'groups_a': 'алкан', 'groups_b': 'спирт', 'value_a': 2.1, 'value_b': -4.85, 'delta': -6.949999999999999, 'core': '*CCC'}, {'smiles_a': 'CCc1ccc(C)cc1', 'smiles_b': 'CCc1ccc(O)cc1', 'groups_a': 'ароматическое кольцо', 'groups_b': 'фенол, ароматическое кольцо', 'value_a': -0.95, 'value_b': -6.13, 'delta': -5.18, 'core': '*c1ccc(CC)cc1'}]
+EXAMPLES *C → *N []
+EXAMPLES *C → *F []
+EXAMPLES *C → *Cl [{'smiles_a': 'CCCCC', 'smiles_b': 'CCCCCl', 'groups_a': 'алкан', 'groups_b': 'галоген', 'value_a': 2.3, 'value_b': -0.16, 'delta': -2.46, 'core': '*CCCC'}, {'smiles_a': 'CCCCCl', 'smiles_b': 'ClCCCCl', 'groups_a': 'галоген', 'groups_b': 'галоген', 'value_a': -0.16, 'value_b': -1.89, 'delta': -1.73, 'core': '*CCCCl'}]
+EXAMPLES *C → *CC [{'smiles_a': 'CC(=O)O', 'smiles_b': 'CCC(=O)O', 'groups_a': 'карбоксил', 'groups_b': 'карбоксил', 'value_a': -6.69, 'value_b': -6.46, 'delta': 0.23000000000000043, 'core': '*C(=O)O'}, {'smiles_a': 'CCCC', 'smiles_b': 'CCCCC', 'groups_a': 'алкан', 'groups_b': 'алкан', 'value_a': 2.1, 'value_b': 2.3, 'delta': 0.19999999999999973, 'core': '*CCC'}, {'smiles_a': 'CCCC#N', 'smiles_b': 'CCCCC#N', 'groups_a': 'нитрил', 'groups_b': 'нитрил', 'value_a': -3.64, 'value_b': -3.52, 'delta': 0.1200000000000001, 'core': '*CCC#N'}]
+PASS
