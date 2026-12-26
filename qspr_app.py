@@ -16579,69 +16579,72 @@ else:
     st.subheader(t("descriptor_settings.matrix_builder_title"))
     st.caption(t("descriptor_settings.matrix_builder_caption"))
 
-    comparison = st.session_state.get("descriptor_comparison")
-    if (isinstance(comparison, dict) and comparison.get("signature") == st.session_state.get("dataset_signature")
-            and comparison.get("target") == target_col and comparison.get("smiles") == smiles_col_current):
-        comparison_data = comparison["data"]
-        comparison_sources = comparison["sources"]
-        scenarios = descriptor_coverage_options.compare_source_combinations(
-            comparison_data, target_col, smiles_col_current, comparison_sources
-        )
-        source_labels = {"molecular": t("descriptor_coverage.source_molecular"), "xTB": "xTB",
-                         "Morfeus": "Morfeus", "DScribe": "DScribe", "IR": "IR", "Mass": "Mass"}
-        with st.expander(t("descriptor_coverage.compare_title"), expanded=True):
-            st.caption(t("descriptor_coverage.compare_explanation"))
-            if st.session_state.get("descriptor_comparison_build_error"):
-                st.warning(st.session_state.descriptor_comparison_build_error)
-            summary = pd.DataFrame([
-                {t("descriptor_coverage.compare_sources"): " + ".join(source_labels[n] for n in item["sources"]),
-                 t("descriptor_coverage.summary_rows"): item["count"]}
-                for item in scenarios
-            ])
-            st.dataframe(summary, hide_index=True, width="stretch")
-            scenario_index = st.selectbox(
-                t("descriptor_coverage.compare_select"), range(len(scenarios)),
-                format_func=lambda i: " + ".join(source_labels[n] for n in scenarios[i]["sources"])
-                                      + f" — {scenarios[i]['count']}",
-                key="descriptor_comparison_choice",
+    # Keep this block at a stable frontend path when comparison results appear.
+    # Older Streamlit frontends can otherwise confuse a prior element with a block.
+    with st.container():
+        comparison = st.session_state.get("descriptor_comparison")
+        if (isinstance(comparison, dict) and comparison.get("signature") == st.session_state.get("dataset_signature")
+                and comparison.get("target") == target_col and comparison.get("smiles") == smiles_col_current):
+            comparison_data = comparison["data"]
+            comparison_sources = comparison["sources"]
+            scenarios = descriptor_coverage_options.compare_source_combinations(
+                comparison_data, target_col, smiles_col_current, comparison_sources
             )
-            selected_scenario = scenarios[scenario_index]
-            positions = set(selected_scenario["positions"])
-            view = pd.DataFrame({"row_position": np.arange(len(comparison_data)),
-                                 "SMILES": comparison_data[smiles_col_current].to_numpy(),
-                                 target_col: comparison_data[target_col].to_numpy()})
-            for field in ("record_id", "source_index", "name"):
-                if field in comparison_data and field not in view:
-                    view[field] = comparison_data[field].to_numpy()
-            for name in selected_scenario["sources"]:
-                view[source_labels[name]] = [i in comparison_sources[name] for i in range(len(view))]
-            view[t("descriptor_coverage.compare_included")] = [i in positions for i in range(len(view))]
-            numeric_targets = qspr_core.qspr_to_numeric(comparison_data[target_col]).to_numpy(dtype=float)
-            view[t("descriptor_coverage.reason_column")] = [
-                "; ".join(([t("descriptor_coverage.reason_target_missing")] if not np.isfinite(numeric_targets[i]) else [])
-                          + [t("descriptor_coverage.reason_source_missing", source=source_labels[name])
-                             for name in selected_scenario["sources"] if i not in comparison_sources[name]])
-                for i in range(len(view))
-            ]
-            st.dataframe(view, hide_index=True, width="stretch")
-            st.download_button(t("descriptor_coverage.compare_download"), qspr_core.qspr_csv_download_bytes(view),
-                               "descriptor_variant.csv", "text/csv", key="download_descriptor_variant")
-            def apply_descriptor_comparison():
-                chosen = set(scenarios[st.session_state.descriptor_comparison_choice]["sources"])
-                st.session_state.use_molecular_descriptors_source = "molecular" in chosen
-                st.session_state.use_quantum_descriptors_source = bool(chosen & {"xTB", "Morfeus", "DScribe"})
-                for source, key in (("xTB", "use_xtb_descriptors_source"),
-                                    ("Morfeus", "use_morfeus_descriptors_source"),
-                                    ("DScribe", "use_dscribe_descriptors_source")):
-                    st.session_state[key] = source in chosen
-                st.session_state.use_spectral_descriptors_source = bool(chosen & {"IR", "Mass"})
-                if chosen & {"IR", "Mass"}:
-                    st.session_state.spectral_descriptor_type = ("IR + Mass" if {"IR", "Mass"} <= chosen
-                                                                 else "IR" if "IR" in chosen else "Mass")
-                invalidate_descriptor_state()
-            st.button(t("descriptor_coverage.compare_apply"), on_click=apply_descriptor_comparison,
-                      disabled=not selected_scenario["count"], key="apply_descriptor_comparison")
-            st.caption(t("descriptor_coverage.compare_recalculate"))
+            source_labels = {"molecular": t("descriptor_coverage.source_molecular"), "xTB": "xTB",
+                             "Morfeus": "Morfeus", "DScribe": "DScribe", "IR": "IR", "Mass": "Mass"}
+            with st.expander(t("descriptor_coverage.compare_title"), expanded=True):
+                st.caption(t("descriptor_coverage.compare_explanation"))
+                if st.session_state.get("descriptor_comparison_build_error"):
+                    st.warning(st.session_state.descriptor_comparison_build_error)
+                summary = pd.DataFrame([
+                    {t("descriptor_coverage.compare_sources"): " + ".join(source_labels[n] for n in item["sources"]),
+                     t("descriptor_coverage.summary_rows"): item["count"]}
+                    for item in scenarios
+                ])
+                st.dataframe(summary, hide_index=True, width="stretch")
+                scenario_index = st.selectbox(
+                    t("descriptor_coverage.compare_select"), range(len(scenarios)),
+                    format_func=lambda i: " + ".join(source_labels[n] for n in scenarios[i]["sources"])
+                                          + f" — {scenarios[i]['count']}",
+                    key="descriptor_comparison_choice",
+                )
+                selected_scenario = scenarios[scenario_index]
+                positions = set(selected_scenario["positions"])
+                view = pd.DataFrame({"row_position": np.arange(len(comparison_data)),
+                                     "SMILES": comparison_data[smiles_col_current].to_numpy(),
+                                     target_col: comparison_data[target_col].to_numpy()})
+                for field in ("record_id", "source_index", "name"):
+                    if field in comparison_data and field not in view:
+                        view[field] = comparison_data[field].to_numpy()
+                for name in selected_scenario["sources"]:
+                    view[source_labels[name]] = [i in comparison_sources[name] for i in range(len(view))]
+                view[t("descriptor_coverage.compare_included")] = [i in positions for i in range(len(view))]
+                numeric_targets = qspr_core.qspr_to_numeric(comparison_data[target_col]).to_numpy(dtype=float)
+                view[t("descriptor_coverage.reason_column")] = [
+                    "; ".join(([t("descriptor_coverage.reason_target_missing")] if not np.isfinite(numeric_targets[i]) else [])
+                              + [t("descriptor_coverage.reason_source_missing", source=source_labels[name])
+                                 for name in selected_scenario["sources"] if i not in comparison_sources[name]])
+                    for i in range(len(view))
+                ]
+                st.dataframe(view, hide_index=True, width="stretch")
+                st.download_button(t("descriptor_coverage.compare_download"), qspr_core.qspr_csv_download_bytes(view),
+                                   "descriptor_variant.csv", "text/csv", key="download_descriptor_variant")
+                def apply_descriptor_comparison():
+                    chosen = set(scenarios[st.session_state.descriptor_comparison_choice]["sources"])
+                    st.session_state.use_molecular_descriptors_source = "molecular" in chosen
+                    st.session_state.use_quantum_descriptors_source = bool(chosen & {"xTB", "Morfeus", "DScribe"})
+                    for source, key in (("xTB", "use_xtb_descriptors_source"),
+                                        ("Morfeus", "use_morfeus_descriptors_source"),
+                                        ("DScribe", "use_dscribe_descriptors_source")):
+                        st.session_state[key] = source in chosen
+                    st.session_state.use_spectral_descriptors_source = bool(chosen & {"IR", "Mass"})
+                    if chosen & {"IR", "Mass"}:
+                        st.session_state.spectral_descriptor_type = ("IR + Mass" if {"IR", "Mass"} <= chosen
+                                                                     else "IR" if "IR" in chosen else "Mass")
+                    invalidate_descriptor_state()
+                st.button(t("descriptor_coverage.compare_apply"), on_click=apply_descriptor_comparison,
+                          disabled=not selected_scenario["count"], key="apply_descriptor_comparison")
+                st.caption(t("descriptor_coverage.compare_recalculate"))
 
     spectral_ready_for_source = (
         st.session_state.get("spectral_descriptors_transferred_ready", False)
@@ -17047,6 +17050,14 @@ if (
             st.caption(
                 t("descriptor_mode.help_prefix") + " " + t(DESCRIPTOR_MODE_HELP[mode])
             )
+
+            built_comparison = st.session_state.get("descriptor_comparison") or {}
+            built_molecular_mode = built_comparison.get("molecular_mode")
+            if (st.session_state.get("desc_calculated", False)
+                    and built_molecular_mode in DESCRIPTOR_MODE_OPTIONS
+                    and built_molecular_mode != mode):
+                st.warning(t("descriptor_mode.recalculate_after_change",
+                             mode=t(DESCRIPTOR_MODE_OPTIONS[built_molecular_mode])))
 
             online_heavy_descriptor_mode = qspr_is_online_mode() and mode != "rdkit_fast"
             if online_heavy_descriptor_mode:
@@ -18127,6 +18138,7 @@ if (
                         st.session_state.descriptor_comparison = {
                             "data": current_df.copy(), "target": target_col, "smiles": smiles_col_current,
                             "sources": comparison_sets, "signature": st.session_state.get("dataset_signature"),
+                            "molecular_mode": mode if use_molecular_descriptors_source else None,
                         }
                         comparison_created = True
 

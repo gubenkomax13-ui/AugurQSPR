@@ -1827,6 +1827,7 @@
     "details_deferred": "The detailed table is not rendered automatically to avoid freezing the page. The CSV can be downloaded below."
   },
   "descriptor_mode": {
+    "recalculate_after_change": "The mode has changed. The current matrix still uses “{mode}”. Select “Calculate selected descriptors” to apply the new mode.",
     "radio_label": "Select mode:",
     "speed": "🚀 Maximum speed (RDKit: basic 2D molecular)",
     "extended": "👁️‍🗨️ Extended (RDKit + Mordred: 2D / partial 3D when coordinates exist)",

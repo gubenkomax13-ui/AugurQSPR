@@ -49,3 +49,14 @@ assert a.session_state['descriptor_mode_radio_v2']=='rdkit_fast'
 names=a.session_state['descriptor_bundle']['desc_names']
 print('after rebuild mode',a.session_state['descriptor_mode_radio_v2'],'mordred',sum('Mordred::' in x for x in names),flush=True)
 assert not any('Mordred::' in x for x in names)
+
+# The automatic rerun must leave the comparison and model page usable.
+assert not a.exception
+assert a.selectbox(key='descriptor_comparison_choice').options
+assert any('Источник дескрипторов' in h.value for h in a.header)
+
+a.radio(key='descriptor_mode_radio_v2').set_value('mordred').run(timeout=180)
+assert a.session_state['desc_calculated']
+assert any('Текущая матрица по-прежнему' in w.value for w in a.warning)
+assert not any('Mordred::' in x for x in a.session_state['descriptor_bundle']['desc_names'])
+print('mode change warns that the previous matrix remains active',flush=True)
