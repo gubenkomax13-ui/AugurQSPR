@@ -406,3 +406,5 @@ SAOD-BP-153,completed,Сопоставление 153.xlsx с Tboil алкено�
 SAOD-35-BOND,completed,Положение двойной связи и стереохимия для пар алканов и моноалкенов,publication_readiness/verification/saod_bond_60c2679/REPORT.md
 SAOD-INDEPENDENT-EZ,pending,Найти независимые экспериментальные пары с известной геометрией E и Z,publication_readiness/verification/saod_independent_a0ebb29/REPORT.md
 SAOD-CLASSES-79,completed,Ограниченная проверка классов ESOL и FreeSolv,publication_readiness/verification/saod_classes_5cb7d19/REPORT.md
+SAOD-LIPO-113,completed,Ограниченный прогон липофильности и проект benchmark SAOD,publication_readiness/verification/saod_lipo_81e0cdc/REPORT.md
+SAOD-BENCHMARK-PILOT,pending,Пилот научной проверки SAOD после фиксации эталона и протокола,publication_readiness/verification/saod_lipo_81e0cdc/BENCHMARK_PROPOSAL.md

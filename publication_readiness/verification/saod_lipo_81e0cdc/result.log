@@ -1,0 +1,13 @@
+STATUS success_no_series errors [] warnings []
+records 400 nodes 400 pairs 187 permutation PASS
+TARGET *C → *O pairs 0 cores 0 negative 0 positive 0 zero 0 median nan range nan nan
+EXAMPLES []
+TARGET *C → *N pairs 0 cores 0 negative 0 positive 0 zero 0 median nan range nan nan
+EXAMPLES []
+TARGET *C → *F pairs 0 cores 0 negative 0 positive 0 zero 0 median nan range nan nan
+EXAMPLES []
+TARGET *C → *Cl pairs 0 cores 0 negative 0 positive 0 zero 0 median nan range nan nan
+EXAMPLES []
+TARGET *C → *CC pairs 1 cores 1 negative 0 positive 1 zero 0 median 0.6199999999999999 range 0.6199999999999999 0.6199999999999999
+EXAMPLES [{'smiles_a': 'CCC(C)(C)C[C@H](c1ccc(C(=O)O)c(Oc2cccc(Cl)c2)c1)N1CCC[C@H](n2cc(C)c(=O)[nH]c2=O)C1', 'smiles_b': 'CCCC(C)(C)C[C@H](c1ccc(C(=O)O)c(Oc2cccc(Cl)c2)c1)N1CCC[C@H](n2cc(C)c(=O)[nH]c2=O)C1', 'groups_a': 'карбоксил, амин, галоген, ароматическое кольцо, простой эфир', 'groups_b': 'карбоксил, амин, галоген, ароматическое кольцо, простой эфир', 'value_a': 1.37, 'value_b': 1.99, 'delta': 0.6199999999999999, 'core': '*CC(C)(C)C[C@H](c1ccc(C(=O)O)c(Oc2cccc(Cl)c2)c1)N1CCC[C@H](n2cc(C)c(=O)[nH]c2=O)C1'}]
+PASS
