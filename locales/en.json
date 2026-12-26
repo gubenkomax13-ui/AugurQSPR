@@ -1790,6 +1790,7 @@
     "row_quality_details_deferred": "The detailed row-quality table is not rendered automatically. The CSV can be downloaded below."
   },
   "descriptor_coverage": {
+    "exploratory_svd_only": "Only cohort-fitted SVD components are available for {sources}. They are exploratory and cannot be used in the training matrix due to data leakage. Select GRID, BIN or BAND and recalculate.",
     "compare_error": "Could not determine coverage for {source}: {error}. This source is excluded from the comparison.",
     "compare_title": "Dataset composition options",
     "compare_explanation": "Comparison of calculated sources. Counts require a target and at least one finite value in each selected source. Final assembly may exclude additional rows.",

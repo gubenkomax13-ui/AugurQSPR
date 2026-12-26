@@ -29,6 +29,15 @@ class CoverageOptionsTests(unittest.TestCase):
   report=scope['qspr_build_descriptor_coverage_table'](data,'y','SMILES',{'IR':True},{'IR':{0}},[0])
   self.assertEqual(report.source_index.tolist(),['a','b'])
   self.assertEqual(report['IR'].tolist(),['descriptor_coverage.status_ok','descriptor_coverage.status_missing'])
+ def test_exploratory_only_svd_is_distinguished_from_training_features(self):
+  from modules.descriptor_coverage_options import exploratory_only_spectral_sources
+  f=pd.DataFrame({'IR_SVD_1@closed_v1':[.1,.2], 'Mass_SVD_1':[.3,.4], 'Mass_GRID_1':[1.,2.]})
+  self.assertEqual(exploratory_only_spectral_sources(f),['IR'])
+  f['IR_GRID_1']=[np.nan,np.inf]
+  self.assertEqual(exploratory_only_spectral_sources(f),['IR'])
+  f.loc[0,'IR_GRID_1']=0.0
+  self.assertEqual(exploratory_only_spectral_sources(f),[])
+  self.assertEqual(exploratory_only_spectral_sources(pd.DataFrame({'IR_SVD_1':[np.nan]})),[])
  def test_lengths(self):
   with self.assertRaises(ValueError):spectral_available_positions(pd.DataFrame({'IR_GRID_550':[1.,2.]}),[1])
 class CoverageEndToEndTests(unittest.TestCase):
@@ -51,6 +60,15 @@ class DescriptorModePersistenceTests(unittest.TestCase):
   self.assertEqual(result.returncode,0,result.stdout[-3000:]+result.stderr[-3000:])
   self.assertIn('restored rdkit_fast',result.stdout)
   self.assertIn('after rebuild mode rdkit_fast mordred 0',result.stdout)
+
+class SvdOnlyDiagnosticTests(unittest.TestCase):
+ def test_exploratory_svd_reports_actionable_reason(self):
+  import subprocess,sys,os
+  env=os.environ.copy()
+  env.update({'MPLBACKEND':'Agg','PYTHONIOENCODING':'utf-8','PYTHONPATH':str(Path.cwd())})
+  result=subprocess.run([sys.executable,'-B','tests/fixtures/svd_only_diagnostic.py'],env=env,capture_output=True,text=True,encoding='utf8',timeout=240)
+  self.assertEqual(result.returncode,0,result.stdout[-3000:]+result.stderr[-3000:])
+  self.assertIn('SVD-компоненты',result.stdout)
 
 class CoverageInterfaceTests(unittest.TestCase):
  def test_choose_combination_and_apply(self):

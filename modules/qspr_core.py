@@ -6397,8 +6397,17 @@ def qspr_build_descriptor_matrix_from_sources(
             if (work["source_index"].notna() & work["source_index"].ne(expected_sources)).any():
                 raise ValueError("Spectral source_index conflicts with the dataset at the supplied position.")
         additional_meta = {"name", "input_smiles", "processed_file"}
-        meta_names = [name for name in work
-                      if name in reserved | additional_meta or str(name).startswith("spectrum_")]
+
+        def is_spectral_metadata(name):
+            # Merging IR and Mass namespaces the original metadata, e.g.
+            # IR_row_position and Mass_spectrum_id. Keep it in match_info, not X.
+            name = str(name)
+            unprefixed = re.sub(r"^(?:SPEC_)?(?:IR|MASS)_", "", name, flags=re.IGNORECASE)
+            return (name in reserved | additional_meta
+                    or unprefixed in reserved | additional_meta
+                    or unprefixed.startswith("spectrum_"))
+
+        meta_names = [name for name in work if is_spectral_metadata(name)]
         descriptors = [name for name in work if name not in meta_names and not re.fullmatch(
             r"(?:SPEC_)?(?:IR|MASS)_SVD_\d+(?:@[^\s]+)?", str(name), re.IGNORECASE,
         )]

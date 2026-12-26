@@ -39,6 +39,22 @@ class AssemblySchemaRepairs(unittest.TestCase):
         self.assertEqual(data["match_info"]["record_id"].tolist(), ["b"])
         np.testing.assert_array_equal(data["y_all"], [5.])
 
+    def test_prefixed_spectral_metadata_remains_outside_feature_matrix(self):
+        fields = {
+            "row_index": [0, 2], "IR_GRID_550": [.1, .3], "Mass_GRID_1": [.2, .4],
+            "IR_row_position": [0, 2], "IR_source_row": [0, 2],
+            "Mass_row_position": [0, 2], "Mass_source_row": [0, 2],
+            "IR_record_id": ["a", "c"], "Mass_record_id": ["a", "c"],
+            "SPEC_IR_source_index": [0, 2], "IR_custom_feature": [7, 8],
+            "IR_spectrum_id": ["i1", "i3"], "Mass_spectrum_id": ["m1", "m3"],
+        }
+        result = self.spectral(fields)
+        self.assertEqual(result["desc_names"], ["SPEC_IR_GRID_550", "SPEC_Mass_GRID_1", "SPEC_IR_custom_feature"])
+        self.assertEqual(result["valid_indices"], [0, 2])
+        np.testing.assert_allclose(result["X_all"], [[.1, .2, 7], [.3, .4, 8]])
+        self.assertEqual(result["match_info"]["IR_spectrum_id"].tolist(), ["i1", "i3"])
+        self.assertEqual(result["match_info"]["Mass_source_row"].tolist(), [0, 2])
+
     def test_reject_malformed_rows_and_identity_conflicts(self):
         for positions in ([-1], [1.9], [3], [0, 0]):
             with self.assertRaisesRegex(ValueError, "row"):

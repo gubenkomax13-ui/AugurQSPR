@@ -18145,6 +18145,14 @@ if (
                         }
                         comparison_created = True
 
+                    if use_spectral_descriptors_source and isinstance(spectral_df_for_coverage, pd.DataFrame):
+                        exploratory_only = descriptor_coverage_options.exploratory_only_spectral_sources(
+                            spectral_df_for_coverage
+                        )
+                        if exploratory_only:
+                            raise ValueError(t("descriptor_coverage.exploratory_svd_only",
+                                               sources=", ".join(exploratory_only)))
+
                     if bundle is None and spectral_only_source:
                         spectral_df_for_bundle = st.session_state.get("spectral_descriptors_df")
 

@@ -33,3 +33,24 @@ def spectral_available_positions(frame, positions):
         return set()
     values = frame[cols].apply(pd.to_numeric, errors='coerce').to_numpy(dtype=float)
     return {int(pos) for pos, present in zip(positions, np.isfinite(values).any(axis=1)) if present}
+
+
+def exploratory_only_spectral_sources(frame):
+    """Find spectral blocks with finite cohort SVD but no usable per-spectrum features."""
+    if frame is None or frame.empty:
+        return []
+    result = []
+    for source in ("IR", "Mass"):
+        prefix = source.upper() + "_"
+        names = [str(c).upper() for c in frame.columns]
+        svd_cols = [c for c, name in zip(frame.columns, names) if name.startswith(prefix + "SVD_")]
+        other_cols = [c for c, name in zip(frame.columns, names)
+                      if name.startswith(tuple(prefix + k for k in ("GRID_", "BIN_", "BAND_")))]
+        def has_finite(columns):
+            if not columns:
+                return False
+            values = frame[columns].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+            return bool(np.isfinite(values).any())
+        if has_finite(svd_cols) and not has_finite(other_cols):
+            result.append(source)
+    return result
