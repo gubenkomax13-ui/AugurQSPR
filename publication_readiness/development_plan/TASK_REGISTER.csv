@@ -385,4 +385,5 @@ REAL-SPECTRAL-COVERAGE-CHECK,completed,Браузерная проверка в�
 
 RDKIT-MODE-HIDDEN,completed,Сброс быстрого RDKit на Mordred после скрытия молекулярного блока.,397b881 publication_readiness/verification/rdkit_mode_1ab7aa7/REPORT.md
 BROWSER-COVERAGE-BLANK,completed,Пустая страница Streamlit при появлении сравнения покрытий.,425abda publication_readiness/verification/browser_investigate_07d36db/REPORT.md
-MOLECULAR-MODE-LAYOUT,verification_pending,Радиокнопки под чекбоксом молекулярного источника; нужен визуальный повтор в браузере.,bcc0bc3 publication_readiness/verification/browser_investigate_07d36db/REPORT.md
+MOLECULAR-MODE-LAYOUT,completed,Радиокнопки под чекбоксом молекулярного источника; нужен визуальный повтор в браузере.,bcc0bc3 publication_readiness/verification/browser_investigate_07d36db/REPORT.md
+MOLECULAR-PANEL-BROWSER,completed,Проверена панель и сохранение RDKit на реальных веществах и спектрах.,2a06e3e publication_readiness/verification/molecular_panel_2a06e3e/REPORT.md
