@@ -389,3 +389,4 @@ MOLECULAR-MODE-LAYOUT,completed,Радиокнопки под чекбоксом
 MOLECULAR-PANEL-BROWSER,completed,Проверена панель и сохранение RDKit на реальных веществах и спектрах.,2a06e3e publication_readiness/verification/molecular_panel_2a06e3e/REPORT.md
 PADEL-FAIL-SILENT,open,При недоступной Java режимы с PaDEL собирают матрицу без PaDEL и после rerun не сообщают о полном провале блока.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
 MOLECULAR-MODES-BROWSER,pending,Визуально проверить три режима и матрицы с работающей Java; браузерная проверка прервана.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
+AUD-E991-SVD-DIAG,open,При SVD-only интерфейс объясняет отказ пустым пересечением вместо запрета обученных на всей когорте SVD.,e9919ea publication_readiness/verification/audit_e9919ea/REPORT.md

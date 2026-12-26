@@ -1,0 +1,4 @@
+IR rows 4 SVD_columns ['IR_SVD_1@closed_v1', 'IR_SVD_2@closed_v1'] finite_rows 4 positions [0, 1, 2, 3] coverage [] report 2 None
+comparison [{'sources': ('IR',), 'positions': [], 'count': 0}]
+Mass rows 3 SVD_columns [] finite_rows 0 positions [0, 2, 3] coverage [] report None Input X contains NaN.
+TruncatedSVD does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
