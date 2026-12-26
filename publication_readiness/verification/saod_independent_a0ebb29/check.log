@@ -1,0 +1,8 @@
+revision a0ebb29 3.11.15 2024.03.5 source_sha 9e58e0a5dd476fd2707438a39927467314bafb77e049e9d9884e09efd7040163 protocol_sha a383eea3e6e88a11891a6a381f68c5a5fc6e22c824c2506d4efe866a1b1ddb35
+eligible 30 alkanes 18 alkenes 12 expected pairs 1 unique structures overlap 0
+seed None found 1 missing 0 extra 0
+attribute mismatches 0 []
+stereo expected {'unspecified': 1}
+seed 137 found 1 missing 0 extra 0
+attribute mismatches 0 []
+stereo expected {'unspecified': 1}

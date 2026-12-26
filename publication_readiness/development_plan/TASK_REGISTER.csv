@@ -404,3 +404,4 @@ SAOD-ANALOG-INDEPENDENT-VALIDATION,pending,Независимая разметк
 SAOD-34-ANALOGS,completed,Поиск структурных аналогов и анализ повторяемых замен,publication_readiness/verification/saod_upgrade_8497007/REPORT.md
 SAOD-BP-153,completed,Сопоставление 153.xlsx с Tboil алкенов NIST,publication_readiness/verification/alkene_bp_60c2679/REPORT.md
 SAOD-35-BOND,completed,Положение двойной связи и стереохимия для пар алканов и моноалкенов,publication_readiness/verification/saod_bond_60c2679/REPORT.md
+SAOD-INDEPENDENT-EZ,pending,Найти независимые экспериментальные пары с известной геометрией E и Z,publication_readiness/verification/saod_independent_a0ebb29/REPORT.md
