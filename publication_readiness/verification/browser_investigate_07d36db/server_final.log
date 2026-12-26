@@ -1,0 +1,38 @@
+
+2026-12-26 12:41:00.581 Did not auto detect external IP.
+Please go to https://docs.streamlit.io/ for debugging hints.
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:18669
+  Network URL: http://192.168.1.103:18669
+
+2026-12-26 12:45:37.244 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:38.639 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:42.945 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:44.504 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:53.221 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:55.460 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+[12:45:55] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 12:45:57.574 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:45:58.974 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+2026-12-26 12:46:24.555 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:46:26.704 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]

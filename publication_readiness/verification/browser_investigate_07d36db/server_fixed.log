@@ -1,0 +1,69 @@
+
+2026-12-26 12:17:01.895 Did not auto detect external IP.
+Please go to https://docs.streamlit.io/ for debugging hints.
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:18667
+  Network URL: http://192.168.1.103:18667
+
+2026-12-26 12:18:50.405 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:18:52.047 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:18:55.752 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:18:57.444 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:19:03.427 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:19:04.870 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:19:10.083 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:19:11.754 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:19:17.562 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:19:19.903 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+[12:19:23] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 12:19:42.195 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:19:45.690 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:20:46.327 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:20:47.881 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:20:50.679 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:20:53.528 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:21:10.945 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:21:13.147 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:21:35.597 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:21:38.586 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+2026-12-26 12:22:10.486 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:22:12.128 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+[12:22:15] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 12:22:28.351 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 12:22:31.081 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Spectra remote operation failed: operation=remote_search_cache code=CONFIG_MISSING message=Не настроен источник удалённого кэша поиска спектров.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
