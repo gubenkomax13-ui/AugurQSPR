@@ -17019,15 +17019,29 @@ if (
                 "max_coverage": "descriptor_mode.help_accuracy",
             }
 
-            if st.session_state.get("descriptor_mode_radio_v2") == "max_accuracy":
-                st.session_state.descriptor_mode_radio_v2 = "max_coverage"
+            # Streamlit removes widget state when its block is hidden. Preserve the
+            # user's molecular mode independently while spectral-only variants run.
+            mode_key = "descriptor_mode_radio_v2"
+            saved_mode_key = "descriptor_mode_saved_v1"
+            default_mode = "rdkit_fast" if qspr_is_online_mode() else "mordred"
+            if mode_key not in st.session_state:
+                st.session_state[mode_key] = st.session_state.get(saved_mode_key, default_mode)
+            if st.session_state[mode_key] == "max_accuracy":
+                st.session_state[mode_key] = "max_coverage"
+            if st.session_state[mode_key] not in DESCRIPTOR_MODE_OPTIONS:
+                st.session_state[mode_key] = default_mode
+            st.session_state[saved_mode_key] = st.session_state[mode_key]
+
+            def save_molecular_descriptor_mode():
+                st.session_state[saved_mode_key] = st.session_state[mode_key]
 
             mode = st.radio(
                 t("descriptor_mode.radio_label"),
                 options=list(DESCRIPTOR_MODE_OPTIONS.keys()),
-                index=0 if qspr_is_online_mode() else 1,
+                index=None,
                 format_func=lambda key: t(DESCRIPTOR_MODE_OPTIONS[key]),
-                key="descriptor_mode_radio_v2"
+                key=mode_key,
+                on_change=save_molecular_descriptor_mode,
             )
 
             st.caption(

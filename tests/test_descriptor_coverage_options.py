@@ -42,6 +42,16 @@ class CoverageEndToEndTests(unittest.TestCase):
   self.assertEqual(result.returncode,0,result.stdout[-3000:]+result.stderr[-3000:])
   self.assertIn('rebuilt [1, 2] [20.0, 30.0]',result.stdout)
 
+class DescriptorModePersistenceTests(unittest.TestCase):
+ def test_spectral_only_toggle_preserves_molecular_mode(self):
+  import subprocess,sys,os
+  env=os.environ.copy()
+  env.update({'MPLBACKEND':'Agg','PYTHONIOENCODING':'utf-8','PYTHONPATH':str(Path.cwd())})
+  result=subprocess.run([sys.executable,'-B','tests/fixtures/descriptor_mode_toggle.py'],env=env,capture_output=True,text=True,encoding='utf8',timeout=240)
+  self.assertEqual(result.returncode,0,result.stdout[-3000:]+result.stderr[-3000:])
+  self.assertIn('restored rdkit_fast',result.stdout)
+  self.assertIn('after rebuild mode rdkit_fast mordred 0',result.stdout)
+
 class CoverageInterfaceTests(unittest.TestCase):
  def test_choose_combination_and_apply(self):
   from streamlit.testing.v1 import AppTest
