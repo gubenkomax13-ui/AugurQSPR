@@ -1,0 +1,5 @@
+PROTOCOL_ALCOHOLS 72b4b39eea9916ae6fe0171ad587f62155b8fa9d17cbb1815166cb41d7a438c4
+ESOL baseline {'returncode': 0, 'timeout': False}
+ESOL injected {'returncode': 0, 'timeout': False}
+FreeSolv baseline {'returncode': 0, 'timeout': False}
+FreeSolv injected {'returncode': 0, 'timeout': False}

@@ -1,0 +1,9 @@
+{
+  "dataset": "ESOL",
+  "case": "affine",
+  "status": "success",
+  "warnings": [],
+  "errors": [],
+  "elapsed_s": 0.4235417999952915,
+  "changed_status": {}
+}

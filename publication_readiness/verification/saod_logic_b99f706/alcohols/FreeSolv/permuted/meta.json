@@ -1,0 +1,9 @@
+{
+  "dataset": "FreeSolv",
+  "case": "permuted",
+  "status": "success",
+  "warnings": [],
+  "errors": [],
+  "elapsed_s": 0.4098230000017793,
+  "changed_status": {}
+}

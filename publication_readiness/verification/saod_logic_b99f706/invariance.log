@@ -1,0 +1,4 @@
+{"dataset": "ESOL", "case": "permuted", "status": "success", "warnings": [], "errors": [], "elapsed_s": 0.45244950000051176, "changed_status": {}}
+{"dataset": "ESOL", "case": "affine", "status": "success", "warnings": [], "errors": [], "elapsed_s": 0.4235417999952915, "changed_status": {}}
+{"dataset": "FreeSolv", "case": "permuted", "status": "success", "warnings": [], "errors": [], "elapsed_s": 0.4098230000017793, "changed_status": {}}
+{"dataset": "FreeSolv", "case": "affine", "status": "success", "warnings": [], "errors": [], "elapsed_s": 0.4446931000056793, "changed_status": {}}

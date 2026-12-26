@@ -1,0 +1,30 @@
+
+Traceback (most recent call last):
+ ESOL status success_no_series series 0 memberships 0 counts {'UNCHECKABLE': 60} inclusion {'insufficient_support': 50, 'unsupported': 10} warnings []
+permuted changed 0 rows {} injected {'ESOL_00352': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00413': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00750': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}}
+injected changed 0 rows {} injected {'ESOL_00352': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00413': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00750': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}}
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_logic_b99f706\summarize.py", line 5, in <module>
+    b=P/name/'baseline';m=json.loads((b/'meta.json').read_text(encoding='utf8'));d=pd.read_csv(b/'suspicion.csv').set_index('record_id');inc=pd.read_csv(b/'analysis_inclusion_table.csv');print('\n',name,'status',m['status'],'series',m['series'],'memberships',m['membership_rows'],'counts',d.final_status_code.value_counts().to_dict(),'inclusion',inc.status_code.value_counts().to_dict(),'warnings',m['warnings'])
+affine changed 0 rows {} injected {'ESOL_00352': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00413': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'ESOL_00750': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}}
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+ FreeSolv status success_no_series series 0 memberships 0 counts {'UNCHECKABLE': 60} inclusion {'insufficient_support': 36, 'unsupported': 24} warnings []
+    return _read(filepath_or_buffer, kwds)
+permuted changed 0 rows {} injected {'FreeSolv_00031': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'FreeSolv_00208': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'FreeSolv_00527': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+injected changed 0 rows {} injected {'FreeSolv_00031': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'FreeSolv_00208': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}, 'FreeSolv_00527': {'final_status_code_before': 'UNCHECKABLE', 'final_status_code_after': 'UNCHECKABLE'}}
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file

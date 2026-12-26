@@ -1,0 +1,11 @@
+PROTOCOL 2f3ac415af7842b8939e4bfdc36e11dd22ddc35dc8087907da2f47e6caf2ac52
+ESOL baseline {'returncode': 0, 'timeout': False}
+ESOL permuted {'returncode': 0, 'timeout': False}
+ESOL injected {'returncode': 0, 'timeout': False}
+ESOL affine {'returncode': 0, 'timeout': False}
+FreeSolv baseline {'returncode': 0, 'timeout': False}
+FreeSolv permuted {'returncode': 0, 'timeout': False}
+FreeSolv injected {'returncode': 0, 'timeout': False}
+Lipophilicity baseline {'returncode': 0, 'timeout': False}
+Lipophilicity permuted {'returncode': 0, 'timeout': False}
+Lipophilicity injected {'returncode': 0, 'timeout': False}

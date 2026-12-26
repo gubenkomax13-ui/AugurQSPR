@@ -1,0 +1,25 @@
+{
+  "dataset": "ESOL",
+  "case": "baseline",
+  "input_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "selected_source_positions": [
+    983,
+    540,
+    520,
+    460,
+    152,
+    25,
+    435,
+    613,
+    1062,
+    924
+  ],
+  "injected_record_id": "ESOL_00025",
+  "injection_offset": 5.41,
+  "status": "success",
+  "errors": [],
+  "warnings": [],
+  "elapsed_s": 0.43353249999927357,
+  "membership_rows": 10,
+  "series": 1
+}

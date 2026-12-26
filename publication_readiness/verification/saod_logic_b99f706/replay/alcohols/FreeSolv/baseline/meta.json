@@ -1,0 +1,24 @@
+{
+  "dataset": "FreeSolv",
+  "case": "baseline",
+  "input_sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+  "selected_source_positions": [
+    429,
+    619,
+    217,
+    572,
+    204,
+    4,
+    437,
+    368,
+    37
+  ],
+  "injected_record_id": "FreeSolv_00204",
+  "injection_offset": 1.2599999999999998,
+  "status": "success",
+  "errors": [],
+  "warnings": [],
+  "elapsed_s": 0.41936359999817796,
+  "membership_rows": 9,
+  "series": 1
+}

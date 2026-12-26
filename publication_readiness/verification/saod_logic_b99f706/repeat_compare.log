@@ -1,0 +1,7 @@
+ESOL baseline repeat status identical 10
+ESOL injected repeat status identical 10
+FreeSolv baseline repeat status identical 9
+FreeSolv injected repeat status identical 9
+Lipophilicity baseline ["TRANSFORMATIONS: 'series_source'"]
+Lipophilicity permuted ["TRANSFORMATIONS: 'series_source'"]
+Lipophilicity injected ["TRANSFORMATIONS: 'series_source'"]
