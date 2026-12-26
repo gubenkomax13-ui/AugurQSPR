@@ -11623,6 +11623,10 @@ with st.container():
             )
 
         if st.button(t('saod_ui.run_button'), type="primary", key="run_saod2"):
+            saod2_df = saod2_df.copy()
+            for field, column in saod2_context_cols.items():
+                if field not in saod2_df and column not in (saod2_property_col, saod2_smiles_col):
+                    saod2_df[field] = saod2_df[column]
             with st.spinner(t('saod_ui.run_spinner')):
                 if saod2_group_separately and saod2_context_cols:
                     group_key = qspr_make_experimental_group_key(saod2_df, saod2_context_cols)
@@ -11648,6 +11652,7 @@ with st.container():
                                 min_transformation_contexts=saod2_min_transformation_contexts,
                                 threshold_mode=saod2_threshold_mode,
                             )
+                            grouped_results[str(group_name)]["analog_property"] = str(group_property_col)
                         except Exception as e:
                             grouped_errors.append(f"{group_name}: {e}")
                     st.session_state.saod2_result = {
@@ -11679,6 +11684,7 @@ with st.container():
                         threshold_mode=saod2_threshold_mode,
                     )
                     st.session_state.saod2_result["property_interpretation"] = saod2_property_interpretation
+                    st.session_state.saod2_result["analog_property"] = str(saod2_effective_property_col)
                     st.session_state.saod2_result["activity_transform"] = saod2_activity_transform
                 update_analysis_bundle(
                     st.session_state,
@@ -11708,6 +11714,7 @@ with st.container():
 
                 st.stop()
 
+            from modules.saod_analog_ui import show as show_saod_analogs
             if saod2_result_data.get("grouped"):
                 if saod2_result_data.get("errors"):
                     for err in saod2_result_data["errors"]:
@@ -11747,6 +11754,7 @@ with st.container():
 
                 for group_name, group_result in grouped_results.items():
                     st.subheader(t("saod_ui.group_expander", group=group_name))
+                    show_saod_analogs(group_result, f"saod_analogs_{group_name}")
                     with st.container():
                         for err in group_result.get("errors", []):
                             st.error(err)
@@ -11769,6 +11777,7 @@ with st.container():
                                 st.dataframe(group_exclusions, width="stretch", hide_index=True)
                 st.stop()
 
+            show_saod_analogs(saod2_result_data, "saod_analogs")
             if saod2_result_data.get("status") == "failed":
                 st.error(
                     t(

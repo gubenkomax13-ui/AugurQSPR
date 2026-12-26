@@ -1,0 +1,27 @@
+3.11.15 2024.03.5 2.2.2
+ESOL200 success series before/after 3 3 nodes/covered 199 116 pairs 203 different 131 different_exact 119 repeated 20 warnings ['Конфликтов дубликатов: 2']
+    context      change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT    *Br → *C      5   0.340    -0.84    0.880   3     2      0
+CTX_DEFAULT   *C → *CCC      5  -0.815    -1.34    0.170   1     4      0
+CTX_DEFAULT *C → *C(C)C      3  -1.030    -1.17   -0.548   0     3      0
+FreeSolv200 success series before/after 26 26 nodes/covered 200 137 pairs 621 different 536 different_exact 532 repeated 89 warnings []
+    context    change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT  *C → *CC     13   0.200     0.00     0.92  12     0      1
+CTX_DEFAULT   *C → *O      8  -6.285    -7.22    -2.83   0     8      0
+CTX_DEFAULT *C → *CCC      8   0.370     0.28     0.92   8     0      0
+Lipophilicity200 success_no_series series before/after 0 0 nodes/covered 200 72 pairs 46 different 24 different_exact 7 repeated 0 warnings []
+ESOL_alcohol success series before/after 10 10 nodes/covered 10 10 pairs 25 different 0 different_exact 0 repeated 4 warnings []
+    context     change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT   *CO → *O      8    0.61     0.48     0.64   8     0      0
+CTX_DEFAULT  *CCO → *O      7    1.21     1.15     1.24   7     0      0
+CTX_DEFAULT *CCCO → *O      5    1.79     1.77     1.82   5     0      0
+FreeSolv_alcohol success series before/after 9 9 nodes/covered 9 9 pairs 21 different 0 different_exact 0 repeated 4 warnings []
+    context     change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT   *CO → *O      8  -0.160    -0.24    -0.12   0     8      0
+CTX_DEFAULT  *CCO → *O      6  -0.325    -0.45    -0.28   0     6      0
+CTX_DEFAULT *CCCO → *O      4  -0.515    -0.57    -0.48   0     4      0
+Alkane153 success series before/after 73 73 nodes/covered 116 115 pairs 977 different 0 different_exact 0 repeated 85 warnings ['SAOD: Theil–Sen convergence warning (7 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+    context      change  cores  median  minimum  maximum  up  down  equal
+CTX_DEFAULT    *C → *CC    123    25.0     -4.1     41.6 122     1      0
+CTX_DEFAULT   *C → *CCC     63    49.5     18.4     71.9  63     0      0
+CTX_DEFAULT *C → *C(C)C     45    46.9     16.5     71.4  45     0      0

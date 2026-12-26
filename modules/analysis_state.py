@@ -14,7 +14,7 @@ ANALYSIS_BUNDLE_VERSION = "analysis_bundle_1"
 
 ALGORITHM_VERSIONS = {
     "chemical_space": "chemical_space_1.4",
-    "saod": "saod_3.3",
+    "saod": "saod_3.4",
     "descriptor_matrix": "descriptor_matrix_1.2",
     "validation_quality": "validation_quality_1.2",
     "xtb": "xtb_1.1",

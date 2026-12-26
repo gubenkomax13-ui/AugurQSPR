@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.3"
+SAOD_VERSION = "3.4"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -74,6 +74,10 @@ def _saod_clean_identifier(value, fallback):
 
 def _saod_experimental_context_id(row):
     fields = [
+        "target_name",
+        "pH",
+        "ph",
+        "solvent",
         "assay_id",
         "endpoint_type",
         "activity_unit",
@@ -159,6 +163,7 @@ SAOD_ANALYSIS_STATUS_FAILED = "failed"
 
 
 SAOD_STATUS_AGREED = "согласовано"
+SAOD_STATUS_NO_ALERT = "нарушений не выявлено"
 SAOD_STATUS_UNCHECKABLE = "почти непроверяемое"
 SAOD_STATUS_NEEDS_CHECK = "требует проверки"
 SAOD_STATUS_STRUCTURAL_MISMATCH = "сильное структурное несоответствие"
@@ -220,6 +225,8 @@ def saod_checkability_code(value=None, score=None):
 
 def saod_status_code(value):
     text = str(value or "").strip()
+    if text == SAOD_STATUS_NO_ALERT:
+        return "NO_ALERT"
     if text == SAOD_STATUS_PRIORITY_REVIEW:
         return "PRIORITY_REVIEW"
     if text == SAOD_STATUS_STRUCTURAL_MISMATCH:
@@ -4790,6 +4797,8 @@ def saod3_build_transformation_table(memberships):
     variable fragments have no chemically defensible scalar ordering.
     """
     rows = []
+    if memberships.empty:
+        return pd.DataFrame()
     scaffold = memberships[
         memberships["series_source"] == "automatic_scaffold"
     ].copy()
@@ -5141,11 +5150,10 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
                 "хорошо проверяемое",
                 "умеренно проверяемое",
             ]
-            or False
         ):
-            return "fallback_checkability_no_breaks" if return_source else SAOD_STATUS_UNCHECKABLE
+            return "fallback_checkability_no_breaks" if return_source else SAOD_STATUS_NO_ALERT
         if safe_float(row.get("supported_comparisons_count", row.get("trusted_edges_total", 0)), default=0.0) > 0:
-            return "fallback_supported_no_breaks" if return_source else SAOD_STATUS_UNCHECKABLE
+            return "fallback_supported_no_breaks" if return_source else SAOD_STATUS_NO_ALERT
         return "fallback_uncheckable" if return_source else SAOD_STATUS_UNCHECKABLE
 
     out["final_status_source"] = out.apply(
@@ -5155,6 +5163,7 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
     out["final_status"] = out.apply(choose_status, axis=1)
     out["final_status_code"] = out["final_status"].map(saod_status_code)
     out["recommendation"] = out["final_status"].map({
+        SAOD_STATUS_NO_ALERT: "В доступных сравнениях нарушений не выявлено. Учитывайте степень проверяемости.",
         SAOD_STATUS_AGREED: "Значение согласовано с доступными химическими рядами.",
         SAOD_STATUS_UNCHECKABLE: "Недостаточно структурных связей для проверки.",
         SAOD_STATUS_NEEDS_CHECK: "Проверить значение, структуру, единицы и источник.",

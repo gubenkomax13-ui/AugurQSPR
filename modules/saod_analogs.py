@@ -1,0 +1,112 @@
+"""Exploratory graph comparisons. Property values never determine neighbourhoods."""
+from collections import defaultdict
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+from rdkit import Chem, DataStructs
+from rdkit.Chem import rdFingerprintGenerator
+
+GROUPS = {
+    "карбоксил": "C(=O)[OH1,O-]",
+    "сложный эфир": "C(=O)O[#6]",
+    "амид": "[NX3]C(=O)",
+    "амин": "[N;X3,X4+;!$(N-C=O);!$(N-S=O);!$([N+](=O)[O-])]",
+    "спирт": "[OH1][CX4]",
+    "фенол": "[OH1]c",
+    "нитрил": "C#N",
+    "галоген": "[#6][F,Cl,Br,I]",
+    "ароматическое кольцо": "a",
+    "простой эфир": "[#6;!$(C=O)]O[#6;!$(C=O)]",
+    "альдегид": "[CH1]=O",
+    "кетон": "[#6]C(=O)[#6]",
+    "нитрогруппа": "[N+](=O)[O-]",
+    "алкен": "C=C",
+    "алкин": "C#C",
+}
+QUERIES = {k: Chem.MolFromSmarts(v) for k, v in GROUPS.items()}
+
+
+def labels(mol):
+    found = [name for name, query in QUERIES.items() if mol.HasSubstructMatch(query)]
+    if not found and all(a.GetAtomicNum() == 6 for a in mol.GetAtoms()):
+        found.append("циклоалкан" if mol.GetRingInfo().NumRings() else "алкан")
+    return ", ".join(found) or "нет меток"
+
+
+def cuts(mol):
+    """Keep attachment position and stereo. Limit exchanged group to eight heavy atoms."""
+    for bond in mol.GetBonds():
+        if bond.IsInRing() or bond.GetBondType() != Chem.BondType.SINGLE:
+            continue
+        split = Chem.FragmentOnBonds(mol, [bond.GetIdx()], dummyLabels=[(0, 0)])
+        parts = Chem.GetMolFrags(split, asMols=True, sanitizeFrags=False)
+        if len(parts) != 2:
+            continue
+        for core, side in (parts, parts[::-1]):
+            size = core.GetNumHeavyAtoms()
+            if size >= 2 and 1 <= side.GetNumHeavyAtoms() <= min(8, size):
+                yield size, Chem.MolToSmiles(core), Chem.MolToSmiles(side)
+
+
+def compare(processed):
+    """Compare unique structures within each recorded context, retaining replicate IDs."""
+    pairs, inventory = [], []
+    generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=True)
+    valid = processed[processed.valid_structure & np.isfinite(processed.property_value)
+                      & processed.canonical_smiles.ne("")]
+    for ctx, block in valid.groupby("experimental_context_id"):
+        nodes, fps, index = [], [], defaultdict(set)
+        for smi, rows in block.groupby("canonical_smiles", sort=True):
+            mol = Chem.MolFromSmiles(smi)
+            if not mol or not mol.GetNumAtoms():
+                continue
+            i = len(nodes)
+            for size, core, side in cuts(mol):
+                index[size, core].add((i, side))
+            fps.append(generator.GetCountFingerprint(mol))
+            node = dict(smiles=smi, groups=labels(mol), value=float(rows.property_value.median()),
+                        ids=", ".join(sorted(rows.record_id.astype(str))),
+                        name=", ".join(sorted(set(rows.name.dropna().astype(str)))),
+                        conflict=bool(rows.duplicate_conflict.any()), n=len(rows))
+            nodes.append(node)
+        matches = {}
+        for size, core in sorted(index, key=lambda k: (-k[0], k[1])):
+            for (i, a), (j, b) in combinations(sorted(index[size, core]), 2):
+                if i != j and a != b:
+                    matches.setdefault((i, j), (core, a, b))
+        # Union of each structure's five nearest neighbours and exact single replacements.
+        for i, fp in enumerate(fps):
+            sims = DataStructs.BulkTanimotoSimilarity(fp, fps)
+            candidates = [j for j, s in enumerate(sims) if j != i and s >= .5]
+            for j in sorted(candidates, key=lambda j: (-sims[j], j))[:5]:
+                matches.setdefault(tuple(sorted((i, j))), ("", "", ""))
+        counts = [0] * len(nodes)
+        for (i, j), (core, a, b) in sorted(matches.items()):
+            if a > b:
+                i, j, a, b = j, i, b, a
+            left, right = nodes[i], nodes[j]
+            counts[i] += 1
+            counts[j] += 1
+            relation = ("не определено" if "нет меток" in (left["groups"], right["groups"])
+                        else "разные" if left["groups"] != right["groups"] else "одинаковые")
+            pairs.append(dict(context=ctx, relation=relation, core=core,
+                              change=f"{a} → {b}" if core else "",
+                              similarity=DataStructs.TanimotoSimilarity(fps[i], fps[j]),
+                              delta=right["value"] - left["value"],
+                              **{k + suffix: v for suffix, node in [("_a", left), ("_b", right)]
+                                 for k, v in node.items()}))
+        inventory.extend(dict(context=ctx, neighbors=n, **node) for node, n in zip(nodes, counts))
+    return pd.DataFrame(pairs), pd.DataFrame(inventory)
+
+
+def trends(pairs):
+    if pairs.empty:
+        return pd.DataFrame()
+    exact = pairs[pairs.core.ne("") & ~pairs.conflict_a & ~pairs.conflict_b]
+    per_core = exact.groupby(["context", "change", "core"]).delta.median()
+    result = per_core.groupby(level=[0, 1]).agg(
+        cores="size", median="median", minimum="min", maximum="max",
+        up=lambda x: int((x > 0).sum()), down=lambda x: int((x < 0).sum()),
+        equal=lambda x: int((x == 0).sum())).reset_index()
+    return result[result.cores >= 2].sort_values("cores", ascending=False)

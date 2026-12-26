@@ -1,0 +1,9 @@
+test_conditions_and_missing (test_saod_analogs.Analogs.test_conditions_and_missing) ... ok
+test_empty_series (test_saod_analogs.Analogs.test_empty_series) ... ok
+test_repeated_change_and_replicates (test_saod_analogs.Analogs.test_repeated_change_and_replicates) ... ok
+test_supported_no_alert (test_saod_analogs.Analogs.test_supported_no_alert) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.486s
+
+OK
