@@ -1,0 +1,38 @@
+3.11.15 2024.03.5 2.2.2 1.26.4 4986
+файлы для проб\organic_compounds_normal_boiling_points_enriched.csv 9e58e0a5dd476fd2707438a39927467314bafb77e049e9d9884e09efd7040163
+C:\codex\AugurQSPR\publication_readiness\verification\alkene_bp_60c2679\PROTOCOL.md 47b511a7d3c13b5b92d8cb0473748d54481ed283945193eafd8bb82bb049d0e2
+pressure_condition
+normal boiling point; Tb column in chemicals docs is normal boiling point [K]    4986
+Name: count, dtype: int64
+eligible alkene
+False    102
+True      94
+Name: count, dtype: int64 stereo
+NA_geometry    168
+unspecified     11
+E               11
+Z                6
+Name: count, dtype: int64
+unique 102 94 paired 44 24 duplicate widths 0.0 0.0
+total 44 lower/equal/higher 23 1 20 median/range -1.6999999999999957 -9.400000000000006 15.189999999999998
+skeleton 24 lower/equal/higher 14 1 9 median/range -2.0 -9.0 6.390000000000001
+known 42 lower/equal/higher 22 1 19 median/range -1.6999999999999957 -9.400000000000006 15.189999999999998
+(True, False) 18 lower/equal/higher 5 0 13 median/range 2.3999999999999986 -5.8999999999999915 15.189999999999998
+(True, True) 26 lower/equal/higher 18 1 7 median/range -4.299999999999997 -9.400000000000006 2.0999999999999943
+('E',) 4 lower/equal/higher 3 0 1 median/range -2.5 -5.8999999999999915 1.2000000000000028
+('NA_geometry',) 36 lower/equal/higher 18 1 17 median/range -1.2049999999999983 -9.400000000000006 15.189999999999998
+('Z',) 2 lower/equal/higher 1 0 1 median/range 0.4000000000000057 -1.3999999999999915 2.200000000000003
+('unspecified',) 2 lower/equal/higher 1 0 1 median/range -1.0 -4.0 2.0
+Z-E 2 lower/equal/higher 0 0 2 median/range 2.75 1.0 4.5
+internal-terminal 9 lower/equal/higher 1 0 8 median/range 3.6000000000000085 -1.0 17.599999999999994
+                  name   temp            alk_name  alk_temp  delta
+     3-Ethyl-1-pentene  84.00      3-Ethylpentane      93.4  -9.40
+    3-Methyl-1-pentene  54.00     3-Methylpentane      63.3  -9.30
+3,3-Dimethyl-1-pentene  77.00 3,3-Dimethylpentane      86.0  -9.00
+2,3-Dimethyl-2-pentene  96.00 2,3-Dimethylpentane      89.8   6.20
+ 2,3-Dimethyl-2-hexene 122.00  2,3-Dimethylhexane     115.6   6.40
+ 2,3-Dimethyl-2-butene  73.19  2,3-Dimethylbutane      58.0  15.19
+Empty DataFrame
+Columns: [name, temp, alk_temp, stereo, loc, delta]
+Index: []
+SAOD 30 of 44 nodes 68
