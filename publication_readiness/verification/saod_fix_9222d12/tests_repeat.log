@@ -1,0 +1,14 @@
+test_saod_real_data_status_codes_and_names
+Windows fatal exception: code 0xc06d007f
+
+Current thread 0x00000628 (most recent call first):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\linalg\linalg.py", line 2326 in lstsq
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\numpy\lib\polynomial.py", line 669 in polyfit
+  File "C:\codex\AugurQSPR\modules\saod2_core.py", line 4293 in saod3_linear_fit_values
+  File "C:\codex\AugurQSPR\modules\saod2_core.py", line 4314 in saod3_series_influence_diagnostics
+  File "C:\codex\AugurQSPR\modules\saod2_core.py", line 4432 in saod3_analyze_own_series
+  File "C:\codex\AugurQSPR\modules\saod2_core.py", line 5959 in run_saod2_analysis
+  File "C:\codex\AugurQSPR\modules\saod2_core.py", line 5650 in wrapped
+  File "tests/test_saod_b0_regressions.py", line 13 in test_saod_real_data_status_codes_and_names
+  File "<string>", line 1 in <listcomp>
+  File "<string>", line 1 in <module>

@@ -24,6 +24,8 @@ Structure-Aware Outlier Detection / Consistency Rule Discovery.
 """
 
 import json
+import warnings as py_warnings
+from functools import wraps
 import re
 import itertools
 import hashlib
@@ -38,6 +40,7 @@ from rdkit.Chem import Descriptors
 from rdkit.Chem import rdMolDescriptors
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
@@ -1370,7 +1373,8 @@ def saod2_prepare_structures(
     ]
 
     if "name" not in df.columns:
-        df["name"] = ""
+        name_col = next((col for col in df.columns if col.casefold() == "name"), None)
+        df["name"] = df[name_col] if name_col is not None else ""
 
     df["property_value"] = saod2_to_numeric(df[property_col])
 
@@ -5149,6 +5153,7 @@ def saod3_merge_suspicion(base, hierarchical, processed, checkability):
         axis=1,
     )
     out["final_status"] = out.apply(choose_status, axis=1)
+    out["final_status_code"] = out["final_status"].map(saod_status_code)
     out["recommendation"] = out["final_status"].map({
         SAOD_STATUS_AGREED: "Значение согласовано с доступными химическими рядами.",
         SAOD_STATUS_UNCHECKABLE: "Недостаточно структурных связей для проверки.",
@@ -5634,6 +5639,29 @@ def saod2_evaluate_artificial_error_detection(
 # ------------------------------------------------------------------
 # Main runner
 
+def _saod_capture_convergence(function):
+    """Expose numerical convergence warnings in the analysis result."""
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+        caught = []
+        try:
+            with py_warnings.catch_warnings(record=True) as caught:
+                py_warnings.simplefilter("always", ConvergenceWarning)
+                result = function(*args, **kwargs)
+        finally:
+            for warning in caught:
+                if not issubclass(warning.category, ConvergenceWarning):
+                    py_warnings.warn_explicit(warning.message, warning.category, warning.filename, warning.lineno)
+        convergence = [str(w.message) for w in caught if issubclass(w.category, ConvergenceWarning)]
+        for message in dict.fromkeys(convergence):
+            result.setdefault("warnings", []).append(
+                f"SAOD: Theil–Sen convergence warning ({convergence.count(message)} occurrence(s)): {message}"
+            )
+        return result
+    return wrapped
+
+
+@_saod_capture_convergence
 def run_saod2_analysis(
     input_df,
     smiles_col,

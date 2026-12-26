@@ -396,3 +396,4 @@ SAOD-B0-ROW-CONTEXT,open,Служебный source_index ошибочно опр
 SAOD-B0-GROUP-EXPANDER,open,Интерфейс сгруппированных результатов падает на вложенных expander.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
 SAOD-B0-NAME-ALIAS,open,Имена из колонки Name не переходят в name результатов SAOD.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
 SAOD-B0-CONVERGENCE,open,Предупреждения о несходимости Theil–Sen не отображаются пользователю и не включаются в warnings результата.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
+SAOD-B0-FIX,completed,Пять воспроизведённых дефектов SAOD,../verification/saod_fix_9222d12/REPORT.md

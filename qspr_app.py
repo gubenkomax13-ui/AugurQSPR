@@ -323,6 +323,8 @@ def qspr_detect_optional_columns(df):
     detected = {}
     for field, aliases in QSPR_OPTIONAL_COLUMN_ALIASES.items():
         matches = qspr_pick_columns_by_aliases(df.columns, aliases)
+        if field == "source":
+            matches = [col for col in matches if qspr_norm_column_name(col) not in {"source_index", "source_row"}]
         if matches:
             detected[field] = matches[0]
     return detected
@@ -11744,7 +11746,8 @@ with st.container():
                     st.dataframe(pd.DataFrame(group_summary_rows), width="stretch", hide_index=True)
 
                 for group_name, group_result in grouped_results.items():
-                    with st.expander(t("saod_ui.group_expander", group=group_name), expanded=False):
+                    st.subheader(t("saod_ui.group_expander", group=group_name))
+                    with st.container():
                         for err in group_result.get("errors", []):
                             st.error(err)
                         for warn in group_result.get("warnings", []):

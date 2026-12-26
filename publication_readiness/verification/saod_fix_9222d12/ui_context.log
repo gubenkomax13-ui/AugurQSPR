@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+initial exceptions []
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_fix_9222d12\ui_context.py", line 14, in <module>
+    print('initial errors',[x.value for x in a.error],'warnings',[x.value for x in a.warning],'buttons',[x.label for x in a.button],flush=True)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\encodings\cp1251.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 2: character maps to <undefined>
+initial errors [] warnings ['� �������� ���������� ������ ����������������� ���������. ��������� ����������� �������� ����� ���� ������������.'] buttons 

@@ -1,0 +1,24 @@
+initial exceptions []
+initial errors [] warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.'] buttons ['✅ Применить QC к рабочему датасету', '🔄 Обновить списки RDKit, Mordred, PaDEL']
+selects [('smiles_col_current', 'SMILES'), ('target_col_select', 'Bp exp')]
+2026-12-26 21:22:28.997 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:22:30.130 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post_qc exceptions []
+group_checkbox [('saod2_group_separately', False, False)]
+2026-12-26 21:22:31.144 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:22:32.095 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+group_enabled True
+run_buttons [('run_saod2', '➡️ Запустить *SAOD*')]
+2026-12-26 21:22:33.127 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:22:34.062 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:22:34.942 Serialization of dataframe to Arrow table was unsuccessful due to: ("Could not convert 'стандартный' with type str: tried to convert to int64", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:22:35.007 Serialization of dataframe to Arrow table was unsuccessful due to: ("Could not convert 'стандартный' with type str: tried to convert to int64", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+after_run exceptions []
+errors []
+warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.']
+result status None errors [] warnings [] grouped True
+processed shape None
+suspicion shape None
+analysis_inclusion_table shape None
+buttons ['➡️ Запустить *SAOD*']
+group_count 2 groups [('["TEST_A"]', 'success', 5, 4), ('["TEST_B"]', 'success_no_series', 5, 0)]
