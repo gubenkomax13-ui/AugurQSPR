@@ -1,0 +1,22 @@
+revision be71308 python 3.11.15 rdkit 2024.03.5 pandas 2.2.2 source_sha256 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189 protocol_sha256 6d1d5e414e8efff7447384487030502216eacf8c9150d52371fea7ab5bfee89a
+[23:50:32] SMILES Parse Error: syntax error while parsing: not_smiles
+[23:50:32] SMILES Parse Error: Failed parsing SMILES 'not_smiles' for input: 'not_smiles'
+status success_no_series errors [] warnings ['Некорректных SMILES: 1', 'Пропущенных или нечисловых значений свойства: 1']
+STRUCTURAL expected {('butane', '1butene'): (1, '-', 1), ('butane', 'E2butene'): (2, 'E', 2), ('butane', 'Z2butene'): (2, 'Z', 3), ('propane', 'propene'): (1, '-', 1)} actual {('butane', 'E2butene'): (2.0, 'E', 2.0), ('butane', 'Z2butene'): (2.0, 'Z', 3.0), ('propane', 'propene'): (1.0, '-', 1.0), ('butane', '1butene'): (1.0, '-', 1.0)} missing 0 extra 0
+[23:50:33] SMILES Parse Error: syntax error while parsing: not_smiles
+[23:50:33] SMILES Parse Error: Failed parsing SMILES 'not_smiles' for input: 'not_smiles'
+status success_no_series errors [] warnings ['Некорректных SMILES: 1', 'Пропущенных или нечисловых значений свойства: 1']
+INVARIANT permutation pairs True status True differences set()
+[23:50:33] SMILES Parse Error: syntax error while parsing: not_smiles
+[23:50:33] SMILES Parse Error: Failed parsing SMILES 'not_smiles' for input: 'not_smiles'
+status success_no_series errors [] warnings ['Некорректных SMILES: 1', 'Пропущенных или нечисловых значений свойства: 1']
+INVARIANT equivalent_smiles pairs True status True differences set()
+[23:50:33] SMILES Parse Error: syntax error while parsing: not_smiles
+[23:50:33] SMILES Parse Error: Failed parsing SMILES 'not_smiles' for input: 'not_smiles'
+status success_no_series errors [] warnings ['Некорректных SMILES: 1', 'Пропущенных или нечисловых значений свойства: 1']
+INVARIANT affine pairs True status True differences set()
+BASE status success errors [] warnings [] statuses {'NO_ALERT': 10} offset 5.41 missing_ids []
+INJECTION zero status success errors [] warnings [] id None before None after None alert False missing [] changed {}
+INJECTION error_25 status success errors [] warnings [] id ESOL_00025 before NO_ALERT after REVIEW_REQUIRED alert True missing [] changed {'ESOL_00983': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00540': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00520': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00460': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00152': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00025': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00435': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00613': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_01062': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00924': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}}
+INJECTION error_152 status success errors [] warnings [] id ESOL_00152 before NO_ALERT after REVIEW_REQUIRED alert True missing [] changed {'ESOL_00983': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00540': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00520': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00460': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00152': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00025': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}, 'ESOL_00435': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00613': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_01062': {'before': 'NO_ALERT', 'after': 'UNCHECKABLE'}, 'ESOL_00924': {'before': 'NO_ALERT', 'after': 'REVIEW_REQUIRED'}}
+PILOT_COMPLETE

@@ -408,3 +408,4 @@ SAOD-INDEPENDENT-EZ,pending,Найти независимые экспериме
 SAOD-CLASSES-79,completed,Ограниченная проверка классов ESOL и FreeSolv,publication_readiness/verification/saod_classes_5cb7d19/REPORT.md
 SAOD-LIPO-113,completed,Ограниченный прогон липофильности и проект benchmark SAOD,publication_readiness/verification/saod_lipo_81e0cdc/REPORT.md
 SAOD-BENCHMARK-PILOT,pending,Пилот научной проверки SAOD после фиксации эталона и протокола,publication_readiness/verification/saod_lipo_81e0cdc/BENCHMARK_PROPOSAL.md
+SAOD-BENCHMARK-SMALL-PILOT,completed,Ограниченный пилот на структурном эталоне и контролируемых ошибках ESOL,publication_readiness/verification/saod_pilot_be71308/REPORT.md
