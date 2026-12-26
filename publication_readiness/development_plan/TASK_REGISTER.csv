@@ -412,3 +412,5 @@ SAOD-BENCHMARK-SMALL-PILOT,completed,Ограниченный пилот на с
 SAOD-LOCALIZATION-DIAG,completed,Диагностика распространения сигналов и ранжирования LOO,publication_readiness/verification/saod_localization_8234cab/REPORT.md
 SAOD-LOCALIZATION-INDEPENDENT,pending,Независимая проверка диагностики LOO на различных рядах и контролях,publication_readiness/verification/saod_localization_8234cab/REPORT.md
 SAOD-LOO-MULTI-PILOT,completed,Сравнение LOO и сигналов на четырёх рядах с одиночными и двойными вмешательствами,publication_readiness/verification/saod_multi_loo_88552fd/REPORT.md
+SAOD-MULTI-EDGE-STATUS,open,Нарушение шагов и диагноз отклонения одновременно с согласованным рядом и NO_ALERT,publication_readiness/verification/saod_multi_masking_16ef4a3/REPORT.md
+SAOD-LOO-MULTI-THRESHOLD,pending,Независимая проверка и согласование интерпретации LOO диагностики,publication_readiness/verification/saod_multi_masking_16ef4a3/REPORT.md
