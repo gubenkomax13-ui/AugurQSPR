@@ -1,0 +1,14 @@
+37549-89-6 alkane Hexane, 2,4-dimethyl- source https://webbook.nist.gov/cgi/cbook.cgi?ID=C37549896&Mask=4
+61847-78-7 alkane Hexane, 2,4-dimethyl- source https://webbook.nist.gov/cgi/cbook.cgi?ID=C61847787&Mask=4
+66225-16-9 alkane Heptane, 4-methyl- source https://webbook.nist.gov/cgi/cbook.cgi?ID=C66225169&Mask=4
+66225-17-0 alkane Heptane, 4-methyl- source https://webbook.nist.gov/cgi/cbook.cgi?ID=C66225170&Mask=4
+693-62-9 alkane Undecane source https://webbook.nist.gov/cgi/cbook.cgi?ID=C693629&Mask=4
+764-96-5 alkane Undecane source https://webbook.nist.gov/cgi/cbook.cgi?ID=C764965&Mask=4
+764-97-6 alkane Undecane source https://webbook.nist.gov/cgi/cbook.cgi?ID=C764976&Mask=4
+821-98-7 alkane Undecane source https://webbook.nist.gov/cgi/cbook.cgi?ID=C821987&Mask=4
+python 3.11.15 rdkit 2024.03.5 source_sha a3c6d9de7f06476394d5e0e1db6a816e37a6236457bab1581d3afd4431923ced protocol_sha 15f23ccbedfd7816e169aaa5e44a70103bf8a2174f560bec0fe7d5ecb75f22b0
+seed None status success_no_series expected 8 found 8 missing 0 extra 0
+errors [] warnings []
+seed 137 status success_no_series expected 8 found 8 missing 0 extra 0
+errors [] warnings []
+PASS

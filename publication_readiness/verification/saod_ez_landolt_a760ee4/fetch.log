@@ -1,0 +1,10 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\bs4\css.py:40: UserWarning: The soupsieve package is not installed. CSS selectors cannot be used.
+  warnings.warn(
+61847-78-7 3-Hexene, 2,4-dimethyl-, (E)- InChI=1S/C8H16/c1-5-8(4)6-7(2)3/h6-7H,5H2,1-4H3/b8-6+ CC/C(C)=C/C(C)C
+37549-89-6 3-Hexene, 2,4-dimethyl-, (Z)- InChI=1S/C8H16/c1-5-8(4)6-7(2)3/h6-7H,5H2,1-4H3/b8-6- CC/C(C)=C\C(C)C
+66225-17-0 2-Heptene, 4-methyl-, (E)- InChI=1S/C8H16/c1-4-6-8(3)7-5-2/h4,6,8H,5,7H2,1-3H3/b6-4+ C/C=C/C(C)CCC
+66225-16-9 (Z)-2-Heptene, 4-methyl InChI=1S/C8H16/c1-4-6-8(3)7-5-2/h4,6,8H,5,7H2,1-3H3/b6-4- C/C=C\C(C)CCC
+821-98-7 4-Undecene, (Z)- InChI=1S/C11H22/c1-3-5-7-9-11-10-8-6-4-2/h7,9H,3-6,8,10-11H2,1-2H3/b9-7- CCC/C=C\CCCCCC
+693-62-9 4-Undecene, (E)- InChI=1S/C11H22/c1-3-5-7-9-11-10-8-6-4-2/h7,9H,3-6,8,10-11H2,1-2H3/b9-7+ CCC/C=C/CCCCCC
+764-96-5 5-Undecene, (Z)- InChI=1S/C11H22/c1-3-5-7-9-11-10-8-6-4-2/h9,11H,3-8,10H2,1-2H3/b11-9- CCCC/C=C\CCCCC
+764-97-6 5-Undecene, (E)- InChI=1S/C11H22/c1-3-5-7-9-11-10-8-6-4-2/h9,11H,3-8,10H2,1-2H3/b11-9+ CCCC/C=C/CCCCC
