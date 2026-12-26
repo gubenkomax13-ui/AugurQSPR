@@ -49,6 +49,55 @@ def cuts(mol):
                 yield size, Chem.MolToSmiles(core), Chem.MolToSmiles(side)
 
 
+ORDER_CHANGE = "C–C → C=C"
+
+
+def _hydrocarbon(mol):
+    """Return the saturated connectivity key and monoene descriptors, if applicable."""
+    if mol.GetRingInfo().NumRings() or len(Chem.GetMolFrags(mol)) != 1:
+        return None
+    if any(a.GetAtomicNum() != 6 or a.GetFormalCharge() or a.GetIsotope()
+           or a.GetNumRadicalElectrons() for a in mol.GetAtoms()):
+        return None
+    non_single = [b for b in mol.GetBonds() if b.GetBondType() != Chem.BondType.SINGLE]
+    if not non_single:
+        return Chem.MolToSmiles(mol, isomericSmiles=False), None
+    if len(non_single) != 1 or non_single[0].GetBondType() != Chem.BondType.DOUBLE:
+        return None
+    bond = non_single[0]
+    ends = (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())
+    graph = Chem.Mol(mol)
+    Chem.RemoveStereochemistry(graph)
+    constitution = Chem.MolToSmiles(graph)
+    graph.GetBondWithIdx(bond.GetIdx()).SetBondType(Chem.BondType.SINGLE)
+    for idx in ends:
+        atom = graph.GetAtomWithIdx(idx)
+        atom.SetNumExplicitHs(0)
+        atom.SetNoImplicit(False)
+    Chem.SanitizeMol(graph)
+    # In a tree the longest chain through the bond extends to the deepest leaf on each side.
+    def depth(start, blocked):
+        stack = [(start, blocked, 1)]
+        longest = 1
+        while stack:
+            idx, parent, length = stack.pop()
+            longest = max(longest, length)
+            for atom in mol.GetAtomWithIdx(idx).GetNeighbors():
+                if atom.GetIdx() != parent:
+                    stack.append((atom.GetIdx(), idx, length + 1))
+        return longest
+
+    position = min(depth(*ends), depth(*reversed(ends)))
+    geometry = {Chem.BondStereo.STEREOE: "E", Chem.BondStereo.STEREOZ: "Z"}.get(bond.GetStereo(), "-")
+    if geometry == "-" and any(s.type == Chem.StereoType.Bond_Double for s in Chem.FindPotentialStereo(mol)):
+        geometry = "?"
+    branches = sum(a.GetDegree() > 2 for a in mol.GetAtoms())
+    return Chem.MolToSmiles(graph), dict(
+        position=position, geometry=geometry, constitution=constitution, branches=branches,
+        chain="разветвлённая" if branches else "линейная",
+        location="концевая" if position == 1 else "внутренняя")
+
+
 def compare(processed):
     """Compare unique structures within each recorded context, retaining replicate IDs."""
     pairs, inventory = [], []
@@ -57,11 +106,19 @@ def compare(processed):
                       & processed.canonical_smiles.ne("")]
     for ctx, block in valid.groupby("experimental_context_id"):
         nodes, fps, index = [], [], defaultdict(set)
+        saturated, monoenes = defaultdict(list), []
         for smi, rows in block.groupby("canonical_smiles", sort=True):
             mol = Chem.MolFromSmiles(smi)
             if not mol or not mol.GetNumAtoms():
                 continue
             i = len(nodes)
+            profile = _hydrocarbon(mol)
+            if profile:
+                skeleton, info = profile
+                if info is None:
+                    saturated[skeleton].append(i)
+                else:
+                    monoenes.append((i, skeleton, info))
             for size, core, side in cuts(mol):
                 index[size, core].add((i, side))
             fps.append(generator.GetCountFingerprint(mol))
@@ -81,9 +138,18 @@ def compare(processed):
             candidates = [j for j, s in enumerate(sims) if j != i and s >= .5]
             for j in sorted(candidates, key=lambda j: (-sims[j], j))[:5]:
                 matches.setdefault(tuple(sorted((i, j))), ("", "", ""))
+        direct = {}
+        for alkene, skeleton, info in monoenes:
+            for alkane in saturated[skeleton]:
+                key = tuple(sorted((alkane, alkene)))
+                direct[key] = (alkane, alkene, info)
+                matches[key] = ("", "", "")
         counts = [0] * len(nodes)
         for (i, j), (core, a, b) in sorted(matches.items()):
-            if a > b:
+            info = {}
+            if (i, j) in direct:
+                i, j, info = direct[i, j]
+            elif a > b:
                 i, j, a, b = j, i, b, a
             left, right = nodes[i], nodes[j]
             counts[i] += 1
@@ -91,7 +157,8 @@ def compare(processed):
             relation = ("не определено" if "нет меток" in (left["groups"], right["groups"])
                         else "разные" if left["groups"] != right["groups"] else "одинаковые")
             pairs.append(dict(context=ctx, relation=relation, core=core,
-                              change=f"{a} → {b}" if core else "",
+                              change=ORDER_CHANGE if info else (f"{a} → {b}" if core else ""),
+                              **info,
                               similarity=DataStructs.TanimotoSimilarity(fps[i], fps[j]),
                               delta=right["value"] - left["value"],
                               **{k + suffix: v for suffix, node in [("_a", left), ("_b", right)]

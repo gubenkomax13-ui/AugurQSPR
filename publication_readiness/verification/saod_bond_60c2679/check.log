@@ -1,0 +1,21 @@
+3.11.15 2024.03.5 2.2.2 3.5
+файлы для проб\153.xlsx a3c6d9de7f06476394d5e0e1db6a816e37a6236457bab1581d3afd4431923ced
+C:\codex\AugurQSPR\publication_readiness\verification\alkene_bp_60c2679\NIST_153.csv dad0462569e7d163de88411e4e209d842ebe3bca892e6b8c96e009cf0f0a93c5
+None success [] ['SAOD: Theil–Sen convergence warning (7 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+86 missing 0 extra 0
+                          size  median
+chain         location
+линейная      внутренняя    17 -0.7900
+              концевая      14 -4.4725
+разветвлённая внутренняя    23  2.9000
+              концевая      32 -4.6950
+previous 54 new 32 PASS
+137 success [] ['SAOD: Theil–Sen convergence warning (7 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+86 missing 0 extra 0
+                          size  median
+chain         location
+линейная      внутренняя    17 -0.7900
+              концевая      14 -4.4725
+разветвлённая внутренняя    23  2.9000
+              концевая      32 -4.6950
+previous 54 new 32 PASS

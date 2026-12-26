@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.4"
+SAOD_VERSION = "3.5"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):

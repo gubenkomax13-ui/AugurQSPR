@@ -403,3 +403,4 @@ SAOD-ANALOG-EXPLORATION,completed,Сравнение графовых канди
 SAOD-ANALOG-INDEPENDENT-VALIDATION,pending,Независимая разметка пригодности пар и разделение настройки критериев и оценки,publication_readiness/verification/saod_analog_b601eff/REPORT.md
 SAOD-34-ANALOGS,completed,Поиск структурных аналогов и анализ повторяемых замен,publication_readiness/verification/saod_upgrade_8497007/REPORT.md
 SAOD-BP-153,completed,Сопоставление 153.xlsx с Tboil алкенов NIST,publication_readiness/verification/alkene_bp_60c2679/REPORT.md
+SAOD-35-BOND,completed,Положение двойной связи и стереохимия для пар алканов и моноалкенов,publication_readiness/verification/saod_bond_60c2679/REPORT.md

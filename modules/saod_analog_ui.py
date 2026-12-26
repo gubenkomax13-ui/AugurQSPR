@@ -1,8 +1,10 @@
 """Local SAOD analogue explorer."""
 import streamlit as st
-from .saod_analogs import compare, trends
+from .saod_analogs import compare, trends, ORDER_CHANGE
 
-LABEL = dict(context="Контекст", relation="Метки", core="Общее ядро", change="Замена A → B",
+LABEL = dict(chain="Цепь", location="Связь", position="Положение C=C", branches="Точек ветвления",
+             geometry="E/Z", constitution="Алкен без стереометок", count="Пар",
+             context="Контекст", relation="Метки", core="Общее ядро", change="Замена A → B",
              similarity="Сходство", delta="Δ (B − A)", neighbors="Соседей", cores="Ядер",
              median="Медиана Δ", minimum="Мин. Δ", maximum="Макс. Δ", up="Рост", down="Снижение",
              equal="Без изменения", smiles="SMILES", groups="Группы", value="Свойство",
@@ -38,24 +40,52 @@ def show(result, key):
     if pairs.empty:
         st.info("Нет подходящих пар. Проверьте состав набора и условия измерений.")
         return
-    st.caption("Пары по одному разрезу связи или по сходству Morgan ≥ 0,50 (до пяти ближайших "
+    st.caption("Алканы и моноалкены с одинаковым скелетом сопоставляются без порога. "
+               "Другие пары по одному разрезу связи или по сходству Morgan ≥ 0,50 (до пяти ближайших "
                "от каждой структуры, с учётом стереохимии и числа фрагментов). "
                "Разные метки указывают на различие распознанных групп. * обозначает место соединения.")
-    mode = st.radio("Показать пары", ["Все", "Разные группы", "Одна замена"], horizontal=True, key=key+"_mode")
+    mode = st.radio("Показать пары", ["Все", "Разные группы", "Одна замена", ORDER_CHANGE], horizontal=True, key=key+"_mode")
     if mode == "Разные группы":
         pairs = pairs[pairs.relation.eq("разные")]
     elif mode == "Одна замена":
         pairs = pairs[pairs.core.ne("")]
+    elif mode == ORDER_CHANGE:
+        pairs = pairs[pairs.change.eq(ORDER_CHANGE)]
     if pairs.empty:
         st.info("В этой категории нет пар.")
         return
+    if mode == ORDER_CHANGE:
+        st.caption("A — алкан, B — моноалкен. Номер связи отсчитывается от ближайшего конца "
+                   "самой длинной цепи с C=C. E/Z указывается для алкена. «?» — геометрия "
+                   "не задана, «-» — неприменима. Сопоставление по скелету не различает R/S.")
+        for field, col in zip(("chain", "location", "geometry"), st.columns(3)):
+            options = sorted(pairs[field].unique())
+            choice = col.selectbox(LABEL[field], ["Все"] + options, key=key+"_"+field)
+            if choice != "Все":
+                pairs = pairs[pairs[field].eq(choice)]
+        clean = pairs[~pairs.conflict_a & ~pairs.conflict_b]
+        if not clean.empty:
+            summary = clean.groupby(["context","chain","location"]).delta.agg(
+                count="size", median="median", up=lambda x: (x > 0).sum(),
+                down=lambda x: (x < 0).sum(), equal=lambda x: (x == 0).sum()).reset_index()
+            st.caption("Сводка по выбранным категориям без конфликтующих измерений. Каждый изомер учитывается отдельно.")
+            st.dataframe(summary.rename(columns=LABEL), hide_index=True, use_container_width=True)
+            stereo = clean.pivot_table(index=["context","smiles_a","constitution"],
+                                       columns="geometry",values="value_b",aggfunc="median")
+            if {"E","Z"} <= set(stereo):
+                both = stereo[["E","Z"]].dropna()
+                if not both.empty:
+                    st.markdown("**Влияние геометрии двойной связи**")
+                    st.dataframe(both.assign(**{"Δ (Z − E)": both.Z-both.E}).reset_index().rename(columns=LABEL),
+                                 hide_index=True, use_container_width=True)
     table = trends(pairs)
     if not table.empty:
         st.markdown("**Повторяющиеся замены**")
         st.caption("Одна медиана Δ на ядро. Показаны замены на двух и более ядрах без конфликтующих "
                    "измерений. Совпадение направления изменения не доказывает причинную связь.")
         st.dataframe(table.rename(columns=LABEL), hide_index=True, use_container_width=True)
-    change = st.selectbox("Замена A → B", ["Все"] + sorted(set(pairs.change) - {""}), key=key+"_change")
+    change = "Все" if mode == ORDER_CHANGE else st.selectbox(
+        "Замена A → B", ["Все"] + sorted(set(pairs.change) - {""}), key=key+"_change")
     if change != "Все":
         pairs = pairs[pairs.change.eq(change)]
     names = {r.smiles: (r.name + " " + r.smiles).strip() for r in nodes.itertuples()}
@@ -64,6 +94,8 @@ def show(result, key):
     if selected:
         pairs = pairs[pairs.smiles_a.eq(selected) | pairs.smiles_b.eq(selected)]
     first = ["smiles_a","smiles_b","value_a","value_b","delta","change","core","similarity","groups_a","groups_b"]
+    if mode == ORDER_CHANGE:
+        first = first[:5] + ["position","geometry","location","chain","branches"]
     view = pairs.sort_values("similarity", ascending=False)[first + [k for k in pairs if k not in first]]
     st.write(f"Подходящих пар — {len(view)}")
     st.dataframe(view.rename(columns=LABEL), hide_index=True, use_container_width=True)
