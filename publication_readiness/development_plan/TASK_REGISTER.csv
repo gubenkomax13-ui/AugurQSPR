@@ -390,3 +390,4 @@ MOLECULAR-PANEL-BROWSER,completed,Проверена панель и сохра�
 PADEL-FAIL-SILENT,open,При недоступной Java режимы с PaDEL собирают матрицу без PaDEL и после rerun не сообщают о полном провале блока.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
 MOLECULAR-MODES-BROWSER,pending,Визуально проверить три режима и матрицы с работающей Java; браузерная проверка прервана.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
 AUD-E991-SVD-DIAG,open,При SVD-only интерфейс объясняет отказ пустым пересечением вместо запрета обученных на всей когорте SVD.,e9919ea publication_readiness/verification/audit_e9919ea/REPORT.md
+AUD-E991-SPECTRAL-ROW-META,open,При сборке IR + Mass служебные номера строк и пустые record_id попадают в признаки матрицы.,e9919ea publication_readiness/verification/audit_e9919ea/REPORT.md
