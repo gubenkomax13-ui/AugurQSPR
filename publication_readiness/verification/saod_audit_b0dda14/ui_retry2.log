@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+tree AppTest(
+    _script_path='C:\\Temp\\tmppnmjq11a\\cd30c1d1b02d9768a296b90a0bd84a0e',
+    default_timeout=240,
+    session_state={$$STREAMLIT_INTERNAL_KEY_SCRIPT_RUN_WITHOUT_ERRORS: False, $$STREAMLIT_INTERNAL_KEY_TESTING: {}},
+    _tree={
+        0: SpecialBlock(
+            type='main'
+        ),
+        1: SpecialBlock(
+            type='sidebar'
+        ),
+        2: SpecialBlock(
+            type='event'
+        )
+    }
+)
+initial exceptions []
+initial errors [] warnings [] buttons []
+selects []
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_audit_b0dda14\ui.py", line 17, in <module>
+    [x for x in a.button if 'Применить QC' in x.label][0].click().run(timeout=240)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,45 @@
+initial exceptions []
+initial errors [] warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.'] buttons ['✅ Применить QC к рабочему датасету', '🔄 Обновить списки RDKit, Mordred, PaDEL']
+selects [('smiles_col_current', 'SMILES'), ('target_col_select', 'Bp exp')]
+2026-12-26 21:12:55.678 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:12:56.938 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post_qc exceptions []
+context_selectboxes [('main_context_filter_source_source_index', 'source: source_index', ['Все значения', '0', '1', '2']), ('saod2_context_filter_source_source_index', 'source: source_index', ['Все значения', '0', '1', '2'])]
+working_columns ['№', 'Name', 'SMILES', 'Bp exp', 'row_position', 'source_index', 'source_row', 'record_id', 'compound_id']
+group_checkbox [('saod2_group_separately', False, False)]
+2026-12-26 21:12:58.190 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:12:59.501 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+group_enabled True
+run_buttons [('run_saod2', '➡️ Запустить *SAOD*')]
+2026-12-26 21:13:01.093 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:13:02.295 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:13:04.063 Serialization of dataframe to Arrow table was unsuccessful due to: ("Could not convert 'стандартный' with type str: tried to convert to int64", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 21:13:04.097 Uncaught app exception
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 589, in _run_script
+    exec(code, module.__dict__)
+  File "C:\Temp\tmpvev2wtkk\211ba63d622db46270aa65cc522b03ac", line 5, in <module>
+    exec(compile(open('C:\\codex\\AugurQSPR\\qspr_app.py',encoding="utf-8-sig").read(),'C:\\codex\\AugurQSPR\\qspr_app.py',"exec"))
+  File "C:\codex\AugurQSPR\qspr_app.py", line 11765, in <module>
+    with st.expander(t("saod_ui.excluded_compounds"), expanded=False):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\runtime\metrics_util.py", line 408, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\elements\layouts.py", line 567, in expander
+    return self.dg._block(block_proto=block_proto)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\delta_generator.py", line 507, in _block
+    _check_nested_element_violation(self, block_type, ancestor_block_types)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\streamlit\delta_generator.py", line 761, in _check_nested_element_violation
+    raise StreamlitAPIException(
+streamlit.errors.StreamlitAPIException: Expanders may not be nested inside other expanders.
+after_run exceptions ['Expanders may not be nested inside other expanders.']
+errors []
+warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.']
+result status None errors [] warnings [] grouped True
+processed shape None
+suspicion shape None
+analysis_inclusion_table shape None
+buttons ['➡️ Запустить *SAOD*']
+group_count 10 groups [('["0"]', 'success_no_series', 1, 0), ('["1"]', 'success_no_series', 1, 0), ('["2"]', 'success_no_series', 1, 0), ('["3"]', 'success_no_series', 1, 0), ('["4"]', 'success_no_series', 1, 0), ('["5"]', 'success_no_series', 1, 0), ('["6"]', 'success_no_series', 1, 0), ('["7"]', 'success_no_series', 1, 0), ('["8"]', 'success_no_series', 1, 0), ('["9"]', 'success_no_series', 1, 0)]

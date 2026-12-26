@@ -1,0 +1,5 @@
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+original_columns ['№', 'Name', 'SMILES', 'Bp exp']
+status success rows 10 series_memberships 8 errors []
+series_ids 2

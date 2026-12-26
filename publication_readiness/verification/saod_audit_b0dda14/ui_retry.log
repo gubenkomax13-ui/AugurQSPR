@@ -1,0 +1,8 @@
+initial exceptions []
+Traceback (most recent call last):
+initial errors [] warnings [] buttons []
+selects []
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_audit_b0dda14\ui.py", line 16, in <module>
+    [x for x in a.button if 'Применить QC' in x.label][0].click().run(timeout=240)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

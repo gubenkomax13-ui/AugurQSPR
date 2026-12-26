@@ -1,0 +1,55 @@
+tree AppTest(
+    _script_path='C:\\Temp\\tmpugtl0qh_\\dec9d9e379803f043a143a4ff2e77b94',
+    default_timeout=240,
+    session_state={hgb_learning_rate: 0.1, auto_remove_correlated_descriptors: True, analysis_started_at: '2026-12-26T20:23:13', knn_n_neighbors: 5, log_events: [{'timestamp': '2026-12-26T20:23:13', 'time': '20:23:13', 'stage': 'DATA_UPLOAD', 'event': 'data_loaded', 'level': 'INFO', 'message': 'Загружен новый файл: 153.xlsx, строк: 116', 'details': {'rows': 116, 'columns': 9, 'file': '153.xlsx', 'format': 'xlsx', 'smiles_candidates': 'SMILES', 'reproducibility': {'dataset_hash': '4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15', 'config_hash': 'c93f964d68b6933b47b66465a435e7e4ef3ef30853c028daf93b867d9f0f5cb7', 'random_seed': 42, 'model_params': {}, 'descriptor_count': 0, 'record_count': 116}}}, {'timestamp': '2026-12-26T20:23:14', 'time': '20:23:14', 'stage': 'SYSTEM', 'event': 'input_data_quality_checked', 'level': 'INFO', 'message': 'QC исходных данных выполнен', 'details': {'rows_initial': 116, 'rows_cleaned': 116, 'rows_excluded': 0, 'reproducibility': {'dataset_hash': '4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15', 'config_hash': 'c93f964d68b6933b47b66465a435e7e4ef3ef30853c028daf93b867d9f0f5cb7', 'random_seed': 42, 'model_params': {}, 'descriptor_count': 0, 'record_count': 116}}}], delimiter: None, experimental_context_selection: {}, hgb_min_samples_leaf: 20, descriptor_column_metadata: None, model_used_descriptor_names: [], voting_rf_weight: 1.0, $$WIDGET_ID-e9b2c1c06a26fd612fe7adf0d71cd97f-target_col_select: 'Bp exp', struct_filter_report: {}, gp_max_depth: 4, pysr_niterations: 40, et_max_features: 'sqrt', $$WIDGET_ID-dbea68a296f9dc409a1e03fa76cefd05-None: False, hgb_max_depth: None, data_source_note: '', svr_epsilon: 0.1, methodology_language: 'ru', auto_search_method: 'grid', svr_c: 10.0, catboost_learning_rate: 0.05, auto_tuning_result: None, auto_max_features: 50, descriptor_preflight_banner: '', last_model_group: 'Ансамбли деревьев', uploaded_descriptor_structure_mismatch: False, y_randomization_results_dict: {}, ext_validation_result: None, auto_feature_selection: True, catboost_iterations: 300, auto_feature_selection_method: 'fast', data_quality_conversions_df: Empty DataFrame
+    Columns: []
+    Index: [], loo_results_dict: {}, $$WIDGET_ID-aef0c27ce2d1fe242a6e585912ab2037-show_installation_diagnostics_panel: False, $$WIDGET_ID-814cbc1957594a0c6911d564d44a2a79-data_quality_hard_max: 1000000.0, et_min_samples_leaf: 1, ridge_alpha: 1.0, data_quality_check_signature: '{"censored_policy": "exclude", "convert_units": false, "dataset": "4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15", "iqr_multiplier": 3.0, "replicate_policy": "median", "rows": 116, "smiles_col": "SMILES", "target_col": "Bp exp", "target_unit": "uM", "technical_max": null, "technical_min": null, "unit_col": ""}', current_dataset_signature: '', $$WIDGET_ID-1b0ab8f7a6088c7956f22b8b9e28ab1d-data_quality_target_unit: 'uM', gep_max_depth: 4, stacking_cv: 5, y_randomization_q2_gap_threshold: 0.1, hgb_l2_regularization: 0.0, desc_names: None, struct_filter_note: '', report_full_current_index: 0, $$WIDGET_ID-b1e180a573b3834e375cf85559290f9e-show_data_bank_panel: False, data_quality_audit_df:    original_row  ...                                             detail
+    0             1  ...  value=-88.6; IQR limits=[-21.350000000000023, ...
+    1             2  ...  value=-42.1; IQR limits=[-21.350000000000023, ...
+
+    [2 rows x 4 columns], incremental_cols: [], lang: 'ru', auto_hyperparameter_optimization: False, report_full_history: [], descriptor_coverage_df: None, lang_auto_detected: 'ru', $$WIDGET_ID-0a5bceacd2d29f7f1802113431a2caa9-main_app_mode_code: 'qspr', data:        №         Name  ...      record_id    compound_id
+    0      1       Ethane  ...  record_000001  record_000001
+    1      2      Propane  ...  record_000002  record_000002
+    2      3    Isobutane  ...  record_000003  record_000003
+    3      4       Butane  ...  record_000004  record_000004
+    4      5      Pentane  ...  record_000005  record_000005
+    ..   ...          ...  ...            ...            ...
+    111  115     Undecane  ...  record_000112  record_000112
+    112  126     Dodecane  ...  record_000113  record_000113
+    113  138    Tridecane  ...  record_000114  record_000114
+    114  146  Tetradecane  ...  record_000115  record_000115
+    115  153  Pentadecane  ...  record_000116  record_000116
+
+    [116 rows x 9 columns], montecarlo_results_dict: {}, spline_alpha: 1.0, descriptor_source_mode: 'calculate', custom_descriptors_used: False, uploaded_file_name: '153.xlsx', auto_remove_constant_descriptors: True, pending_selected_model: None, y_all: None, holdout_results_dict: {}, yrandom_best_model_name: None, $$WIDGET_ID-ab6b56d2cfa94a9a8f07aa11389d058f-main_context_filter_source_source_index: 'Все значения', yrandom_results_dict: {}, rf_n_estimators: 300, saod2_cleaning_summary: None, elastic_
+initial exceptions []
+initial errors [] warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.'] buttons ['✅ Применить QC к рабочему датасету', '🔄 Обновить списки RDKit, Mordred, PaDEL']
+selects [('smiles_col_current', 'SMILES'), ('target_col_select', 'Bp exp')]
+2026-12-26 20:23:17.533 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 20:23:19.061 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post_qc exceptions []
+run_buttons [('run_saod2', '➡️ Запустить *SAOD*')]
+2026-12-26 20:23:20.797 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 20:23:21.929 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+2026-12-26 20:23:37.380 Serialization of dataframe to Arrow table was unsuccessful due to: ("Could not convert 'стандартный' with type str: tried to convert to int64", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+after_run exceptions []
+errors []
+warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', '⚠️ Требуется проверка перед моделированием', 'Обнаружено 10 выбросов в целевом свойстве.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Это все сырые пары. Для графиков правил используется агрегированная медианная Δ.', 'Эти вещества не обязательно ошибочны. Это означает, что в датасете мало внутренних аналогов.']
+result status success errors [] warnings [] grouped None
+processed shape (116, 62)
+suspicion shape (116, 53)
+analysis_inclusion_table shape (116, 24)
+buttons ['➡️ Запустить *SAOD*', 'Запустить калибровку SAOD']

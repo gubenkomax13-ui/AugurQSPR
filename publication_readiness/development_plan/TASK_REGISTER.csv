@@ -391,3 +391,8 @@ PADEL-FAIL-SILENT,open,При недоступной Java режимы с PaDEL 
 MOLECULAR-MODES-BROWSER,pending,Визуально проверить три режима и матрицы с работающей Java; браузерная проверка прервана.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
 AUD-E991-SVD-DIAG,completed,При SVD-only интерфейс объясняет отказ пустым пересечением вместо запрета обученных на всей когорте SVD.,e9919ea publication_readiness/verification/audit_e9919ea/REPORT.md
 AUD-E991-SPECTRAL-ROW-META,completed,При сборке IR + Mass служебные номера строк и пустые record_id попадают в признаки матрицы.,e9919ea publication_readiness/verification/audit_e9919ea/REPORT.md
+SAOD-B0-STATUS-CODE,open,Текст финального статуса и код не совпадают у девяти из 116 веществ.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
+SAOD-B0-ROW-CONTEXT,open,Служебный source_index ошибочно определяется как источник эксперимента и делит набор на одноточечные группы.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
+SAOD-B0-GROUP-EXPANDER,open,Интерфейс сгруппированных результатов падает на вложенных expander.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
+SAOD-B0-NAME-ALIAS,open,Имена из колонки Name не переходят в name результатов SAOD.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md
+SAOD-B0-CONVERGENCE,open,Предупреждения о несходимости Theil–Sen не отображаются пользователю и не включаются в warnings результата.,b0dda14 publication_readiness/verification/saod_audit_b0dda14/REPORT.md

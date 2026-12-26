@@ -1,0 +1,58 @@
+tree AppTest(
+    _script_path='C:\\Temp\\tmp1xz4yveb\\dec9d9e379803f043a143a4ff2e77b94',
+    default_timeout=240,
+    session_state={catboost_depth: 6, custom_descriptor_cols_multiselect: [], cart_min_samples_leaf: 2, cart_max_depth: 5, $$WIDGET_ID-6a5499abd6a6b485eabd922f9c748691-data_quality_target_unit: 'uM', pysr_maxsize: 20, dataset_provenance: None, descriptor_selection_preview: None, saod2_review_df: None, analysis_finished_at: '2026-12-26T20:31:23', molecular_descriptor_calculation_mode: '👁️\u200d🗨️ Расширенный (Mordred)', hgb_learning_rate: 0.1, lightgbm_num_leaves: 31, gp_population_size: 500, descriptor_source_mode_radio_v2: 'calculate', last_model_group: 'Ансамбли деревьев', data_quality_excluded_df: Empty DataFrame
+    Columns: [№, Name, SMILES, Bp exp, row_position, source_index, source_row, record_id, compound_id, Bp exp__raw_before_qc, Bp exp__censor, _data_quality_excluded, _data_quality_exclusion_reason]
+    Index: [], auto_cv: 5, auto_rf_selection_estimators: 300, $$WIDGET_ID-4fb30f620a627273a18c7f8555bd0842-None: False, spline_n_knots: 5, pls_components: 2, et_n_estimators: 300, voting_extra_trees_weight: 1.0, gpr_length_scale: 1.0, saod2_original_before_cleaning: None, incremental_use_intercept: True, experimental_context_selection: {}, model_used_descriptor_names: [], logs: ['[20:31:22] INFO | DATA_UPLOAD | Загружен новый файл: 153.xlsx, строк: 116 (rows=116, columns=9, file=153.xlsx, format=xlsx, smiles_candidates=SMILES, reproducibility={"config_hash": "c93f964d68b6933b47b66465a435e7e4ef3ef30853c028daf93b867d9f0f5cb7", "dataset_hash": "4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15", "descript...)', '[20:31:23] INFO | SYSTEM | QC исходных данных выполнен (rows_initial=116, rows_cleaned=116, rows_excluded=0, reproducibility={"config_hash": "c93f964d68b6933b47b66465a435e7e4ef3ef30853c028daf93b867d9f0f5cb7", "dataset_hash": "4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15", "descript...)'], saod2_cleaning_applied: False, target_col: 'Bp exp', knn_n_neighbors: 5, $$WIDGET_ID-527e4fe9bbcd6c3a93bf372b4c403411-smiles_col_current: 'SMILES', saod2_cleaned_df: None, $$WIDGET_ID-d1f7b5d9cab4a0fdd8bfdfc2db557f03-main_context_filter_source_source_index: 'Все значения', et_max_features: 'sqrt', y_randomization_q2_gap_threshold: 0.1, gp_max_depth: 4, voting_rf_weight: 1.0, kfold_results_dict: {}, data_quality_summary_df:                    Проверка  ...                                        Комментарий
+    0             Строк исходно  ...                                                   
+    1  Цензурированные значения  ...                                  Политика: exclude
+    2          Конверсии единиц  ...                                Целевая единица: uM
+    3       Повторные измерения  ...                                   Политика: median
+    4               Выбросы IQR  ...  IQR-выбросы сохранены как научные экстремумы д...
+    5           Исключено строк  ...            Каждая исключённая строка есть в export
+    6            Осталось строк  ...                                                   
+
+    [7 rows x 3 columns], methodology_language: 'ru', rf_n_estimators: 300, data_source_note: '', $$WIDGET_ID-e7d2663e89d9f8cc720e8d1945a072d8-download_research_log_txt: False, auto_tuning_result: None, et_min_samples_split: 2, $$WIDGET_ID-46279e7b213a42fe303795ad124a7d9d-apply_input_data_quality_control: False, auto_search_method: 'grid', spline_alpha: 1.0, svr_c: 10.0, hgb_max_depth: None, X_all: None, gpr_noise_level: 0.1, ext_validation_results_dict: {}, struct_filter_note: '', custom_descriptor_source: 'molecular_calculated', lang: 'ru', loo_results_dict: {}, mlp_hidden_layer_sizes: '100,50', auto_lasso_selection_alpha: 0.01, dataset_signature: '4ef2eb04f7fe4b8984b16c90e8d1e0c5467f476b26d52939e23f23ec985c2d15', elastic_alpha: 0.01, catboost_learning_rate: 0.05, bootstrap_rmse_p95_ratio_threshold: 2.0, struct_filter_applied: False, mlp_learning_rate_init: 0.001, $$WIDGET_ID-4a682f2381375c2f781cb19777d46fde-data_quality_unit_col: 'не использовать колонку единиц', data_quality_outliers_df:    original_row  Bp exp  ... upper_limit         decision
+    0             1   -88.6  ...     295.575  kept_for_review
+    1             2   -42.1  ...     295.575  kept_for_review
+
+    [2 rows x 7 columns], data_quality_audit_df:    original_row  ...                                             detail
+    0             1  ...  value=-88.6; IQR limits=[-21.350000000000023, ...
+    1             2  ...  value=-42.1; IQR limits=[-21.350000000000023, ...
+
+    [2 rows x 4 columns], lightgbm_learning_rate: 0.05, knn_weights: 'distance', gep_max_depth: 4, data_quality_applied: False, yrandom_results_dict: {}, report_full_current_index: 0, spline_degree: 3, descriptor_calculation_mode: '👁️\u200d🗨️ Расширенный (Mordred)', analysis_started_at: '2026-12-26T20:31:22', structure_changed_after_standardization: False, $$WIDGET_ID-d8056fb670d75587649c94c928cb5d6b-main_app_mode_code: 'qspr', 
+initial exceptions []
+initial errors [] warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.'] buttons ['✅ Применить QC к рабочему датасету', '🔄 Обновить списки RDKit, Mordred, PaDEL']
+selects [('smiles_col_current', 'SMILES'), ('target_col_select', 'Bp exp')]
+2026-12-26 20:31:25.542 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 20:31:27.040 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+post_qc exceptions []
+run_buttons [('run_saod2', '➡️ Запустить *SAOD*')]
+2026-12-26 20:31:29.158 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 20:31:30.333 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+2026-12-26 20:31:45.722 Serialization of dataframe to Arrow table was unsuccessful due to: ("Could not convert 'стандартный' with type str: tried to convert to int64", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+after_run exceptions []
+errors []
+warnings ['В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', '⚠️ Требуется проверка перед моделированием', 'Обнаружено 10 выбросов в целевом свойстве.', 'В датасете обнаружены разные экспериментальные контексты. Сравнение структурных эффектов может быть некорректным.', 'Это все сырые пары. Для графиков правил используется агрегированная медианная Δ.', 'Эти вещества не обязательно ошибочны. Это означает, что в датасете мало внутренних аналогов.']
+result status success errors [] warnings [] grouped None
+processed shape (116, 62)
+suspicion shape (116, 53)
+analysis_inclusion_table shape (116, 24)
+buttons ['➡️ Запустить *SAOD*', 'Запустить калибровку SAOD']
+processed_Name_present True name_filled 0 source_Name_filled 116
+ui_status_mismatches 9 samples [{'record_id': 'record_000001', 'canonical_smiles': 'CC', 'final_status': 'требует проверки', 'final_status_code': nan}, {'record_id': 'record_000002', 'canonical_smiles': 'CCC', 'final_status': 'почти непроверяемое', 'final_status_code': nan}, {'record_id': 'record_000003', 'canonical_smiles': 'CC(C)C', 'final_status': 'требует проверки', 'final_status_code': 'UNCHECKABLE'}, {'record_id': 'record_000007', 'canonical_smiles': 'CC(C)(C)C', 'final_status': 'требует проверки', 'final_status_code': 'CONSISTENT'}, {'record_id': 'record_000111', 'canonical_smiles': 'CCCCCCCC(C)CC', 'final_status': 'требует проверки', 'final_status_code': 'CONSISTENT'}, {'record_id': 'record_000113', 'canonical_smiles': 'CCCCCCCCCCCC', 'final_status': 'почти непроверяемое', 'final_status_code': nan}, {'record_id': 'record_000114', 'canonical_smiles': 'CCCCCCCCCCCCC', 'final_status': 'почти непроверяемое', 'final_status_code': nan}, {'record_id': 'record_000115', 'canonical_smiles': 'CCCCCCCCCCCCCC', 'final_status': 'почти непроверяемое', 'final_status_code': nan}, {'record_id': 'record_000116', 'canonical_smiles': 'CCCCCCCCCCCCCCC', 'final_status': 'требует проверки', 'final_status_code': nan}]
+ui_suspicion_names_filled 0

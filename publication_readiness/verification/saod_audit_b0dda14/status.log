@@ -1,0 +1,11 @@
+rows 116 mismatches 9
+record_id canonical_smiles        final_status final_status_code   expected_code
+real_0000               CC    требует проверки                   REVIEW_REQUIRED
+real_0001              CCC почти непроверяемое                       UNCHECKABLE
+real_0002           CC(C)C    требует проверки       UNCHECKABLE REVIEW_REQUIRED
+real_0006        CC(C)(C)C    требует проверки        CONSISTENT REVIEW_REQUIRED
+real_0110    CCCCCCCC(C)CC    требует проверки        CONSISTENT REVIEW_REQUIRED
+real_0112     CCCCCCCCCCCC почти непроверяемое                       UNCHECKABLE
+real_0113    CCCCCCCCCCCCC почти непроверяемое                       UNCHECKABLE
+real_0114   CCCCCCCCCCCCCC почти непроверяемое                       UNCHECKABLE
+real_0115  CCCCCCCCCCCCCCC    требует проверки                   REVIEW_REQUIRED
