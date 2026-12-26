@@ -1,0 +1,26 @@
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:19] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+[16:38:20] DEPRECATION WARNING: please use MorganGenerator
+mordred_padel_unique mode_report {"mode": "mordred_padel_unique", "n_input_rows": 4, "n_valid_molecules": 4, "n_descriptors": 1436, "invalid_smiles_count": 0, "padel_error_count": 4, "descriptor_catalog_status": "complete", "descriptor_catalog_hash": "f42523a3d751e580", "padel_available_count": 2756, "mordred_error_count": 0, "mordred_descriptor_error_count": 1552, "mordred_descriptor_error_sample_count": 500, "mordred_descriptor_errors_truncated": true, "padel_descriptor_warning_count": 8, "descriptor_missing_fraction_limit": 0.3, "descriptor_rows_excluded": 0, "elapsed_seconds": 1.67579459999979, "rdkit_elapsed_seconds": 0.05522370000107912, "mordred_elapsed_seconds": 0.513573299998825, "padel_elapsed_seconds": 0.20500340000216966, "rdkit_requested_count": 217, "mordred_requested_count": 1558, "padel_requested_count": 1238}
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+[16:38:21] DEPRECATION WARNING: please use MorganGenerator
+max_coverage mode_report {"mode": "max_coverage", "n_input_rows": 4, "n_valid_molecules": 4, "n_descriptors": 1491, "invalid_smiles_count": 0, "padel_error_count": 4, "descriptor_catalog_status": "complete", "descriptor_catalog_hash": "f42523a3d751e580", "padel_available_count": 2756, "mordred_error_count": 0, "mordred_descriptor_error_count": 1552, "mordred_descriptor_error_sample_count": 500, "mordred_descriptor_errors_truncated": true, "padel_descriptor_warning_count": 8, "descriptor_missing_fraction_limit": 0.3, "descriptor_rows_excluded": 0, "elapsed_seconds": 1.5361306000013428, "rdkit_elapsed_seconds": 0.03704649999781395, "mordred_elapsed_seconds": 0.48443269999916083, "padel_elapsed_seconds": 0.20952470000338508, "rdkit_requested_count": null, "mordred_requested_count": 1613, "padel_requested_count": 2756}

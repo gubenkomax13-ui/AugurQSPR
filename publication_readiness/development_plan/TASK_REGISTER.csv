@@ -387,3 +387,5 @@ RDKIT-MODE-HIDDEN,completed,Сброс быстрого RDKit на Mordred по�
 BROWSER-COVERAGE-BLANK,completed,Пустая страница Streamlit при появлении сравнения покрытий.,425abda publication_readiness/verification/browser_investigate_07d36db/REPORT.md
 MOLECULAR-MODE-LAYOUT,completed,Радиокнопки под чекбоксом молекулярного источника; нужен визуальный повтор в браузере.,bcc0bc3 publication_readiness/verification/browser_investigate_07d36db/REPORT.md
 MOLECULAR-PANEL-BROWSER,completed,Проверена панель и сохранение RDKit на реальных веществах и спектрах.,2a06e3e publication_readiness/verification/molecular_panel_2a06e3e/REPORT.md
+PADEL-FAIL-SILENT,open,При недоступной Java режимы с PaDEL собирают матрицу без PaDEL и после rerun не сообщают о полном провале блока.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
+MOLECULAR-MODES-BROWSER,pending,Визуально проверить три режима и матрицы с работающей Java; браузерная проверка прервана.,dc9a34b publication_readiness/verification/molecular_modes_dc9a34b/REPORT.md
