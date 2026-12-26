@@ -1,0 +1,13 @@
+13475-82-6 CC(CC(C)(C)C)CC(C)(C)C VKPSKYDESGTTFR-UHFFFAOYSA-N 49.0
+27656-49-1 C/C(=C\C(C)(C)C)CC(C)(C)C NBUMCEJRJRRLCA-CSKARUKUSA-N 65.9
+27656-50-4 C/C(=C/C(C)(C)C)CC(C)(C)C NBUMCEJRJRRLCA-NTMALXAHSA-N 63.2
+rdkit 2024.03.5 protocol 24652a8478a887bf18b396d2f38b38ac5078ec893bfd54162c186306fe89aaa9
+seed None status success_no_series pairs 2
+     ids_a      ids_b  position geometry  delta
+13475-82-6 27656-50-4       3.0        Z   14.2
+13475-82-6 27656-49-1       3.0        E   16.9
+seed 137 status success_no_series pairs 2
+     ids_a      ids_b  position geometry  delta
+13475-82-6 27656-50-4       3.0        Z   14.2
+13475-82-6 27656-49-1       3.0        E   16.9
+PASS
