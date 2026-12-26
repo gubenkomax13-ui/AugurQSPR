@@ -1,0 +1,72 @@
+2026-12-26 11:48:48.482 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:49.491 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:50.429 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:51.368 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:52.284 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:53.237 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:55.977 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:48:57.058 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+[11:48:58] DEPRECATION WARNING: please use MorganGenerator
+2026-12-26 11:49:00.339 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:01.839 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+exceptions []
+errors []
+snapshot {'data':   SMILES     y  row_position  ...  source_row      record_id    compound_id
+0     CC  10.0             0  ...           0  record_000001  record_000001
+1     CO  20.0             1  ...           1  record_000002  record_000002
+2    CCC  30.0             2  ...           2  record_000003  record_000003
+3   CCCC  40.0             3  ...           3  record_000004  record_000004
+
+[4 rows x 7 columns], 'target': 'y', 'smiles': 'SMILES', 'sources': {'molecular': {0, 1, 2, 3}, 'IR': {0, 2}, 'Mass': {1, 2}}, 'signature': '800f697f45d95d8b9a11259bdd5e13e39fd33a2ba5f0d6fc635095eb4e3f956d'}
+select [('descriptor_comparison_choice', ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1'])]
+2026-12-26 11:49:05.808 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:07.265 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+after rerun errors []
+select2 [('descriptor_comparison_choice', ['Молекулярные — 4', 'IR — 2', 'Mass — 2', 'Молекулярные + IR — 2', 'Молекулярные + Mass — 2', 'IR + Mass — 1', 'Молекулярные + IR + Mass — 1'])]
+exceptions []
+before rdkit_fast
+2026-12-26 11:49:11.428 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:12.510 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:16.181 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:17.280 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+disabled rdkit_fast False
+2026-12-26 11:49:20.140 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+2026-12-26 11:49:21.209 Serialization of dataframe to Arrow table was unsuccessful due to: ("Expected bytes, got a 'int' object", 'Conversion failed for column Значение with type object'). Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+restored mordred
+Exception ignored in: <finalize object at 0x23318922b60; dead>
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\tempfile.py", line 933, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\tempfile.py", line 929, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\shutil.py", line 787, in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\shutil.py", line 638, in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\tempfile.py", line 919, in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\tempfile.py", line 929, in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\shutil.py", line 787, in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\shutil.py", line 638, in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\shutil.py", line 636, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Temp\\augur_coverage_gwbktvxz'

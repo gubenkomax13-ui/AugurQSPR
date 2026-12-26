@@ -1,0 +1,386 @@
+Task ID,Status,Scope,Outputs
+IPC-01,completed,Причины экстремальных Ipc и AvgIpc,IPC_DIAGNOSTICS.md; IPC_DIAGNOSTICS.csv
+IPC-02,completed,Сравнение Ipc и AvgIpc с точным полиномом по размерам графов,DESCRIPTOR_BOUNDARY_AND_IPC_CHECKS.md; IPC_SIZE_COMPARISON.csv
+DESCRIPTOR-01,completed,Диагностика сохранённых дескрипторов RDKit,DESCRIPTOR_RISK_ANALYSIS.md; DESCRIPTOR_STATISTICS.csv; EXTREME_DESCRIPTOR_VALUES.csv; DESCRIPTOR_RISK_REGISTER.csv
+DESCRIPTOR-02,completed,Точечная проверка зарядовых дескрипторов RDKit для редких элементов и контрольных молекул,CHARGE_DESCRIPTOR_AUDIT.md; CHARGE_DESCRIPTOR_TEST_MATRIX.csv
+DESCRIPTOR-MORDRED,blocked,Отдельная диагностика Mordred при наличии сохранённой матрицы (сохранённая матрица не найдена),
+DESCRIPTOR-PADEL,blocked,Отдельная диагностика PaDEL при наличии сохранённой матрицы (сохранённая матрица не найдена),
+DESCRIPTOR-03,completed,Строгая проверка зарядов Gasteiger и блокировка недостоверных сырых дескрипторов,CHARGE_DESCRIPTOR_GUARD_REPORT.md; CHARGE_DESCRIPTOR_GUARD_RESULTS.csv; CHARGE_DESCRIPTOR_GUARD_TIMING.json; CHARGE_DESCRIPTOR_GUARD_TESTS.log
+DESCRIPTOR-04,completed,Проверить передачу статуса неприменимости до импутации и определить правила для импортированных значений,DESCRIPTOR_BOUNDARY_AND_IPC_CHECKS.md; CHARGE_IMPUTATION_TRACE.csv
+DESCRIPTOR-05,completed,Восстановление независимых компонент BCUT2D при отказе Gasteiger,BCUT_COMPONENT_RECOVERY_REPORT.md; BCUT_COMPONENT_RECOVERY_TESTS.csv
+DESCRIPTOR-06,implemented,"Защита основного пути вычисления, импорта, импутации и прогноза; сквозная верификация проекта выделена отдельно",6c8f666; e4863af; ../CHATGPT_REVIEW.md
+IPC-03,completed,Точные версионированные Ipc и AvgIpc,36a7d25; ../CHATGPT_REVIEW.md
+DESCRIPTOR-07,completed,Индикаторы численной диагностики дескрипторов,e4863af; ../CHATGPT_REVIEW.md
+DESCRIPTOR-08,completed,Восстановление дескрипторного проекта Streamlit и покрытие по фолдам,8d7ef6c; ../CHATGPT_REVIEW.md
+RC2-DIAGNOSTIC-RETRY,completed,Повтор 240 ошибок чтения сохранённых разбиений и объединение результатов,../rc2_stability/runs/diagnostic-retry-01; ../rc2_stability/runs/production-01-combined
+RC2-STABILITY-INTERPRETATION,completed,Интерпретация внешних и диагностических сравнений Ipc и AD,../CHATGPT_REVIEW.md
+RC2-IPC-AD-POLICY,completed,Выбор схемы Ipc и режима работы AD в научном релизе,../CHATGPT_REVIEW.md
+RC2-SCIENTIFIC-CANDIDATE,completed,Интеграция и тесты научного кандидата,f299b0d307eccacaa46aafd2734874bc5530b633; scientific-release-candidate-2
+RC2-PUBLICATION-SMOKE,completed,Однократная чистая проверка Streamlit и реального архивного пакета перед публикацией,../CHATGPT_REVIEW.md
+RC2-WINDOWS-INSTALL-FIX,completed,"Блокеры pip и установщика на Windows, совместимость JCAMP",54d4a65; ea05098; ../CHATGPT_REVIEW.md
+RC2-RELEASE-PACKAGING,pending,Лицензия и состав распространяемого релиза GitHub и архива Zenodo,../CHATGPT_REVIEW.md
+RC2-OPTIONAL-LOCAL,completed,"Функциональная проверка PaDEL, xTB, Mordred, Morfeus, DScribe, SHAP и 23 регрессоров",8df1cdb; 624619a; 168a975
+RC2-PYSR-RUNTIME,completed,Контроль обучения прогноза и повторной загрузки PySR с Julia 1.10.14,3539b7f; ../CHATGPT_REVIEW.md
+RC2-LOCAL-WORKFLOWS,completed,Проверка локальных инструментов и публичных спектральных источников,a2a95c3; ../CHATGPT_REVIEW.md
+RC2-QC-UNIT-PROVENANCE,completed,QC маркирует непреобразованное значение как целевую единицу,modules/data_quality_core.py:283; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-CONSENSUS-TARGET-ALIGNMENT,done,Объединение прогнозов при расходящихся экспериментальных значениях,modules/consensus_ui.py:69; modules/consensus_ui.py:120
+RC2-SPECTRAL-GRID-BOUNDARIES,done,"Сетка выходит за верхнюю границу, а последний отсчёт теряется на границе окон",modules/spectra_core.py:6442; modules/spectra_core.py:6547; modules/spectra_core.py:6587
+RC2-QC-TARGET-PARSING,done,QC трактует предел обнаружения как измерение и принимает бесконечность,modules/data_quality_core.py:76
+RC2-INTERVAL-REPLICATE-OVERLAP,completed,Одинаковые структуры присутствуют в train и test оценки интервалов,modules/validation_extensions_core.py:573; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-CONSENSUS-WEIGHT-DOMAIN,completed,Отрицательные веса дают прогноз за диапазоном участников и NaN разброса,modules/prediction_uncertainty.py:342; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-QMRF-OOF-LENGTH,completed,QMRF молча обрезает несовпадающие массивы OOF,modules/report_ui.py:101; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-QC-CONVERSION-OVERFLOW,completed,Nonfinite value retained after unit conversion,modules/data_quality_core.py:281; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-QC-MIXED-UNIT-REPLICATES,completed,Incompatible units merged as replicates,modules/data_quality_core.py:126; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-INTERVAL-CALIBRATION-RANK,completed,Off-by-one calibration rank and finite radius when requested rank unavailable,modules/prediction_uncertainty.py:115; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-INTERVAL-METADATA-ALIGNMENT,completed,Misaligned metadata silently replaced and structure grouping lost,modules/validation_extensions_core.py:60; publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+RC2-BOOTSTRAP-NONFINITE,completed,Nonfinite predictions counted as successful,modules/prediction_uncertainty.py:148; publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+RC2-AD-EMPTY-MOLECULE,completed,Empty structures assigned perfect similarity and a chemical group,modules/prediction_uncertainty.py:291; modules/validation_extensions_core.py:227; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-UNCERTAINTY-CV-WEIGHT-FALLBACK,done,Equal weights silently used after all CV estimates fail,modules/prediction_uncertainty.py:548
+RC2-PERMUTATION-HOLDOUT-ALIGNMENT,done,Mismatched test rows and observations broadcast into RMSE,modules/validation_extensions_core.py:261
+RC2-PROJECT-DTYPE,done,Datetime loses type,modules/descriptor_project.py:20
+RC2-PROJECT-TARGET-CONFLICT,done,Snapshot carries conflicting targets,modules/descriptor_project.py:53
+RC2-CACHE-ARRAY-SCHEMA,completed,Cache hash rejects NumPy row IDs,modules/analysis_state.py:322; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-CACHE-HASH-TAIL,completed,Dataset hash ignores changed tail on fallback,modules/analysis_state.py:299; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-AD-NONFINITE-LEVERAGE,done,Invalid query reported as outside AD,modules/applicability_domain_core.py:136
+RC2-AD-TARGET-INDEX,done,AD table loses indexed target,modules/applicability_domain_core.py:185
+RC2-AD-WILLIAMS-SINGLE,done,Williams plot counts unassessable residual as normal,modules/applicability_domain_core.py:11
+RC2-BANK-TARGET-ORDER,done,Bank target attached to wrong molecule without row metadata,modules/descriptor_bank_core.py:416
+RC2-IMPORTANCE-NUMPY-NAMES,completed,Descriptor importance rejects NumPy names,modules/descriptor_importance_core.py:31; publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+RC2-IMPORTANCE-IPC-SCHEMA,done,Importance uses the schema before Ipc transformation,modules/descriptor_importance_core.py:45
+RC2-ERROR-GROUP-DUP-ID,done,Duplicate annotations bias error aggregation,modules/error_analysis_core.py:264
+RC2-ERROR-ALL-MISSING,done,Error summary crashes if no finite residual remains,modules/error_analysis_core.py:264
+RC2-REPEATED-UNDEFINED-SD,done,Undefined R2 appears to have zero spread,modules/validation_extensions_core.py:183
+RC2-QC-MISSING-SMILES,completed,QC merges records with absent structure,modules/data_quality_core.py:126; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-QC-CENSORED-REPLICATE,completed,QC drops the censor flag during replicate aggregation,modules/data_quality_core.py:126; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-COLUMN-RENAME-COLLISION,done,Duplicate name repair creates another duplicate,modules/qspr_core.py:378
+RC2-FOLD-PREDICTION-SHAPE,done,Fold broadcasts a single model prediction,modules/qspr_core.py:5525
+RC2-METRICS-RMSE-OVERFLOW,completed,Finite large errors crash regression metrics,modules/qspr_core.py:673; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-METRICS-CCC-SCALE,completed,CCC changes with units,modules/qspr_core.py:673; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-METRICS-SHAPE,completed,Regression metrics flatten a multioutput target,modules/qspr_core.py:673; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-METRICS-MISSING-SCHEMA,completed,Metrics schema changes at zero coverage,modules/qspr_core.py:673; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-AD-ZERO-COSINE,done,Cosine AD accepts a query against zero vectors,modules/prognostic_model_core.py:691
+RC2-AD-NONINFORMATIVE-FLAG,done,Final AD treats noninformative leverage as evidence,modules/prognostic_model_core.py:1535
+RC2-PREDICT-STALE-STATUS,done,Input table can preserve a stale AD result,modules/prognostic_model_core.py:1784
+RC2-PREDICT-STRICT-PAYLOAD,done,Strict-mode diagnostic table misses final refusal fields,modules/prognostic_model_core.py:1784
+RC2-SPECTRAL-DUPLICATE-GRID-NAME,done,Fractional spectral grid overwrites descriptor values,modules/spectra_core.py:6507
+RC2-SPECTRAL-MISMATCH-LENGTH,done,Spectral descriptors silently truncate unequal arrays,modules/spectra_core.py:6507
+RC2-SPECTRAL-DUPLICATE-AXIS,done,Interpolated intensity depends on duplicate input order,modules/spectra_core.py:6415
+RC2-JCAMP-EXPONENT,done,JCAMP fallback splits scientific notation,modules/spectra_core.py:4362
+RC2-JCAMP-DELTA,done,JCAMP fallback ignores DELTAX,modules/spectra_core.py:4362
+RC2-JCAMP-POST-DATA,done,JCAMP fallback reads after END,modules/spectra_core.py:4362
+RC2-JCAMP-PEAK-PAIRS,done,JCAMP fallback misreads multiple XY pairs per line,modules/spectra_core.py:4362
+RC2-SPECTRAL-DECIMAL-CSV,done,Numeric spectral import shifts decimal-comma columns,modules/spectra_core.py:4694
+RC2-BANK-MISSING-KEY,done,Missing InChIKey becomes a shared literal key,modules/descriptor_bank_core.py:294
+RC2-UNCERTAINTY-RELIABILITY-NAN,completed,Missing uncertainty yields high reliability,modules/prediction_uncertainty.py:411; publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+RC2-MSP-INVALID-KEEP,done,MSP parser fails on a valid peak list,modules/spectra_core.py:3727
+RC2-MONA-MIXED-PEAKS,done,MoNA parser drops otherwise supported peaks in mixed notation,modules/spectra_core.py:3651
+RC2-REPORT-ENGLISH-QUALITY,done,English report prints Russian quality label,modules/report_generator.py:181
+RC2-REPORT-MISSING-STATISTICS,done,Report invents zeros or crashes for unavailable descriptive statistics,modules/report_generator.py:260
+RC2-DIVERSITY-NEGATIVE-NODE,done,Invalid node ID joins the last molecule,modules/chemical_diversity_core.py:638
+RC2-DIVERSITY-PAIR-BIAS,done,Sampled Tanimoto pairs are not uniformly drawn,modules/chemical_diversity_core.py:248
+RC2-DIVERSITY-MAX-EDGES-PRECISION,done,Similarity graph drops the strongest edge at a display-rounding tie,modules/chemical_diversity_core.py:611
+RC2-CUSTOM-TARGET-LEAKAGE,completed,Target reused as a descriptor,modules/qspr_core.py:3143; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-CUSTOM-CENSORED-LABEL,completed,Censoring lost on direct import,modules/qspr_core.py:3178; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-CUSTOM-SERVICE-ROW-AS-FEATURE,completed,Generated row positions fed to model,modules/qspr_core.py:3173; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-NUM-DECIMAL,done,Decimal text interpreted as thousands,modules/qspr_core.py:473
+RC2-NUM-INTERNAL-SPACES,done,Malformed numeric field treated as a valid number,modules/qspr_core.py:473
+RC2-NUM-UNCERTAINTY-VALIDATION,done,Explicit malformed uncertainty is accepted,modules/qspr_core.py:563
+RC2-NUM-EMPTY-SERIES,done,Empty numeric series raises KeyError,modules/qspr_core.py:592
+RC2-NUM-COMPLEX-NUMPY,done,Complex value silently loses imaginary component,modules/qspr_core.py:535
+RC2-HOLDOUT-X-EXTRA,completed,Holdout ignores unmatched observations,modules/qspr_core.py:5304; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-HOLDOUT-MANUAL-PARTIAL,completed,Unknown manual holdout IDs ignored,modules/qspr_core.py:5358; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-HOLDOUT-MANUAL-DUPLICATE-ID,completed,Manual holdout ID selects multiple rows,modules/qspr_core.py:5358; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-READY-DUPLICATE-SCHEMA,done,Duplicate prediction schema triggers ambiguous Series error,modules/prognostic_model_core.py:396
+RC2-READY-INVALID-AS-MISSING,done,Invalid numeric descriptor routed into ordinary imputation,modules/prognostic_model_core.py:432
+RC2-PROJECT-ROW-ORDER,done,Descriptor row identity discarded in ordered snapshot,modules/descriptor_project.py:72
+RC2-PROJECT-SAVE-INVALID,done,Project exports a snapshot it later refuses to open,modules/descriptor_project.py:72
+RC2-MECHANISM-RAW-SCALER,done,Exported raw-scale equation disagrees with fitted model,modules/descriptor_mechanism_core.py:233
+RC2-MECHANISM-NUMPY-RANGES,done,Observed descriptor range omitted for NumPy names,modules/descriptor_mechanism_core.py:170
+RC2-SPECTRAL-SVD-NAN,done,Spectral SVD runs before imputation,modules/qspr_core.py:4227
+RC2-MONA-NEGATIVE-MZ,done,Nonphysical mass-to-charge imported as a peak,modules/spectra_core.py:3651
+RC2-DIVERSITY-PCA-ROW-ID,done,Descriptor PCA drops row identities,modules/chemical_diversity_core.py:1544
+RC2-SAOD-MISSING-INJECTED,done,Missing injected compounds inflate detection sensitivity,modules/saod2_core.py:5478
+RC2-SAOD-DUPLICATE-ID,done,Duplicate ID repeats true positives in SAOD,modules/saod2_core.py:5478
+RC2-ASSEMBLY-VERSIONED-COHORT-SVD,done,Versioned cohort SVD leaks into the model matrix,modules/qspr_core.py:6390
+RC2-ASSEMBLY-SPECTRAL-POSITION-DOMAIN,done,Invalid spectral position changes the paired target,modules/qspr_core.py:6360
+RC2-ASSEMBLY-SPECTRAL-ID-CONFLICT,done,Conflicting spectrum and dataset identities accepted,modules/qspr_core.py:6360
+RC2-ASSEMBLY-SPECTRAL-AMBIGUOUS-SOURCE,done,Duplicate source index resolves to the last row,modules/qspr_core.py:6323
+RC2-ASSEMBLY-FEATURE-PREFIX-COLLISION,done,Spectral prefixes create duplicate feature names,modules/qspr_core.py:6405
+RC2-ASSEMBLY-MISSING-SPECTRUM-COVERAGE,done,Spectrum with no usable values is counted as covered,modules/qspr_core.py:6401
+RC2-ASSEMBLY-CARTESIAN-REPLICATES,done,Repeated spectra multiply molecular records,modules/qspr_core.py:6469
+RC2-ASSEMBLY-MOLECULAR-INDEX-LOSS,done,Molecular features ignore their row index,modules/qspr_core.py:6443
+RC2-ASSEMBLY-RESTRICT-SPECTRAL-FLAG,done,Combined descriptor subset control has no effect for unique rows,modules/qspr_core.py:6469
+RC2-MODEL-LOADER-ESTIMATOR-SCHEMA,done,Model package schema is not checked against fitted feature order,modules/prognostic_model_core.py:1119
+RC2-FINAL-TRAIN-SELECTION-DOMAIN,done,Final training accepts invalid or repeated selected positions,modules/prognostic_model_core.py:949
+RC2-FINAL-TRAIN-MATRIX-SCHEMA,done,Final training accepts incompatible feature and row metadata,modules/prognostic_model_core.py:949
+RC2-IPC-FIT-MUTATES-INPUT-PIPELINE,done,Reusing a pipeline can retain the previous Ipc representation,modules/rc2_prediction_policy.py:52
+RC2-AD-SAVED-LEVERAGE-THRESHOLD,done,Saved and live AD thresholds disagree,modules/prognostic_model_core.py:605
+RC2-AD-RANGE-SCHEMA-BROADCAST,done,Range AD silently broadcasts a missing feature,modules/prognostic_model_core.py:528
+RC2-METRICS-R2-CONSTANT-REFERENCE,completed,Constant endpoint reported as reliable R2,modules/qspr_core.py:673; publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+RC2-PREDICTION-CONSENSUS-NONFINITE,done,Consensus returns an infinite prediction without failure status,modules/qspr_core.py:6038
+RC2-PREDICTION-CONSENSUS-FALLBACK-LABEL,done,All-zero weights reported as weighted CV consensus,modules/qspr_core.py:6101
+RC2-SEED-STABILITY-EMPTY-INPUT,done,Empty seed list crashes during summary,modules/qspr_core.py:5513
+RC2-PADEL-DEPENDENCY-STATUS,done,Missing PaDEL dependency indistinguishable from no descriptor result,modules/qspr_core.py:1687
+RC2-AUTO-NESTED-FOLD-SIZE,done,Nested CV uses an inner split count larger than the training fold,modules/qspr_core.py:5037
+RC2-AUTO-IMPUTER-FEATURE-IDENTITY,done,Empty columns lose descriptor identity before selection,modules/qspr_core.py:5071
+RC2-SELECTOR-UNKNOWN-METHOD,done,Unsupported selector is silently reported as implemented,modules/qspr_core.py:4472
+RC2-SELECTOR-TRANSFORM-SCHEMA,done,Fitted selector does not validate its input feature schema,modules/qspr_core.py:4928
+RC2-CV-PARAMETER-CANDIDATE-SUBSTITUTION,done,Parameter filtering invents a candidate,modules/qspr_core.py:4301
+RC2-METHODOLOGY-VALIDATION-DEFAULTS,done,Methodology export fabricates missing validation numbers,modules/methodology_generator.py:272
+RC2-METHODOLOGY-STRESS-LABEL,done,Internal stress test exported as external validation,modules/methodology_generator.py:296
+RC2-METHODOLOGY-QUALITY-UNIT-DEPENDENCE,scientific_decision,Absolute thresholds make quality class depend on units,modules/methodology_generator.py:115
+RC2-IMPORTANCE-REFIT-CHANGES-SCALER,done,Holdout importance refit changes the fitted model specification,modules/descriptor_importance_core.py:279
+RC2-IMPORTANCE-NONFINITE-NORMALIZER,done,One nonfinite importance erases a valid descriptor score,modules/descriptor_importance_core.py:322
+RC2-MECHANISM-IMPORTANCE-DIRECTION,done,Signed importance confused with direction of response,modules/descriptor_mechanism_core.py:151
+RC2-IMPORTANCE-GROUPED-ONE-ROW,done,Grouped permutation reports zero importance with no possible permutation,modules/descriptor_importance_core.py:223
+RC2-LEARNING-CURVE-FALSE-PLATEAU,done,Learning curve reports a plateau when the evidence contradicts it,modules/validation_extensions_core.py:490
+RC2-OOF-SPLIT-PARTITION-ACCOUNTING,done,Malformed CV partitions can leak rows and claim false coverage,modules/qspr_core.py:5639
+RC2-STRESS-TEST-STRING-SOURCE-ID,done,Stress-test metrics fail when source IDs are text,modules/qspr_core.py:5977
+RC2-STRESS-TEST-MATRIX-TARGET-MISMATCH,done,Stress test uses incompatible matrix and target lengths,modules/qspr_core.py:5829
+RC2-STRESS-TEST-EMPTY-RUN-COUNT,done,Zero stress-test repetitions fail during aggregation,modules/qspr_core.py:5829
+RC2-YRAND-FAILED-PVALUES,done,Y-randomization reports inference after a failed permutation,qspr_app.py:7534
+RC2-YRAND-COVERAGE-COMPARABILITY,done,Permutation statistics use incompatible scored subsets,qspr_app.py:7534
+RC2-BOOTSTRAP-OOB-ATOMIC-STATUS,done,One bootstrap repetition ends as both success and failure,qspr_app.py:7243
+RC2-BOOTSTRAP-OOB-COVERAGE,done,Partial OOB prediction counted as a complete successful trial,qspr_app.py:7243
+RC2-XTB-UHF-ELECTRON-BOUND,done,Unpaired electron count can exceed total electrons,modules/qspr_core.py:1859
+RC2-XTB-TRUNCATED-CHARGE-SPIN,done,Fractional charge and UHF silently truncated,modules/qspr_core.py:1859
+RC2-XTB-EMPTY-MOLECULE-VALIDATOR,done,Missing molecule reported as validated charge state,modules/qspr_core.py:1859
+RC2-XTB-ORBITAL-OCCUPATION-DOMAIN,done,Invalid orbital occupations yield a certified-looking gap,modules/qspr_core.py:2025
+RC2-XTB-FRONTIER-INCOMPLETE-STATUS,done,Unavailable frontier assignment labeled closed-shell-like,modules/qspr_core.py:2025
+RC2-XTB-PARTIAL-ATOMIC-CHARGES,done,Incomplete charge vector produces finite molecular summaries,modules/qspr_core.py:2097
+RC2-XTB-ENSEMBLE-CONFORMER-FAILURE,done,First conformer failure aborts the entire ensemble,modules/qspr_core.py:2307
+RC2-XTB-SETTER-FAILURE-PROVENANCE,done,Rejected numerical setting is hidden behind complete status,modules/qspr_core.py:2328
+RC2-XTB-NONFINITE-ENERGY-DIAGNOSIS,done,Nonfinite energy misreported as absent coordinates,modules/qspr_core.py:2350
+RC2-XTB-PROPERTY-SAMPLING-ROW-IDENTITY,done,Duplicate DataFrame indices defeat the specified sample limit,modules/qspr_core.py:2450
+RC2-BANK-TAUTOMER-ALIAS,done,Tautomer aliases reuse a different quantum descriptor row,modules/descriptor_bank_core.py:115
+RC2-BANK-FAILED-CACHE-ROW,done,Failed persisted descriptor rows count as reusable,modules/descriptor_bank_core.py:230
+RC2-BANK-UNMATCHED-ROW-ID,done,Invalid descriptor row ID loses its target silently,modules/descriptor_bank_core.py:442
+RC2-CHARGE-INCOMPLETE-ROW-PROVENANCE,done,Partial diagnostics allow an unverified charge-dependent row,modules/qspr_core.py:1426
+RC2-CHARGE-DUPLICATE-DIAGNOSTICS-MASKING,done,Duplicate diagnostic ID overwrites a known blocked feature,modules/qspr_core.py:1426
+RC2-CHARGE-LEGACY-MOLECULAR-PREFIX,done,Legacy MOL prefix bypasses an existing charge block,modules/qspr_core.py:1426
+RC2-RDKIT-EMPTY-GRAPH-AS-TRAINING-ROW,done,Empty SMILES enters the descriptor matrix as a measured molecule,modules/qspr_core.py:2897
+RC2-REPEATED-HOLDOUT-PARTIAL-COVERAGE,done,Repeated holdout reports incomplete predictions as a successful split,qspr_app.py:7797
+RC2-REPEATED-HOLDOUT-DOUBLE-STATUS,done,One repeated holdout split can be both successful and failed,qspr_app.py:7797
+RC2-STATE-OBJECT-MATRIX-NONDETERMINISTIC-SIGNATURE,done,Equal object matrices can hash differently,modules/analysis_state.py:325
+RC2-PREDICT-3D-ROW-ORDER,done,3D prediction ignores returned descriptor row IDs,modules/prognostic_model_core.py:2569
+RC2-PREDICT-3D-PARTIAL-BATCH,done,One failed 3D descriptor row prevents other predictions,modules/prognostic_model_core.py:2631
+RC2-PREDICT-EMPTY-FEATURE-EVIDENCE,done,An entirely missing descriptor row receives a successful prediction,modules/prognostic_model_core.py:1811
+RC2-PREDICT-NONSCALAR-OUTPUT,done,Multioutput prediction flattened into molecule rows,modules/prognostic_model_core.py:1894
+RC2-PREDICT-3D-RECIPE-PROVENANCE,done,3D prediction proceeds with a fixed profile unrelated to training settings,modules/prognostic_model_core.py:2641
+RC2-3D-UFF-NONCONVERGENCE,done,RDKit UFF nonconvergence reported as geometry status ok,modules/dscribe_descriptor_core.py:48; modules/morfeus_descriptor_core.py:61
+RC2-DSCRIBE-COULOMB-WRONG-SHAPE,done,Coulomb eigenspectrum accepts invalid calculator shape,modules/dscribe_descriptor_core.py:150
+RC2-DSCRIBE-COULOMB-NONFINITE,done,Nonfinite Coulomb spectrum reported as valid,modules/dscribe_descriptor_core.py:150
+RC2-DSCRIBE-EMPTY-ATOMIC-SYSTEM,done,Empty atomic system can produce successful Coulomb descriptors,modules/dscribe_descriptor_core.py:150
+RC2-3D-PROFILE-SETTINGS-AS-FEATURES,done,3D library settings leak into descriptor candidates,modules/dscribe_descriptor_core.py:349; modules/morfeus_descriptor_core.py:652
+RC2-3D-NONFINITE-ONLY-FEATURE-COLUMNS,done,Infinite-only columns are selectable descriptors,modules/dscribe_descriptor_core.py:349; modules/morfeus_descriptor_core.py:652
+RC2-MORFEUS-GEOMETRY-COORDINATE-COUNT,done,Geometry statistics computed on incompatible atom and coordinate arrays,modules/morfeus_descriptor_core.py:147
+RC2-MORFEUS-SASA-NONFINITE-STATUS,done,SASA reports success despite invalid surface and partial atom areas,modules/morfeus_descriptor_core.py:231
+RC2-MORFEUS-REQUESTED-SOURCE-PARTIAL,done,Requested component failure hidden by overall Morfeus status,modules/morfeus_descriptor_core.py:484
+RC2-MORFEUS-BUNDLE-TARGET-ORDER,done,Descriptor bundle pairs targets by position despite explicit index,modules/morfeus_descriptor_core.py:691
+RC2-MORFEUS-BUNDLE-PREVALIDATION-IMPUTATION,done,Auxiliary descriptor bundle fits median before train/test split,modules/morfeus_descriptor_core.py:691
+RC2-ACTIVE-3D-PRESPLIT-IMPUTATION,completed,Active 3D builders fit medians before validation,qspr_app.py:6122; :6272; :6419; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-3D-PROFILE-AS-FEATURE,completed,Active 3D builders admit configuration fields as features,qspr_app.py:6122; :6272; :6419; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-3D-CENSORED-TARGET,completed,Active 3D builders coerce censored targets into exact observations,qspr_app.py:6122; :6272; :6419; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-3D-ROW-POSITION,completed,Active 3D row-position resolver accepts ambiguous identities,qspr_app.py:5550; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-BUNDLE-MATRIX-CONFLICT,completed,Runtime bundle validation accepts conflicting feature representations,qspr_app.py:8070; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-BUNDLE-ROW-IDENTITY,completed,Runtime bundle validation accepts duplicate and inconsistent row identities,qspr_app.py:8070; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-BUNDLE-MULTI-TARGET,completed,Single-target bundle validation accepts a two-dimensional target,qspr_app.py:8070; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-XTB-GEOMETRY-SEED-BATCH-ORDER,completed,Effective xTB geometry seed depends on batch order,modules/qspr_core.py:2442; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-XTB-CHARGE-STATUS-IN-SCHEMA,completed,xTB charge diagnostic status enters the descriptor schema,modules/qspr_core.py:2442; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-3D-JOIN-CARDINALITY,completed,Active 3D joins can duplicate base observations,qspr_app.py:6219; :6366; :6542; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+RC2-ACTIVE-3D-JOIN-NAME-COLLISION,completed,Active 3D joins mishandle overlapping feature names,qspr_app.py:6219; :6366; :6542; publication_readiness/verification/rc2_descriptor_boundaries_fix_results.json
+AUD-01,completed,Свёрнутый скелет разделяет одинаковые ациклические молекулы,modules/validation_extensions_core.py:219; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-02,completed,Псевдообратная матрица скрывает выход из линейного подпространства,modules/applicability_domain_core.py:136; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-03,completed,Нулевой порог расстояния не выявляет превышение,modules/prognostic_model_core.py:1433; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-04,completed,Дубли имён в таблице важности размножают строки,modules/descriptor_importance_core.py:304; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-05,completed,Скелетный анализ ошибочно относит циклоалкан к линейным алканам,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-06,completed,Неорганическая серная кислота классифицируется как органосера,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-07,completed,F в боковой цепи ошибочно считается арильным фтором,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-08,completed,Эстер ошибочно получает тег простого эфира,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-09,completed,Алкиновый фрагмент считается алкильной цепью,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-10,completed,Две метильные ветви изопентана считаются диметилзамещением,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-11,completed,Соль ошибочно классифицируется как цвиттерион,modules/structural_filter_core.py:263; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-12,completed,Гидрогены не учитываются при фильтре элементов,modules/structural_filter_core.py:375; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-13,completed,SAOD падает на haloalkane из-за индекса вместо атома,modules/saod2_core.py:1135; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-14,completed,SAOD теряет концевую аминогруппу,modules/saod2_core.py:1135; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-15,completed,Стирол ошибочно принят за н-алкилбензол,modules/saod2_core.py:1135; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-16,completed,SAOD приравнивает контексты одного assay при разных единицах,modules/saod2_core.py:72; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-17,completed,Отчёт повторных измерений объединяет разные контексты,modules/saod2_core.py:1543; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-18,completed,Сравнение рядов размножает одинаковые координаты,modules/saod2_core.py:4595; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-19,completed,Постоянный ряд получает направление increasing,modules/error_analysis_core.py:1107; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-20,completed,Кривая с переставленными размерами анализируется в порядке строк,modules/validation_extensions_core.py:422; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-21,completed,Проверка проекции не вычисляет trustworthiness для малых выборок,modules/chemical_diversity_core.py:568; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-22,completed,Нулевое сходство оставляет ближайшего соседа без ID,modules/chemical_diversity_core.py:222; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-23,completed,Дубли индекса дают одинаковые идентификаторы молекул,modules/chemical_diversity_core.py:154; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-24,completed,Повторный выбор дальних точек дублирует тест,modules/qspr_core.py:5269; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-25,completed,Ручной отчёт SAOD связывает строки по порядку,qspr_app.py:8722; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-26,completed,SAOD теряет разные статусы измерений одной структуры,qspr_app.py:8722; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-27,completed,Разные экспериментальные контексты имеют одинаковый ключ,qspr_app.py:414; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-28,completed,Числовой assay исчезает из контекста,qspr_app.py:348; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-29,completed,Случайная подстрока имени меняет тип свойства,qspr_app.py:222; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-30,completed,Нулевая доля искусственных ошибок всё равно меняет данные,modules/saod2_core.py:5361; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-31,completed,При случайной проверке инвариантности seed не передаётся RDKit,modules/saod2_core.py:925; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-32,completed,Относительный путь сохранения банка не работает,modules/descriptor_bank_core.py:99; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-33,completed,Независимая проверка не узнаёт статус референтного ряда,modules/saod2_core.py:5197; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-34,completed,Нулевой seed теряется в конфигурации,modules/analysis_state.py:189; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-35,completed,Финальный AD теряет пограничный статус similarity,modules/prognostic_model_core.py:1433; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-36,completed,Частичные метрики отчёта вызывают исключение,modules/report_generator.py:181; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-37,completed,Нулевой тестовый R2 заменяется CV в заключении,modules/report_generator.py:181; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-38,completed,Формула символической модели скрывает защищённый логарифм,modules/qspr_core.py:3164; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-39,completed,Знак delta_a_minus_b противоположен значениям A и B,modules/saod2_core.py:1998; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-40,completed,Повторы одного свидетельства усиливают статус SAOD,modules/saod2_core.py:4834; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-41,completed,HTML отчёта вставляет пользовательский текст без экранирования,modules/report_generator.py:181; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-42,completed,Повторная подготовка SAOD с canonical_smiles создаёт конфликт колонок,modules/saod2_core.py:1293; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-43,completed,Формамид не распознаётся как амид,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-44,completed,Формальдегид не распознаётся как альдегид,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-45,completed,Бензилметилсульфид получает тег aryl_sulfide,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-46,completed,Смесь отдельных атомов распознаётся как линейный алкан,modules/chemical_scope.py:103; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-47,completed,Мутация символической модели превышает max_depth,modules/qspr_core.py:3039; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-48,completed,Химическое разнообразие падает на строковом индексе,modules/chemical_diversity_core.py:154; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-49,completed,Иерархия сравнивает ряды из разных экспериментальных контекстов,modules/saod2_core.py:4649; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-50,completed,Соединение SAOD размножает записи при повторных compound_id,modules/saod2_core.py:4975; publication_readiness/verification/extended_audit_b586b65/REPORT.md; publication_readiness/verification/extended_audit_b586b65/fix_verification.json; tests/test_extended_audit_regressions.py
+AUD-51,completed,Устаревший valid_structure управляет рекомендацией SAOD,publication_readiness/verification/followup_fb50b9e/REPORT.md; publication_readiness/verification/followup_fb50b9e/fix_verification.json
+AUD-52,completed,Повторяющийся индекс ломает экспорт SAOD,publication_readiness/verification/followup_fb50b9e/REPORT.md; publication_readiness/verification/followup_fb50b9e/fix_verification.json
+AUD-53,completed,Экспорт SAOD падает на полностью невалидном входе,publication_readiness/verification/followup_fb50b9e/REPORT.md; publication_readiness/verification/followup_fb50b9e/fix_verification.json
+AUD-54,completed,Соединение с базовой таблицей SAOD размножает измерения,publication_readiness/verification/followup_fb50b9e/REPORT.md; publication_readiness/verification/followup_fb50b9e/fix_verification.json
+AUD-55,completed,Банк теряет целевое свойство при строковых индексах,publication_readiness/verification/followup_fb50b9e/REPORT.md; publication_readiness/verification/followup_fb50b9e/fix_verification.json
+AUD-56,completed,Процентное изменение нуля создаёт ложную метку ошибки,publication_readiness/verification/followup_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-57,completed,Перестановка равных значений создаёт ложные метки ошибок,publication_readiness/verification/followup_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-58,completed,Эквивалентный SMILES засчитывается как структурная ошибка,publication_readiness/verification/followup_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-59,completed,Неконфликтующий дубликат нулевого значения получает метку конфликта,publication_readiness/verification/followup_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-60,completed,Оценка SAOD засчитывает флаг другого измерения как верное обнаружение,publication_readiness/verification/followup_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-61,completed,Консенсус принимает укороченный прогноз,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-63,completed,Неизвестная структурная применимость учитывается как успешная,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-64,completed,SAOD разбивает идентификатор с точкой с запятой,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-65,completed,Имя группы перезаписывает прогнозы групповой валидации,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-66,completed,SAOD переносит нарушение между экспериментальными контекстами,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-67,completed,Апостериорный разброс возвращается для неполного набора строк,publication_readiness/verification/extended_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-76,completed,Неопределённый R² превращается в заключение о низком качестве,publication_readiness/verification/report_metrics_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-77,completed,Английский HTML содержит русские заголовки разделов,publication_readiness/verification/report_metrics_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-78,completed,Массив NumPy экспортируется в QMRF строкой,publication_readiness/verification/report_metrics_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-80,completed,Отчёт подставляет градусы Цельсия для растворимости,publication_readiness/verification/report_metrics_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-81,completed,Отчёт заявляет разбиение 80 на 20 без валидации,publication_readiness/verification/report_metrics_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-82,completed,Парсер извлекает число из неоднозначной строки измерения,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-83,completed,Пропуск pd.NA в единицах прерывает контроль данных,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-84,completed,Журнал и таблица исключений расходятся после объединения повторов,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-85,completed,Неизвестная политика повторов молча объединяет записи,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-86,completed,Неизвестная политика цензурирования превращает предел в число,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-87,completed,Банк размножает строки для расчёта при повторном индексе,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-88,completed,Банк удаляет дескриптор с суффиксом _bank,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-89,completed,Объединение конечных повторов помещает бесконечность в чистые данные,publication_readiness/verification/input_bank_e5fe91f/REPORT.md; publication_readiness/verification/open_audits_e5fe91f_fix_results.json
+AUD-90,completed,"Фильтр альдегидов пропускает формальдегид",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-91,completed,"Фильтр простых эфиров выбирает метилацетат",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-92,completed,"Фильтр сложных эфиров выбирает уксусный ангидрид",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-93,completed,"Фильтр аминов выбирает нитрометан",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-94,completed,"Фильтр первичных аминов выбирает сульфонамид",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-95,completed,"Фильтр вторичных аминов выбирает тиоамид",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-96,completed,"Фильтр третичных аминов выбирает нитрозамин",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-97,completed,"Фильтр фосфора пропускает ароматический фосфор фосфинина",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-98,completed,"Фильтр карбоновых кислот выбирает угольную кислоту",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-99,completed,"Катион с внутренней парой зарядов исключается из катионов",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-100,completed,"Поиск по отсутствующей колонке молча пропускает всё",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-101,completed,"Фильтр количества неизвестной группы молча пропускает всё",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-102,completed,"Режим всех групп игнорирует неизвестную группу",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-103,completed,"Диоксид углерода относится к органическим соединениям",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-104,completed,"Метильный радикал допускается в область алканов",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-105,completed,"Тиофен теряет класс органических соединений серы",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-106,completed,"Тиоэфир уксусной кислоты получает тег простого сульфида",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-107,completed,"Формилхлорид классифицируется как альдегид",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-108,completed,"Нитрометан допускается моделью с обязательным тегом amine",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-109,completed,"Зарядовая запись ДМСО теряет тег сульфоксида",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-110,completed,"Ангидрид проходит ограничение модели на сложные эфиры",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-111,completed,"Отчёт приписывает выборке метанола алканы и ароматические соединения",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-112,completed,"Отчёт утверждает удаление выбросов без обработки",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-113,completed,"Для xTB отчёт указывает фиксированную версию RDKit",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-114,completed,"Отчёт указывает K-Fold без запуска валидации",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-115,completed,"При наличии только тестового R² отчёт приписывает нулевую RMSE",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-116,completed,"Средний Q² перестановок подставляется вместо среднего R²",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-117,completed,"Отчёт игнорирует код OUT_OF_AD при подсчёте выходов",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-118,completed,"Отчёт выдаёт ноль выходов теста за область без тестовой диагностики",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-119,completed,"Число блоков финальной проверки берётся из подбора параметров",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-120,completed,"Формирование отчёта падает после сброса auto_tuning_result в None",publication_readiness/verification/audit_8ddb1e3/REPORT.md
+AUD-121,completed,Импорт повторно выбранной колонки падает с AttributeError dtype,publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+AUD-122,completed,K-Fold указывает масштабирование при scale=False,publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+AUD-123,completed,Импорт пользовательских дескрипторов заполняет пропуски до разделения выборки,publication_readiness/verification/local_e6f3a8c/REPORT.md; local-dev 07547b5 tests/test_local_audit_regressions.py
+AUD-124,completed,"Оценка неопределённости отклоняет матрицу с пропуском после успешного обучения модели с импутацией",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-125,completed,"Повторная K-Fold превращает 12 пар целей в 24 скалярных наблюдения",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-126,completed,"Проверка диапазона в prediction_uncertainty принимает один признак вместо двух и выдаёт inside=True",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-127,completed,"Смена масштаба дескриптора с 1 на 1e-14 меняет результат допуска 5% при превышении на 2%",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-128,completed,"Для двух прогнозов и одной структуры запроса оценка надёжности падает с IndexError",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-129,completed,"Одна обучающая структура на 24 строки принимается для расчёта структурного сходства без диагностики несовпадения",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-130,completed,"Повторная K-Fold сообщает нулевой разброс R² при отсутствии определённых значений во всех блоках",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-131,completed,"Описание Leave-One-Out указывает масштабирование при scale=False",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-132,completed,"Названия моделей с пробелом и переносом строки совпадают при экспорте и один столбец прогноза теряется",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-133,completed,"Для GaussianProcessRegressor с шагом passthrough возвращается NaN вместо доступного стандартного отклонения",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+AUD-134,completed,"При недоступном ранге калибровки и бесконечном интервале обе оценки надёжности остаются high",publication_readiness/verification/local_07547b5/REPORT.md; local-dev 1f4a949 tests/test_local_algorithm_regressions.py
+LOCAL-PREDICT-3D-ROW-ORDER,completed,"Порядок значений 3D изменён с [10,30] на [30,10]",RC2-PREDICT-3D-ROW-ORDER — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-DSCRIBE-COULOMB-WRONG-SHAPE,completed,Неверная форма спектра Кулона не получила статус ошибки,RC2-DSCRIBE-COULOMB-WRONG-SHAPE — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-3D-PROFILE-SETTINGS-AS-FEATURES,completed,Настройка оптимизации DScribe попала в признаки,RC2-3D-PROFILE-SETTINGS-AS-FEATURES — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-3D-NONFINITE-ONLY-FEATURE-COLUMNS,completed,Выбран столбец DScribe без конечных значений,RC2-3D-NONFINITE-ONLY-FEATURE-COLUMNS — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-MORFEUS-GEOMETRY-COORDINATE-COUNT,completed,Приняты три координатные тройки для двух атомов,RC2-MORFEUS-GEOMETRY-COORDINATE-COUNT — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-3D-UFF-NONCONVERGENCE,completed,При несходимости UFF возвращён ok,RC2-3D-UFF-NONCONVERGENCE — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-REPEATED-HOLDOUT-DOUBLE-STATUS,completed,Для одного повтора holdout записаны две строки,RC2-REPEATED-HOLDOUT-DOUBLE-STATUS — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-MECHANISM-IMPORTANCE-DIRECTION,completed,Глобальная важность интерпретируется как положительный эффект,RC2-MECHANISM-IMPORTANCE-DIRECTION — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-IMPORTANCE-NONFINITE-NORMALIZER,completed,Валидный признак получил балл 0 вместо 1,RC2-IMPORTANCE-NONFINITE-NORMALIZER — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-IMPORTANCE-REFIT-CHANGES-SCALER,completed,При повторной подгонке RobustScaler заменён StandardScaler,RC2-IMPORTANCE-REFIT-CHANGES-SCALER — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-LEARNING-CURVE-FALSE-PLATEAU,completed,Рост ошибки валидации классифицирован как плато,RC2-LEARNING-CURVE-FALSE-PLATEAU — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-CV-PARAMETER-CANDIDATE-SUBSTITUTION,completed,Сетка без допустимого числа компонент PLS принята,RC2-CV-PARAMETER-CANDIDATE-SUBSTITUTION — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-AUTO-IMPUTER-FEATURE-IDENTITY,completed,"После импутации выбраны индексы [0,1] вместо [1,2]",RC2-AUTO-IMPUTER-FEATURE-IDENTITY — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-AUTO-NESTED-FOLD-SIZE,completed,Вложенная CV Ridge на пяти строках при cv=5 вернула failed,RC2-AUTO-NESTED-FOLD-SIZE — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-SELECTOR-UNKNOWN-METHOD,completed,Принят неизвестный метод отбора,RC2-SELECTOR-UNKNOWN-METHOD — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-AD-SAVED-LEVERAGE-THRESHOLD,completed,Сохранённый порог leverage равен 0.75 вместо 0.5,RC2-AD-SAVED-LEVERAGE-THRESHOLD — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-PREDICTION-CONSENSUS-NONFINITE,completed,Консенсус не отклоняет неконечный результат,RC2-PREDICTION-CONSENSUS-NONFINITE — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-BANK-TAUTOMER-ALIAS,completed,Кэш вернул две строки вместо одной для таутомеров,RC2-BANK-TAUTOMER-ALIAS — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-XTB-ENSEMBLE-CONFORMER-FAILURE,completed,Частичный результат ансамбля получил failed,RC2-XTB-ENSEMBLE-CONFORMER-FAILURE — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-XTB-EMPTY-MOLECULE-VALIDATOR,completed,Проверка заряда и спина приняла None,RC2-XTB-EMPTY-MOLECULE-VALIDATOR — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-XTB-PROPERTY-SAMPLING-ROW-IDENTITY,completed,"При повторном индексе выбраны все четыре строки вместо [0,3]",RC2-XTB-PROPERTY-SAMPLING-ROW-IDENTITY — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-BANK-TARGET-ORDER,completed,Допущена привязка цели к подмножеству без идентификаторов строк,RC2-BANK-TARGET-ORDER — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-MECHANISM-RAW-SCALER,completed,Уравнение в исходных единицах расходится с прогнозом модели,RC2-MECHANISM-RAW-SCALER — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-MECHANISM-NUMPY-RANGES,completed,Пропущен диапазон признака при именах в массиве NumPy,RC2-MECHANISM-NUMPY-RANGES — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-SAOD-MISSING-INJECTED,completed,Пропущенная инъекция исключена из FN и чувствительность выросла с 0.5 до 1,RC2-SAOD-MISSING-INJECTED — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-MONA-NEGATIVE-MZ,completed,Приняты пики с m/z −31 и 0,RC2-MONA-NEGATIVE-MZ — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-SPECTRAL-DECIMAL-CSV,completed,Пара 100.5 и 1.2 прочитана как 100 и 2,RC2-SPECTRAL-DECIMAL-CSV — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-SPECTRAL-DUPLICATE-GRID-NAME,completed,Три узла сетки 100–100.5 получили одно имя,RC2-SPECTRAL-DUPLICATE-GRID-NAME — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-JCAMP-EXPONENT,completed,PEAK TABLE разбивает 1e2 и 3e-1 на отдельные числа,RC2-JCAMP-EXPONENT — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-BOOTSTRAP-OOB-ATOMIC-STATUS,completed,Одна итерация bootstrap дала две строки,RC2-BOOTSTRAP-OOB-ATOMIC-STATUS — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-METHODOLOGY-STRESS-LABEL,completed,В тексте методики отсутствует маркировка внутреннего стресс-теста,RC2-METHODOLOGY-STRESS-LABEL — publication_readiness/verification/local_e143619/REPORT.md
+LOCAL-YRAND-COVERAGE-COMPARABILITY,completed,Перестановка с неопределённой статистикой получила ok,RC2-YRAND-COVERAGE-COMPARABILITY — publication_readiness/verification/local_e143619/REPORT.md
+LIVE-46-AD-H,completed,Для обучающих строк leverage превышает 1 у 89 из 89 объектов GEP и 27 из 215 Stacking. Первые два значения GEP — 4.638 и 7.597 вместо 1 и 1. Формула суммирует квадраты стандартизованных признаков без учёта корреляции.,publication_readiness/verification/live_46bb630/REPORT.md#live-46-ad-h | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+LIVE-46-AD-RANK,completed,"Прогноз считает ранг по числу непостоянных столбцов. Для GEP порог 3 вместо 2.899 при ранге 86, для Stacking 1.786 вместо 1.521 при ранге 109. Оба порога помечаются как неинформативные.",publication_readiness/verification/live_46bb630/REPORT.md#live-46-ad-rank | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+LIVE-46-XTB-TEXT,completed,После расчёта xTB для CCO индекс cmp1 приводится к int. Возникает ValueError и таблица не возвращается.,publication_readiness/verification/live_46bb630/REPORT.md#live-46-xtb-text | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+LIVE-46-XTB-POS,completed,"При отсутствии row_position и индексе [7,7] две разные молекулы CCO и CC получают одинаковую позицию 7. Обе строки имеют статус complete. Это отдельный этап после выборки.",publication_readiness/verification/live_46bb630/REPORT.md#live-46-xtb-pos | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+LIVE-46-UI-RUN,completed,"Прогноз → Подобрать доступные прогнозы по SMILES → CCO → Определить доступные прогнозы → Запустить прогноз. Исчезают таблица и выбор модели, нет результата или сообщения об ошибке. При повторном запуске обработчик завершается на проверке первой кнопки.",publication_readiness/verification/live_46bb630/REPORT.md#live-46-ui-run | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+LIVE-46-UI-LEGACY,completed,"Подбор предлагает запустить Stacking для CCO. Функция прогноза отклоняет этот же пакет из-за старой схемы xTB. Ограничение по единицам корректно, ошибочно предложение запуска.",publication_readiness/verification/live_46bb630/REPORT.md#live-46-ui-legacy | 1dbf27d publication_readiness/verification/fix_c2741e0/REPORT.md
+AUD891-XTB-PREFIX,completed,При расчёте xTB цель xtb_reference переименована в xtb_reference@bohr_v1 и включена в descriptor_cols. Исходная колонка исчезает. Для y на тех же строках цель сохранена.,publication_readiness/verification/audit_89176f4/REPORT.md#aud891-xtb-prefix | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-XTB-OVERWRITE,completed,"При target_col=xtb_gradient_norm значения [123,456,789] молча заменены нормами градиента [0.01957,0.01434,0.01898]. В итоговом X есть точная копия подменённого y. При имени xtb_energy_hartree сборка завершается bundle_target_missing.",publication_readiness/verification/audit_89176f4/REPORT.md#aud891-xtb-overwrite | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-XTB-BUNDLE,completed,Сборка из готовой xTB-таблицы с сохранённой целью xtb_reference включает эту же колонку в X. В контроле y в X отсутствует. Проверена отдельно от переименования при генерации.,publication_readiness/verification/audit_89176f4/REPORT.md#aud891-xtb-bundle | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-QUANTILE,completed,Для 149 абсолютных остатков от 1 до 149 и alpha=0.18 функция выбирает 124 вместо ceil(150 × 0.82) = 123. Ещё три воспроизведения на других уровнях в журнале.,publication_readiness/verification/audit_89176f4/REPORT.md#aud891-quantile | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-CONSENSUS,completed,"При добавлении KNN с неуспешной CV и весом 0 к одной валидной модели стандартное отклонение меняется с NaN на 0, максимум становится 5.5. Число валидных моделей не изменилось.",publication_readiness/verification/audit_89176f4/REPORT.md#aud891-consensus | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-LEVERAGE-LENGTH,completed,При одном значении leverage для двух и трёх прогнозов uncertainty_full_analysis доходит до расчёта надёжности и падает с IndexError вместо проверки соответствия входов.,publication_readiness/verification/audit_89176f4/REPORT.md#aud891-leverage-length | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+AUD891-UI-SESSION,completed,"Для LinearRegression только в сессии подбор по CCCC показывает действие «Прогноз», но одновременно сообщает об отсутствии доступного запуска. Кнопка отсутствует. При наличии файла в каталоге запуск работает.",publication_readiness/verification/audit_89176f4/REPORT.md#aud891-ui-session | ff3d9d6 publication_readiness/verification/fix_f23a790/REPORT.md
+BA86-JOIN-ORDER,completed,При обратном порядке источника xTB этанолу присвоена энергия бутана −13.664814 вместо −11.393352 Ha. Исходные индексы различимы. При одинаковой цели для всех строк перестановка сохраняется.,publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-order | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-JOIN-TARGET,completed,"При одинаковом порядке и идентичности молекул сборка молча принимает несовместимые цели [11,22,33,44] и [111,222,333,444]. В результате остаётся только первая версия.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-target | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-JOIN-MEDIAN,completed,При LEFT пропуск энергии во второй обучающей строке заполняется до разделения выборки. Замена только доступной контрольной строки меняет значение с −10.946977 до −12.529083. Медиана по обучающим строкам −11.393352.,publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-median | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-JOIN-COUNTS,completed,В отчёте LEFT поле rows_after_xtb_inner_join равно 4 при двух совпадениях и даже при полном отсутствии совпадений. В последнем случае все энергии заполнены нулями.,publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-counts | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-JOIN-IDS,completed,"При успешном INNER для всех четырёх строк из результата исчезают record_ids aa–dd и source_indices 10,20,30,40. Сохраняются только позиции.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-ids | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-JOIN-CHARGE,completed,"При добавлении xTB к RDKit с MaxPartialCharge признак сохранён, но четыре записи rdkit_charge_diagnostics утрачены на выходе сборки.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-join-charge | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-METRIC-R2,completed,"На [0,1,2,3,4] с ошибкой +1 R² равен 0.5. При масштабировании обеих величин на 1e-170 получается 1, при 1e160 — NaN. RMSE масштабируется корректно.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-metric-r2 | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-CONSENSUS-ID,completed,"qspr_consensus_predictions учитывает повторное имя модели дважды. При [a,b,a] среднее прогнозов 1 и 7 меняется с 4 на 3, но в таблице по-прежнему только два столбца участников.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-consensus-id | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+BA86-UI-LABEL,completed,"Подбор по SMILES создаёт одинаковые подписи разных пакетов с одним свойством, методом и источником. В AppTest выбор B дважды оставляет A и даёт 5 вместо 50. С разными именами методов B даёт 50.",publication_readiness/verification/audit_ba86062/REPORT.md#ba86-ui-label | 3599057 publication_readiness/verification/fix_8ec5823/REPORT.md
+E06-JOIN-LEAK,completed,"При объединении RDKit и xTB с целью RDKit::MolWt приложение заменяет массы 46.069, 30.070, 44.097, 58.124 значениями цели 11, 22, 33, 44 в матрице признаков.",publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-join-leak | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+E06-CONS-SPREAD,completed,Consensus_std для двух конечных прогнозов 1e-180 и 3e-180 равен нулю вместо 1.4142e-180. При множителе 1e160 для пары 1 и 3 получается inf вместо 1.4142e160.,publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-cons-spread | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+E06-CONS-MEAN,completed,Равновесное среднее двух одинаковых конечных прогнозов 1e308 равно inf вместо 1e308.,publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-cons-mean | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+E06-PEARSON,completed,"Для y = [0,1,2,3,4] и прогноза y+1 после умножения обоих массивов на 1e160 или 1e-180 Pearson_r становится NaN вместо 1.",publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-pearson | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+E06-TARGET-SD,completed,"Для [0,1,2,3,4] при масштабировании на 1e160 или 1e-180 target_sd становится inf или 0 вместо 1.58114 × масштаб.",publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-target-sd | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+E06-RESIDUAL,completed,"При y = [1e308,0,0,0,0] и прогнозе −y вычитание переполняется. MAE и RMSE равны inf вместо 4e307 и 8.94427e307.",publication_readiness/verification/audit_06e8c7e/REPORT.md#e06-residual | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+M62-TABLE-SHAPE,completed,"qspr_prediction_table принимает цель формы (2,2) и четыре скалярных прогноза. Вместо отказа формирует четыре строки с нулевыми ошибками и экспортирует их в CSV.",publication_readiness/verification/matrix_62b856e/REPORT.md | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+U9-SAME-FILE,completed,Замена загруженного CSV другим содержимым с тем же именем и размером сохраняет предыдущую таблицу в сессии.,publication_readiness/verification/audit_9b404b4_upload/REPORT.md | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+B663-EXPANDER,completed,После загрузки CSV и применения QC страница прерывается StreamlitAPIException из-за вложенных expander в структурном аудите.,publication_readiness/verification/audit_663e95f/REPORT.md | 45b1cd0 publication_readiness/verification/audit_663e95f/FIX_REPORT.md
+AS0-CHARGE-SPECTRAL,pending,"При совместной сборке RDKit, xTB и IR интерфейс теряет записи rdkit_charge_diagnostics при добавлении спектров.",publication_readiness/verification/all_sources_0ba3b38/REPORT.md
+C82-SOURCE-INDEX,completed,Отчёт покрытия показывает индекс DataFrame вместо исходной колонки source_index.,publication_readiness/verification/coverage_82e1c5d/REPORT.md | 06c8ec9 publication_readiness/verification/coverage_options_a8a44f5/REPORT.md
+C82-EMPTY-SPECTRAL,completed,Отчёт покрытия помечает спектральный блок как доступный при полностью пропущенных значениях и не показывает причину исключения.,publication_readiness/verification/coverage_82e1c5d/REPORT.md | 06c8ec9 publication_readiness/verification/coverage_options_a8a44f5/REPORT.md
+COV-COMBINATION-SELECT,completed,Сравнение покрытий сочетаний дескрипторных блоков и выбор варианта для повторной сборки.,06c8ec9 publication_readiness/verification/coverage_options_a8a44f5/REPORT.md
+COV-TRAIN-EXPANDER,completed,После сборки матрицы блок настроек отбора признаков прерывал страницу вложенным expander.,06c8ec9 publication_readiness/verification/coverage_options_a8a44f5/full_ui.log
+REAL-SPECTRAL-COVERAGE-CHECK,completed,Браузерная проверка вариантов на четырёх реальных веществах и локальных спектрах с сопоставлением трёх сохранённых матриц. Отдельная проверка режима RDKit остаётся открытой.,publication_readiness/verification/browser_real_1a59791/REPORT.md
+
+RDKIT-MODE-HIDDEN,completed,Сброс быстрого RDKit на Mordred после скрытия молекулярного блока.,397b881 publication_readiness/verification/rdkit_mode_1ab7aa7/REPORT.md
