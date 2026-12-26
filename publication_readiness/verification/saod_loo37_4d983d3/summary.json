@@ -1,0 +1,494 @@
+[
+  {
+    "panel":"amine",
+    "case":"control",
+    "targets":0,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":0.017,
+    "delta_sigma":0.017,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":0,
+    "loo_other_alerts":0,
+    "loo_total_alerts":0,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"amine",
+    "case":"single_up",
+    "targets":1,
+    "own_status_counts":{
+      "нарушает собственный ряд":4,
+      "согласовано":3
+    },
+    "own_sigma":0.0312997415,
+    "delta_sigma":0.037065,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":3,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"amine",
+    "case":"single_down",
+    "targets":1,
+    "own_status_counts":{
+      "нарушает собственный ряд":4,
+      "согласовано":3
+    },
+    "own_sigma":0.0447166513,
+    "delta_sigma":0.037065,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":3,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"amine",
+    "case":"double_same",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":3,
+      "связано с нарушением шага":4
+    },
+    "own_sigma":0.6658790445,
+    "delta_sigma":0.037065,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":2,
+    "saod_other_alerts":2,
+    "loo_target_alerts":2,
+    "loo_other_alerts":2,
+    "loo_total_alerts":4,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"amine",
+    "case":"double_opposite",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":0.630105,
+    "delta_sigma":0.681996,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"amine",
+    "case":"swap",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":0.081543,
+    "delta_sigma":0.133434,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"control",
+    "targets":0,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.159143324,
+    "delta_sigma":0.088956,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":0,
+    "loo_other_alerts":2,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"single_up",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.4926458752,
+    "delta_sigma":0.429954,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":1,
+    "loo_other_alerts":1,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"single_down",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.1706554717,
+    "delta_sigma":0.340998,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"double_same",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.6370796337,
+    "delta_sigma":0.311346,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":1,
+    "loo_other_alerts":1,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"double_opposite",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.8483286605,
+    "delta_sigma":0.578214,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"acid",
+    "case":"swap",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":5
+    },
+    "own_sigma":0.1578336817,
+    "delta_sigma":0.289107,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"control",
+    "targets":0,
+    "own_status_counts":{
+      "согласовано":6
+    },
+    "own_sigma":0.0622,
+    "delta_sigma":0.0622,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":0,
+    "loo_other_alerts":0,
+    "loo_total_alerts":0,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"single_up",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":3,
+      "связано с нарушением шага":2,
+      "нарушает собственный ряд":1
+    },
+    "own_sigma":1.156428,
+    "delta_sigma":0.163086,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":2,
+    "loo_target_alerts":1,
+    "loo_other_alerts":2,
+    "loo_total_alerts":3,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"single_down",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":3,
+      "связано с нарушением шага":2,
+      "нарушает собственный ряд":1
+    },
+    "own_sigma":1.1596929705,
+    "delta_sigma":0.163086,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":2,
+    "loo_target_alerts":1,
+    "loo_other_alerts":2,
+    "loo_total_alerts":3,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"double_same",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":2,
+      "связано с нарушением шага":4
+    },
+    "own_sigma":1.0054733538,
+    "delta_sigma":0.163086,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":2,
+    "saod_other_alerts":2,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+      "SAOD: Theil–Sen convergence warning (1 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor."
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"double_opposite",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":6
+    },
+    "own_sigma":2.2572585,
+    "delta_sigma":4.344018,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_ESOL",
+    "case":"swap",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":6
+    },
+    "own_sigma":0.3891825,
+    "delta_sigma":0.607866,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"control",
+    "targets":0,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":0.0787349065,
+    "delta_sigma":0.059304,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":0,
+    "loo_other_alerts":1,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"single_up",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":4,
+      "нарушает собственный ряд":3
+    },
+    "own_sigma":0.2402892621,
+    "delta_sigma":0.177912,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":2,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"single_down",
+    "targets":1,
+    "own_status_counts":{
+      "согласовано":4,
+      "нарушает собственный ряд":2,
+      "связано с нарушением шага":1
+    },
+    "own_sigma":0.2292404375,
+    "delta_sigma":0.177912,
+    "internally_consistent":false,
+    "reference_status":"отклонён по собственному ряду",
+    "saod_target_alerts":1,
+    "saod_other_alerts":2,
+    "loo_target_alerts":1,
+    "loo_other_alerts":0,
+    "loo_total_alerts":1,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"double_same",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":3,
+      "связано с нарушением шага":4
+    },
+    "own_sigma":0.8482547866,
+    "delta_sigma":0.066717,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":2,
+    "saod_other_alerts":2,
+    "loo_target_alerts":2,
+    "loo_other_alerts":1,
+    "loo_total_alerts":3,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"double_opposite",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":1.0336906755,
+    "delta_sigma":1.171254,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  },
+  {
+    "panel":"ketone_FreeSolv",
+    "case":"swap",
+    "targets":2,
+    "own_status_counts":{
+      "согласовано":7
+    },
+    "own_sigma":0.288434615,
+    "delta_sigma":0.185325,
+    "internally_consistent":true,
+    "reference_status":"базовый референтный ряд",
+    "saod_target_alerts":0,
+    "saod_other_alerts":0,
+    "loo_target_alerts":2,
+    "loo_other_alerts":0,
+    "loo_total_alerts":2,
+    "warnings":[
+
+    ]
+  }
+]

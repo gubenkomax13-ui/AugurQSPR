@@ -3,9 +3,52 @@ import pandas as pd
 import streamlit as st
 
 
+def _show_experimental_loo(details, key):
+    if not isinstance(details, pd.DataFrame) or details.empty:
+        return
+    if not st.checkbox("Экспериментальная проверка нескольких отклонений по LOO", key=key + "_experiment"):
+        return
+    st.caption(
+        "Каждая точка сравнивается с линейным прогнозом по остальным; масштаб рассчитан без неё. "
+        "Он не меньше 2% диапазона оставшихся значений. "
+        "Это исследовательская подсказка, а не доказательство ошибки. Порог 3 не калиброван: "
+        "сигналы встречались и в неизменённых рядах. Результат не меняет статусы и отбор веществ."
+    )
+    if "loo_training_score" not in details:
+        st.info("Для этой диагностики повторно запустите расчёт.")
+        return
+    available = details[details["loo_training_score"].notna()]
+    if available.empty:
+        st.info("Нет подходящего ряда. Требуется не менее пяти точек с числовой координатой.")
+        return
+    threshold = st.number_input(
+        "Порог исследовательской оценки LOO", min_value=0.5, max_value=1000.0,
+        value=3.0, step=0.5, key=key + "_threshold",
+    )
+    selected = available[available["loo_training_score"].ge(threshold)]
+    st.write(f"Точек для ручной проверки: {len(selected)} из {len(available)}.")
+    if selected.empty:
+        return
+    columns = [c for c in (
+        "series_id", "record_ids", "names", "smiles", "series_coordinate",
+        "property_value", "loo_own_series_residual", "loo_training_scale",
+        "loo_training_score", "loo_rank_in_series", "own_series_status"
+    ) if c in selected]
+    st.dataframe(
+        selected.sort_values("loo_training_score", ascending=False)[columns].rename(columns={
+            "series_id": "Ряд", "record_ids": "ID записей", "names": "Вещества",
+            "smiles": "SMILES", "series_coordinate": "Координата", "property_value": "Свойство",
+            "loo_own_series_residual": "Отклонение LOO", "loo_training_scale": "Масштаб без точки",
+            "loo_training_score": "Исследовательская оценка LOO", "loo_rank_in_series": "Место LOO",
+            "own_series_status": "Статус точки",
+        }), hide_index=True, use_container_width=True,
+    )
+
+
 def show(result, key):
     edges = result.get("own_series_edges")
     details = result.get("own_series_details")
+    _show_experimental_loo(details, key)
     broken = (
         edges[edges.edge_status.eq("нарушение шага ряда")]
         if isinstance(edges, pd.DataFrame) and "edge_status" in edges

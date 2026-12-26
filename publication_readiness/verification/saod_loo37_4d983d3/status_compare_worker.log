@@ -1,0 +1,25 @@
+amine control statuses identical 7
+amine single_up statuses identical 7
+amine single_down statuses identical 7
+amine double_same statuses identical 7
+amine double_opposite statuses identical 7
+amine swap statuses identical 7
+acid control statuses identical 5
+acid single_up statuses identical 5
+acid single_down statuses identical 5
+acid double_same statuses identical 5
+acid double_opposite statuses identical 5
+acid swap statuses identical 5
+ketone_ESOL control statuses identical 7
+ketone_ESOL single_up statuses identical 7
+ketone_ESOL single_down statuses identical 7
+ketone_ESOL double_same statuses identical 7
+ketone_ESOL double_opposite statuses identical 7
+ketone_ESOL swap statuses identical 7
+ketone_FreeSolv control statuses identical 8
+ketone_FreeSolv single_up statuses identical 8
+ketone_FreeSolv single_down statuses identical 8
+ketone_FreeSolv double_same statuses identical 8
+ketone_FreeSolv double_opposite statuses identical 8
+ketone_FreeSolv swap statuses identical 8
+24 CASES PASS

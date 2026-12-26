@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.6"
+SAOD_VERSION = "3.7"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -5216,6 +5216,34 @@ def saod3_step_review(suspicion, points, details, edges):
         detail["loo_rank_in_series"] = detail.groupby("series_id")["loo_abs_residual"].rank(
             method="min", ascending=False, na_option="keep"
         )
+        detail["loo_training_scale"] = np.nan
+        detail["loo_training_score"] = np.nan
+        # Exploratory score only. It does not affect statuses or reference selection.
+        for _, group in detail.groupby("series_id", dropna=False):
+            if len(group) < 5 or not {"series_coordinate", "property_value"}.issubset(group.columns):
+                continue
+            if (
+                "coordinate_type" in group
+                and group["coordinate_type"].astype(str).str.endswith("_heuristic").any()
+            ) or (
+                "coordinate_metric_role" in group
+                and group["coordinate_metric_role"].astype(str).eq("ordinal_category_not_metric_distance").any()
+            ):
+                continue
+            x = pd.to_numeric(group["series_coordinate"], errors="coerce").to_numpy(float)
+            y = pd.to_numeric(group["property_value"], errors="coerce").to_numpy(float)
+            if not np.isfinite(x).all() or not np.isfinite(y).all():
+                continue
+            for k, idx in enumerate(group.index):
+                mask = np.arange(len(group)) != k
+                if len(np.unique(x[mask])) < 2:
+                    continue
+                fitted, _, _ = saod3_linear_fit_values(x[mask], y[mask])
+                scale = max(saod2_robust_sigma(y[mask] - fitted), float(np.ptp(y[mask])) * 0.02, 1e-6)
+                residual = detail.at[idx, "loo_own_series_residual"]
+                if np.isfinite(residual) and np.isfinite(scale) and scale > 0:
+                    detail.at[idx, "loo_training_scale"] = scale
+                    detail.at[idx, "loo_training_score"] = abs(residual) / scale
     return out, detail
 
 
