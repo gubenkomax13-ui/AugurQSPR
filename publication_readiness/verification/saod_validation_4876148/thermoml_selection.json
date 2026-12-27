@@ -1,0 +1,158 @@
+{
+  "excluded": [
+    {
+      "source": "heat",
+      "block": 1,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 2,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 3,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 4,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 5,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 6,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 7,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 8,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 9,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 10,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 11,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 12,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 13,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 14,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    },
+    {
+      "source": "heat",
+      "block": 15,
+      "reason": "no measurement within 0.11 K of 298.15 K"
+    }
+  ],
+  "selected": [
+    {
+      "group": "density_Br",
+      "carbon": 3,
+      "smiles": "CCCBr",
+      "value": 1344.5,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.4,
+      "source": "density",
+      "compound": "1-bromopropane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 4,
+      "smiles": "CCCCBr",
+      "value": 1265.7,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.3,
+      "source": "density",
+      "compound": "1-bromobutane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 5,
+      "smiles": "CCCCCBr",
+      "value": 1208.5,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.6,
+      "source": "density",
+      "compound": "1-bromopentane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 6,
+      "smiles": "CCCCCCBr",
+      "value": 1166.8,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.3,
+      "source": "density",
+      "compound": "1-bromohexane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 7,
+      "smiles": "CCCCCCCBr",
+      "value": 1132.9,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.3,
+      "source": "density",
+      "compound": "1-bromoheptane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 8,
+      "smiles": "CCCCCCCCBr",
+      "value": 1106,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.3,
+      "source": "density",
+      "compound": "1-bromooctane"
+    },
+    {
+      "group": "density_Br",
+      "carbon": 12,
+      "smiles": "CCCCCCCCCCCCBr",
+      "value": 1035.6,
+      "temperature": 298.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 1.2,
+      "source": "density",
+      "compound": "1-bromododecane"
+    }
+  ]
+}

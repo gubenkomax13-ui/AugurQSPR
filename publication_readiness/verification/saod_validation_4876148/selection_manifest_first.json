@@ -1,0 +1,12 @@
+{
+  "url": "https://zenodo.org/records/6809669/files/BigSolDB.csv?download=1",
+  "sha256": "28e02e9bd45f73c91f9f52a4f16c7ff04593cd41bb71c66aea8f6ce9801ea616",
+  "raw_bytes": 4619158,
+  "file_creation_utc": "2026-12-27T12:05:51.238432+00:00",
+  "timestamp_note": "filesystem creation time; download response timestamp not captured",
+  "python": "3.11.15",
+  "rdkit": "2024.03.5",
+  "water_unique_structures": 282,
+  "candidate_groups": [],
+  "selected": []
+}

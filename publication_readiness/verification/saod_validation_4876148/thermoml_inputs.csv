@@ -1,0 +1,8 @@
+group,carbon,smiles,value,temperature,pressure_kpa,uncertainty,source,compound
+density_Br,3,CCCBr,1344.5,298.15,101.325,1.4,density,1-bromopropane
+density_Br,4,CCCCBr,1265.7,298.15,101.325,1.3,density,1-bromobutane
+density_Br,5,CCCCCBr,1208.5,298.15,101.325,1.6,density,1-bromopentane
+density_Br,6,CCCCCCBr,1166.8,298.15,101.325,1.3,density,1-bromohexane
+density_Br,7,CCCCCCCBr,1132.9,298.15,101.325,1.3,density,1-bromoheptane
+density_Br,8,CCCCCCCCBr,1106.0,298.15,101.325,1.3,density,1-bromooctane
+density_Br,12,CCCCCCCCCCCCBr,1035.6,298.15,101.325,1.2,density,1-bromododecane
