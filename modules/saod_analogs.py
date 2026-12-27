@@ -23,6 +23,12 @@ GROUPS = {
     "нитрогруппа": "[N+](=O)[O-]",
     "алкен": "C=C",
     "алкин": "C#C",
+    "тиол": "[#6][SX2H1]",
+    "сульфид": "[#6][SX2][#6]",
+    "дисульфид": "[#6][SX2][SX2][#6]",
+    "сульфонамид": "[SX4](=[OX1])(=[OX1])[NX3]",
+    "фосфорсодержащая группа": "[#15]",
+    "гетероароматический цикл": "[n,o,s]",
 }
 QUERIES = {k: Chem.MolFromSmarts(v) for k, v in GROUPS.items()}
 
@@ -47,6 +53,24 @@ def cuts(mol):
             size = core.GetNumHeavyAtoms()
             if size >= 2 and 1 <= side.GetNumHeavyAtoms() <= min(8, size):
                 yield size, Chem.MolToSmiles(core), Chem.MolToSmiles(side)
+
+
+def hydrogen_capped_parent(core):
+    """Cap one attachment point with H, preserving specified stereochemistry."""
+    mol = Chem.MolFromSmiles(core)
+    if mol is None:
+        return None
+    marks = [a for a in mol.GetAtoms() if a.GetAtomicNum() == 0]
+    if len(marks) != 1 or marks[0].GetDegree() != 1:
+        return None
+    marks[0].SetAtomicNum(1)
+    marks[0].SetNoImplicit(True)
+    try:
+        parent = Chem.RemoveHs(mol)
+        Chem.AssignStereochemistry(parent, cleanIt=True, force=True)
+        return Chem.MolToSmiles(parent)
+    except ValueError:
+        return None
 
 
 ORDER_CHANGE = "C–C → C=C"
@@ -102,8 +126,8 @@ def compare(processed):
     """Compare unique structures within each recorded context, retaining replicate IDs."""
     pairs, inventory = [], []
     generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=True)
-    valid = processed[processed.valid_structure & np.isfinite(processed.property_value)
-                      & processed.canonical_smiles.ne("")]
+    # Topological neighbourhoods exist independently of a measured property.
+    valid = processed[processed.valid_structure & processed.canonical_smiles.ne("")]
     for ctx, block in valid.groupby("experimental_context_id"):
         nodes, fps, index = [], [], defaultdict(set)
         saturated, monoenes = defaultdict(list), []
@@ -122,7 +146,9 @@ def compare(processed):
             for size, core, side in cuts(mol):
                 index[size, core].add((i, side))
             fps.append(generator.GetCountFingerprint(mol))
-            node = dict(smiles=smi, groups=labels(mol), value=float(rows.property_value.median()),
+            values = pd.to_numeric(rows.property_value, errors="coerce")
+            values = values[np.isfinite(values)]
+            node = dict(smiles=smi, groups=labels(mol), value=float(values.median()) if len(values) else np.nan,
                         ids=", ".join(sorted(rows.record_id.astype(str))),
                         name=", ".join(sorted(set(rows.name.dropna().astype(str)))),
                         conflict=bool(rows.duplicate_conflict.any()), n=len(rows))
@@ -132,6 +158,22 @@ def compare(processed):
             for (i, a), (j, b) in combinations(sorted(index[size, core]), 2):
                 if i != j and a != b:
                     matches.setdefault((i, j), (core, a, b))
+        # Reuse the map's observed H-parent rule; no hypothetical molecule is
+        # introduced and contexts remain isolated by the enclosing loop.
+        node_by_smiles = {node["smiles"]: i for i, node in enumerate(nodes)}
+        for size, core in sorted(index, key=lambda k: (-k[0], k[1])):
+            parent = hydrogen_capped_parent(core)
+            parent_idx = node_by_smiles.get(parent)
+            if parent_idx is None:
+                continue
+            for child_idx, side in sorted(index[size, core]):
+                if child_idx == parent_idx:
+                    continue
+                if child_idx < parent_idx:
+                    key, sides = (child_idx, parent_idx), (side, "H")
+                else:
+                    key, sides = (parent_idx, child_idx), ("H", side)
+                matches.setdefault(key, (core, *sides))
         # Union of each structure's five nearest neighbours and exact single replacements.
         for i, fp in enumerate(fps):
             sims = DataStructs.BulkTanimotoSimilarity(fp, fps)
@@ -158,6 +200,7 @@ def compare(processed):
                         else "разные" if left["groups"] != right["groups"] else "одинаковые")
             pairs.append(dict(context=ctx, relation=relation, core=core,
                               change=ORDER_CHANGE if info else (f"{a} → {b}" if core else ""),
+                              delta_definition="B − A",
                               **info,
                               similarity=DataStructs.TanimotoSimilarity(fps[i], fps[j]),
                               delta=right["value"] - left["value"],
@@ -170,10 +213,13 @@ def compare(processed):
 def trends(pairs):
     if pairs.empty:
         return pd.DataFrame()
-    exact = pairs[pairs.core.ne("") & ~pairs.conflict_a & ~pairs.conflict_b]
+    numeric_delta = pd.to_numeric(pairs.delta, errors="coerce")
+    exact = pairs[pairs.core.ne("") & ~pairs.conflict_a & ~pairs.conflict_b & np.isfinite(numeric_delta)].copy()
+    exact["delta"] = numeric_delta.loc[exact.index]
     per_core = exact.groupby(["context", "change", "core"]).delta.median()
     result = per_core.groupby(level=[0, 1]).agg(
         cores="size", median="median", minimum="min", maximum="max",
         up=lambda x: int((x > 0).sum()), down=lambda x: int((x < 0).sum()),
         equal=lambda x: int((x == 0).sum())).reset_index()
+    result["delta_definition"] = "B − A"
     return result[result.cores >= 2].sort_values("cores", ascending=False)

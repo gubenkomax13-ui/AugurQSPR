@@ -26,7 +26,7 @@ class LinearNitrileEsterTest(unittest.TestCase):
             selected=m[(m.series_source=='graph_profile') & (m.series_domain==family)]
             self.assertEqual(len(selected),5)
             self.assertEqual(selected.series_id.nunique(),1)
-            self.assertEqual(z['algorithm_version'],'3.8')
+            self.assertEqual(z['algorithm_version'],'3.9')
             self.assertTrue(z['own_series_details'].loo_training_score.notna().any())
 
     def test_experimental_contexts_are_not_mixed(self):
@@ -45,6 +45,7 @@ class LinearNitrileEsterTest(unittest.TestCase):
         for result, expected in [
             ({'algorithm_version': '3.7'}, 'saod_3.7'),
             ({'algorithm_version': '3.8'}, 'saod_3.8'),
+            ({'algorithm_version': '3.9'}, 'saod_3.9'),
             ({}, 'unknown'),
             ({'grouped': True, 'grouped_results': {
                 'a': {'algorithm_version': '3.7'}, 'b': {'algorithm_version': '3.7'}}}, 'saod_3.7'),

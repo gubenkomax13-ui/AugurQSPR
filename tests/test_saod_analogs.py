@@ -20,8 +20,9 @@ class Analogs(unittest.TestCase):
         data = pd.DataFrame(dict(s=['CCCO','CCCN','CCCF','CCCl'], y=[1,2,None,3],
                                  pH=[6,7,6,6],activity_unit=['a','a','a','b']))
         pairs, nodes = compare(saod2_prepare_structures(data,'s','y'))
-        self.assertTrue(pairs.empty)
-        self.assertEqual(len(nodes),3)
+        self.assertEqual(len(nodes),4)
+        self.assertTrue(pairs.delta.isna().all())
+        self.assertTrue(trends(pairs).empty)
 
     def test_empty_series(self):
         result=run_saod2_analysis(pd.DataFrame(dict(s=['C1CC1'],y=[1])),'s','y')

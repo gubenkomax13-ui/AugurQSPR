@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.8"
+SAOD_VERSION = "3.9"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -1414,6 +1414,7 @@ def saod2_prepare_structures(
 
     df["property_value"] = saod2_to_numeric(df[property_col])
 
+    from .saod_analogs import labels as structural_labels
     rows = []
 
     for source_position, (idx, row) in enumerate(df.iterrows()):
@@ -1442,6 +1443,10 @@ def saod2_prepare_structures(
             "structure_standardization_overall": structure_standardization_overall,
             "valid_structure": mol is not None
         }
+
+        # Descriptive, multi-label structural taxonomy shared with the
+        # analogue explorer; it does not confer numerical checkability.
+        base["structural_class_labels"] = structural_labels(mol) if mol is not None else ""
 
         if mol is None:
             base.update({
@@ -3359,7 +3364,7 @@ def saod2_analysis_reason_label(reason_code):
         "missing_property": "нет целевого свойства",
         "standardization_failed": "не удалось стандартизовать",
         "unsupported_saod_mode": "не поддерживается данным SAOD-режимом",
-        "no_structural_analogs": "нет структурных аналогов",
+        "no_structural_analogs": "нет подходящей опоры для численной проверки",
         "insufficient_points": "нет достаточного числа точек",
         "calculation_failed": "расчёт завершился ошибкой",
     }
@@ -6298,6 +6303,12 @@ def run_saod2_analysis(
         ]
         if isinstance(frame, pd.DataFrame)
     )
+
+    # Existing scientific fields remain A−B. Include their convention in
+    # exports; the analogue explorer uses B−A for the same orientation.
+    for delta_frame in (rules, transformation_rules):
+        if isinstance(delta_frame, pd.DataFrame) and not delta_frame.empty:
+            delta_frame["delta_definition"] = "A − B"
 
     return {
         "status": "success" if has_series_evidence else "success_no_series",

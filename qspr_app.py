@@ -8685,6 +8685,14 @@ def saod2_ru_table(df):
     if df is None or df.empty:
         return df
 
+    # Historical result bundles used an overbroad reason label. Its code
+    # indicates insufficient numerical-series support, not absence of peers.
+    if "reason" in df.columns:
+        df = df.copy()
+        df["reason"] = df["reason"].replace(
+            "нет структурных аналогов", "нет подходящей опоры для численной проверки"
+        )
+
     rename_map = {
         "compound_id": t('saod2_ru.compound_id'),
         "name": t('saod2_ru.name'),
@@ -8742,6 +8750,8 @@ def saod2_ru_table(df):
         "value_a": t('saod2_ru.value_a'),
         "value_b": t('saod2_ru.value_b'),
         "delta_a_minus_b": "Δ = A − B",
+        "structural_class_labels": "Структурные классы и группы",
+        "chemical_class": "Класс численного ряда",
         "expected_delta": t('saod2_ru.expected_delta'),
         "delta_residual": t('saod2_ru.delta_residual'),
         "delta_change_to_previous": t('saod2_ru.delta_change_to_previous'),
@@ -8791,6 +8801,8 @@ def saod2_ru_table(df):
         "count": "Количество",
     }
 
+    from modules.saod_delta_labels import core_delta_labels
+    rename_map.update(core_delta_labels(df.columns))
     return df.rename(columns=rename_map)
 
 
@@ -12170,6 +12182,9 @@ with st.container():
 
                 with tab_v2_1:
                     show_markdown_help(t('saod_tabs.help_processed'), os.path.join(HELP_DIR, "saod2_processed.md"), expanded=False)
+                    st.caption("Структурные классы и группы описывают состав молекулы и могут сочетаться. "
+                               "Класс численного ряда задаётся более строгими правилами; его отсутствие "
+                               "не означает, что структура не распознана или у неё нет аналогов.")
                     saod2_show_table(processed)
                     st.download_button(t('saod_tabs.download_processed'), qspr_core.qspr_csv_download_bytes(processed), "saod2_processed.csv", "text/csv")
 

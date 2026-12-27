@@ -5,25 +5,7 @@ import pandas as pd
 from rdkit import Chem
 
 from .saod2_core import saod2_general_series_passport
-from .saod_analogs import QUERIES, _hydrocarbon, cuts, labels
-
-
-def _parent(core):
-    """Cap the single marked attachment with H, preserving remaining stereo."""
-    mol = Chem.MolFromSmiles(core)
-    if mol is None:
-        return None
-    marks = [a for a in mol.GetAtoms() if a.GetAtomicNum() == 0]
-    if len(marks) != 1 or marks[0].GetDegree() != 1:
-        return None
-    marks[0].SetAtomicNum(1)
-    marks[0].SetNoImplicit(True)
-    try:
-        parent = Chem.RemoveHs(mol)
-        Chem.AssignStereochemistry(parent, cleanIt=True, force=True)
-        return Chem.MolToSmiles(parent)
-    except ValueError:
-        return None
+from .saod_analogs import QUERIES, _hydrocarbon, cuts, labels, hydrogen_capped_parent
 
 
 def _family(side):
@@ -72,7 +54,7 @@ def structural_groups(processed):
     for (ctx, rule, core), members in list(buckets.items()):
         if rule != "Общее ядро":
             continue
-        parent = _parent(core)
+        parent = hydrogen_capped_parent(core)
         if (ctx, parent) in nodes and parent not in members:
             members[parent].add("H")
         for smi, sides in members.items():

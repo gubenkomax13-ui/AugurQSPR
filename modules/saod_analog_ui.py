@@ -1,4 +1,6 @@
 """Local SAOD analogue explorer."""
+import math
+import pandas as pd
 import streamlit as st
 from .saod_analogs import compare, trends, ORDER_CHANGE
 
@@ -6,12 +8,57 @@ LABEL = dict(chain="Цепь", location="Связь", position="Положени
              geometry="E/Z", constitution="Алкен без стереометок", count="Пар",
              context="Контекст", relation="Метки", core="Общее ядро", change="Замена A → B",
              similarity="Сходство", delta="Δ (B − A)", neighbors="Соседей", cores="Ядер",
-             median="Медиана Δ", minimum="Мин. Δ", maximum="Макс. Δ", up="Рост", down="Снижение",
+             median="Медиана Δ (B − A)", minimum="Мин. Δ (B − A)", maximum="Макс. Δ (B − A)", up="Рост", down="Снижение",
+             delta_definition="Направление Δ",
              equal="Без изменения", smiles="SMILES", groups="Группы", value="Свойство",
              ids="ID записей", name="Название", conflict="Конфликт", n="Измерений")
 for key in ("smiles", "groups", "value", "name", "ids", "conflict", "n"):
     for side in ("a", "b"):
         LABEL[key + "_" + side] = LABEL[key] + " " + side.upper()
+
+
+def _value_text(value, *, signed=False):
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        return "нет значения"
+    return format(value, "+.5g" if signed else ".6g") if math.isfinite(value) else "нет значения"
+
+
+def _uncheckable_neighbor_rows(data, nodes, suspicion):
+    """Link unchecked records to candidate counts without parsing compound IDs."""
+    if not isinstance(data, pd.DataFrame) or not isinstance(nodes, pd.DataFrame) or not isinstance(suspicion, pd.DataFrame):
+        return None
+    if not {'record_id', 'experimental_context_id', 'canonical_smiles'}.issubset(data.columns):
+        return None
+    if not {'context', 'smiles', 'neighbors'}.issubset(nodes.columns):
+        return None
+    if not {'record_id', 'final_status_code'}.issubset(suspicion.columns):
+        return None
+    statuses = suspicion[['record_id', 'final_status_code']].copy()
+    statuses['record_id'] = statuses.record_id.astype(str)
+    if statuses.record_id.duplicated().any() or nodes.duplicated(['context', 'smiles']).any():
+        return None
+    columns = ['record_id', 'experimental_context_id', 'canonical_smiles']
+    columns += [c for c in ('name', 'property_value', 'structural_class_labels') if c in data.columns]
+    rows = data[columns].copy()
+    rows['record_id'] = rows.record_id.astype(str)
+    if rows.record_id.duplicated().any():
+        return None
+    rows = rows.merge(statuses, on='record_id', how='left', validate='one_to_one')
+    rows = rows[rows.final_status_code.eq('UNCHECKABLE')]
+    rows = rows.merge(nodes[['context', 'smiles', 'neighbors']],
+                      left_on=['experimental_context_id', 'canonical_smiles'],
+                      right_on=['context', 'smiles'], how='left', validate='many_to_one')
+    rows['neighbors'] = pd.to_numeric(rows.neighbors, errors='coerce').fillna(0).astype(int)
+    return rows
+
+
+def _uncheckable_neighbor_counts(data, nodes, suspicion):
+    rows = _uncheckable_neighbor_rows(data, nodes, suspicion)
+    if rows is None:
+        return None
+    return int(rows.neighbors.gt(0).sum()), len(rows)
 
 
 @st.cache_data(max_entries=4, show_spinner=False)
@@ -28,14 +75,46 @@ def show(result, key):
         return
     st.caption("Свойство в шкале расчёта SAOD · " + result.get("analog_property", "сохранённый расчёт"))
     st.caption("Сравнение внутри указанного контекста. CTX_DEFAULT означает, что условия не заданы. "
-               "Для повторных измерений используется медиана. Кандидаты не влияют на тревоги SAOD.")
+               "Для повторных измерений используется медиана. Кандидаты не влияют на тревоги SAOD. "
+               "Здесь Δ = B − A; в таблицах основных правил SAOD Δ = A − B.")
+    if result.get('algorithm_version'):
+        st.caption(f"Численные статусы сохранены из SAOD {result['algorithm_version']}; "
+                   "структурные аналоги строятся текущими правилами.")
     with st.spinner("Поиск общих ядер и структурных замен…"):
         pairs, nodes = _analyse(data[["experimental_context_id", "valid_structure", "canonical_smiles",
                                       "property_value", "record_id", "name", "duplicate_conflict"]])
     if nodes.empty:
-        st.info("Нет распознанных структур с конечным значением свойства.")
+        st.info("Нет распознанных структур в указанном контексте.")
         return
     st.write(f"Структур с соседями внутри своего контекста — {sum(nodes.neighbors > 0)} из {len(nodes)}.")
+    support = _uncheckable_neighbor_rows(data, nodes, result.get('suspicion'))
+    if support is not None:
+        candidate_rows = support[support.neighbors.gt(0)]
+        st.caption(f"Из {len(support)} записей со статусом «непроверяемо» структурные соседи найдены для {len(candidate_rows)}. "
+                   "Наличие соседей само по себе не проверяет достоверность свойства.")
+        if not candidate_rows.empty:
+            with st.expander("Непроверяемые записи с найденными структурными соседями"):
+                fields = {'record_id': 'ID записи', 'name': 'Название', 'canonical_smiles': 'SMILES',
+                          'property_value': 'Свойство', 'structural_class_labels': 'Структурные классы и группы',
+                          'experimental_context_id': 'Контекст', 'neighbors': 'Структурных соседей'}
+                st.dataframe(candidate_rows[[c for c in fields if c in candidate_rows]].rename(columns=fields),
+                             hide_index=True, use_container_width=True)
+                choices = candidate_rows.set_index('record_id')
+                selected = st.selectbox("Показать пары для записи", [None] + choices.index.tolist(),
+                                        format_func=lambda rid: "Выберите запись" if rid is None else
+                                        f"{rid} · {choices.loc[rid, 'name']}" if 'name' in choices else rid,
+                                        key=key + '_uncheckable_record')
+                if selected is not None and not pairs.empty:
+                    rec = choices.loc[selected]
+                    related = pairs[pairs.context.eq(rec.experimental_context_id) &
+                                    (pairs.smiles_a.eq(rec.canonical_smiles) | pairs.smiles_b.eq(rec.canonical_smiles))]
+                    fields = ['ids_a', 'name_a', 'smiles_a', 'value_a', 'ids_b', 'name_b', 'smiles_b',
+                              'value_b', 'core', 'change', 'similarity', 'delta']
+                    st.dataframe(related[[c for c in fields if c in related]].rename(columns=LABEL),
+                                 hide_index=True, use_container_width=True)
+    if nodes.value.isna().any():
+        st.caption(f"Структур без измеренного свойства: {int(nodes.value.isna().sum())}. "
+                   "Их аналоги показаны, но разность свойства и закономерности по ним не рассчитываются.")
     with st.expander("Все структуры и число соседей"):
         st.dataframe(nodes.rename(columns=LABEL), hide_index=True, use_container_width=True)
     if pairs.empty:
@@ -44,6 +123,7 @@ def show(result, key):
     st.caption("Алканы и моноалкены с одинаковым скелетом сопоставляются без порога. "
                "Другие пары по одному разрезу связи или по сходству Morgan ≥ 0,50 (до пяти ближайших "
                "от каждой структуры, с учётом стереохимии и числа фрагментов). "
+               "H в замене означает реально присутствующее соединение без заместителя. "
                "Разные метки указывают на различие распознанных групп. * обозначает место соединения.")
     mode = st.radio("Показать пары", ["Все", "Разные группы", "Одна замена", ORDER_CHANGE], horizontal=True, key=key+"_mode")
     if mode == "Разные группы":
@@ -64,7 +144,7 @@ def show(result, key):
             choice = col.selectbox(LABEL[field], ["Все"] + options, key=key+"_"+field)
             if choice != "Все":
                 pairs = pairs[pairs[field].eq(choice)]
-        clean = pairs[~pairs.conflict_a & ~pairs.conflict_b]
+        clean = pairs[~pairs.conflict_a & ~pairs.conflict_b & pairs.delta.notna()]
         if not clean.empty:
             summary = clean.groupby(["context","chain","location"]).delta.agg(
                 count="size", median="median", up=lambda x: (x > 0).sum(),
@@ -103,16 +183,16 @@ def show(result, key):
     if st.checkbox("Сравнить структуры A и B", key=key+"_draw"):
         from rdkit import Chem
         from rdkit.Chem import Draw
-        choices = {i: f"{r.ids_a} → {r.ids_b}  ·  Δ {r.delta:+.5g}" for i, r in view.iterrows()}
+        choices = {i: f"{r.ids_a} → {r.ids_b}  ·  Δ {_value_text(r.delta, signed=True)}" for i, r in view.iterrows()}
         idx = st.selectbox("Пара", list(choices), format_func=choices.get, key=key+"_pair")
         row = view.loc[idx]
         for column, side in zip(st.columns(2), ("a", "b")):
             mol = Chem.MolFromSmiles(row["smiles_"+side])
             column.image(Draw.MolToImage(mol, size=(440, 260)),
-                         caption=f"{side.upper()} · {row['name_'+side]} · {row['value_'+side]:.6g}")
+                         caption=f"{side.upper()} · {row['name_'+side]} · {_value_text(row['value_'+side])}")
             column.write(row["groups_"+side])
             column.code(row["smiles_"+side])
-        st.write(row.change or "Сходство без выделенной замены", f"Δ = {row.delta:+.6g}")
+        st.write(row.change or "Сходство без выделенной замены", f"Δ (B − A) = {_value_text(row.delta, signed=True)}")
         if row.conflict_a or row.conflict_b:
             st.warning("Есть конфликт измерений. Пара исключена из сводки замен.")
     st.download_button("Скачать выбранные пары CSV", view.to_csv(index=False).encode("utf-8-sig"),
