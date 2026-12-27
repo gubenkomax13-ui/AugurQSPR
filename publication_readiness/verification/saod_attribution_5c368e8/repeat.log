@@ -1,0 +1,18 @@
+base 5c368e8 3.11.15 2024.03.5 input ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72 protocol ea8d14be84d3012c1b82ee68b750cb78e85f7fabc1486d3c8ce99fdc6ab57598
+panel amine molecules 7 candidate pairs 20 eligible edges 20
+{"panel": "amine", "case": "control", "targets": 0, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 0, "target_eligible": 0}
+{"panel": "amine", "case": "first_up", "targets": 1, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 1, "saod_other": 3, "loo_target": 1, "loo_other": 0, "target_eligible": 1}
+{"panel": "amine", "case": "first_down", "targets": 1, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 1, "saod_other": 3, "loo_target": 1, "loo_other": 0, "target_eligible": 1}
+{"panel": "amine", "case": "second_up", "targets": 1, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 5, "target_eligible": 1}
+{"panel": "amine", "case": "second_down", "targets": 1, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 1, "saod_other": 3, "loo_target": 1, "loo_other": 6, "target_eligible": 1}
+{"panel": "amine", "case": "opposite", "targets": 2, "transfer_eligible": 6, "transfer_target": 2, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0, "target_eligible": 2}
+{"panel": "amine", "case": "swap", "targets": 2, "transfer_eligible": 6, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0, "target_eligible": 2}
+panel acid molecules 5 candidate pairs 13 eligible edges 13
+{"panel": "acid", "case": "control", "targets": 0, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 2, "target_eligible": 0}
+{"panel": "acid", "case": "first_up", "targets": 1, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 1, "loo_other": 2, "target_eligible": 1}
+{"panel": "acid", "case": "first_down", "targets": 1, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 1, "target_eligible": 1}
+{"panel": "acid", "case": "second_up", "targets": 1, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 1, "target_eligible": 1}
+{"panel": "acid", "case": "second_down", "targets": 1, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 0, "target_eligible": 1}
+{"panel": "acid", "case": "opposite", "targets": 2, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 1, "loo_other": 0, "target_eligible": 2}
+{"panel": "acid", "case": "swap", "targets": 2, "transfer_eligible": 5, "transfer_target": 0, "transfer_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 1, "loo_other": 0, "target_eligible": 2}
+PASS

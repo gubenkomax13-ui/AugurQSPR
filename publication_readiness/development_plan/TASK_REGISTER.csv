@@ -421,3 +421,5 @@ SAOD-GROUPS-COVERAGE,completed,Проверить пропуски и посто
 SAOD-GROUPS-TRANSFER,pending,Проверить повторяемость замен на независимых ядрах и локализацию ошибок,publication_readiness/development_plan/SAOD.md
 SAOD-TRANSFER-PILOT,completed,Пилот переноса структурных замен и искусственных ошибок,publication_readiness/verification/saod_transfer_904d48f/REPORT.md
 SAOD-TRANSFER-VALIDATION,pending,Независимая проверка локализации ошибок и сравнение с действующим SAOD,publication_readiness/verification/saod_transfer_904d48f/REPORT.md
+SAOD-ATTRIBUTION-PILOT,completed,Пилот локализации по нескольким соседям и сравнение SAOD,publication_readiness/verification/saod_attribution_5c368e8/REPORT.md
+SAOD-ATTRIBUTION-CALIBRATION,pending,Калибровка на независимых данных и проверка загрязнения опоры,publication_readiness/verification/saod_attribution_5c368e8/REPORT.md

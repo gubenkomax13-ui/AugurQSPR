@@ -1,0 +1,15 @@
+panel,case,targets,transfer_eligible,transfer_target,transfer_other,saod_target,saod_other,loo_target,loo_other,target_eligible
+amine,control,0,6,0,0,0,0,0,0,0
+amine,first_up,1,6,0,0,1,3,1,0,1
+amine,first_down,1,6,0,0,1,3,1,0,1
+amine,second_up,1,6,0,0,1,2,1,5,1
+amine,second_down,1,6,0,0,1,3,1,6,1
+amine,opposite,2,6,2,0,0,0,2,0,2
+amine,swap,2,6,0,0,0,0,2,0,2
+acid,control,0,5,0,0,0,0,0,2,0
+acid,first_up,1,5,0,0,0,0,1,2,1
+acid,first_down,1,5,0,0,0,0,0,1,1
+acid,second_up,1,5,0,0,0,0,0,1,1
+acid,second_down,1,5,0,0,0,0,0,0,1
+acid,opposite,2,5,0,0,0,0,1,0,2
+acid,swap,2,5,0,0,0,0,1,0,2
