@@ -416,3 +416,5 @@ SAOD-MULTI-EDGE-STATUS,completed,Нарушение шагов и диагноз
 SAOD-LOO-MULTI-THRESHOLD,pending,Независимая проверка и согласование интерпретации LOO диагностики,publication_readiness/verification/saod_multi_masking_16ef4a3/REPORT.md
 SAOD-STEP-REFERENCE-CRITERION,pending,Оценить научные последствия нарушения шагов для опорного ряда,publication_readiness/verification/saod_step_fix_b9af6eb/REPORT.md
 SAOD-LOO-EXPLORATORY-37,completed,Экспериментальная LOO диагностика с пользовательским порогом и проверка статусов,publication_readiness/verification/saod_loo37_4d983d3/REPORT.md
+SAOD-GROUPS-V1,completed,Карта перекрывающихся структурных групп и повторная проверка FreeSolv и ESOL,publication_readiness/verification/saod_groups_580a250/REPORT.md
+SAOD-GROUPS-COVERAGE,pending,Проверить пропуски и постоянство структурных факторов внутри групп,publication_readiness/development_plan/SAOD.md

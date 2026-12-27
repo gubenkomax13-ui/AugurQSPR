@@ -1,0 +1,25 @@
+580a250 + map 3.11.15 2024.03.5 2.2.2
+PROTOCOL.md 5fad181e39184a7944dc6e2cb442231c095019fd184bf820e1af36bad83fd809
+check.py 20aaa872b2ef85f07cc9d0d425f9a99b3b5322f3e9b0dd3f85e49e88c726b456
+saod_groups.py d074ec17134d07736ec1e06f4c8058ecda252da045b21b40fbfd8b1aceafd4e4
+FreeSolv ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72
+rows valid unique uncovered multiple 642 642 642 162 314
+rule
+Общее ядро             274
+Профиль ряда            22
+Скелет углеводорода     11
+Без стереометок          3
+Name: count, dtype: int64
+linear 10 10 1
+halo 4 4 1
+ESOL 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189
+rows valid unique uncovered multiple 1128 1128 1117 414 423
+rule
+Общее ядро             459
+Профиль ряда            24
+Скелет углеводорода     11
+Без стереометок          2
+Name: count, dtype: int64
+linear 13 13 1
+halo 4 4 1
+PASS

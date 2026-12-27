@@ -23,6 +23,7 @@ def show(result, key):
     data = result.get("processed")
     if data is None or data.empty or result.get("status") == "failed":
         return
+    _show_map(data, key)
     if not st.checkbox("Структурные аналоги и изменения свойства", key=key):
         return
     st.caption("Свойство в шкале расчёта SAOD · " + result.get("analog_property", "сохранённый расчёт"))
@@ -116,3 +117,41 @@ def show(result, key):
             st.warning("Есть конфликт измерений. Пара исключена из сводки замен.")
     st.download_button("Скачать выбранные пары CSV", view.to_csv(index=False).encode("utf-8-sig"),
                        "saod_pairs.csv", "text/csv", key=key+"_csv")
+
+@st.cache_data(max_entries=3, show_spinner=False)
+def _map_structures(data):
+    from .saod_groups import structural_groups
+    return structural_groups(data)
+
+
+def _show_map(data, key):
+    if not st.checkbox("Карта структурно родственных групп", key=key + "_map"):
+        return
+    columns = ["experimental_context_id", "valid_structure", "canonical_smiles", "record_id", "name"]
+    if not set(columns).issubset(data.columns):
+        st.info("Для карты повторите расчёт SAOD.")
+        return
+    with st.spinner("Поиск пересекающихся групп…"):
+        members, nodes = _map_structures(data[columns])
+    fields = dict(context="Контекст", rule="Правило", common="Общее", size="Структур",
+                  smiles="SMILES", variation="Вариант", classes="Метки", count="Групп",
+                  ids="ID записей", names="Названия")
+    keys = ["rule", "context", "common"]
+    groups = members.drop_duplicates(keys).sort_values("size", ascending=False)
+    covered = int(nodes["count"].gt(0).sum())
+    st.write(f"Групп — {len(groups)}. В группах — {covered} из {len(nodes)} структур с учётом контекста.")
+    st.caption("Показаны совпадения от двух структур в одном контексте, включая записи без свойства. "
+               "Профиль ряда, ядро с одной точкой замены, насыщенный скелет алканов и моноалкенов "
+               "или связность без стереометок. Неизвестная геометрия не подтверждает изомерию. "
+               "Группы могут пересекаться. Карта не меняет оценку выбросов.")
+    if not groups.empty:
+        options = [tuple(row) for row in groups[keys + ["size"]].itertuples(index=False, name=None)]
+        chosen = st.selectbox("Группа", options, key=key + "_group",
+                              format_func=lambda g: f"{g[0]} · {g[2]} · {g[3]} · {g[1]}")
+        selected = members[(members.rule == chosen[0]) & (members.context == chosen[1])
+                           & (members.common == chosen[2])]
+        st.dataframe(selected.drop(columns=keys + ["size"]).rename(columns=fields), hide_index=True)
+        st.download_button("Скачать состав всех групп", members.rename(columns=fields).to_csv(
+            index=False).encode("utf-8-sig"), "saod_groups.csv", "text/csv", key=key + "_csv")
+    with st.expander(f"Охват по веществам · без группы — {len(nodes) - covered}"):
+        st.dataframe(nodes.sort_values("count").rename(columns=fields), hide_index=True)
