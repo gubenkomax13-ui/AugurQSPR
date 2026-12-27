@@ -1,0 +1,16 @@
+group,carbon,smiles,value,cas,reference,url
+ester_bp,3,CC(=O)OC,330.05,79209,"Wisniak and Tamir 1991",https://webbook.nist.gov/cgi/cbook.cgi?ID=C79209&Type=TBOIL
+ester_bp,4,CCC(=O)OC,351.65,554121,"Susial Ortega et al 1989",https://webbook.nist.gov/cgi/cbook.cgi?ID=C554121&Type=TBOIL
+ester_bp,5,CCCC(=O)OC,373.65,623427,"Sumrell and Ham 1956",https://webbook.nist.gov/cgi/cbook.cgi?ID=C623427&Type=TBOIL
+ester_bp,6,CCCCC(=O)OC,401.05,624248,"Hancock Watson et al 1954",https://webbook.nist.gov/cgi/cbook.cgi?ID=C624248&Type=TBOIL
+ester_bp,8,CCCCCCC(=O)OC,446.95,106730,"Bilterys and Gisseleire 1935",https://webbook.nist.gov/cgi/cbook.cgi?ID=C106730&Mask=1F&Units=SI
+ester_cp,3,CC(=O)OC,141.34,79209,"Pintos Bravo et al 1988",https://webbook.nist.gov/cgi/cbook.cgi?ID=C79209&Mask=2&Units=SI
+ester_cp,4,CCC(=O)OC,171.20,554121,"Baluja Bravo et al 1985",https://webbook.nist.gov/cgi/cbook.cgi?ID=C554121&Mask=21AF
+ester_cp,5,CCCC(=O)OC,198.16,623427,"Pintos Bravo et al 1988",https://webbook.nist.gov/cgi/cbook.cgi?ID=C623427&Mask=FFFF&Units=SI
+ester_cp,6,CCCCC(=O)OC,226.11,624248,"Pintos Bravo et al 1988",https://webbook.nist.gov/cgi/cbook.cgi?ID=C624248&Mask=FFFFF&Units=SI
+ester_cp,8,CCCCCCC(=O)OC,285.1,106730,"Fuchs 1979",https://webbook.nist.gov/cgi/cbook.cgi?ID=C106730&Mask=1F&Units=SI
+nitrile_bp,2,CC#N,354.75,75058,"Di Cave and Mazzarotta 1991",https://webbook.nist.gov/cgi/cbook.cgi?ID=C75058&Type=TBOIL
+nitrile_bp,3,CCC#N,370.45,107120,"Mato and Benito 1985",https://webbook.nist.gov/cgi/cbook.cgi?ID=C107120&Type=TBOIL
+nitrile_bp,4,CCCC#N,391.1,109740,"Mato and Benito 1985",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109740&Type=TBOIL
+nitrile_bp,5,CCCCC#N,413.6,110598,"Amaya 1961",https://webbook.nist.gov/cgi/cbook.cgi?ID=C110598&Type=TBOIL
+nitrile_bp,6,CCCCCC#N,436.3,628739,"Wright 1961",https://webbook.nist.gov/cgi/cbook.cgi?ID=C628739&Type=TBOIL

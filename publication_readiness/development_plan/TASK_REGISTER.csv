@@ -427,3 +427,6 @@ SAOD-ROBUST-LOO-DIAGNOSTIC,completed,Диагностика устойчивой
 SAOD-INDEPENDENT-BENCHMARK,pending,Найти независимые экспериментальные ряды и проверить ошибки и опорные правила,publication_readiness/verification/saod_independent_2e25e11/REPORT.md
 SAOD-NIST-ROBUST-PILOT,completed,Пилот двух рядов NIST и проверка разных искусственных сдвигов,publication_readiness/verification/saod_nist_3bc4509/REPORT.md
 SAOD-ROBUST-CONVERGENCE,pending,Разобрать сходимость устойчивой регрессии и подтвердить её на независимых источниках,publication_readiness/verification/saod_nist_3bc4509/REPORT.md
+SAOD-CONVERGENCE-INVESTIGATION,completed,Разбор сходимости пространственной медианы sklearn,publication_readiness/verification/saod_convergence_25c1f0c/REPORT.md
+SAOD-EXTERNAL-ESTER-NITRILE,completed,Экспериментальная диагностика эфиров и нитрилов из NIST,publication_readiness/verification/saod_ester_25c1f0c/REPORT.md
+SAOD-EXTERNAL-INDEPENDENCE,pending,Найти полностью независимые источники и оценить проверяемость SAOD других классов,publication_readiness/verification/saod_ester_25c1f0c/REPORT.md

@@ -1,0 +1,8 @@
+base 25c1f0c 3.11.15 rdkit 2024.03.5 scipy 1.13.1 sklearn 1.5.1 source 1dd6aea4a98162ee9a4667e4e99715b0bddb63741828ca9287442bffc5b1a2a7
+SAOD acid_cp control visible_warnings 0 reported ['SAOD: Theil–Sen convergence warning (2 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+SAOD acid_cp down visible_warnings 0 reported ['SAOD: Theil–Sen convergence warning (2 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+SAOD acid_cp up visible_warnings 0 reported ['SAOD: Theil–Sen convergence warning (1 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+SAOD alcohol_bp control visible_warnings 0 reported []
+SAOD alcohol_bp down visible_warnings 0 reported ['SAOD: Theil–Sen convergence warning (1 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+SAOD alcohol_bp up visible_warnings 0 reported ['SAOD: Theil–Sen convergence warning (1 occurrence(s)): Maximum number of iterations 300 reached in spatial median for TheilSen regressor.']
+PASS
