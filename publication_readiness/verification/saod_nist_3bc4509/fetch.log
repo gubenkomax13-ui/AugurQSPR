@@ -1,0 +1,19 @@
+alcohol_bp 4 ok 390.77
+alcohol_bp 5 ok 684.2
+alcohol_bp 6 ok 429.7
+alcohol_bp 7 ok 449.5
+alcohol_bp 8 excluded ValueError('InChI mismatch or missing')
+alcohol_bp 9 ok 488.2
+amine_bp 4 ok 351.0
+amine_bp 5 excluded ValueError('InChI mismatch or missing')
+amine_bp 6 excluded ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+amine_bp 7 excluded ValueError('InChI mismatch or missing')
+amine_bp 8 excluded ValueError('InChI mismatch or missing')
+amine_bp 9 excluded ValueError('InChI mismatch or missing')
+acid_cp 3 ok 158.6
+acid_cp 4 ok 177.7
+acid_cp 5 ok 197.0
+acid_cp 6 excluded ValueError('no exact value')
+acid_cp 7 excluded ValueError('InChI mismatch or missing')
+acid_cp 8 ok 297.92
+acid_cp 9 excluded ValueError('InChI mismatch or missing')

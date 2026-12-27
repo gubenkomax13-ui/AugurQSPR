@@ -1,0 +1,12 @@
+group,carbon,smiles,value,cas,reference,url
+alcohol_bp,4,CCCCO,390.77,71363,"Gonzalez and Ortega, 1996",https://webbook.nist.gov/cgi/cbook.cgi?ID=C71363&Type=TBOIL&Units=SI
+alcohol_bp,5,CCCCCO,410.9,71410,"Yoshikawa and Kato, 1991",https://webbook.nist.gov/cgi/cbook.cgi?ID=C71410&Type=TBOIL&Units=SI
+alcohol_bp,6,CCCCCCO,429.7,111273,"Aldrich Chemical Company Inc., 1990",https://webbook.nist.gov/cgi/cbook.cgi?ID=C111273&Type=TBOIL&Units=SI
+alcohol_bp,7,CCCCCCCO,449.5,111706,"Weast and Grasselli, 1989",https://webbook.nist.gov/cgi/cbook.cgi?ID=C111706&Type=TBOIL&Units=SI
+alcohol_bp,9,CCCCCCCCCO,488.2,143088,"Aldrich Chemical Company Inc., 1990",https://webbook.nist.gov/cgi/cbook.cgi?ID=C143088&Type=TBOIL&Units=SI
+amine_bp,4,CCCCN,351.0,109739,"Weast and Grasselli, 1989",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109739&Type=TBOIL&Units=SI
+acid_cp,3,CCC(=O)O,158.6,79094,"Biros, Sikora, et al., 1982",https://webbook.nist.gov/cgi/cbook.cgi?ID=C79094&Mask=2&Units=SI
+acid_cp,4,CCCC(=O)O,177.7,107926,"Martin and Andon, 1982",https://webbook.nist.gov/cgi/cbook.cgi?ID=C107926&Mask=2&Units=SI
+acid_cp,5,CCCCC(=O)O,197.0,109524,"Konicek and Wadso, 1971",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109524&Mask=2&Units=SI
+acid_cp,8,CCCCCCCC(=O)O,297.92,124072,"Schaake, van Miltenburg, et al., 1982",https://webbook.nist.gov/cgi/cbook.cgi?ID=C124072&Mask=2&Units=SI
+acid_cp,2,CC(=O)O,123.1,64197,"Martin and Andon, 1982",https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197&Mask=FFF

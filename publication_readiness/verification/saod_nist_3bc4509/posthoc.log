@@ -1,0 +1,14 @@
+   record_id final_status_code
+alcohol_bp_4          NO_ALERT
+alcohol_bp_5          NO_ALERT
+alcohol_bp_6          NO_ALERT
+alcohol_bp_7          NO_ALERT
+alcohol_bp_9          NO_ALERT
+alcohol_bp_4 score 1.8166389481422858
+C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\sklearn\linear_model\_theil_sen.py:128: ConvergenceWarning: Maximum number of iterations 300 reached in spatial median for TheilSen regressor.
+  warnings.warn(
+alcohol_bp_5 score 140.60818847147507
+alcohol_bp_6 score 0.08571447067364416
+alcohol_bp_7 score 0.05379266209204813
+alcohol_bp_9 score 0.004484157513089983
+PASS

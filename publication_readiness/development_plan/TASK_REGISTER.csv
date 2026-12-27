@@ -425,3 +425,5 @@ SAOD-ATTRIBUTION-PILOT,completed,Пилот локализации по неск
 SAOD-ATTRIBUTION-CALIBRATION,pending,Калибровка на независимых данных и проверка загрязнения опоры,publication_readiness/verification/saod_attribution_5c368e8/REPORT.md
 SAOD-ROBUST-LOO-DIAGNOSTIC,completed,Диагностика устойчивой регрессии на ранее изученных рядах,publication_readiness/verification/saod_independent_2e25e11/REPORT.md
 SAOD-INDEPENDENT-BENCHMARK,pending,Найти независимые экспериментальные ряды и проверить ошибки и опорные правила,publication_readiness/verification/saod_independent_2e25e11/REPORT.md
+SAOD-NIST-ROBUST-PILOT,completed,Пилот двух рядов NIST и проверка разных искусственных сдвигов,publication_readiness/verification/saod_nist_3bc4509/REPORT.md
+SAOD-ROBUST-CONVERGENCE,pending,Разобрать сходимость устойчивой регрессии и подтвердить её на независимых источниках,publication_readiness/verification/saod_nist_3bc4509/REPORT.md
