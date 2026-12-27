@@ -1,0 +1,8 @@
+test_affine_scaling_and_order (test_saod_endpoint_diagnostic.EndpointComparisons.test_affine_scaling_and_order) ... ok
+test_quadratic_and_single_endpoint_error (test_saod_endpoint_diagnostic.EndpointComparisons.test_quadratic_and_single_endpoint_error) ... ok
+test_refuses_ordinal_duplicate_and_invalid (test_saod_endpoint_diagnostic.EndpointComparisons.test_refuses_ordinal_duplicate_and_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.163s
+
+OK

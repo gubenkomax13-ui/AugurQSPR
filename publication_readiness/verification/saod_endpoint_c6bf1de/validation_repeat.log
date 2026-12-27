@@ -1,0 +1,34 @@
+revision c6bf1de plus endpoint comparison 3.11.15 2024.03.5 1.13.1 1.5.1 input_sha256 b1cb0eed6fe05d782d5722c6d4157bd4f3da28ba4ebcf2f1c59c4b0e543031bf protocol_sha256 007cc8406fd45ad0d7a26996fb0a5beab5eb35bbc34fff6db08ec269b43145c7
+{"group": "alkane_hvap", "case": "control", "targets": 0, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 0, "interval_target": 0, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_-0.25", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_+0.25", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_-0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_+0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_-1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_0_+1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_-0.25", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_+0.25", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_-0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_+0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_-1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "one_1_+1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "alkane_hvap", "case": "opposite", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 0, "interval_target": 0, "interval_other": 0}
+{"group": "alkane_hvap", "case": "same", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 2, "loo_other": 0, "interval_target": 2, "interval_other": 0}
+{"group": "alkane_hvap", "case": "swap", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 0, "interval_target": 0, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "control", "targets": 0, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 1, "interval_target": 0, "interval_other": 1}
+{"group": "nitrile_hvap_alt", "case": "one_0_-0.25", "targets": 1, "status_target": 0, "status_other": 0, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_0_+0.25", "targets": 1, "status_target": 0, "status_other": 0, "loo_target": 1, "loo_other": 1, "interval_target": 1, "interval_other": 1}
+{"group": "nitrile_hvap_alt", "case": "one_0_-0.5", "targets": 1, "status_target": 0, "status_other": 0, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_0_+0.5", "targets": 1, "status_target": 0, "status_other": 0, "loo_target": 1, "loo_other": 1, "interval_target": 1, "interval_other": 1}
+{"group": "nitrile_hvap_alt", "case": "one_0_-1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_0_+1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_-0.25", "targets": 1, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 1, "interval_target": 0, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_+0.25", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_-0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_+0.5", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_-1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "one_1_+1", "targets": 1, "status_target": 1, "status_other": 1, "loo_target": 1, "loo_other": 0, "interval_target": 1, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "opposite", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 0, "interval_target": 0, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "same", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 2, "loo_other": 0, "interval_target": 2, "interval_other": 0}
+{"group": "nitrile_hvap_alt", "case": "swap", "targets": 2, "status_target": 0, "status_other": 0, "loo_target": 0, "loo_other": 0, "interval_target": 0, "interval_other": 0}
+PASS

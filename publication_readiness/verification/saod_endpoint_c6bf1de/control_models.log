@@ -1,0 +1,12 @@
+                          source      record_ids  property_value  linear_prediction  quadratic_prediction  loo_training_score  interval_score
+    ester_bp_control_details.csv      ester_bp_3          330.05         327.238571                335.05            1.475041        0.000000
+    ester_bp_control_details.csv      ester_bp_8          446.95         446.350000                472.05            0.337245        0.000000
+    ester_cp_control_details.csv      ester_cp_3          141.34         141.639429                145.23            0.131444        0.131444
+    ester_cp_control_details.csv      ester_cp_8          285.10         282.647000                284.98            1.446856        0.070780
+  ester_hvap_control_details.csv    ester_hvap_3           32.30          31.210000                 37.40            2.535155        0.000000
+  ester_hvap_control_details.csv    ester_hvap_8           53.20          52.088571                 54.40            3.451642        0.000000
+  nitrile_bp_control_details.csv    nitrile_bp_2          354.75         347.850000                351.65            5.239180        2.353834
+  nitrile_bp_control_details.csv    nitrile_bp_6          436.30         431.775000                437.95            1.975450        0.000000
+nitrile_hvap_control_details.csv  nitrile_hvap_6           47.91          46.600000                 50.60            2.718717        0.000000
+nitrile_hvap_control_details.csv nitrile_hvap_10           66.30          65.895000                 70.80            0.616634        0.000000
+PASS

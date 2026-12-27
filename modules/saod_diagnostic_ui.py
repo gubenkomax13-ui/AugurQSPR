@@ -25,6 +25,26 @@ def _show_experimental_loo(details, key):
         "Порог исследовательской оценки LOO", min_value=0.5, max_value=1000.0,
         value=3.0, step=0.5, key=key + "_threshold",
     )
+    if st.checkbox("Сравнить прогнозы крайних веществ", key=key + "_endpoints"):
+        from .saod_endpoint_diagnostic import endpoint_comparisons
+        endpoints = endpoint_comparisons(details)
+        st.caption(
+            "Сравниваются линейный прогноз и квадратичная экстраполяция по трём ближайшим "
+            "веществам без проверяемой точки. Границы — сравнение моделей, не доверительный "
+            "интервал. Оценка показывает расстояние до границ в единицах масштаба LOO. "
+            "Она экспериментальная, не калибрована и не меняет статусы."
+        )
+        if endpoints.empty:
+            st.info("Нет крайних точек с подходящими числовыми координатами.")
+        else:
+            st.dataframe(endpoints.rename(columns={
+                "series_id": "Ряд", "record_ids": "ID записей", "names": "Вещества",
+                "series_coordinate": "Координата", "property_value": "Свойство",
+                "linear_prediction": "Линейный прогноз", "quadratic_prediction": "Квадратичный прогноз",
+                "prediction_min": "Нижний прогноз", "prediction_max": "Верхний прогноз",
+                "training_scale": "Масштаб LOO", "distance_to_interval": "Расстояние до диапазона",
+                "interval_score": "Исследовательская оценка",
+            }), hide_index=True, use_container_width=True)
     selected = available[available["loo_training_score"].ge(threshold)]
     st.write(f"Точек для ручной проверки: {len(selected)} из {len(available)}.")
     if selected.empty:

@@ -1,0 +1,21 @@
+group,source,record_id,value,status,local_status,loo_score,endpoint_score
+nitrile_hvap,first_source,nitrile_hvap_6,47.91,NO_ALERT,согласовано,2.7187165997364113,0.0
+nitrile_hvap,first_source,nitrile_hvap_7,51.9,NO_ALERT,согласовано,0.6758331391284146,
+nitrile_hvap,first_source,nitrile_hvap_8,55.7,SERIES_STEP_REVIEW,связано с нарушением шага,3.6092985318107296,
+nitrile_hvap,first_source,nitrile_hvap_9,62.0,SERIES_STEP_REVIEW,связано с нарушением шага,1.7111158566057518,
+nitrile_hvap,first_source,nitrile_hvap_10,66.3,NO_ALERT,согласовано,0.6166337643070667,0.0
+nitrile_hvap,alternative_source,nitrile_hvap_6,47.91,NO_ALERT,согласовано,2.638888888888808,2.1180555555555043
+nitrile_hvap,alternative_source,nitrile_hvap_7,51.9,NO_ALERT,согласовано,1.5303348092907185,
+nitrile_hvap,alternative_source,nitrile_hvap_8,56.8,NO_ALERT,согласовано,0.6185426862425014,
+nitrile_hvap,alternative_source,nitrile_hvap_9,62.0,NO_ALERT,согласовано,1.2817525052435235,
+nitrile_hvap,alternative_source,nitrile_hvap_10,66.3,NO_ALERT,согласовано,0.35956308869153364,0.35956308869153364
+ester_hvap,first_source,ester_hvap_3,32.3,NO_ALERT,согласовано,2.535154923549985,0.0
+ester_hvap,first_source,ester_hvap_5,40.3,NO_ALERT,согласовано,0.072525888115746,
+ester_hvap,first_source,ester_hvap_6,43.7,NO_ALERT,согласовано,2.120671478387848,
+ester_hvap,first_source,ester_hvap_7,48.4,NO_ALERT,согласовано,0.4784688995215887,
+ester_hvap,first_source,ester_hvap_8,53.2,NO_ALERT,согласовано,3.4516415261756785,0.0
+ester_hvap,alternative_source,ester_hvap_3,32.3,NO_ALERT,согласовано,0.07782585686268867,0.07782585686268867
+ester_hvap,alternative_source,ester_hvap_5,40.3,NO_ALERT,согласовано,0.47619047619046995,
+ester_hvap,alternative_source,ester_hvap_6,43.7,NO_ALERT,согласовано,1.2385919165580344,
+ester_hvap,alternative_source,ester_hvap_7,48.4,NO_ALERT,согласовано,1.4201183431952429,
+ester_hvap,alternative_source,ester_hvap_8,51.8,NO_ALERT,согласовано,0.8961845607808606,0.8961845607808606

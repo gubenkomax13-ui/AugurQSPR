@@ -1,0 +1,11 @@
+group,carbon,smiles,value,cas,reference,url
+alkane_hvap,5,CCCCC,26.6,109660,"Fuchs Peacock et al 1982",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109660&Type=HVAP
+alkane_hvap,6,CCCCCC,31.4,110543,"Pashchenko Kuznetsova 2007",https://webbook.nist.gov/cgi/cbook.cgi?ID=C110543&Type=HVAP
+alkane_hvap,7,CCCCCCC,36.6,142825,"Majer Svoboda et al 1979",https://webbook.nist.gov/cgi/cbook.cgi?ID=C142825&Type=HVAP
+alkane_hvap,8,CCCCCCCC,41.5,111659,"Hossenlopp Scott 1981",https://webbook.nist.gov/cgi/cbook.cgi?ID=C111659&Type=HVAP
+alkane_hvap,9,CCCCCCCCC,46.5,111842,"Pashchenko Kuznetsova 2007",https://webbook.nist.gov/cgi/cbook.cgi?ID=C111842&Type=HVAP
+nitrile_hvap_alt,4,CCCC#N,39.33,109740,"Howard Wadso 1970",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109740&Type=HVAP
+nitrile_hvap_alt,5,CCCCC#N,43.60,110598,"Howard Wadso 1970",https://webbook.nist.gov/cgi/cbook.cgi?ID=C110598&Type=HVAP
+nitrile_hvap_alt,6,CCCCCC#N,47.91,628739,"Howard Wadso 1970",https://webbook.nist.gov/cgi/cbook.cgi?ID=C628739&Mask=4
+nitrile_hvap_alt,7,CCCCCCC#N,51.3,629083,"Heim 1933",https://webbook.nist.gov/cgi/cbook.cgi?ID=C629083&Type=HVAP
+nitrile_hvap_alt,8,CCCCCCCC#N,56.8,124129,"Stridh Sunner et al 1977",https://webbook.nist.gov/cgi/cbook.cgi?ID=C124129&Type=HVAP

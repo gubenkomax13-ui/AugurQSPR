@@ -1,0 +1,13 @@
+rdkit 2024.03.5 input b1cb0eed6fe05d782d5722c6d4157bd4f3da28ba4ebcf2f1c59c4b0e543031bf
+source inputs.csv sha 992ab96ec0ea8908eb5f0cbcb753f3ae27bb26eac47892393f25bfade8eafff9
+alkane_hvap overlap CAS
+nitrile_hvap_alt overlap CAS 109740,110598,628739
+source independent.csv sha 7886c7a84c2e10c639890058c5cdaf84871fa8f7a690b516162b087271d66f99
+alkane_hvap overlap CAS
+nitrile_hvap_alt overlap CAS 628739,629083,124129
+source ester_independent.csv sha bdac27e980fe44a40277f2a30698b28a7728a3c85a3720f787faacc0a568cdbb
+alkane_hvap overlap CAS
+nitrile_hvap_alt overlap CAS
+source 153.xlsx sha a3c6d9de7f06476394d5e0e1db6a816e37a6236457bab1581d3afd4431923ced
+alkane_hvap overlap CAS 109660,110543,142825,111659,111842
+nitrile_hvap_alt overlap CAS

@@ -432,3 +432,5 @@ SAOD-EXTERNAL-ESTER-NITRILE,completed,Экспериментальная диа�
 SAOD-EXTERNAL-INDEPENDENCE,pending,Найти полностью независимые источники и оценить проверяемость SAOD других классов,publication_readiness/verification/saod_ester_25c1f0c/REPORT.md
 SAOD-LINEAR-ESTER-NITRILE,completed,Ряды линейных нитрилов и метиловых эфиров и проверка NIST,publication_readiness/verification/saod_simple_series_74ab0a1/REPORT.md
 SAOD-ENDPOINT-CALIBRATION,pending,Калибровка крайних точек и сигналов по независимым экспериментальным рядам,publication_readiness/verification/saod_simple_series_74ab0a1/REPORT.md
+SAOD-ENDPOINT-MODEL-COMPARISON,completed,Сравнение прогнозов крайних веществ без изменения статусов,publication_readiness/verification/saod_endpoint_c6bf1de/REPORT.md
+SAOD-ENDPOINT-DOUBLE-ERROR,pending,Исследовать маскирование ошибок на обоих концах ряда и независимые данные,publication_readiness/verification/saod_endpoint_c6bf1de/REPORT.md

@@ -1,0 +1,74 @@
+file inputs.csv 992ab96ec0ea8908eb5f0cbcb753f3ae27bb26eac47892393f25bfade8eafff9
+
+GROUP ester_bp version 3.8
+ record_id final_status_code             final_status_source
+ester_bp_3          NO_ALERT fallback_checkability_no_breaks
+ester_bp_4          NO_ALERT fallback_checkability_no_breaks
+ester_bp_5          NO_ALERT fallback_checkability_no_breaks
+ester_bp_6          NO_ALERT fallback_checkability_no_breaks
+ester_bp_8          NO_ALERT fallback_checkability_no_breaks
+                                series_id record_ids  series_coordinate  property_value                prediction_method  expected_from_own_series  loo_expected_from_own_series  loo_training_scale  loo_training_score  is_series_endpoint own_series_status
+profile::CTX_DEFAULT::methyl_ester|linear ester_bp_3                3.0          330.05 theil_sen_endpoint_extrapolation                327.369252                    327.238571             1.90600            1.475041                True       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_bp_4                4.0          351.65                    interpolation                351.850000                    352.623077             2.33800            0.416201               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_bp_5                5.0          373.65                    interpolation                376.350000                    376.531356             2.33800            1.232402               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_bp_6                6.0          401.05                    interpolation                398.083333                    399.082143             2.33800            0.841684               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_bp_8                8.0          446.95 theil_sen_endpoint_extrapolation                441.704173                    446.350000             1.77912            0.337245                True       согласовано
+
+GROUP ester_cp version 3.8
+ record_id final_status_code             final_status_source
+ester_cp_3          NO_ALERT fallback_checkability_no_breaks
+ester_cp_4          NO_ALERT fallback_checkability_no_breaks
+ester_cp_5          NO_ALERT fallback_checkability_no_breaks
+ester_cp_6          NO_ALERT fallback_checkability_no_breaks
+ester_cp_8          NO_ALERT fallback_checkability_no_breaks
+                                series_id record_ids  series_coordinate  property_value                prediction_method  expected_from_own_series  loo_expected_from_own_series  loo_training_scale  loo_training_score  is_series_endpoint own_series_status
+profile::CTX_DEFAULT::methyl_ester|linear ester_cp_3                3.0          141.34 theil_sen_endpoint_extrapolation                142.308810                    141.639429              2.2780            0.131444                True       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_cp_4                4.0          171.20                    interpolation                169.750000                    169.595769              2.8752            0.557954               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_cp_5                5.0          198.16                    interpolation                198.655000                    198.791864              2.8752            0.219764               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_cp_6                6.0          226.11                    interpolation                227.140000                    227.622857              2.8752            0.526175               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_cp_8                8.0          285.10 theil_sen_endpoint_extrapolation                282.415701                    282.647000              1.6954            1.446856                True       согласовано
+
+GROUP nitrile_bp version 3.8
+   record_id  final_status_code  final_status_source
+nitrile_bp_2    REVIEW_REQUIRED  hierarchical_status
+nitrile_bp_3 SERIES_STEP_REVIEW adjacent_broken_step
+nitrile_bp_4        UNCHECKABLE fallback_uncheckable
+nitrile_bp_5        UNCHECKABLE fallback_uncheckable
+nitrile_bp_6        UNCHECKABLE fallback_uncheckable
+                           series_id   record_ids  series_coordinate  property_value                prediction_method  expected_from_own_series  loo_expected_from_own_series  loo_training_scale  loo_training_score  is_series_endpoint         own_series_status
+profile::CTX_DEFAULT::nitrile|linear nitrile_bp_2                2.0          354.75 theil_sen_endpoint_extrapolation                347.108687                    347.850000            1.317000            5.239180                True  нарушает собственный ряд
+profile::CTX_DEFAULT::nitrile|linear nitrile_bp_3                3.0          370.45                    interpolation                372.925000                    373.542857            1.767471            1.749877               False связано с нарушением шага
+profile::CTX_DEFAULT::nitrile|linear nitrile_bp_4                4.0          391.10                    interpolation                392.025000                    393.775000            2.242432            1.192901               False               согласовано
+profile::CTX_DEFAULT::nitrile|linear nitrile_bp_5                5.0          413.60                    interpolation                413.700000                    413.978571            2.872008            0.131814               False               согласовано
+profile::CTX_DEFAULT::nitrile|linear nitrile_bp_6                6.0          436.30 theil_sen_endpoint_extrapolation                432.241488                    431.775000            2.290617            1.975450                True               согласовано
+file independent.csv 7886c7a84c2e10c639890058c5cdaf84871fa8f7a690b516162b087271d66f99
+
+GROUP nitrile_hvap version 3.8
+      record_id  final_status_code             final_status_source
+ nitrile_hvap_6           NO_ALERT fallback_checkability_no_breaks
+ nitrile_hvap_7           NO_ALERT fallback_checkability_no_breaks
+ nitrile_hvap_8 SERIES_STEP_REVIEW            adjacent_broken_step
+ nitrile_hvap_9 SERIES_STEP_REVIEW            adjacent_broken_step
+nitrile_hvap_10           NO_ALERT fallback_checkability_no_breaks
+                           series_id      record_ids  series_coordinate  property_value                prediction_method  expected_from_own_series  loo_expected_from_own_series  loo_training_scale  loo_training_score  is_series_endpoint         own_series_status
+profile::CTX_DEFAULT::nitrile|linear  nitrile_hvap_6                6.0           47.91 theil_sen_endpoint_extrapolation                 46.824847                     46.600000            0.481845            2.718717                True               согласовано
+profile::CTX_DEFAULT::nitrile|linear  nitrile_hvap_7                7.0           51.90                    interpolation                 51.805000                     52.148571            0.367800            0.675833               False               согласовано
+profile::CTX_DEFAULT::nitrile|linear  nitrile_hvap_8                8.0           55.70                    interpolation                 56.950000                     57.027500            0.367800            3.609299               False связано с нарушением шага
+profile::CTX_DEFAULT::nitrile|linear  nitrile_hvap_9                9.0           62.00                    interpolation                 61.000000                     61.214286            0.459182            1.711116               False связано с нарушением шага
+profile::CTX_DEFAULT::nitrile|linear nitrile_hvap_10               10.0           66.30 theil_sen_endpoint_extrapolation                 66.426808                     65.895000            0.656792            0.616634                True               согласовано
+file ester_independent.csv bdac27e980fe44a40277f2a30698b28a7728a3c85a3720f787faacc0a568cdbb
+
+GROUP ester_hvap version 3.8
+   record_id final_status_code             final_status_source
+ester_hvap_3          NO_ALERT fallback_checkability_no_breaks
+ester_hvap_5          NO_ALERT fallback_checkability_no_breaks
+ester_hvap_6          NO_ALERT fallback_checkability_no_breaks
+ester_hvap_7          NO_ALERT fallback_checkability_no_breaks
+ester_hvap_8          NO_ALERT fallback_checkability_no_breaks
+                                series_id   record_ids  series_coordinate  property_value                prediction_method  expected_from_own_series  loo_expected_from_own_series  loo_training_scale  loo_training_score  is_series_endpoint own_series_status
+profile::CTX_DEFAULT::methyl_ester|linear ester_hvap_3                3.0            32.3 theil_sen_endpoint_extrapolation                 31.049950                     31.210000            0.429954            2.535155                True       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_hvap_5                5.0            40.3                    interpolation                 39.900000                     40.264286            0.492435            0.072526               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_hvap_6                6.0            43.7                    interpolation                 44.350000                     44.586441            0.418000            2.120671               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_hvap_7                7.0            48.4                    interpolation                 48.450000                     48.600000            0.418000            0.478469               False       согласовано
+profile::CTX_DEFAULT::methyl_ester|linear ester_hvap_8                8.0            53.2 theil_sen_endpoint_extrapolation                 52.392644                     52.088571            0.322000            3.451642                True       согласовано
+PASS
