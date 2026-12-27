@@ -1,0 +1,6 @@
+group,carbon,smiles,value,cas,reference,url
+nitrile_hvap,6,CCCCCC#N,47.91,628739,"Howard and Wadso 1970",https://webbook.nist.gov/cgi/cbook.cgi?ID=C628739&Mask=4
+nitrile_hvap,7,CCCCCCC#N,51.9,629083,"Emelyanenko et al 2005",https://webbook.nist.gov/cgi/cbook.cgi?ID=C629083&Type=HVAP
+nitrile_hvap,8,CCCCCCCC#N,55.7,124129,"Emelyanenko et al 2005",https://webbook.nist.gov/cgi/cbook.cgi?ID=C124129&Type=HVAP
+nitrile_hvap,9,CCCCCCCCC#N,62.0,2243278,"Emelyanenko et al 2005",https://webbook.nist.gov/cgi/cbook.cgi?ID=C2243278&Mask=4
+nitrile_hvap,10,CCCCCCCCCC#N,66.3,1975786,"Emelyanenko et al 2005",https://webbook.nist.gov/cgi/cbook.cgi?ID=C1975786&Mask=4

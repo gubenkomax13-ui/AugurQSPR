@@ -14,7 +14,7 @@ ANALYSIS_BUNDLE_VERSION = "analysis_bundle_1"
 
 ALGORITHM_VERSIONS = {
     "chemical_space": "chemical_space_1.4",
-    "saod": "saod_3.7",
+    "saod": "saod_3.8",
     "descriptor_matrix": "descriptor_matrix_1.2",
     "validation_quality": "validation_quality_1.2",
     "xtb": "xtb_1.1",
@@ -484,8 +484,25 @@ def sync_analysis_bundle_from_session(state) -> dict[str, Any]:
         "bootstrap_models": sorted(list((_state_get(state, "bootstrap_results_dict", {}) or {}).keys())),
         "y_randomization_models": sorted(list((_state_get(state, "y_randomization_results_dict", {}) or {}).keys())),
     }
-    if _state_get(state, "saod2_result") is not None:
-        bundle["saod"] = {"ready": True, "algorithm_version": ALGORITHM_VERSIONS["saod"]}
+    saod_result = _state_get(state, "saod2_result")
+    if saod_result is not None:
+        version = None
+        if isinstance(saod_result, dict):
+            version = saod_result.get("algorithm_version")
+            if not version and saod_result.get("grouped"):
+                grouped = saod_result.get("grouped_results", {})
+                versions = {
+                    str(item.get("algorithm_version", ""))
+                    for item in grouped.values() if isinstance(item, dict)
+                } if isinstance(grouped, dict) else set()
+                if (isinstance(grouped, dict) and grouped and
+                        all(isinstance(item, dict) for item in grouped.values()) and
+                        len(versions) == 1 and "" not in versions):
+                    version = versions.pop()
+        version = str(version).strip() if version else "unknown"
+        if version != "unknown" and not version.startswith("saod_"):
+            version = "saod_" + version
+        bundle["saod"] = {"ready": True, "algorithm_version": version}
     state["analysis_bundle"] = bundle
     return bundle
 

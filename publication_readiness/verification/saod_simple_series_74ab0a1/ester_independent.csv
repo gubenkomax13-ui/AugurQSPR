@@ -1,0 +1,6 @@
+group,carbon,smiles,value,cas,reference,url
+ester_hvap,3,CC(=O)OC,32.3,79209,"Svoboda et al 1980",https://webbook.nist.gov/cgi/cbook.cgi?ID=C79209&Type=HVAP
+ester_hvap,5,CCCC(=O)OC,40.3,623427,"Verevkin Emelyanenko 2008",https://webbook.nist.gov/cgi/cbook.cgi?ID=C623427&Type=HVAP
+ester_hvap,6,CCCCC(=O)OC,43.7,624248,"Verevkin Emelyanenko 2008",https://webbook.nist.gov/cgi/cbook.cgi?ID=C624248&Type=HVAP
+ester_hvap,7,CCCCCC(=O)OC,48.4,106707,"Verevkin Emelyanenko 2008",https://webbook.nist.gov/cgi/cbook.cgi?ID=C106707&Type=HVAP
+ester_hvap,8,CCCCCCC(=O)OC,53.2,106730,"Verevkin Emelyanenko 2008",https://webbook.nist.gov/cgi/cbook.cgi?ID=C106730&Type=HVAP

@@ -1,0 +1,28 @@
+test_conditions_and_missing (test_saod_analogs.Analogs.test_conditions_and_missing) ... ok
+test_empty_series (test_saod_analogs.Analogs.test_empty_series) ... ok
+test_repeated_change_and_replicates (test_saod_analogs.Analogs.test_repeated_change_and_replicates) ... ok
+test_supported_no_alert (test_saod_analogs.Analogs.test_supported_no_alert) ... ok
+test_branch_and_wrong_skeleton (test_saod_bond_order.BondOrder.test_branch_and_wrong_skeleton) ... ok
+test_context_and_ineligible_structures (test_saod_bond_order.BondOrder.test_context_and_ineligible_structures) ... ok
+test_positions_and_stereo (test_saod_bond_order.BondOrder.test_positions_and_stereo) ... ok
+test_small_and_replicates (test_saod_bond_order.BondOrder.test_small_and_replicates) ... ok
+test_duplicates_and_context (test_saod_groups.StructuralMapTest.test_duplicates_and_context) ... ok
+test_focused_groups (test_saod_groups.StructuralMapTest.test_focused_groups) ... ok
+test_h_requires_observed_parent_in_same_context (test_saod_groups.StructuralMapTest.test_h_requires_observed_parent_in_same_context) ... ok
+test_no_forced_class_match (test_saod_groups.StructuralMapTest.test_no_forced_class_match) ... ok
+test_overlap_and_geometry (test_saod_groups.StructuralMapTest.test_overlap_and_geometry) ... ok
+test_shared_core_without_property (test_saod_groups.StructuralMapTest.test_shared_core_without_property) ... ok
+test_actual_series_and_context (test_saod_linear_nitrile_ester.LinearNitrileEsterTest.test_actual_series_and_context) ... ok
+test_fixed_class_and_exclusions (test_saod_linear_nitrile_ester.LinearNitrileEsterTest.test_fixed_class_and_exclusions) ... ok
+test_missing_value_not_scored (test_saod_loo_training.LOODiagnostic.test_missing_value_not_scored) ... ok
+test_multiple_changes_order_and_affine (test_saod_loo_training.LOODiagnostic.test_multiple_changes_order_and_affine) ... ok
+test_ordinal_coordinate_is_not_given_numeric_score (test_saod_loo_training.LOODiagnostic.test_ordinal_coordinate_is_not_given_numeric_score) ... ok
+test_short_series_returns_no_score (test_saod_loo_training.LOODiagnostic.test_short_series_returns_no_score) ... ok
+test_endpoint_review_does_not_blame_one_record_or_override_severe_status (test_saod_step_review.Steps.test_endpoint_review_does_not_blame_one_record_or_override_severe_status) ... ok
+test_full_analysis_of_two_adjacent_changes (test_saod_step_review.Steps.test_full_analysis_of_two_adjacent_changes) ... ok
+test_no_steps_keeps_existing_status (test_saod_step_review.Steps.test_no_steps_keeps_existing_status) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.774s
+
+OK

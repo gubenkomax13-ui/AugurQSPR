@@ -430,3 +430,5 @@ SAOD-ROBUST-CONVERGENCE,pending,Разобрать сходимость усто
 SAOD-CONVERGENCE-INVESTIGATION,completed,Разбор сходимости пространственной медианы sklearn,publication_readiness/verification/saod_convergence_25c1f0c/REPORT.md
 SAOD-EXTERNAL-ESTER-NITRILE,completed,Экспериментальная диагностика эфиров и нитрилов из NIST,publication_readiness/verification/saod_ester_25c1f0c/REPORT.md
 SAOD-EXTERNAL-INDEPENDENCE,pending,Найти полностью независимые источники и оценить проверяемость SAOD других классов,publication_readiness/verification/saod_ester_25c1f0c/REPORT.md
+SAOD-LINEAR-ESTER-NITRILE,completed,Ряды линейных нитрилов и метиловых эфиров и проверка NIST,publication_readiness/verification/saod_simple_series_74ab0a1/REPORT.md
+SAOD-ENDPOINT-CALIBRATION,pending,Калибровка крайних точек и сигналов по независимым экспериментальным рядам,publication_readiness/verification/saod_simple_series_74ab0a1/REPORT.md

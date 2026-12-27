@@ -1,0 +1,17 @@
+group,case,targets,saod_target,saod_other,loo_target,loo_other,loo_target_available,sklearn_unconverged,sklearn_target,sklearn_other,sklearn_target_available,scipy_target,scipy_other,scipy_target_available
+nitrile_hvap,control,0,0,2,0,1,0,0,0,1,0,0,1,0
+nitrile_hvap,one_0_-0.25,1,0,1,1,1,1,0,1,2,1,1,1,1
+nitrile_hvap,one_0_+0.25,1,0,0,1,1,1,0,1,1,1,1,1,1
+nitrile_hvap,one_0_-0.5,1,1,1,1,1,1,0,1,2,1,1,1,1
+nitrile_hvap,one_0_+0.5,1,0,0,1,0,1,0,1,1,1,1,1,1
+nitrile_hvap,one_0_-1,1,0,0,1,1,1,1,1,1,1,1,0,1
+nitrile_hvap,one_0_+1,1,0,0,1,1,1,1,1,0,1,1,1,1
+nitrile_hvap,one_1_-0.25,1,1,0,1,0,1,0,1,0,1,1,2,1
+nitrile_hvap,one_1_+0.25,1,1,1,1,0,1,0,1,0,1,1,0,1
+nitrile_hvap,one_1_-0.5,1,0,0,1,0,1,0,1,0,1,1,4,1
+nitrile_hvap,one_1_+0.5,1,1,2,1,1,1,0,1,0,1,1,2,1
+nitrile_hvap,one_1_-1,1,0,0,1,1,1,0,1,0,1,1,4,1
+nitrile_hvap,one_1_+1,1,0,0,1,1,1,0,1,0,1,1,4,1
+nitrile_hvap,opposite,2,0,0,2,0,2,2,2,0,2,2,0,2
+nitrile_hvap,same,2,0,0,1,1,2,0,2,1,2,2,1,2
+nitrile_hvap,swap,2,0,0,2,0,2,0,2,0,2,2,0,2

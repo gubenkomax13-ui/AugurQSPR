@@ -45,7 +45,7 @@ from sklearn.linear_model import LinearRegression, TheilSenRegressor
 from sklearn.isotonic import IsotonicRegression
 
 
-SAOD_VERSION = "3.7"
+SAOD_VERSION = "3.8"
 
 
 def _saod_stable_record_id(row, row_position, smiles_col, property_col):
@@ -1160,6 +1160,32 @@ def saod2_general_series_passport(mol):
     if mol is None:
         result["series_reason"] = "invalid structure"
         return result
+
+    # Only exact, neutral, unlabelled linear structures are admitted. This
+    # preserves the fixed methyl group and avoids merging positional isomers.
+    carbon_count = sum(atom.GetAtomicNum() == 6 for atom in mol.GetAtoms())
+    smiles = Chem.MolToSmiles(mol, canonical=True, isomericSmiles=True)
+    templates = []
+    if carbon_count >= 2:
+        templates.append(("nitrile", "C" * carbon_count + "#N"))
+    if carbon_count >= 3:
+        templates.append(("methyl_ester", "C" * (carbon_count - 2) + "C(=O)OC"))
+    for family, template in templates:
+        candidate = Chem.MolFromSmiles(template)
+        if candidate is not None and smiles == Chem.MolToSmiles(
+            candidate, canonical=True, isomericSmiles=True
+        ):
+            result.update({
+                "chemical_class": family,
+                "primary_scaffold_class": "acyclic",
+                "series_pattern": f"{family}|linear",
+                "series_family": family,
+                "series_coordinate": float(carbon_count),
+                "series_complexity": 0,
+                "series_supported": True,
+                "series_reason": "exact linear single-class series",
+            })
+            return result
 
     chemical_class, details = saod2_detect_functional_class(mol)
     result["chemical_class"] = chemical_class
