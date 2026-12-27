@@ -1,0 +1,13 @@
+amine_boiling 1 ok 266.65
+amine_boiling 2 ok 290.15
+amine_boiling 3 ok 322.65
+amine_boiling 4 ok 351.0
+amine_boiling 5 ok 376.2
+amine_boiling 6 ok 405.85
+amine_boiling 7 ok 430.05
+chloro_melting 3 ok 150.2
+chloro_melting 4 ok 149.95
+chloro_melting 5 excluded ValueError('identity missing or mismatched')
+chloro_melting 6 ok 179.15
+chloro_melting 7 ok 203.65
+chloro_melting 8 excluded ValueError('identity missing or mismatched')

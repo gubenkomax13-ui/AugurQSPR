@@ -1,0 +1,12 @@
+group,carbon,smiles,value,cas,reference,comment,url
+amine_boiling,1,CN,266.65,74895,"Holmberg, 1962",Uncertainty assigned by TRC = 0.5 K; not certain that this was measured; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C74895&Type=TBOIL&Units=SI
+amine_boiling,2,CCN,290.15,75047,"Anderson and Shimanskaya, 1969",Uncertainty assigned by TRC = 1. K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C75047&Type=TBOIL&Units=SI
+amine_boiling,3,CCCN,322.65,107108,"Sudaricov, Phrolov, et al., 1963",Uncertainty assigned by TRC = 0.8 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C107108&Type=TBOIL&Units=SI
+amine_boiling,4,CCCCN,351.0,109739,"Radecki and Kaczmarek, 1977",Uncertainty assigned by TRC = 2. K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C109739&Type=TBOIL&Units=SI
+amine_boiling,5,CCCCCN,376.2,110587,"Christie and Crisp, 1967",Uncertainty assigned by TRC = 1.5 K; Extrapolated from observed vapor pressure data.; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C110587&Type=TBOIL&Units=SI
+amine_boiling,6,CCCCCCN,405.85,111262,"Sudaricov, Phrolov, et al., 1963",Uncertainty assigned by TRC = 0.8 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C111262&Type=TBOIL&Units=SI
+amine_boiling,7,CCCCCCCN,430.05,111682,"Sudaricov, Phrolov, et al., 1963",Uncertainty assigned by TRC = 1. K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C111682&Type=TBOIL&Units=SI
+chloro_melting,3,CCCCl,150.2,540545,"Van de Vloed, 1939",Uncertainty assigned by TRC = 0.7 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C540545&Type=TFREEZE&Units=SI
+chloro_melting,4,CCCCCl,149.95,109693,"Dreisbach and Martin, 1949",Uncertainty assigned by TRC = 0.05 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C109693&Type=TFREEZE&Units=SI
+chloro_melting,6,CCCCCCCl,179.15,544105,"Timmermans, 1952",Uncertainty assigned by TRC = 1.2 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C544105&Type=TFREEZE&Units=SI
+chloro_melting,7,CCCCCCCCl,203.65,629061,"Timmermans, 1952",Uncertainty assigned by TRC = 0.4 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C629061&Type=TFREEZE&Units=SI

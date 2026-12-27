@@ -1,0 +1,116 @@
+[
+  {
+    "group": "amine_boiling",
+    "carbon": 1,
+    "smiles": "CN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 2,
+    "smiles": "CCN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 3,
+    "smiles": "CCCN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 4,
+    "smiles": "CCCCN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 5,
+    "smiles": "CCCCCN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 6,
+    "smiles": "CCCCCCN",
+    "prior_panels": []
+  },
+  {
+    "group": "amine_boiling",
+    "carbon": 7,
+    "smiles": "CCCCCCCN",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_melting",
+    "carbon": 3,
+    "smiles": "CCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_melting",
+    "carbon": 4,
+    "smiles": "CCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_melting",
+    "carbon": 6,
+    "smiles": "CCCCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_melting",
+    "carbon": 7,
+    "smiles": "CCCCCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 1,
+    "smiles": "CCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 2,
+    "smiles": "CCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 3,
+    "smiles": "CCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 4,
+    "smiles": "CCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 5,
+    "smiles": "CCCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 6,
+    "smiles": "CCCCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 7,
+    "smiles": "CCCCCCCCl",
+    "prior_panels": []
+  },
+  {
+    "group": "chloro_boiling",
+    "carbon": 8,
+    "smiles": "CCCCCCCCCl",
+    "prior_panels": []
+  }
+]

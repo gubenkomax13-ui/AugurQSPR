@@ -1,0 +1,18 @@
+panel,case,n,reason,truth_count,status_count,status_target,status_other,loo_count,loo_target,loo_other,gain_single,gain_pair,decision,single_ties,pair_ties,single_exact,pair_exact
+amine_boiling,control,7,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0545508025546095,1.245244098097519,none,1.0,1.0,False,False
+amine_boiling,single_end,7,,1.0,3.0,1.0,2.0,1.0,1.0,0.0,4.946357425819641,6.358337880550779,ambiguous,1.0,1.0,True,False
+amine_boiling,single_inner,7,,1.0,3.0,1.0,2.0,6.0,1.0,5.0,4.197521147763344,4.62066037248627,ambiguous,1.0,1.0,True,False
+amine_boiling,opposite,7,,2.0,4.0,2.0,2.0,0.0,0.0,0.0,1.7805527801160594,12.007823535803295,two,1.0,1.0,False,True
+amine_boiling,same,7,,2.0,4.0,2.0,2.0,7.0,2.0,5.0,1.1711774725044153,5.3371938624962905,two,1.0,1.0,False,True
+amine_boiling,inner_pair,7,,2.0,0.0,0.0,0.0,2.0,2.0,0.0,3.3207671534324206,12.51767183966818,ambiguous,1.0,1.0,False,True
+amine_boiling,end_and_inner,7,,2.0,0.0,0.0,0.0,2.0,2.0,0.0,1.308711270471061,4.874799591896299,two,1.0,1.0,False,True
+amine_boiling,swap,7,,2.0,4.0,2.0,2.0,0.0,0.0,0.0,1.7481266727539317,18.62532625326225,two,1.0,1.0,False,True
+chloro_boiling,control,8,,0.0,2.0,0.0,2.0,3.0,0.0,3.0,1.0461809543152014,1.310443116357626,none,1.0,1.0,False,False
+chloro_boiling,single_end,8,,1.0,2.0,1.0,1.0,3.0,1.0,2.0,1.5190651106903577,2.451998670243916,none,1.0,1.0,True,False
+chloro_boiling,single_inner,8,,1.0,3.0,1.0,2.0,2.0,1.0,1.0,2.6634531203670004,2.553327861296368,none,1.0,1.0,True,False
+chloro_boiling,opposite,8,,2.0,0.0,0.0,0.0,1.0,1.0,0.0,2.0743374151993192,3.251375048011738,two,1.0,1.0,False,True
+chloro_boiling,same,8,,2.0,0.0,0.0,0.0,5.0,2.0,3.0,1.791429143485104,2.645652427914056,none,1.0,1.0,False,True
+chloro_boiling,inner_pair,8,,2.0,0.0,0.0,0.0,2.0,2.0,0.0,2.131053188365238,2.6071831629874964,none,1.0,1.0,False,False
+chloro_boiling,end_and_inner,8,,2.0,0.0,0.0,0.0,3.0,2.0,1.0,2.0195873606616273,2.9081968749784983,none,1.0,1.0,False,False
+chloro_boiling,swap,8,,2.0,4.0,2.0,2.0,1.0,1.0,0.0,1.6865008596410254,6.386830409634566,two,1.0,1.0,False,True
+chloro_melting,unavailable,4,fewer than five verified values,,,,,,,,,,,,,,

@@ -1,0 +1,3 @@
+# Second class follow-up, defined before fetching it
+
+The melting panel contained only four verified records, below the five-point limit. To test a second class without altering that limit, use normal boiling temperatures for linear 1-chloroalkanes C1–C8: CAS 74873, 75003, 540545, 109693, 543599, 544105, 629061, 111853. Identity and first named non-excluded numeric TRC selection follow PROTOCOL.md. This panel uses a different class but repeats boiling as a property; the requested assessment across different properties remains incomplete if melting stays unavailable. Run the same eight scenarios and one repeat. Budget extension: at most eight full calculations twice. This is an additional protocol after observing missingness, not a blind selection of final outcomes.

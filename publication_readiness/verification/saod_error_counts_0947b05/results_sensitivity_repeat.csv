@@ -1,0 +1,9 @@
+panel,case,n,reason,truth_count,status_count,status_target,status_other,loo_count,loo_target,loo_other,gain_single,gain_pair,decision,single_ties,pair_ties,single_exact,pair_exact
+chloro_sensitivity,control,8,,0,2,0,2,1,0,1,1.25918878179987,1.3256005765084724,none,1,1,False,False
+chloro_sensitivity,single_end,8,,1,3,1,2,1,1,0,2.6234460328660747,2.77774475749927,none,1,1,True,False
+chloro_sensitivity,single_inner,8,,1,3,1,2,3,1,2,2.211336715221772,2.580509161142932,none,1,1,True,False
+chloro_sensitivity,opposite,8,,2,4,2,2,1,1,0,1.8496156255751857,7.8359111169068845,two,1,1,False,True
+chloro_sensitivity,same,8,,2,4,2,2,8,2,6,1.2838703551948412,4.2366634365891604,two,1,1,False,True
+chloro_sensitivity,inner_pair,8,,2,0,0,0,2,2,0,2.9200570456936474,4.58951682441937,two,1,1,False,True
+chloro_sensitivity,end_and_inner,8,,2,5,2,3,2,2,0,1.7954553758574077,4.469395446203302,two,1,1,False,True
+chloro_sensitivity,swap,8,,2,4,2,2,1,1,0,1.5434460653030782,12.97477715708921,two,1,1,False,True

@@ -1,0 +1,16 @@
+{
+  "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C109693&Type=TBOIL&Units=SI",
+  "sha256": "1270f1afa4d7fbbb5fe9d71743e6ed936bbd5412f7304798d45421a1a41f92ae",
+  "retrieved_utc": "2026-12-27T11:41:59.842302+00:00",
+  "expected_inchi": "InChI=1S/C4H9Cl/c1-2-3-4-5/h2-4H2,1H3",
+  "first": [
+    381.4,
+    "Mouli, Naidu, et al., 1986",
+    "Uncertainty assigned by TRC = 0.2 K; TRC"
+  ],
+  "second": [
+    351.65,
+    "Skinner, Cussler, et al., 1968",
+    "Uncertainty assigned by TRC = 0.5 K; TRC"
+  ]
+}

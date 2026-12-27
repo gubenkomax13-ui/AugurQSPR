@@ -438,3 +438,5 @@ SAOD-DUAL-ENDPOINT-INVESTIGATION,completed,Многоэтапное исслед
 SAOD-MULTIPLE-ERROR-LOCALIZATION,pending,Различить конкурирующие причины через независимые структурные ряды и источники,publication_readiness/verification/saod_dual_endpoint_4988a52/REPORT.md
 SAOD-PAIR-HYPOTHESES,completed,Исследовать ранжирование пар и ограничение одиночных ошибок,publication_readiness/verification/saod_pair_hypotheses_7e005fc/REPORT.md
 SAOD-PAIR-INDEPENDENT-VALIDATION,pending,Независимо проверить число и локализацию ошибок и не навязывать линейность,publication_readiness/verification/saod_pair_hypotheses_7e005fc/REPORT.md
+SAOD-ERROR-COUNT-PILOT,completed,Сравнить число ошибок на рядах аминов и хлоралканов и по двум свойствам,publication_readiness/verification/saod_error_counts_0947b05/REPORT.md
+SAOD-CHLOROBUTANE-SOURCES,pending,Проверить первичные источники и условия расхождения температуры кипения 1-хлорбутана,publication_readiness/verification/saod_error_counts_0947b05/REPORT.md

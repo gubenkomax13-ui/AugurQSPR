@@ -1,0 +1,8 @@
+group,carbon,smiles,value,source_row
+chloro_hydration,1,CCl,-0.55,85
+chloro_hydration,2,CCCl,-0.63,534
+chloro_hydration,3,CCCCl,-0.33,100
+chloro_hydration,4,CCCCCl,-0.16,291
+chloro_hydration,5,CCCCCCl,-0.1,599
+chloro_hydration,6,CCCCCCCl,0.0,519
+chloro_hydration,7,CCCCCCCCl,0.29,640

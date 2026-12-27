@@ -1,0 +1,3 @@
+# Post-hoc source sensitivity
+
+After the first runs, the preselected first qualifying NIST normal-boiling value for 1-chlorobutane (381.4 K, Mouli et al. 1986) was noticed to differ markedly from other displayed values. The first alternative qualifying named TRC entry later in the same NIST table is used for a separate sensitivity run on the complete eight-point chloroalkane panel. Fetch again, retain the raw-page hash, selected reference and timestamp, and leave the initial acquisition and results unchanged. Run exactly the same eight fixed scenarios and repeat once. This is a post-hoc sensitivity check, not independent validation and not proof that either individual measurement is wrong. Values of other compounds remain unchanged. No threshold or method is adjusted.

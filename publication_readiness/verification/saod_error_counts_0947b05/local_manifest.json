@@ -1,0 +1,60 @@
+{
+  "source": "C:\\codex\\AugurQSPR\\publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+  "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72",
+  "selection": [
+    {
+      "carbon": 1,
+      "canonical": "CCl",
+      "positions": [
+        85
+      ]
+    },
+    {
+      "carbon": 2,
+      "canonical": "CCCl",
+      "positions": [
+        534
+      ]
+    },
+    {
+      "carbon": 3,
+      "canonical": "CCCCl",
+      "positions": [
+        100
+      ]
+    },
+    {
+      "carbon": 4,
+      "canonical": "CCCCCl",
+      "positions": [
+        291
+      ]
+    },
+    {
+      "carbon": 5,
+      "canonical": "CCCCCCl",
+      "positions": [
+        599
+      ]
+    },
+    {
+      "carbon": 6,
+      "canonical": "CCCCCCCl",
+      "positions": [
+        519
+      ]
+    },
+    {
+      "carbon": 7,
+      "canonical": "CCCCCCCCl",
+      "positions": [
+        640
+      ]
+    },
+    {
+      "carbon": 8,
+      "canonical": "CCCCCCCCCl",
+      "positions": []
+    }
+  ]
+}

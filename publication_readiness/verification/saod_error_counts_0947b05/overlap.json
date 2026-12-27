@@ -1,0 +1,145 @@
+{
+  "scope": "specified prior panel inputs only; not all past analyses",
+  "sources": [
+    {
+      "path": "saod_ester_25c1f0c\\inputs.csv",
+      "sha256": "992ab96ec0ea8908eb5f0cbcb753f3ae27bb26eac47892393f25bfade8eafff9"
+    },
+    {
+      "path": "saod_simple_series_74ab0a1\\independent.csv",
+      "sha256": "7886c7a84c2e10c639890058c5cdaf84871fa8f7a690b516162b087271d66f99"
+    },
+    {
+      "path": "saod_simple_series_74ab0a1\\ester_independent.csv",
+      "sha256": "bdac27e980fe44a40277f2a30698b28a7728a3c85a3720f787faacc0a568cdbb"
+    },
+    {
+      "path": "saod_endpoint_c6bf1de\\validation.csv",
+      "sha256": "b1cb0eed6fe05d782d5722c6d4157bd4f3da28ba4ebcf2f1c59c4b0e543031bf"
+    },
+    {
+      "path": "saod_dual_endpoint_4988a52\\external.csv",
+      "sha256": "6354939d7111afd871db02da6c77794c6577e4bd5fb1910be0707f63e4677746"
+    },
+    {
+      "path": "saod_pair_hypotheses_7e005fc\\melting_inputs.csv",
+      "sha256": "565fed23ceb7619d486cc8bde87a0235bfdb909981e7f27fe497889378c99288"
+    }
+  ],
+  "results": [
+    {
+      "group": "amine_boiling",
+      "carbon": 1,
+      "smiles": "CN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 2,
+      "smiles": "CCN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 3,
+      "smiles": "CCCN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 4,
+      "smiles": "CCCCN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 5,
+      "smiles": "CCCCCN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 6,
+      "smiles": "CCCCCCN",
+      "prior_panels": []
+    },
+    {
+      "group": "amine_boiling",
+      "carbon": 7,
+      "smiles": "CCCCCCCN",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_melting",
+      "carbon": 3,
+      "smiles": "CCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_melting",
+      "carbon": 4,
+      "smiles": "CCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_melting",
+      "carbon": 6,
+      "smiles": "CCCCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_melting",
+      "carbon": 7,
+      "smiles": "CCCCCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 1,
+      "smiles": "CCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 2,
+      "smiles": "CCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 3,
+      "smiles": "CCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 4,
+      "smiles": "CCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 5,
+      "smiles": "CCCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 6,
+      "smiles": "CCCCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 7,
+      "smiles": "CCCCCCCCl",
+      "prior_panels": []
+    },
+    {
+      "group": "chloro_boiling",
+      "carbon": 8,
+      "smiles": "CCCCCCCCCl",
+      "prior_panels": []
+    }
+  ]
+}
