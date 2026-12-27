@@ -1,4 +1,5 @@
 """Explain ambiguous structural steps and leave-one-out ranking."""
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -12,12 +13,19 @@ def _show_experimental_loo(details, key):
         "Каждая точка сравнивается с линейным прогнозом по остальным; масштаб рассчитан без неё. "
         "Он не меньше 2% диапазона оставшихся значений. "
         "Это исследовательская подсказка, а не доказательство ошибки. Порог 3 не калиброван: "
-        "сигналы встречались и в неизменённых рядах. Результат не меняет статусы и отбор веществ."
+        "сигналы встречались и в неизменённых рядах; нелинейность может влиять на оценку. "
+        "Результат не меняет статусы и отбор веществ."
     )
     if "loo_training_score" not in details:
         st.info("Для этой диагностики повторно запустите расчёт.")
         return
-    available = details[details["loo_training_score"].notna()]
+    scores = pd.to_numeric(details["loo_training_score"], errors="coerce")
+    finite = np.isfinite(scores)
+    available = details.loc[finite].copy()
+    available["loo_training_score"] = scores.loc[finite]
+    st.write(f"Строк диагностики: оценено: {len(available)}; без оценки: {len(details) - len(available)}.")
+    if len(available) != len(details):
+        st.caption("Строки без оценки не проверены этим способом; одна запись может входить в несколько рядов.")
     if available.empty:
         st.info("Нет подходящего ряда. Требуется не менее пяти точек с числовой координатой.")
         return
