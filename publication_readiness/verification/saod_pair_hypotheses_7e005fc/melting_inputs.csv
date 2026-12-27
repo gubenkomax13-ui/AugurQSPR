@@ -1,0 +1,7 @@
+carbon,smiles,value,cas,reference,comment,url
+3,CCCO,146.7,71238,"Tschamler, Richter, et al., 1949",Uncertainty assigned by TRC = 0.5 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C71238&Type=TFREEZE&Units=SI
+4,CCCCO,193.15,71363,"Hollo, Lengyel, et al., 1958",Uncertainty assigned by TRC = 5. K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C71363&Type=TFREEZE&Units=SI
+5,CCCCCO,194.35,71410,"Timmermans, 1952",Uncertainty assigned by TRC = 0.3 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C71410&Type=TFREEZE&Units=SI
+6,CCCCCCO,226.45,111273,"Timmermans, 1952",Uncertainty assigned by TRC = 0.4 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C111273&Type=TFREEZE&Units=SI
+7,CCCCCCCO,238.25,111706,"Tschamler, Richter, et al., 1949",Uncertainty assigned by TRC = 0.5 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C111706&Type=TFREEZE&Units=SI
+8,CCCCCCCCO,258.35,111875,"Liu, Pusicha, et al., 1991",Uncertainty assigned by TRC = 0.05 K; TRC,https://webbook.nist.gov/cgi/cbook.cgi?ID=C111875&Type=TFREEZE&Units=SI

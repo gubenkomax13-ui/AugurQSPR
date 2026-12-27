@@ -1,0 +1,9 @@
+case,n,targets,total_pairs,hypothesis_top_pairs,hypothesis_top_involves_target,baseline_top_pairs,baseline_top_involves_target,hypothesis_true_pair_rank,hypothesis_true_pair_ties,baseline_true_pair_rank,baseline_true_pair_ties
+control,6,0,15,1,False,1,False,,,,
+opposite,6,2,15,1,False,1,True,3.0,1.0,11.0,5.0
+same,6,2,15,1,True,1,True,2.0,1.0,1.0,1.0
+swap,6,2,15,1,True,1,True,1.0,1.0,7.0,4.0
+inner_pair,6,2,15,1,True,1,True,1.0,1.0,1.0,1.0
+end_and_inner,6,2,15,1,True,1,True,3.0,1.0,2.0,2.0
+single_end,6,1,15,1,True,1,True,,,,
+single_inner,6,1,15,1,True,1,True,,,,

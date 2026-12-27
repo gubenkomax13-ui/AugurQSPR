@@ -1,0 +1,5 @@
+# Exploratory check of pair-exclusion gain
+
+Post hoc: the pair rankings and the eight melting-point results were already observed. This is not a preregistered validation and cannot establish a calibrated detection threshold.
+
+On the same 12 panels and the six-point melting panel, repeat all eight predefined scenarios. For every complete row, calculate median absolute leave-one-out residual for an ordinary linear fit to all points, and the minimum median leave-one-out residual after excluding any pair. Divide the former plus a floor by the latter plus the same floor. The floor is 2% of the observed property range, at least 1e-6 in the property's units. Report the number with gain >= 3 as an illustrative, uncalibrated criterion; do not tune it to these results. Compare control, one-error and two-error scenarios. The best pair is selected on the same data, so optimism and spurious gains are expected. A control is a measured dataset, not proof of error-free observations. Changes are artificial, in units of each row's IQR. No experimental values are overwritten and no result changes the product.

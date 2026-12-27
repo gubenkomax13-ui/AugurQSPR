@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_pair_hypotheses_7e005fc\gain.py", line 22, in <module>
+    exec(compile(script, str(source), 'exec'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_pair_hypotheses_7e005fc\run.py", line 51
+    rows.append(r);print(json.dumps(r),flush=True)
+                                                  ^
+IndentationError: unindent does not match any outer indentation level
