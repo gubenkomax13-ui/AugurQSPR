@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_final_679d877\select_data.py", line 15, in <module>
+    columns=pd.read_csv(path,nrows=0).columns; cols=[c for c in columns if c.lower()=='smiles']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\publication_readiness\verification\saod_final_679d877\select_data.py", line 21, in <module>
+    except Exception as e:raise RuntimeError(f'prior corpus unreadable: {path}: {e}')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: prior corpus unreadable: C:\codex\AugurQSPR\publication_readiness\verification\saod_analog_b601eff\ESOL_alcohol\legacy_edges.csv: No columns to parse from file

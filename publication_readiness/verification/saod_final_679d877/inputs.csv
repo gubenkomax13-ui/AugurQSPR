@@ -1,0 +1,9 @@
+group,carbon,smiles,temperature,value,uncertainty,pressure_kpa,property_name,method,compound,block
+ester,14,CCCCCCCCCCCCC(=O)OC,330.0,485.18,1.37,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl tridecanoate,44
+ester,15,CCCCCCCCCCCCCC(=O)OC,330.0,515.86,1.43,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl tetradecanoate,52
+ester,16,CCCCCCCCCCCCCCC(=O)OC,330.0,544.8,1.49,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl pentadecanoate,60
+ester,17,CCCCCCCCCCCCCCCC(=O)OC,330.0,583.02,1.57,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl hexadecanoate,68
+ester,18,CCCCCCCCCCCCCCCCC(=O)OC,330.0,609.25,1.62,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl heptadecanoate,76
+ester,19,CCCCCCCCCCCCCCCCCC(=O)OC,330.0,646.44,1.69,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl octadecanoate,84
+ester,20,CCCCCCCCCCCCCCCCCCC(=O)OC,330.0,677.17,1.75,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl nonadecanoate,92
+ester,21,CCCCCCCCCCCCCCCCCCCC(=O)OC,330.0,714.47,1.83,101.325,"Molar heat capacity at constant pressure, J/K/mol",VADIAC:UFactor:2,methyl eicosanoate,100

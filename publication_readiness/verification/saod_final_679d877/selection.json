@@ -1,0 +1,1299 @@
+{
+  "prior_files": [
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189"
+    },
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+      "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72"
+    },
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\Lipophilicity.csv",
+      "sha256": "aed41590cb30609d51d8e08ad3ff06495a76e80e211358801f596b10da69bacd"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\Alkane153\\processed.csv",
+      "sha256": "03bcc506ed4dd06fc1e92f9481eb2a50404e0437757776709e2da86af1f332a4"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\ESOL200\\processed.csv",
+      "sha256": "de0c4629acdb0cb8c63e63d68151200776c0eeb64be35948b7b04d3b80c70308"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\ESOL_alcohol\\processed.csv",
+      "sha256": "bbcc11f540ad82769105a4ec95ca95f303c3df9fb32ffc6d84b92576a0dc784f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+      "sha256": "7ff861fe8a6c4d1837268cf2d72d93ea289613d2049d8acbb150c80f4781d7e6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv_alcohol\\processed.csv",
+      "sha256": "800828e75024f231faba6d560b388213678c2228edc465aa24c779e54f5b3321"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\Lipophilicity200\\processed.csv",
+      "sha256": "058d7602d31bccd798de826e4e909e966026b1e9ea2ee1091bcb51540901e18c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_audit_b0dda14\\baseline_own_series_details.csv",
+      "sha256": "5decb5110f4ec7e1deb785077dcfbc2963acbe5e420f7a682457b068b753aa3b"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_audit_b0dda14\\baseline_processed.csv",
+      "sha256": "67aabc9ecfb4fd2c36bf54f21cac03c4a31a670bd832cf5c0b8c33595f40fed8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_audit_b0dda14\\permuted_own_series_details.csv",
+      "sha256": "5decb5110f4ec7e1deb785077dcfbc2963acbe5e420f7a682457b068b753aa3b"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_audit_b0dda14\\permuted_processed.csv",
+      "sha256": "84f95f152d8e3b51b5313c557e7fb6e8aa3c8e95546167f4cf5c885b6b2c8460"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv",
+      "sha256": "5628ea0bfe4ec144d70a4095a343d3b45b6c741084ff5b06280f25c0a36dacf8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_dual_endpoint_4988a52\\external.csv",
+      "sha256": "6354939d7111afd871db02da6c77794c6577e4bd5fb1910be0707f63e4677746"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\ester_bp_control_details.csv",
+      "sha256": "ace20e4ee4f56cde73ee532596569052f2df3074d727f535d4d85e407f48ed74"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\ester_cp_control_details.csv",
+      "sha256": "6e65428a7d91269c9c8021b9855b1ae05ea95f403cce3a23a068afcca69159b4"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\ester_hvap_control_details.csv",
+      "sha256": "88c8b7607003a746d2beb1c9a65343a02c8fdcdb7129277517e71a174dc8e3ea"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\nitrile_bp_control_details.csv",
+      "sha256": "1de0d6123d246c2e4fcc8d1148ac6fbb85fc9b2be6a5084a1c4eb64c320bef25"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\nitrile_hvap_control_details.csv",
+      "sha256": "90da5b5cd914d8de60f0055bcb8ae40332bd3a2beaf2d3452c636bc0398d6fd6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_endpoint_c6bf1de\\validation.csv",
+      "sha256": "b1cb0eed6fe05d782d5722c6d4157bd4f3da28ba4ebcf2f1c59c4b0e543031bf"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\followup_inputs.csv",
+      "sha256": "6550d8303e47879bed1d6ed378bcc8f47d1cf9b87acd49414b48f612dd500f76"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\inputs.csv",
+      "sha256": "1b1ee3e3450b93b88a2fde1c78102fdb3cc379931f7d4094ff99b2e69d57d8a5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\local_inputs.csv",
+      "sha256": "2fe46d750b6cd84af726fba183517f2779bd7d0ddad7d615f709b487f70f8b66"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\sensitivity_inputs.csv",
+      "sha256": "e3be883c14d1c4861841f7a4b136ba9e2d36ca0375bd844e5f7dfb5a1bebf5f6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+      "sha256": "992ab96ec0ea8908eb5f0cbcb753f3ae27bb26eac47892393f25bfade8eafff9"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\0+\\own_series_details.csv",
+      "sha256": "ee78d64fd5fe29af6ba7af1c5f7ba9802aec6bd0ef624c13b82548bf458ea6dd"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\0-\\own_series_details.csv",
+      "sha256": "063a2ae00cab92c1a067234800fdbd8c409e88159d2878b146533d6622e5a22c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\1+\\own_series_details.csv",
+      "sha256": "bf9008cc56e9212759ffa8d826b44a2b02e5a689e3d353cd574070b0dbff054f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\1-\\own_series_details.csv",
+      "sha256": "41f40ab0c5d3df7a00cd0aab6475c2dc1826b0cc7c757df232429c5462edb89e"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\2+\\own_series_details.csv",
+      "sha256": "ce5703dd164e906d4fda9eaa91c4360700a59247ca9cecb5cf3f4b56b761da21"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\2-\\own_series_details.csv",
+      "sha256": "ed5df7345651f1aab4845025213af3f2caf0590b7d15038b76c4c9f3f33f4452"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\3+\\own_series_details.csv",
+      "sha256": "cfeaa507c3ab7b1639051b341a1f18b3fcc28ae88223b0d81fd600fe6fe848af"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\3-\\own_series_details.csv",
+      "sha256": "0883fb23570de1166031fa473ca8d022621a3cddc22c6ad87c7f5b42d735c252"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\4+\\own_series_details.csv",
+      "sha256": "a8aa8d6e2a1d1e63aa18d5ea57dd4c6cb2785f90335cfceb5b79a10eb9c3ff96"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\4-\\own_series_details.csv",
+      "sha256": "be8abb54fa0113258d2df9e45ee3fda63c0fd7160340e0d248a6849f6aee14e8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\5+\\own_series_details.csv",
+      "sha256": "e14e35150f1549ecf1ae84607c32221055cdf30578ad7465bbf502849c89671a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\5-\\own_series_details.csv",
+      "sha256": "ce3369bb3a96522d8505794ead53750c62f3a516f2a2b7222be251a8c36e213c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\6+\\own_series_details.csv",
+      "sha256": "f11e29341b6fe5abe2dc93efe578d9a021da9b19ccdb86b194b7f6bb0d51670d"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\6-\\own_series_details.csv",
+      "sha256": "37c03e58e634aeb54d386e63ba95643b0aefd19a7a9c4c323c4a50f72c377039"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\7+\\own_series_details.csv",
+      "sha256": "517a24f5f00d53967cb8d10537165893d8c86d361a22ae5936e1b547aba3a17a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\7-\\own_series_details.csv",
+      "sha256": "4a42d654cdcb45da7edfc95fc761d3ca692978e3525482f829dcb91757c50a93"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\8+\\own_series_details.csv",
+      "sha256": "1b3d3dde3c7ae044f34227dba4d2e1699ddd3fb58a12cfe5b9ee8a1f4f5c5c98"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\8-\\own_series_details.csv",
+      "sha256": "5f1137f3d296c252a421d70cdbeeda0b19203702178daf97804589a72018140d"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\9+\\own_series_details.csv",
+      "sha256": "8d1c07f6540f8bf26e384aef97a9932c64fd7c47e56ef9d8d33465ebe8d82665"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\9-\\own_series_details.csv",
+      "sha256": "22623bfe8dd3b099091609d646ce175651e04f0740e76747debb9692bd9a84c5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\ESOL\\control\\own_series_details.csv",
+      "sha256": "42a6b91de97b48914a7c1ed3ee556abbf4d4729d51908816352aefaa5061fec8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\0+\\own_series_details.csv",
+      "sha256": "25daf38ee8f120c2e94220a940df0a7763122895c88cb77ef0e67c2f5817a87a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\0-\\own_series_details.csv",
+      "sha256": "27cae99cd16288349a140c9c349821fe5dc970276f9086b88a5277bac791030e"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\1+\\own_series_details.csv",
+      "sha256": "1caf8c9df77e65bdb403ff73bed69c0d9b5ceda13db0c88d348a122ee4785110"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\1-\\own_series_details.csv",
+      "sha256": "67e149bfcb1c7f38c391c062cd159b85b31f0e5ed035f5e7285d992237a9f949"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\2+\\own_series_details.csv",
+      "sha256": "c06b2f00939362311ac4cdd4087f69f3ea05622f94071128b6879dac2ca10689"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\2-\\own_series_details.csv",
+      "sha256": "4ac4474dff16a60bcee84abd48bd855dd7a963022cd1e3ea7df491f51b504a73"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\3+\\own_series_details.csv",
+      "sha256": "743a7bab9f2fad1e38123bf4dd5da9c53cbc1d28016cf67b7e1ddea528ad6e99"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\3-\\own_series_details.csv",
+      "sha256": "2426c55dd13ff13060ffd01dcb770812a2add6030c421d6b2440a42260f955e3"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\4+\\own_series_details.csv",
+      "sha256": "08c7d3d06a0ae62fb75ea4d8bd435bda8979b9ebcf990ccb1545271677cc5ff5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\4-\\own_series_details.csv",
+      "sha256": "99df31ffd11d9f7d2d2be2a29cc84dbce8da68ee13c9facba2a1e63dd1fd924a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\5+\\own_series_details.csv",
+      "sha256": "d927904a9bd6fe4102a04302e82fc3cb7145fda66d8e6df03f6d9214a7b2ab16"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\5-\\own_series_details.csv",
+      "sha256": "4419fa333717b8f6129192169a9ecdd68495a81796684c3899e6c1ccbc592cb7"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\6+\\own_series_details.csv",
+      "sha256": "e9487df8b63f6c0425cb4ee4a2748277697d5db844c0ed95795bbedd267c9c41"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\6-\\own_series_details.csv",
+      "sha256": "4bc45c3eee0165859ad280f96f5f223da37f726c113fd8b649fe2644370c6644"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\7+\\own_series_details.csv",
+      "sha256": "2ece46986162154b8e367b90f33de09c2f2bcae0598a6b62430a8911a06e9d3e"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\7-\\own_series_details.csv",
+      "sha256": "8f9f5f3e25582a12ac79025f7110483b35f325896567e4a7c564d4bb09c43094"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\8+\\own_series_details.csv",
+      "sha256": "4400a47b049209efb279530f6525381b7569983dff99c6d13b7057a7ca6ce1f1"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\8-\\own_series_details.csv",
+      "sha256": "1198961400ad99db6af006ee9599e6bad397f8efe5fa86050cde932733a89c68"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\local_cases\\FreeSolv\\control\\own_series_details.csv",
+      "sha256": "c7851bc282d189ed897a5dd9a06b9d4fbce097a5f72a6a4d344d19b8c70e5e7c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\0+\\own_series_details.csv",
+      "sha256": "b8551566e616244255a70ab4e297b4d4c00707209f54ae0fabde4544f4add082"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\0-\\own_series_details.csv",
+      "sha256": "6ae2ac0f894c05aa3adad87d611868c272de6b6de4d4eed41b73a5d5d1fdceef"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\1+\\own_series_details.csv",
+      "sha256": "e73e16c7d92c51028564343f6590963dc0d9c74f1931b442a8e14f3d845fb68f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\1-\\own_series_details.csv",
+      "sha256": "d40cb5093f8914e4f5a434fa1bac7a8f02096124f0cd28a0962990309c7fddc6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\2+\\own_series_details.csv",
+      "sha256": "e19d0bfef910f7150d01cfa7147f9139d4717b7eaea2bfd1e7c4086f6749454c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\2-\\own_series_details.csv",
+      "sha256": "b8f508aa1b3c86b592fd570ed300926ad738bc530c9e053647c906c9c7231e05"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\3+\\own_series_details.csv",
+      "sha256": "c8e23acc95f421fdd94722a6d6b43e32c881644896968feb465682e6ac6a3910"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\3-\\own_series_details.csv",
+      "sha256": "5024d9c2d7bedf17fbf7c26ac60c4278c0654427d1ca6656b9035402e3d23dba"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\4+\\own_series_details.csv",
+      "sha256": "6f00751b6624ccfe08cecc41d407a29890a31ec40166603a426026cad5ead536"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\4-\\own_series_details.csv",
+      "sha256": "61531fb53f201296572762e301c0987424e5eaa6d354766ddc2fe71b5035cd68"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\5+\\own_series_details.csv",
+      "sha256": "2f0ea73375a98df7b0b2daca5c875569b34b5811fa71ad99a535c8d55de55ffd"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\5-\\own_series_details.csv",
+      "sha256": "c60702e96938143cd7f4773202db03fcd6d3471fd60509ad71d9e173c242724e"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\6+\\own_series_details.csv",
+      "sha256": "5b5626255b84ca7a84b94fd37bbfa9ad819c31f0b732eb56f27daf3cfe48cb24"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\6-\\own_series_details.csv",
+      "sha256": "a085b7a70289781f3717a6b0b26c766c2406ec75c8fd2974708cdd8b09a3408d"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\7+\\own_series_details.csv",
+      "sha256": "10417a54d6776e47a394d2e5944f105ecbc4c86e0fb867ed24d064cbfa6a9506"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\7-\\own_series_details.csv",
+      "sha256": "e2e1ed5db9a79b3f53bd930589598b7d47959daf5a66e5088675d4b4a285785f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\8+\\own_series_details.csv",
+      "sha256": "5096789303131e64c24ab1909c5c0bb8353b05c2b35b2e5fd5beb776eea1f195"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\8-\\own_series_details.csv",
+      "sha256": "e8027c09e7fc975651dfe5aabf8b38a2f4ed5a89089533d23408ef61b09a1a1f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\9+\\own_series_details.csv",
+      "sha256": "19741e7c917ebfa2d4442d3739b2deeefe1758d79ff8cc1bbd83900e798991d4"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\9-\\own_series_details.csv",
+      "sha256": "d735f5d5c9da7745e20fab67591246d334f12572af15b59cb7ade6a6409d1949"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\ESOL\\control\\own_series_details.csv",
+      "sha256": "42a6b91de97b48914a7c1ed3ee556abbf4d4729d51908816352aefaa5061fec8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\0+\\own_series_details.csv",
+      "sha256": "f31293cdedb6d2c59be5c7bde384785192ae3998e41746ee7bcb3d715f5e9819"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\0-\\own_series_details.csv",
+      "sha256": "38ee0a70c1cdf34600304f02261ded0ff0e7cc3ee4767fd50274183696d15769"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\1+\\own_series_details.csv",
+      "sha256": "726b11e415cf5acd7a1177d7801c619b33e881935ade2ce2b7488d55b9130cd6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\1-\\own_series_details.csv",
+      "sha256": "db37295a48d3fcb426e70bfad46a11e2fb3d6a60e0282bac5bcd96b72f52e979"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\2+\\own_series_details.csv",
+      "sha256": "7520ed366526dc1497a5710ffd10c2442741e4b9a33e0764732c11f603214505"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\2-\\own_series_details.csv",
+      "sha256": "0da75fd9e145a42698d3967b7327dd339941bbd55d16906698288c5dfcee42d1"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\3+\\own_series_details.csv",
+      "sha256": "1fc153f656f44d4e8d70bb0f3ae1be381f9aa3aac83fdee7312767d1a05ef8e9"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\3-\\own_series_details.csv",
+      "sha256": "7d90ad5515d1996da60668facc4aac40b653e15bdd3fbbad515fb5799cf349a0"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\4+\\own_series_details.csv",
+      "sha256": "7dce200fc86863f6edc6eaa20975db7075d828553a62a1493c3d531a5d5e2000"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\4-\\own_series_details.csv",
+      "sha256": "d8eb2fd5dc5a3463e56482b3996fb52d561322bfa7e9a29fae3bd22cb28918d4"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\5+\\own_series_details.csv",
+      "sha256": "371639705ecc3905572bba81361e0fbc8d3e60ed650abfaa899dc9689dea1f8d"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\5-\\own_series_details.csv",
+      "sha256": "8f4db46612c13f57d872b3bb96f167a208a2a38ec09974fa6cf97e4ce3b27fbd"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\6+\\own_series_details.csv",
+      "sha256": "1c30a366e34f96630bc274e165885c782fa751161a0a6fbaf2f1fab96f539ff6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\6-\\own_series_details.csv",
+      "sha256": "3391da0ef6896679514f209777796bdaf359bbb4b54b3f25682f23c8b497a01f"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\7+\\own_series_details.csv",
+      "sha256": "3bfd70457c4daef0c6788e7706869ac1e09375f3579e89f6e3f430b65ed464de"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\7-\\own_series_details.csv",
+      "sha256": "8f865f3a156ab6997052e308722a3010e949efcb62bd73657d3d69033d889466"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\8+\\own_series_details.csv",
+      "sha256": "a7ce60eff52610159c75e87b6894b9948fa6f173dce4689da38a4fdb952d2db8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\8-\\own_series_details.csv",
+      "sha256": "207959b5f11edb9854fd300f1455bae472df2cf51ef04a2c8b129b2f716b5925"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_localization_8234cab\\small\\local_cases\\FreeSolv\\control\\own_series_details.csv",
+      "sha256": "c7851bc282d189ed897a5dd9a06b9d4fbce097a5f72a6a4d344d19b8c70e5e7c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\baseline\\own_series_details.csv",
+      "sha256": "42a6b91de97b48914a7c1ed3ee556abbf4d4729d51908816352aefaa5061fec8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\injected\\own_series_details.csv",
+      "sha256": "e14e35150f1549ecf1ae84607c32221055cdf30578ad7465bbf502849c89671a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\baseline\\own_series_details.csv",
+      "sha256": "c7851bc282d189ed897a5dd9a06b9d4fbce097a5f72a6a4d344d19b8c70e5e7c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\injected\\own_series_details.csv",
+      "sha256": "08c7d3d06a0ae62fb75ea4d8bd435bda8979b9ebcf990ccb1545271677cc5ff5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\baseline\\own_series_details.csv",
+      "sha256": "42a6b91de97b48914a7c1ed3ee556abbf4d4729d51908816352aefaa5061fec8"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\injected\\own_series_details.csv",
+      "sha256": "e14e35150f1549ecf1ae84607c32221055cdf30578ad7465bbf502849c89671a"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\baseline\\own_series_details.csv",
+      "sha256": "c7851bc282d189ed897a5dd9a06b9d4fbce097a5f72a6a4d344d19b8c70e5e7c"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\injected\\own_series_details.csv",
+      "sha256": "08c7d3d06a0ae62fb75ea4d8bd435bda8979b9ebcf990ccb1545271677cc5ff5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_nist_3bc4509\\nist_inputs.csv",
+      "sha256": "1dd6aea4a98162ee9a4667e4e99715b0bddb63741828ca9287442bffc5b1a2a7"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_nist_3bc4509\\nist_inputs_original.csv",
+      "sha256": "cebed69a29fb56c62703eba70d31efd8f9a68d0691c1abcd652b9b162f4042f3"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_pair_hypotheses_7e005fc\\melting_inputs.csv",
+      "sha256": "565fed23ceb7619d486cc8bde87a0235bfdb909981e7f27fe497889378c99288"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+      "sha256": "bdac27e980fe44a40277f2a30698b28a7728a3c85a3720f787faacc0a568cdbb"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\independent.csv",
+      "sha256": "7886c7a84c2e10c639890058c5cdaf84871fa8f7a690b516162b087271d66f99"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_validation_4876148\\BigSolDB.csv",
+      "sha256": "28e02e9bd45f73c91f9f52a4f16c7ff04593cd41bb71c66aea8f6ce9801ea616"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_validation_4876148\\inputs.csv",
+      "sha256": "e736167fd9893b01d8c9fcfce04b717486262028a3be8f41c8fd43c4f222a4f1"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_validation_4876148\\thermoml_inputs.csv",
+      "sha256": "3b8812d45640c37940f272edd692f63fe230557f88ffae72ac05fb575054313e"
+    }
+  ],
+  "empty_files": [
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\ESOL_alcohol\\legacy_edges.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv_alcohol\\legacy_edges.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\Lipophilicity200\\legacy_edges.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\Lipophilicity200\\memberships.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_analog_b601eff\\Lipophilicity200\\suspicion.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_independent_2e25e11\\details.csv",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_independent_2e25e11\\results.csv",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\ESOL\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\alcohols\\FreeSolv\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\affine\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\affine\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\affine\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\affine\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\baseline\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\baseline\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\injected\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\injected\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\permuted\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\permuted\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\permuted\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\ESOL\\permuted\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\baseline\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\baseline\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\injected\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\injected\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\permuted\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\permuted\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\permuted\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\FreeSolv\\permuted\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\series_memberships.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\suspicion.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\series_memberships.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\suspicion.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\own_series_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\own_series_summary.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\series_memberships.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\suspicion.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\Lipophilicity\\permuted\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\ESOL\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\baseline\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\baseline\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\injected\\reference_comparison_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_logic_b99f706\\replay\\alcohols\\FreeSolv\\injected\\transformation_details.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+    }
+  ],
+  "panels": [
+    {
+      "source": "ester",
+      "best_count": 8,
+      "centre": 330,
+      "selected": [
+        {
+          "group": "ester",
+          "carbon": 14,
+          "smiles": "CCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 485.18,
+          "uncertainty": 1.37,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl tridecanoate",
+          "block": 44
+        },
+        {
+          "group": "ester",
+          "carbon": 15,
+          "smiles": "CCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 515.86,
+          "uncertainty": 1.43,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl tetradecanoate",
+          "block": 52
+        },
+        {
+          "group": "ester",
+          "carbon": 16,
+          "smiles": "CCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 544.8,
+          "uncertainty": 1.49,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl pentadecanoate",
+          "block": 60
+        },
+        {
+          "group": "ester",
+          "carbon": 17,
+          "smiles": "CCCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 583.02,
+          "uncertainty": 1.57,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl hexadecanoate",
+          "block": 68
+        },
+        {
+          "group": "ester",
+          "carbon": 18,
+          "smiles": "CCCCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 609.25,
+          "uncertainty": 1.62,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl heptadecanoate",
+          "block": 76
+        },
+        {
+          "group": "ester",
+          "carbon": 19,
+          "smiles": "CCCCCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 646.44,
+          "uncertainty": 1.69,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl octadecanoate",
+          "block": 84
+        },
+        {
+          "group": "ester",
+          "carbon": 20,
+          "smiles": "CCCCCCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 677.17,
+          "uncertainty": 1.75,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl nonadecanoate",
+          "block": 92
+        },
+        {
+          "group": "ester",
+          "carbon": 21,
+          "smiles": "CCCCCCCCCCCCCCCCCCCC(=O)OC",
+          "temperature": 330.0,
+          "value": 714.47,
+          "uncertainty": 1.83,
+          "pressure_kpa": 101.325,
+          "property_name": "Molar heat capacity at constant pressure, J/K/mol",
+          "method": "VADIAC:UFactor:2",
+          "compound": "methyl eicosanoate",
+          "block": 100
+        }
+      ],
+      "excluded": [
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl octanoate",
+          "smiles": "CCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+            "publication_readiness\\verification\\saod_analog_b601eff\\FreeSolv200\\processed.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl nonanoate",
+          "smiles": "CCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl decanoate",
+          "smiles": "CCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl undecanoate",
+          "smiles": "CCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        },
+        {
+          "compound": "methyl dodecanoate",
+          "smiles": "CCCCCCCCCCCC(=O)OC",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\verification\\saod_cycle_007e7ac\\inputs.csv"
+          ]
+        }
+      ],
+      "candidate_points": 38
+    },
+    {
+      "source": "aryl",
+      "best_count": 2,
+      "centre": 332,
+      "selected": [],
+      "excluded": [
+        {
+          "compound": "ethylbenzene",
+          "smiles": "CCc1ccccc1",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv"
+          ]
+        },
+        {
+          "compound": "propylbenzene",
+          "smiles": "CCCc1ccccc1",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv"
+          ]
+        },
+        {
+          "compound": "butylbenzene",
+          "smiles": "CCCCc1ccccc1",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv"
+          ]
+        },
+        {
+          "compound": "hexylbenzene",
+          "smiles": "CCCCCCc1ccccc1",
+          "reason": "previously seen",
+          "matches": [
+            "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+            "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv"
+          ]
+        }
+      ],
+      "candidate_points": 16
+    }
+  ]
+}

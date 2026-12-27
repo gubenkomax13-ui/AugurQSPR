@@ -444,3 +444,5 @@ SAOD-ROADMAP,in_progress,Выполнить единую программу от
 SAOD-DENSITY-BROMO,completed,Проверить сценарии на плотности бромалканов из ThermoML и пересечение структур,publication_readiness/verification/saod_validation_4876148/REPORT.md
 SAOD-ESTER-CP-CYCLE,completed,Ограниченный прогон на теплоёмкостях эфиров и оценка пересечений,publication_readiness/verification/saod_cycle_007e7ac/REPORT.md
 SAOD-LOO-COVERAGE-UI,completed,Показать покрытие LOO и исключить неконечные значения с регрессионными тестами,publication_readiness/verification/saod_cycle_007e7ac/REPORT.md
+SAOD-FINAL-CHECK-LIMITED,completed,Выполнить ограниченный заранее определённый итоговый прогон и зафиксировать решение об ограничениях,publication_readiness/verification/saod_final_679d877/REPORT.md
+SAOD-ENDPOINT-RESTORE,completed,Корректно читать восстановленные признаки крайних точек,publication_readiness/verification/saod_final_679d877/REPORT.md

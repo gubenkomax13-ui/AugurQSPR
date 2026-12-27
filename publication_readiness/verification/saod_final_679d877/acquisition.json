@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://trc.nist.gov/ThermoML/10.1021/je0499364.json",
+    "sha256": "3d85b882a057c514d0f9203b09bc86cc74188d0c5f5ad92074d5529f96985ebe",
+    "retrieved_utc": "2026-12-27T12:23:17.252255+00:00",
+    "status": 200
+  },
+  {
+    "url": "https://trc.nist.gov/ThermoML/10.1021/je050273f.json",
+    "sha256": "3d6d0490a9339bb050f42f9835bec53fb3e03aba4fa23fe134ccb900abea56eb",
+    "retrieved_utc": "2026-12-27T12:23:18.886840+00:00",
+    "status": 200
+  }
+]
