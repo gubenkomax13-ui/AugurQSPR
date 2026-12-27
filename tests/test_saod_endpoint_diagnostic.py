@@ -46,3 +46,12 @@ class EndpointComparisons(unittest.TestCase):
         data=make([1.,2.,3.,4.,5.]);data.loc[0,'loo_training_scale']=float('nan')
         self.assertEqual(len(endpoint_comparisons(data)),1)
         self.assertTrue(endpoint_comparisons(pd.DataFrame()).empty)
+
+    def test_restored_endpoint_flags_are_not_assumed_true(self):
+        data=make([1.,2.,3.,4.,5.])
+        data['is_series_endpoint']=data['is_series_endpoint'].astype(object)
+        data.loc[0,'is_series_endpoint']='False'
+        data.loc[4,'is_series_endpoint']='True'
+        self.assertEqual(endpoint_comparisons(data).record_ids.tolist(), ['r4'])
+        data.loc[0,'is_series_endpoint']=pd.NA
+        self.assertEqual(endpoint_comparisons(data).record_ids.tolist(), ['r4'])

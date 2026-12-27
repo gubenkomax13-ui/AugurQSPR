@@ -1,6 +1,7 @@
 """Exploratory comparisons for ordered-series endpoints, without status changes."""
 import numpy as np
 import pandas as pd
+from .saod2_core import _saod_coerce_boolean_series
 
 
 def endpoint_comparisons(details):
@@ -27,8 +28,9 @@ def endpoint_comparisons(details):
         y = pd.to_numeric(group.property_value, errors="coerce").to_numpy(float)
         if not np.isfinite(x).all() or not np.isfinite(y).all() or len(np.unique(x)) != len(x):
             continue
+        endpoint_flags = _saod_coerce_boolean_series(group["is_series_endpoint"]).to_numpy()
         for k, (_, row) in enumerate(group.iterrows()):
-            if not bool(row.is_series_endpoint) or x[k] not in (x.min(), x.max()):
+            if not endpoint_flags[k] or x[k] not in (x.min(), x.max()):
                 continue
             linear = pd.to_numeric(row.loo_expected_from_own_series, errors="coerce")
             scale = pd.to_numeric(row.loo_training_scale, errors="coerce")
