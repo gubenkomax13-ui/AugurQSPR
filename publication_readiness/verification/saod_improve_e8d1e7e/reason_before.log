@@ -1,0 +1,18 @@
+2026-12-27 21:18:10.970 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-27 21:18:10.970 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+............F
+======================================================================
+FAIL: test_unchecked_reason_does_not_claim_no_analogs_for_old_and_new_results (test_saod_extended_chemistry.ExtendedChemistry.test_unchecked_reason_does_not_claim_no_analogs_for_old_and_new_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\tests\test_saod_extended_chemistry.py", line 137, in test_unchecked_reason_does_not_claim_no_analogs_for_old_and_new_results
+    self.assertEqual(saod2_analysis_reason_label('no_structural_analogs'), expected)
+AssertionError: 'нет структурных аналогов' != 'нет подходящей опоры для численной проверки'
+- нет структурных аналогов
++ нет подходящей опоры для численной проверки
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.539s
+
+FAILED (failures=1)

@@ -1,0 +1,11 @@
+record_id,own_series_breaks,reference_breaks,transformation_breaks,max_hierarchical_score,median_hierarchical_score,max_standardized_deviation,median_deviation,evidence_strength,evidence_count,hierarchical_evidence,independent_evidence_lineages,hierarchical_breaks_total,independent_evidence_types,hierarchical_status
+ESOL_00350,1,0,0,7.19456810108365,7.19456810108365,7.19456810108365,7.19456810108365,7.19456810108365,1,own_series profile::CTX_DEFAULT::alcohol|OH-2|branches:unbranched,1,1,1,требует проверки
+ESOL_00019,1,0,0,5.620756328971603,5.620756328971603,5.620756328971603,5.620756328971603,5.620756328971603,1,own_series profile::CTX_DEFAULT::alcohol|OH-2|branches:unbranched,1,1,1,требует проверки
+ESOL_00934,1,0,0,8.877777777777771,8.877777777777771,8.877777777777771,8.877777777777771,8.877777777777771,1,own_series profile::CTX_DEFAULT::alkane|n-alkane,1,1,1,требует проверки
+ESOL_01097,1,0,0,4.188266430273711,4.188266430273711,4.188266430273711,4.188266430273711,4.188266430273711,1,own_series profile::CTX_DEFAULT::alkane|n-alkane,1,1,1,требует проверки
+ESOL_00299,1,0,0,26.79498881431774,26.79498881431774,26.79498881431774,26.79498881431774,26.79498881431774,1,own_series profile::CTX_DEFAULT::alkane|n-alkane,1,1,1,требует проверки
+ESOL_00689,1,0,0,3.4736274113044754,3.4736274113044754,3.4736274113044754,3.4736274113044754,3.4736274113044754,1,own_series profile::CTX_DEFAULT::alkene|ene-1|branches:unbranched,1,1,1,требует проверки
+ESOL_00581,1,0,0,4.5332887253262175,4.5332887253262175,4.5332887253262175,4.5332887253262175,4.5332887253262175,1,own_series profile::CTX_DEFAULT::haloalkane|Br-1|branches:unbranched,1,1,1,требует проверки
+ESOL_00046,0,0,1,5.26102792391743,5.26102792391743,5.26102792391743,5.26102792391743,5.26102792391743,1,transformation *Br>>*F,1,1,1,требует проверки
+ESOL_00361,0,0,2,7.539307822593935,6.400167873255683,7.539307822593935,6.400167873255683,7.539307822593935,2,transformation *Br>>*F; transformation *Cl>>*F,2,2,1,требует проверки
+ESOL_00878,0,0,1,7.539307822593935,7.539307822593935,7.539307822593935,7.539307822593935,7.539307822593935,1,transformation *Cl>>*F,1,1,1,требует проверки

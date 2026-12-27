@@ -1,0 +1,6 @@
+transformation_id,experimental_context_id,n_contexts,n_pairs,median_delta,max_transformation_score,broken_contexts,can_be_used_for_checking,delta_definition
+*Br>>*Cl,CTX_DEFAULT,15,16,-0.28500000000000036,1.3068258464859095,0,True,A − B
+*Br>>*F,CTX_DEFAULT,4,4,-0.835,5.26102792391743,1,True,A − B
+*Br>>*I,CTX_DEFAULT,11,11,0.45999999999999996,2.192094968298931,0,True,A − B
+*Cl>>*F,CTX_DEFAULT,4,4,-0.5599999999999999,7.539307822593935,1,True,A − B
+*Cl>>*I,CTX_DEFAULT,11,11,0.7600000000000002,1.300803607562004,0,True,A − B

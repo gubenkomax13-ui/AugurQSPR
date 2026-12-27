@@ -1,0 +1,32 @@
+series_domain,series_id,reference_level,reference_status,references_tested,references_passed,reference_series
+SCF_000001::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000001::VAR_FE8E90E027,,отклонён по собственному ряду,0,0,
+SCF_000002::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000002::VAR_AFF5E244D2,,отклонён по собственному ряду,0,0,
+SCF_000003::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000003::VAR_E736AD9D87,,отклонён по собственному ряду,0,0,
+SCF_000006::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000006::VAR_A33DBAA083,,отклонён по собственному ряду,0,0,
+SCF_000007::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000007::VAR_338C8F6970,,отклонён по собственному ряду,0,0,
+SCF_000009::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000009::VAR_BEBDB082C2,,отклонён по собственному ряду,0,0,
+SCF_000011::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000011::VAR_00161E44A0,,отклонён по собственному ряду,0,0,
+SCF_000015::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000015::VAR_7C3EBE4AA6,,отклонён по собственному ряду,0,0,
+SCF_000018::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000018::VAR_595196FC31,,отклонён по собственному ряду,0,0,
+SCF_000021::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000021::VAR_98F9BC384C,,отклонён по собственному ряду,0,0,
+SCF_000032::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000032::VAR_5161F9437E,,отклонён по собственному ряду,0,0,
+SCF_000048::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000048::VAR_1C90A7D4A5,,отклонён по собственному ряду,0,0,
+SCF_000081::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000081::VAR_F08B4631CD,,отклонён по собственному ряду,0,0,
+SCF_000084::halogen_periodic_order_heuristic,CTX_DEFAULT::SCF_000084::VAR_28578A53C0,,отклонён по собственному ряду,0,0,
+alcohol,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched,1.0,базовый референтный ряд,0,0,
+alcohol,profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl,2.0,подтверждённый референтный ряд,1,1,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched
+alcohol,profile::CTX_DEFAULT::alcohol|OH-3|branches:unbranched,3.0,подтверждённый референтный ряд,2,2,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched; profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl
+alcohol,profile::CTX_DEFAULT::alcohol|OH-3|branches:3-methyl,4.0,подтверждённый референтный ряд,3,3,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched; profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl; profile::CTX_DEFAULT::alcohol|OH-3|branches:unbranched
+alcohol,profile::CTX_DEFAULT::alcohol|OH-2|branches:unbranched,,отклонён по собственному ряду,0,0,
+aldehyde,profile::CTX_DEFAULT::aldehyde|carbonyl-1|branches:unbranched,1.0,базовый референтный ряд,0,0,
+alkane,profile::CTX_DEFAULT::alkane|2-methyl,1.0,базовый референтный ряд,0,0,
+alkane,profile::CTX_DEFAULT::alkane|n-alkane,,отклонён по собственному ряду,0,0,
+alkene,profile::CTX_DEFAULT::alkene|ene-1|branches:2-methyl,1.0,базовый референтный ряд,0,0,
+alkene,profile::CTX_DEFAULT::alkene|ene-1|branches:unbranched,,отклонён по собственному ряду,0,0,
+alkylbenzene,profile::CTX_DEFAULT::alkylbenzene|mono-n-alkyl,1.0,базовый референтный ряд,0,0,
+amine,profile::CTX_DEFAULT::amine|amine-1|degree-1|branches:unbranched,1.0,базовый референтный ряд,0,0,
+haloalkane,profile::CTX_DEFAULT::haloalkane|Cl-1|branches:unbranched,1.0,базовый референтный ряд,0,0,
+haloalkane,profile::CTX_DEFAULT::haloalkane|I-1|branches:unbranched,2.0,подтверждённый референтный ряд,1,1,profile::CTX_DEFAULT::haloalkane|Cl-1|branches:unbranched
+haloalkane,profile::CTX_DEFAULT::haloalkane|Br-1|branches:unbranched,,отклонён по собственному ряду,0,0,
+ketone,profile::CTX_DEFAULT::ketone|carbonyl-3|branches:unbranched,1.0,базовый референтный ряд,0,0,
+methyl_ester,profile::CTX_DEFAULT::methyl_ester|linear,1.0,базовый референтный ряд,0,0,

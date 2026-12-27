@@ -1,0 +1,3 @@
+2026-12-27 21:23:30.555 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-27 21:23:30.571 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+{"uncheckable_records": 1017, "with_structural_neighbors": 823, "without_structural_neighbors": 194, "caveat": "structural candidates are not validated property checks", "numerical_support_reason_records": 829, "numerical_support_reason_with_exploratory_neighbors": 657}

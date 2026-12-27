@@ -1,0 +1,8 @@
+candidate_series_id,reference_series_id,n_common_points,trend_method,median_delta,max_comparison_score,broken_points,comparison_passed
+profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched,4,linear_loo,0.6325000000000001,1.4122150276541199,0,True
+profile::CTX_DEFAULT::alcohol|OH-3|branches:unbranched,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched,4,linear_loo,0.38500000000000006,0.8728703946167686,0,True
+profile::CTX_DEFAULT::alcohol|OH-3|branches:unbranched,profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl,4,linear_loo,-0.2425,0.996635599823626,0,True
+profile::CTX_DEFAULT::alcohol|OH-3|branches:3-methyl,profile::CTX_DEFAULT::alcohol|OH-1|branches:unbranched,3,linear_loo,0.8300000000000001,1.4142135623731051,0,True
+profile::CTX_DEFAULT::alcohol|OH-3|branches:3-methyl,profile::CTX_DEFAULT::alcohol|OH-2|branches:2-methyl,3,linear_loo,0.11999999999999988,1.414213562373095,0,True
+profile::CTX_DEFAULT::alcohol|OH-3|branches:3-methyl,profile::CTX_DEFAULT::alcohol|OH-3|branches:unbranched,3,linear_loo,0.44000000000000006,1.414213562373095,0,True
+profile::CTX_DEFAULT::haloalkane|I-1|branches:unbranched,profile::CTX_DEFAULT::haloalkane|Cl-1|branches:unbranched,4,linear_loo,-1.1700000000000002,1.9851454648340134,0,True

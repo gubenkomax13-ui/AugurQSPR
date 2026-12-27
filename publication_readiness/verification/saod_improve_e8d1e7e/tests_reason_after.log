@@ -1,0 +1,7 @@
+2026-12-27 21:19:00.437 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-27 21:19:00.454 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 9.589s
+
+OK

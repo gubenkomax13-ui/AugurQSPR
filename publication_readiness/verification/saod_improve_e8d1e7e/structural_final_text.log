@@ -1,0 +1,11 @@
+base e8d1e7e with 3.9 changes 3.11.15 2024.03.5 2.2.2 1.13.1 1.5.1
+SHA256 ESOL.csv 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189
+SHA256 PROTOCOL.md 06073a17a15e4706804a9a6527c96574e72d23e05e6c88cbf281fac78ec1d274
+SHA256 RULES.md 505c72fbdec9683f358d438b2006bde5098528b0cd3efb2e97af289961cfa75a
+SHA256 saod2_core.py 8b1486aec989580cfb52e8418f1bb90d73d5866769446acbc9f83dd274820234
+SHA256 saod_groups.py 04f98dab4e8dc99c1a94be4925bbffc9d8eaf6622a3fe7ef7b833653f39adee7
+SHA256 saod_analogs.py a8561bb5bcfc884156611a8e7fe309cd0e6861f77ce6a32fc75247be0baf08b2
+prepare 1128 valid 1128 value 1128 secs 9.4
+groups 3687 nodes 1117 secs 19.4
+pairs 6571 trend rows 868 secs 31.7
+SUMMARY {"rows": 1128, "valid": 1128, "valid_values": 1128, "unique": 1117, "oracle": 56, "class_match": 56, "label_match": 56, "homologs": 41, "homolog_profile": 41, "homolog_any": 41, "cross_pairs": 31, "cross_found": 31, "cross_core": 31, "all_pairs": 6571, "all_cross": 4656, "trends": 868, "seconds": 31.89}

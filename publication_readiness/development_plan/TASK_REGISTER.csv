@@ -447,4 +447,6 @@ SAOD-LOO-COVERAGE-UI,completed,Показать покрытие LOO и искл
 SAOD-FINAL-CHECK-LIMITED,completed,Выполнить ограниченный заранее определённый итоговый прогон и зафиксировать решение об ограничениях,publication_readiness/verification/saod_final_679d877/REPORT.md
 SAOD-ENDPOINT-RESTORE,completed,Корректно читать восстановленные признаки крайних точек,publication_readiness/verification/saod_final_679d877/REPORT.md
 SAOD-WIDE-ESOL-AUDIT,completed,Проверить на 1128 реальных записях классы гомологи межклассовые аналоги и закономерности,publication_readiness/verification/saod_esol_wide_2c003bd/REPORT.md
-SAOD-DELTA-CONVENTIONS,pending,Явно указать противоположные направления разностей в разных таблицах SAOD,publication_readiness/verification/saod_esol_wide_2c003bd/REPORT.md
+SAOD-DELTA-CONVENTIONS,completed,Явно указать противоположные направления разностей в разных таблицах SAOD,publication_readiness/verification/saod_improve_e8d1e7e/REPORT.md
+SAOD-STRUCTURAL-CLASS-ANALOG-39,completed,Единые структурные метки поиск H-родителей и аналогов без свойства и повтор ESOL,publication_readiness/verification/saod_improve_e8d1e7e/REPORT.md
+SAOD-BROAD-ANALOG-CHECKABILITY,pending,Научно проверить возможность численной опоры на широкие структурные аналоги,publication_readiness/verification/saod_improve_e8d1e7e/REPORT.md

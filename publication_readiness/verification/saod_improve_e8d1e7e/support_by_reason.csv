@@ -1,0 +1,5 @@
+reason_code,records,with_neighbors
+analyzed,64,64
+insufficient_points,1,1
+no_structural_analogs,829,657
+unsupported_saod_mode,123,101

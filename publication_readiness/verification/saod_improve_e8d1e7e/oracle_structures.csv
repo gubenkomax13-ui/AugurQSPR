@@ -1,0 +1,57 @@
+family,n,smiles,expected_class,expected_label,record_ids,names,saod_classes,expected_class_match,labels,expected_label_present
+alkane,1,C,alkane,алкан,ESOL_00934,Methane,alkane,True,алкан,True
+alcohol,1,CO,alcohol,спирт,ESOL_00146,Methanol,alcohol,True,спирт,True
+halo_Br,1,CBr,haloalkane,галоген,ESOL_00581,Bromomethane,haloalkane,True,галоген,True
+alkane,2,CC,alkane,алкан,ESOL_00600,Ethane,alkane,True,алкан,True
+alcohol,2,CCO,alcohol,спирт,ESOL_00983,Ethanol,alcohol,True,спирт,True
+halo_Cl,2,CCCl,haloalkane,галоген,ESOL_01088,Chloroethane,haloalkane,True,галоген,True
+halo_Br,2,CCBr,haloalkane,галоген,ESOL_00638,Bromoethane,haloalkane,True,галоген,True
+nitrile,2,CC#N,nitrile,нитрил,ESOL_00516,Acetonitrile,nitrile,True,нитрил,True
+alkane,3,CCC,alkane,алкан,ESOL_00494,Propane,alkane,True,алкан,True
+alcohol,3,CCCO,alcohol,спирт,ESOL_00540,1-Propanol,alcohol,True,спирт,True
+halo_Cl,3,CCCCl,haloalkane,галоген,ESOL_00209,1-Chloropropane,haloalkane,True,галоген,True
+halo_Br,3,CCCBr,haloalkane,галоген,ESOL_00078,1-Bromopropane,haloalkane,True,галоген,True
+aldehyde,3,CCC=O,aldehyde,альдегид,ESOL_00770,Propionaldehyde,aldehyde,True,альдегид,True
+nitrile,3,CCC#N,nitrile,нитрил,ESOL_00671,Propionitrile,nitrile,True,нитрил,True
+methyl_ester,3,COC(C)=O,methyl_ester,сложный эфир,ESOL_00919,Methyl acetate,methyl_ester,True,сложный эфир,True
+alkane,4,CCCC,alkane,алкан,ESOL_01068,Butane,alkane,True,алкан,True
+alcohol,4,CCCCO,alcohol,спирт,ESOL_00520,1-Butanol,alcohol,True,спирт,True
+halo_Cl,4,CCCCCl,haloalkane,галоген,ESOL_00620,1-Chlorobutane,haloalkane,True,галоген,True
+halo_Br,4,CCCCBr,haloalkane,галоген,ESOL_00267,1-Bromobutane,haloalkane,True,галоген,True
+aldehyde,4,CCCC=O,aldehyde,альдегид,ESOL_01066,Butyraldehyde,aldehyde,True,альдегид,True
+methyl_ester,4,CCC(=O)OC,methyl_ester,сложный эфир,ESOL_00367,Methyl propionate,methyl_ester,True,сложный эфир,True
+alkane,5,CCCCC,alkane,алкан,ESOL_00112,Pentane,alkane,True,алкан,True
+alcohol,5,CCCCCO,alcohol,спирт,ESOL_00460,1-Pentanol,alcohol,True,спирт,True
+halo_Cl,5,CCCCCCl,haloalkane,галоген,ESOL_00153,1-Chloropentane,haloalkane,True,галоген,True
+halo_Br,5,CCCCCBr,haloalkane,галоген,ESOL_00820,1-Bromopentane,haloalkane,True,галоген,True
+aldehyde,5,CCCCC=O,aldehyde,альдегид,ESOL_00035,Valeraldehyde,aldehyde,True,альдегид,True
+methyl_ester,5,CCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00377,Propyl butyrate,methyl_ester,True,сложный эфир,True
+alkane,6,CCCCCC,alkane,алкан,ESOL_00859,Hexane ,alkane,True,алкан,True
+alcohol,6,CCCCCCO,alcohol,спирт,ESOL_00152,1-Hexanol,alcohol,True,спирт,True
+halo_Cl,6,CCCCCCCl,haloalkane,галоген,ESOL_00296,1-Chlorohexane,haloalkane,True,галоген,True
+halo_Br,6,CCCCCCBr,haloalkane,галоген,ESOL_00477,1-Bromohexane,haloalkane,True,галоген,True
+aldehyde,6,CCCCCC=O,aldehyde,альдегид,ESOL_00162,Caproaldehyde,aldehyde,True,альдегид,True
+methyl_ester,6,CCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00630,Propyl propanoate,methyl_ester,True,сложный эфир,True
+alkane,7,CCCCCCC,alkane,алкан,ESOL_00751,Heptane,alkane,True,алкан,True
+alcohol,7,CCCCCCCO,alcohol,спирт,ESOL_00025,1-Heptanol,alcohol,True,спирт,True
+halo_Cl,7,CCCCCCCCl,haloalkane,галоген,ESOL_00284,1-Chloroheptane,haloalkane,True,галоген,True
+halo_Br,7,CCCCCCCBr,haloalkane,галоген,ESOL_00129,1-Bromoheptane,haloalkane,True,галоген,True
+methyl_ester,7,CCCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00359,Methyl hexanoate,methyl_ester,True,сложный эфир,True
+alkane,8,CCCCCCCC,alkane,алкан,ESOL_00767,Octane,alkane,True,алкан,True
+alcohol,8,CCCCCCCCO,alcohol,спирт,ESOL_00435,1-Octanol,alcohol,True,спирт,True
+halo_Br,8,CCCCCCCCBr,haloalkane,галоген,ESOL_00989,1-Bromooctane,haloalkane,True,галоген,True
+alkane,9,CCCCCCCCC,alkane,алкан,ESOL_00734,Nonane,alkane,True,алкан,True
+alcohol,9,CCCCCCCCCO,alcohol,спирт,ESOL_00613,1-Nonanol,alcohol,True,спирт,True
+methyl_ester,9,CCCCCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00029,Methyl octanoate,methyl_ester,True,сложный эфир,True
+alcohol,10,CCCCCCCCCCO,alcohol,спирт,ESOL_01062,1-Decanol,alcohol,True,спирт,True
+methyl_ester,10,CCCCCCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00979,Methyl nonanoate,methyl_ester,True,сложный эфир,True
+methyl_ester,11,CCCCCCCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00472,Methyl decanoate,methyl_ester,True,сложный эфир,True
+alcohol,12,CCCCCCCCCCCCO,alcohol,спирт,ESOL_00924,1-Dodecanol,alcohol,True,спирт,True
+methyl_ester,13,CCCCCCCCCCCC(=O)OC,methyl_ester,сложный эфир,ESOL_00817,methyl laurate,methyl_ester,True,сложный эфир,True
+alkane,14,CCCCCCCCCCCCCC,alkane,алкан,ESOL_00014,Tetradecane,alkane,True,алкан,True
+alcohol,14,CCCCCCCCCCCCCCO,alcohol,спирт,ESOL_00783,1-Tetradecanol,alcohol,True,спирт,True
+alcohol,15,CCCCCCCCCCCCCCCO,alcohol,спирт,ESOL_00969,1-Pentadecanol,alcohol,True,спирт,True
+alkane,16,CCCCCCCCCCCCCCCC,alkane,алкан,ESOL_00975,Hexadecane,alkane,True,алкан,True
+alcohol,16,CCCCCCCCCCCCCCCCO,alcohol,спирт,ESOL_00316,1-Hexadecanol,alcohol,True,спирт,True
+alcohol,18,CCCCCCCCCCCCCCCCCCO,alcohol,спирт,ESOL_00788,1-Octadecanol,alcohol,True,спирт,True
+alkane,20,CCCCCCCCCCCCCCCCCCCC,alkane,алкан,ESOL_01097,Eicosane,alkane,True,алкан,True

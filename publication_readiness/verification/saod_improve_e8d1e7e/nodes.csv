@@ -1,0 +1,1118 @@
+context,smiles,classes,count,ids,names,focused,reason
+CTX_DEFAULT,BrC(Br)(Br)Br,галоген,1,ESOL_00722,Tetrabromomethane,0,Только обзорные группы
+CTX_DEFAULT,BrC(Br)Br,галоген,3,ESOL_00484,Tribromomethane,1,Есть узкая группа
+CTX_DEFAULT,BrCBr,галоген,3,ESOL_00614,Dibromomethane,1,Есть узкая группа
+CTX_DEFAULT,BrCCBr,галоген,3,ESOL_01012,"1,2-Dibromoethane",1,Есть узкая группа
+CTX_DEFAULT,Brc1cc(Br)c(Br)cc1Br,"галоген, ароматическое кольцо",1,ESOL_00268,"1,2,4,5-Tetrabromobenzene",0,Только обзорные группы
+CTX_DEFAULT,Brc1cc(Br)cc(Br)c1,"галоген, ароматическое кольцо",1,ESOL_00645,"1,3,5-Tribromobenzene",0,Только обзорные группы
+CTX_DEFAULT,Brc1ccc(Br)c(Br)c1,"галоген, ароматическое кольцо",4,ESOL_00423,"1,2,4-tribromobenzene",0,Только обзорные группы
+CTX_DEFAULT,Brc1ccc(Br)cc1,"галоген, ароматическое кольцо",3,ESOL_00501,"1,4-Dibromobenzene",1,Есть узкая группа
+CTX_DEFAULT,Brc1ccc(I)cc1,"галоген, ароматическое кольцо",4,ESOL_00445,p-Bromoiodobenzene,2,Есть узкая группа
+CTX_DEFAULT,Brc1ccc2ccccc2c1,"галоген, ароматическое кольцо",2,"ESOL_00222, ESOL_00554","2-Bromonapthalene, 2-bromonaphthalene",1,Есть узкая группа
+CTX_DEFAULT,Brc1cccc(Br)c1,"галоген, ароматическое кольцо",4,ESOL_00787,"1,3-Dibromobenzene",1,Есть узкая группа
+CTX_DEFAULT,Brc1cccc2ccccc12,"галоген, ароматическое кольцо",2,ESOL_00139,1-Bromonapthalene,1,Есть узкая группа
+CTX_DEFAULT,Brc1ccccc1,"галоген, ароматическое кольцо",5,ESOL_00714,Bromobenzene,1,Есть узкая группа
+CTX_DEFAULT,Brc1ccccc1Br,"галоген, ароматическое кольцо",3,ESOL_01031,"1,2-Dibromobenzene",1,Есть узкая группа
+CTX_DEFAULT,C,алкан,1,ESOL_00934,Methane,0,Только обзорные группы
+CTX_DEFAULT,C#C,алкин,1,ESOL_00953,Ethyne,0,Только обзорные группы
+CTX_DEFAULT,C#CC,алкин,3,ESOL_00202,Propyne,1,Есть узкая группа
+CTX_DEFAULT,C#CC(C)N(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо, алкин",3,ESOL_00905,Buturon,0,Только обзорные группы
+CTX_DEFAULT,C#CC(C)OC(=O)Nc1cccc(Cl)c1,"сложный эфир, амид, галоген, ароматическое кольцо, алкин",4,ESOL_00742,Chlorbufam,0,Только обзорные группы
+CTX_DEFAULT,C#CC1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"спирт, кетон, алкен, алкин",2,ESOL_00185,Ethisterone,0,Только обзорные группы
+CTX_DEFAULT,C#CC1(O)CCC2C3CCC4=CC(=O)CCC4(O)C3CCC21C,"спирт, кетон, алкен, алкин",1,ESOL_00995,Norethisterone,0,Только обзорные группы
+CTX_DEFAULT,C#CC1(O)CCC2C3CCC4=Cc5oncc5CC4(C)C3CCC21C,"спирт, ароматическое кольцо, алкен, алкин, гетероароматический цикл",0,ESOL_00552,Danazol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C#CC1(O)CCC2C3CCc4cc(O)ccc4C3CCC21C,"спирт, фенол, ароматическое кольцо, алкин",1,ESOL_00816,Ethinyl estradiol,0,Только обзорные группы
+CTX_DEFAULT,C#CC1(OC(C)=O)CCC2C3CCC4=CC(=O)CCC4C3CCC21C,"сложный эфир, кетон, алкен, алкин",0,ESOL_01084,norethindrone acetate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C#CCC,алкин,7,ESOL_00506,1-Butyne,2,Есть узкая группа
+CTX_DEFAULT,C#CCCC,алкин,6,ESOL_00786,1-Pentyne,2,Есть узкая группа
+CTX_DEFAULT,C#CCCCC,алкин,9,ESOL_00196,1-Hexyne ,3,Есть узкая группа
+CTX_DEFAULT,C#CCCCCC,алкин,9,ESOL_00811,1-Heptyne,3,Есть узкая группа
+CTX_DEFAULT,C#CCCCCCC,алкин,12,ESOL_00050,1-Octyne ,4,Есть узкая группа
+CTX_DEFAULT,C#CCCCCCCC,алкин,10,ESOL_00197,1-Nonyne ,3,Есть узкая группа
+CTX_DEFAULT,C/C=C/C=O,"альдегид, алкен",2,ESOL_00356,t-Crotonaldehyde,0,Только обзорные группы
+CTX_DEFAULT,C/C=C/CC,алкен,7,ESOL_00140,trans-2-Pentene ,1,Есть узкая группа
+CTX_DEFAULT,C/C=C/CCCC,алкен,6,ESOL_00821,trans-2-Heptene ,1,Есть узкая группа
+CTX_DEFAULT,C/C=C\CC,алкен,3,ESOL_01091,cis-2-Pentene,0,Только обзорные группы
+CTX_DEFAULT,C1=CCC=CC1,алкен,0,ESOL_00955,"1,4-Cyclohexadiene",0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C1=CCCC1,алкен,0,ESOL_00732,Cyclopentene ,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C1=CCCCC1,алкен,1,ESOL_00363,Cyclohexene,0,Только обзорные группы
+CTX_DEFAULT,C1=CCCCCC1,алкен,0,ESOL_01059,Cycloheptene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C1=Cc2cccc3cccc1c23,"ароматическое кольцо, алкен",0,ESOL_00634,Acenapthylene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C1CCC2CCCCC2C1,циклоалкан,0,ESOL_01002,Decalin,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C1CCCC1,циклоалкан,1,ESOL_00594,Cyclopentane ,0,Только обзорные группы
+CTX_DEFAULT,C1CCCCC1,циклоалкан,1,ESOL_00431,Cyclohexane,0,Только обзорные группы
+CTX_DEFAULT,C1CCCCCC1,циклоалкан,1,ESOL_00331,Cycloheptane,0,Только обзорные группы
+CTX_DEFAULT,C1CCCCCCC1,циклоалкан,1,ESOL_00771,Cyclooctane,0,Только обзорные группы
+CTX_DEFAULT,C1CCOC1,простой эфир,1,ESOL_00415,Tetrahydrofurane ,0,Только обзорные группы
+CTX_DEFAULT,C1CCOCC1,простой эфир,0,ESOL_00810,Tetrahydropyran ,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,C=C,алкен,3,ESOL_00689,Ethylene,0,Только обзорные группы
+CTX_DEFAULT,C=C(Br)CC1(C(C)CC)C(=O)NC(=O)NC1=O,"амид, галоген, алкен",3,ESOL_00900,butallylonal,0,Только обзорные группы
+CTX_DEFAULT,C=C(C)C,алкен,6,ESOL_00526,2-Methylpropene,1,Есть узкая группа
+CTX_DEFAULT,C=C(C)C(=C)C,алкен,2,ESOL_00528,"2,3-Dimethyl-1,3-Butadiene",0,Только обзорные группы
+CTX_DEFAULT,C=C(C)C1CC=C(C)C(=O)C1,"кетон, алкен",0,ESOL_00217,Carvone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C=C(C)C1CC=C(C)CC1,алкен,1,ESOL_00134,d-Limonene,0,Только обзорные группы
+CTX_DEFAULT,C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1,"ароматическое кольцо, простой эфир, кетон, алкен",0,ESOL_00009,Rotenone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C=C(C)CC,алкен,8,ESOL_00641,2-Methyl-1-Butene,2,Есть узкая группа
+CTX_DEFAULT,C=C(C)CCC,алкен,9,ESOL_00120,2-Methyl-1-Pentene,2,Есть узкая группа
+CTX_DEFAULT,C=C(C)CN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа, алкен",3,ESOL_00169,Ethalfluralin,0,Только обзорные группы
+CTX_DEFAULT,C=C(Cl)CSC(=S)N(CC)CC,"амин, галоген, алкен, сульфид",1,ESOL_01087,Sulfallate,0,Только обзорные группы
+CTX_DEFAULT,C=C(Cl)Cl,"галоген, алкен",2,ESOL_00033,"1,1-Dichloroethylene",0,Только обзорные группы
+CTX_DEFAULT,C=CC,алкен,7,ESOL_01108,Propylene,1,Есть узкая группа
+CTX_DEFAULT,C=CC#N,"нитрил, алкен",3,ESOL_01007,Acrylonitrile,0,Только обзорные группы
+CTX_DEFAULT,C=CC(=C)C,алкен,3,ESOL_00227,"2-Methyl-1,3-Butadiene ",0,Только обзорные группы
+CTX_DEFAULT,C=CC(=O)OC,"сложный эфир, алкен",3,ESOL_01020,Methyl acrylate,0,Только обзорные группы
+CTX_DEFAULT,C=CC(C)(O)CCC=C(C)C,"спирт, алкен",1,ESOL_00228,linalool,0,Только обзорные группы
+CTX_DEFAULT,C=CC(C)C,алкен,4,ESOL_00598,3-Methyl-1-Butene,0,Только обзорные группы
+CTX_DEFAULT,C=CC(O)CCC,"спирт, алкен",2,ESOL_00921,1-Hexene-3-ol,0,Только обзорные группы
+CTX_DEFAULT,C=CC1(C)OC(=O)N(c2cc(Cl)cc(Cl)c2)C1=O,"сложный эфир, амид, галоген, ароматическое кольцо, алкен",0,ESOL_00863,Vinclozolin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C=CC=C,алкен,2,ESOL_00154,"1,3-Butadiene",0,Только обзорные группы
+CTX_DEFAULT,C=CC=O,"альдегид, алкен",4,ESOL_00205,Acrolein,0,Только обзорные группы
+CTX_DEFAULT,C=CCC,алкен,10,ESOL_00667,1-Butene,2,Есть узкая группа
+CTX_DEFAULT,C=CCC1(C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",6,ESOL_00649,5-Allyl-5-isopropylbarbital,1,Есть узкая группа
+CTX_DEFAULT,C=CCC1(C(C)CC)C(=O)NC(=O)NC1=O,"амид, алкен",9,ESOL_00273,Talbutal,2,Есть узкая группа
+CTX_DEFAULT,C=CCC1(C(C)CCC)C(=O)NC(=O)NC1=O,"амид, алкен",8,ESOL_00425,Secobarbital,2,Есть узкая группа
+CTX_DEFAULT,C=CCC1(C(C)CCC)C(=O)NC(=S)NC1=O,"амид, алкен",2,ESOL_00091,thiamylal,0,Только обзорные группы
+CTX_DEFAULT,C=CCC1(C)C(=O)NC(=O)NC1=O,"амид, алкен",5,ESOL_00231,5-Allyl-5-methylbarbital,1,Есть узкая группа
+CTX_DEFAULT,C=CCC1(CC)C(=O)NC(=O)NC1=O,"амид, алкен",6,ESOL_00691,5-Allyl-5-ethylbarbital,1,Есть узкая группа
+CTX_DEFAULT,C=CCC1(CC=C)C(=O)NC(=O)NC1=O,"амид, алкен",2,ESOL_00772,"5,5-Diallylbarbital",0,Только обзорные группы
+CTX_DEFAULT,C=CCC1(c2ccccc2)C(=O)NC(=O)NC1=O,"амид, ароматическое кольцо, алкен",3,ESOL_00073,5-Allyl-5-phenylbarbital,0,Только обзорные группы
+CTX_DEFAULT,C=CCC=C,алкен,1,ESOL_00882,"1,4-Pentadiene ",0,Только обзорные группы
+CTX_DEFAULT,C=CCCC,алкен,9,ESOL_00012,1-Pentene ,2,Есть узкая группа
+CTX_DEFAULT,C=CCCC=C,алкен,2,ESOL_00942,"1,5-Hexadiene ",0,Только обзорные группы
+CTX_DEFAULT,C=CCCCC,алкен,12,ESOL_00945,1-Hexene,3,Есть узкая группа
+CTX_DEFAULT,C=CCCCCC,алкен,11,ESOL_00569,1-Heptene,3,Есть узкая группа
+CTX_DEFAULT,C=CCCCCCC,алкен,14,ESOL_00384,1-Octene ,4,Есть узкая группа
+CTX_DEFAULT,C=CCCCCCCC,алкен,14,ESOL_00444,1-Nonene ,4,Есть узкая группа
+CTX_DEFAULT,C=CCCCCCCCC,алкен,14,ESOL_00124,1-Decene,4,Есть узкая группа
+CTX_DEFAULT,C=CCCCO,"спирт, алкен",5,ESOL_00041,4-Pentene-1-ol,0,Только обзорные группы
+CTX_DEFAULT,C=CCS[S+]([O-])CC=C,алкен,0,ESOL_00848,allicin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C=CCc1ccc(O)c(OC)c1,"фенол, ароматическое кольцо, простой эфир, алкен",1,ESOL_00648,Eugenol,0,Только обзорные группы
+CTX_DEFAULT,C=CCc1ccc(OC)cc1,"ароматическое кольцо, простой эфир, алкен",1,ESOL_00596,Estragole,0,Только обзорные группы
+CTX_DEFAULT,C=CCl,"галоген, алкен",2,ESOL_00720,Chloroethylene,0,Только обзорные группы
+CTX_DEFAULT,C=COCC,"простой эфир, алкен",2,ESOL_00505,Ethyl vinyl ether,0,Только обзорные группы
+CTX_DEFAULT,C=Cc1ccccc1,"ароматическое кольцо, алкен",2,ESOL_00839,Styrene,0,Только обзорные группы
+CTX_DEFAULT,CBr,галоген,2,ESOL_00581,Bromomethane,0,Только обзорные группы
+CTX_DEFAULT,CC,алкан,3,ESOL_00600,Ethane,0,Только обзорные группы
+CTX_DEFAULT,CC#N,нитрил,4,ESOL_00516,Acetonitrile,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)C(C)(C)C,кетон,2,ESOL_00238,"3,3-Dimethyl-2-butanone",0,Только обзорные группы
+CTX_DEFAULT,CC(=O)C(C)C,кетон,8,ESOL_00974,3-Methyl-2-butanone,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)C1(C)CCC2C3C=C(C)C4=CC(=O)CCC4(C)C3CCC21C,"кетон, алкен",1,ESOL_00756,Medrogestone,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)C1(O)CCC2C3CC(C)C4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"спирт, галоген, кетон, алкен",0,ESOL_01070,Fluoromethalone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"спирт, кетон, алкен",2,ESOL_00541,Hydroxyprogesterone-17a,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)C1CCC2C3CC=C4CC(O)CCC4(C)C3CCC12C,"спирт, кетон, алкен",0,ESOL_00172,pregnenolone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"кетон, алкен",4,ESOL_00420,Progesterone,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)CC(C)C,кетон,4,ESOL_00269,4-Methyl-2-pentanone,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)CC(c1ccc(Cl)cc1)c1c(O)c2ccccc2oc1=O,"фенол, галоген, ароматическое кольцо, кетон, гетероароматический цикл",2,ESOL_00583,Coumachlor,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O,"фенол, ароматическое кольцо, кетон, гетероароматический цикл",2,ESOL_00561,Warfarin,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)CCC1C(=O)N(c2ccccc2)N(c2ccccc2)C1=O,"амид, ароматическое кольцо, кетон",3,ESOL_00710,kebuzone,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)N(C)C,амид,2,ESOL_00687,"N,N-Dimethylacetamide",0,Только обзорные группы
+CTX_DEFAULT,CC(=O)N(c1onc(C)c1C)[S+]([O-])c1ccc(N)cc1,"амид, амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00518,acetyl sulfisoxazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)Nc1cc(NS(=O)(=O)C(F)(F)F)c(C)cc1C,"амид, галоген, ароматическое кольцо, сульфонамид",0,ESOL_01089,Mefluidide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)Nc1ccc(Br)cc1,"амид, галоген, ароматическое кольцо",3,ESOL_00046,p-Bromoacetanilide,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",5,ESOL_00878,p-Chloroacetanilide,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)Nc1ccc(F)cc1,"амид, галоген, ароматическое кольцо",3,ESOL_00361,p-Fluoroacetanilide,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)Nc1ccc(O)cc1,"амид, фенол, ароматическое кольцо",4,ESOL_00915,p-Hydroxyacetanilide,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)Nc1ccc([N+](=O)[O-])cc1,"амид, ароматическое кольцо, нитрогруппа",3,ESOL_00913,4-Nitroacetanilide,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)Nc1ccccc1,"амид, ароматическое кольцо",4,ESOL_00789,Acetanilide,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)Nc1nnc(S(N)(=O)=O)s1,"амид, ароматическое кольцо, сульфонамид, гетероароматический цикл",0,ESOL_00412,acetazolamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)OC(C)C,сложный эфир,4,ESOL_00713,Isopropyl acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OC1(C(C)=O)CCC2C3C=C(C)C4=CC(=O)CCC4(C)C3CCC21C,"сложный эфир, кетон, алкен",1,ESOL_00254,megestrol acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OC1(C)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"сложный эфир, кетон, алкен",3,ESOL_00961,methyltestosterone acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OC1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",6,ESOL_00451,testosterone acetate,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)OCC(=O)C1(O)C(C)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",5,ESOL_01067,dexamethasone acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(=O)C1(O)C(OC(C)=O)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",1,ESOL_00266,triamcinolone diacetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)C=CC4(C)C3C(O)CC21C,"сложный эфир, спирт, кетон, алкен",4,ESOL_00711,prednisolone acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3C(=O)CC21C,"сложный эфир, спирт, кетон, алкен",4,ESOL_00702,cortisone acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3C(O)CC21C,"сложный эфир, спирт, кетон, алкен",4,ESOL_00883,Hydrocortisone 21-acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(=O)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",4,ESOL_00405,deoxycorticosterone acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(C)C,сложный эфир,6,ESOL_01118,Isobutyl acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCC(COC(C)=O)OC(C)=O,сложный эфир,0,ESOL_00125,Glyceryl triacetate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)OCCC(C)C,сложный эфир,5,ESOL_00075,Isopentyl acetate,0,Только обзорные группы
+CTX_DEFAULT,CC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",6,ESOL_00510,3-Ethanoyloxymethylphenytoin,1,Есть узкая группа
+CTX_DEFAULT,CC(=O)SC1CC2=CC(=O)CCC2(C)C2CCC3(C)C(CCC34CCC(=O)O4)C12,"сложный эфир, кетон, алкен, сульфид",0,ESOL_01039,Spironolactone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(=O)c1ccccc1,"ароматическое кольцо, кетон",2,ESOL_00794,Acetophenone,0,Только обзорные группы
+CTX_DEFAULT,CC(C)(C)C(=O)C(Oc1ccc(Cl)cc1)n1cncn1,"галоген, ароматическое кольцо, простой эфир, кетон, гетероароматический цикл",0,ESOL_01106,Triadimefon,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)(C)CCO,спирт,4,ESOL_00690,"3,3-Dimethyl-1-butanol",0,Только обзорные группы
+CTX_DEFAULT,CC(C)(C)CO,спирт,6,ESOL_01105,"2,2-Dimethylpropanol",1,Есть узкая группа
+CTX_DEFAULT,CC(C)(C)Cc1ccccc1,ароматическое кольцо,3,ESOL_00464,t-Pentylbenzene,0,Только обзорные группы
+CTX_DEFAULT,CC(C)(C)c1ccc(O)cc1,"фенол, ароматическое кольцо",2,ESOL_00136,p-t-Butylphenol,0,Только обзорные группы
+CTX_DEFAULT,CC(C)(C)c1ccccc1,ароматическое кольцо,3,ESOL_00709,t-Butylbenzene ,0,Только обзорные группы
+CTX_DEFAULT,CC(C)=CC1C(C(=O)OCc2cccc(Oc3ccccc3)c2)C1(C)C,"сложный эфир, ароматическое кольцо, простой эфир, алкен",1,ESOL_00986,phenothrin,0,Только обзорные группы
+CTX_DEFAULT,CC(C)=CCC/C(C)=C\CO,"спирт, алкен",1,ESOL_00165,Nerol,0,Только обзорные группы
+CTX_DEFAULT,CC(C)=CCC1(C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",4,ESOL_01036,5-(3-Methyl-2-butenyl)-5-isoPrbarbital,0,Только обзорные группы
+CTX_DEFAULT,CC(C)=CCCC(C)=CC=O,"альдегид, алкен",1,ESOL_00002,citral,0,Только обзорные группы
+CTX_DEFAULT,CC(C)Br,галоген,3,ESOL_00490,2-Bromopropane,1,Есть узкая группа
+CTX_DEFAULT,CC(C)C,алкан,6,ESOL_00108,2-Methylpropane,1,Есть узкая группа
+CTX_DEFAULT,CC(C)C(=O)C(C)C,кетон,1,ESOL_01035,"2,4-Dimethyl-3-pentanone",0,Только обзорные группы
+CTX_DEFAULT,CC(C)C(C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1)c1ccc(OC(F)F)cc1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир",0,ESOL_00086,Flucythrinate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)C(C)(C)C,алкан,3,ESOL_01119,"2,2,3-Trimethylbutane",0,Только обзорные группы
+CTX_DEFAULT,CC(C)C(C)C,алкан,6,ESOL_00666,"2,3-Dimethylbutane",1,Есть узкая группа
+CTX_DEFAULT,CC(C)C(C)C(C)C,алкан,3,ESOL_00121,"2,3,4-Trimethylpentane",0,Только обзорные группы
+CTX_DEFAULT,CC(C)C(C)O,спирт,9,ESOL_00470,3-Methyl-2-butanol,1,Есть узкая группа
+CTX_DEFAULT,CC(C)C(Nc1ccc(C(F)(F)F)cc1Cl)C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, амин, нитрил, галоген, ароматическое кольцо, простой эфир",0,ESOL_00482,Fluvalinate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)C(O)C(C)C,спирт,3,ESOL_00255,"2,4-Dimethyl-3-pentanol",0,Только обзорные группы
+CTX_DEFAULT,CC(C)C1(C(C)C)C(=O)NC(=O)NC1=O,амид,2,ESOL_00282,"5,5-Diisopropylbarbital",0,Только обзорные группы
+CTX_DEFAULT,CC(C)CBr,галоген,4,ESOL_00474,1-Bromo-2-methylpropane,1,Есть узкая группа
+CTX_DEFAULT,CC(C)CC(C)(C)C,алкан,5,ESOL_00491,"2,2,4-Trimethylpentane",0,Только обзорные группы
+CTX_DEFAULT,CC(C)CC(C)(C)O,спирт,6,ESOL_00873,"2,4-Dimethyl-2-pentanol ",0,Только обзорные группы
+CTX_DEFAULT,CC(C)CC(C)C,алкан,4,ESOL_00335,"2,4-Dimethylpentane",0,Только обзорные группы
+CTX_DEFAULT,CC(C)CC(C)O,спирт,7,ESOL_01103,4-Methyl-2-pentanol,0,Только обзорные группы
+CTX_DEFAULT,CC(C)CCC(C)(C)C,алкан,3,ESOL_00056,"2,2,5-Trimethylhexane",0,Только обзорные группы
+CTX_DEFAULT,CC(C)CCCCCOC(=O)c1ccccc1C(=O)OCCCCCC(C)C,"сложный эфир, ароматическое кольцо",0,ESOL_00965,diisooctyl phthalate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)CCCO,спирт,6,ESOL_00994,4-Methylpentanol,0,Только обзорные группы
+CTX_DEFAULT,CC(C)CCO,спирт,11,ESOL_00524,3-Methylbutan-1-ol,1,Есть узкая группа
+CTX_DEFAULT,CC(C)CCOC=O,"сложный эфир, альдегид",7,ESOL_00793,Isopentyl formate,0,Только обзорные группы
+CTX_DEFAULT,CC(C)CCl,галоген,4,ESOL_00815,1-Chloro-2-methylpropane,1,Есть узкая группа
+CTX_DEFAULT,CC(C)CNC(=O)N1CCNC1=O,амид,0,ESOL_00515,isocarbamid,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)CO,спирт,8,ESOL_01073,2-Methylpropan-1-ol,1,Есть узкая группа
+CTX_DEFAULT,CC(C)COC=O,"сложный эфир, альдегид",5,ESOL_00856,Isobutyl formate,0,Только обзорные группы
+CTX_DEFAULT,CC(C)Cc1ccccc1,ароматическое кольцо,4,ESOL_01074,Isobutylbenzene,0,Только обзорные группы
+CTX_DEFAULT,CC(C)Cl,галоген,7,ESOL_00015,2-Chloropropane,2,Есть узкая группа
+CTX_DEFAULT,CC(C)I,галоген,3,ESOL_00972,2-Iodopropane,1,Есть узкая группа
+CTX_DEFAULT,CC(C)N(C(=O)CCl)c1ccccc1,"амид, галоген, ароматическое кольцо",0,ESOL_00838,propachlor,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)N(C(=O)SCC(Cl)=C(Cl)Cl)C(C)C,"амид, галоген, алкен, сульфид",4,ESOL_00941,Triallate,0,Только обзорные группы
+CTX_DEFAULT,CC(C)N(C(=O)SCC(Cl)=CCl)C(C)C,"амид, галоген, алкен, сульфид",4,ESOL_01056,Diallate,0,Только обзорные группы
+CTX_DEFAULT,CC(C)NC(=O)N1CC(=O)N(c2cc(Cl)cc(Cl)c2)C1=O,"амид, галоген, ароматическое кольцо",0,ESOL_00832,Rovral,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)Nc1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",4,ESOL_00894,Propazine,0,Только обзорные группы
+CTX_DEFAULT,CC(C)O,спирт,7,ESOL_00350,2-Propanol,1,Есть узкая группа
+CTX_DEFAULT,CC(C)OC(=O)C(O)(c1ccc(Br)cc1)c1ccc(Br)cc1,"сложный эфир, спирт, галоген, ароматическое кольцо",0,ESOL_00996,bromopropylate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)OC(=O)C(O)(c1ccc(Cl)cc1)c1cccc(Cl)c1,"сложный эфир, спирт, галоген, ароматическое кольцо",0,ESOL_00694,chloropropylate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)OC(=O)Nc1cccc(Cl)c1,"сложный эфир, амид, галоген, ароматическое кольцо",5,ESOL_00950,Chloropham,0,Только обзорные группы
+CTX_DEFAULT,CC(C)OC(C)C,простой эфир,1,ESOL_00199,Diisopropyl ether ,0,Только обзорные группы
+CTX_DEFAULT,CC(C)OC=O,"сложный эфир, альдегид",5,ESOL_00044,Isopropyl formate,0,Только обзорные группы
+CTX_DEFAULT,CC(C)OP(=S)(OC(C)C)SCCNS(=O)(=O)c1ccccc1,"ароматическое кольцо, сульфонамид, фосфорсодержащая группа",0,ESOL_00330,Bensulide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)Oc1cc(-n2nc(C(C)(C)C)oc2=O)c(Cl)cc1Cl,"галоген, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00195,Oxadiazon,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)SC(C)C,сульфид,0,ESOL_00698,Diisopropylsulfide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC(C)[N+](=O)[O-],нитрогруппа,3,ESOL_00800,2-Nitropropane,0,Только обзорные группы
+CTX_DEFAULT,CC(C)c1ccc(NC(=O)N(C)C)cc1,"амид, ароматическое кольцо",2,ESOL_00325,Isoproturon,0,Только обзорные группы
+CTX_DEFAULT,CC(C)c1ccccc1,ароматическое кольцо,5,ESOL_00099,Isopropylbenzene ,0,Только обзорные группы
+CTX_DEFAULT,CC(Cl)(Cl)Cl,галоген,3,ESOL_00826,"1,1,1-Trichloroethane",0,Только обзорные группы
+CTX_DEFAULT,CC(Cl)CCl,галоген,4,ESOL_00958,"1,2-Dichloropropane",0,Только обзорные группы
+CTX_DEFAULT,CC(Cl)Cl,галоген,4,ESOL_00301,"1,1-Dichloroethane",0,Только обзорные группы
+CTX_DEFAULT,CC(N)=O,амид,3,ESOL_00605,Acetamide,0,Только обзорные группы
+CTX_DEFAULT,CC(O)C(C)(C)C,спирт,4,ESOL_00608,"3,3-Dimethyl-2-butanol",0,Только обзорные группы
+CTX_DEFAULT,CC(O)c1ccccc1,"спирт, ароматическое кольцо",3,ESOL_00957,1-Phenylethanol,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C(=O)NC(=O)NC1=O,амид,3,ESOL_00971,"5,5-Dimethylbarbituric acid",1,Есть узкая группа
+CTX_DEFAULT,CC1(C)C(C(=O)OC(C#N)c2cccc(Oc3ccccc3)c2)C1(C)C,"сложный эфир, нитрил, ароматическое кольцо, простой эфир",0,ESOL_00901,Fenpropathrin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1(C)C(C=C(Br)Br)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",1,ESOL_00272,Deltamethrin,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",2,ESOL_00744,Cyhalothrin,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C(C=C(Cl)Cl)C1C(=O)OC(C#N)c1ccc(F)c(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",1,ESOL_00127,Cyfluthrin,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C(C=C(Cl)Cl)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",4,ESOL_00458,Cypermethrin,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C(C=C(Cl)Cl)C1C(=O)OCc1cccc(Oc2ccccc2)c1,"сложный эфир, галоген, ароматическое кольцо, простой эфир, алкен",2,ESOL_00591,Permethrin,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)C2CCC1(C)C(O)C2,спирт,0,ESOL_00749,borneol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1(C)CON(Cc2ccccc2Cl)C1=O,"амид, галоген, ароматическое кольцо",1,ESOL_00652,Clomazone,0,Только обзорные группы
+CTX_DEFAULT,CC1(C)OC2CC3C4CCC5=CC(=O)C=CC5(C)C4(F)C(O)CC3(C)C2(C(=O)CO)O1,"спирт, галоген, простой эфир, кетон, алкен",0,ESOL_00917,triamcinolone acetonide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12C=CC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",4,ESOL_00576,Prednisolone,0,Только обзорные группы
+CTX_DEFAULT,CC12C=CC(=O)C=C1CCC1C3CC(O)C(O)(C(=O)CO)C3(C)CC(O)C12F,"спирт, галоген, кетон, алкен",1,ESOL_00062,Triamcinolone,0,Только обзорные группы
+CTX_DEFAULT,CC12CC(=O)C3C(CCC4=CC(=O)CCC43C)C1CCC2=O,"кетон, алкен",0,ESOL_00578,adrenosterone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CC1(C)C(=O)N(c1cc(Cl)cc(Cl)c1)C2=O,"амид, галоген, ароматическое кольцо",0,ESOL_00675,Procymidone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2C(=O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",4,ESOL_00340,Cortisone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C(C(=O)CO)CCC12,"спирт, кетон, алкен",3,ESOL_00966,Corticosterone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",6,ESOL_00364,Hydrocortisone ,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C=O)C(C(=O)CO)CCC12,"спирт, альдегид, кетон, алкен",1,ESOL_00695,aldosterone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2CCC2(C)C(C(=O)CO)CCC12,"спирт, кетон, алкен",5,ESOL_00100,Deoxycorticosterone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2CCC2(C)C(O)CCC12,"спирт, кетон, алкен",3,ESOL_00750,Testosterone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C2CCC2(C)C1CCC2(C)O,"спирт, кетон, алкен",3,ESOL_00310,17a-Methyltestosterone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(=O)C=C1CCC1C3CCC(O)(C(=O)CO)C3(C)CC(O)C12F,"спирт, галоген, кетон, алкен",1,ESOL_00131,Fludrocortisone,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC(C1)C(C)(C)C2=O,кетон,0,ESOL_00797,D-fenchone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC(CC1)C(C)(C)O2,простой эфир,0,"ESOL_00213, ESOL_00976","1,8-Cineole, eucalyptol",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC(CC1=O)C2(C)C,кетон,0,ESOL_00072,Camphor,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(=CCc4cc(O)ccc43)C1CCC2=O,"фенол, ароматическое кольцо, кетон, алкен",0,ESOL_00293,Equilin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(CC=C4CC(O)CCC43C)C1CCC2=O,"спирт, кетон, алкен",0,ESOL_00674,Prasterone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(CCC4=CC(=O)CCC43C)C1CCC2=O,"кетон, алкен",0,ESOL_00944,Androstenedione,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(CCC4CC(=O)CCC43C)C1CCC2O,"спирт, кетон",0,ESOL_00920,Stanolone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(CCC4CC(O)CCC43C)C1CCC2=O,"спирт, кетон",0,"ESOL_00232, ESOL_00655","Androsterone, Epiandrosterone",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3C(CCC4CC5SC5CC43C)C1CCC2O,"спирт, сульфид",0,ESOL_01030,Epitostanol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3c4ccc(O)cc4CCC3C1CC(O)C2O,"спирт, фенол, ароматическое кольцо",1,ESOL_00844,estriol,0,Только обзорные группы
+CTX_DEFAULT,CC12CCC3c4ccc(O)cc4CCC3C1CCC2=O,"фенол, ароматическое кольцо, кетон",0,ESOL_00624,Estrone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC12CCC3c4ccc(O)cc4CCC3C1CCC2O,"спирт, фенол, ароматическое кольцо",2,ESOL_00007,Estradiol,0,Только обзорные группы
+CTX_DEFAULT,CC12CCc3c(ccc4cc(O)ccc34)C1CCC2=O,"фенол, ароматическое кольцо, кетон",0,ESOL_00434,Equilenin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1=C(C(=O)Nc2ccccc2)CCCO1,"амид, ароматическое кольцо, простой эфир, алкен",1,ESOL_00504,pyracarbolid,0,Только обзорные группы
+CTX_DEFAULT,CC1=C(C(=O)Nc2ccccc2)S(=O)(=O)CCO1,"амид, ароматическое кольцо, простой эфир, алкен",0,ESOL_01113,Oxycarboxin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1=C(C(=O)Nc2ccccc2)SCCO1,"амид, ароматическое кольцо, простой эфир, алкен, сульфид",1,ESOL_00400,Carboxin,0,Только обзорные группы
+CTX_DEFAULT,CC1=C2C3OC(=O)C(C)C3CCC2(C)C=CC1=O,"сложный эфир, кетон, алкен",0,ESOL_00536,Santonin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1=CC(=O)CC(C)(C)C1,"кетон, алкен",1,ESOL_00176,isophorone,0,Только обзорные группы
+CTX_DEFAULT,CC1=CC(=O)c2ccccc2C1=O,"ароматическое кольцо, кетон, алкен",0,ESOL_00610,Menadione,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1=CCCCC1,алкен,2,ESOL_00776,1-Methylcyclohexene ,0,Только обзорные группы
+CTX_DEFAULT,CC1CC(C)C(=O)C(C(O)CC2CC(=O)NC(=O)C2)C1,"амид, спирт, кетон",0,ESOL_00174,cycloheximide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1CC2C3CC(F)C4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO,"спирт, галоген, кетон, алкен",1,ESOL_01008,Flumethasone,0,Только обзорные группы
+CTX_DEFAULT,CC1CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO,"спирт, галоген, кетон, алкен",8,ESOL_00615,Dexamethasone,0,Только обзорные группы
+CTX_DEFAULT,CC1CCC(C(C)C)C(=O)C1,кетон,0,ESOL_00088,Menthone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1CCC(C(C)C)C(O)C1,спирт,0,ESOL_00043,menthol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1CCC(C)CC1,циклоалкан,1,ESOL_00312,"trans-1,4-Dimethylcyclohexane",0,Только обзорные группы
+CTX_DEFAULT,CC1CCCC1,циклоалкан,3,ESOL_01102,Methylcyclopentane,1,Есть узкая группа
+CTX_DEFAULT,CC1CCCCC1,циклоалкан,5,ESOL_00532,Methylcyclohexane ,1,Есть узкая группа
+CTX_DEFAULT,CC1CCCCC1C,циклоалкан,1,ESOL_00753,"cis-1,2-Dimethylcyclohexane",0,Только обзорные группы
+CTX_DEFAULT,CC1CCCCC1NC(=O)Nc1ccccc1,"амид, ароматическое кольцо",2,ESOL_00521,Siduron,0,Только обзорные группы
+CTX_DEFAULT,CC1CCCO1,простой эфир,1,ESOL_00535,2-Methyltetrahydrofurane,0,Только обзорные группы
+CTX_DEFAULT,CC1CO1,простой эфир,0,ESOL_00626,"1,2-Propylene oxide",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1COC2CC3(C)C(CC4C5C=C6CC(O)CCC6(C)CC5CCC43C)OC2C1,"спирт, простой эфир, алкен",0,ESOL_00188,Diosgenin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1Cc2ccccc2N1NC(=O)c1ccc(Cl)c(S(N)(=O)=O)c1,"амид, амин, галоген, ароматическое кольцо, сульфонамид",0,ESOL_00343,Indapamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O,"сложный эфир, спирт, простой эфир, алкен",1,ESOL_00555,"Digoxin (L1=41,8mg/mL, L2=68,2mg/mL, Z=40,1mg/mL)",0,Только обзорные группы
+CTX_DEFAULT,CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CCC5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O,"сложный эфир, спирт, простой эфир, алкен",1,ESOL_00640,Digitoxin,0,Только обзорные группы
+CTX_DEFAULT,CC=C(C(=CC)c1ccc(O)cc1)c1ccc(O)cc1,"фенол, ароматическое кольцо, алкен",0,ESOL_00866,Dienestrol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CC=C(C)C,алкен,2,ESOL_00762,2-Methy-2-Butene,0,Только обзорные группы
+CTX_DEFAULT,CC=CC=O,"альдегид, алкен",3,ESOL_01081,2-butenal,0,Только обзорные группы
+CTX_DEFAULT,CC=Cc1ccc(OC)cc1,"ароматическое кольцо, простой эфир, алкен",1,ESOL_00315,Anethole,0,Только обзорные группы
+CTX_DEFAULT,CCBr,галоген,7,ESOL_00638,Bromoethane,2,Есть узкая группа
+CTX_DEFAULT,CCC,алкан,6,ESOL_00494,Propane,1,Есть узкая группа
+CTX_DEFAULT,CCC#CCC,алкин,1,ESOL_00639,3-Hexyne,0,Только обзорные группы
+CTX_DEFAULT,CCC#N,нитрил,6,ESOL_00671,Propionitrile,1,Есть узкая группа
+CTX_DEFAULT,CCC(=C(CC)c1ccc(O)cc1)c1ccc(O)cc1,"фенол, ароматическое кольцо, алкен",0,ESOL_00095,diethylstilbestrol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC(=O)CC,кетон,6,ESOL_01006,3-Pentanone,2,Есть узкая группа
+CTX_DEFAULT,CCC(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",3,ESOL_00378,Propanil,0,Только обзорные группы
+CTX_DEFAULT,CCC(=O)OC,сложный эфир,10,ESOL_00367,Methyl propionate,3,Есть узкая группа
+CTX_DEFAULT,CCC(=O)OC1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",5,ESOL_00717,testosterone propionate,1,Есть узкая группа
+CTX_DEFAULT,CCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",8,ESOL_00593,3-Propanoyloxymethylphenytoin,2,Есть узкая группа
+CTX_DEFAULT,CCC(Br)(CC)C(=O)NC(N)=O,"амид, галоген",0,ESOL_00068,Carbromal,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC(C)(C)C,алкан,10,ESOL_00880,"2,2-Dimethylbutane",3,Есть узкая группа
+CTX_DEFAULT,CCC(C)(C)CC,алкан,4,ESOL_01063,"3,3-Dimethylpentane",1,Есть узкая группа
+CTX_DEFAULT,CCC(C)(C)CO,спирт,8,ESOL_00327,"2,2-Dimethyl-1-butanol",2,Есть узкая группа
+CTX_DEFAULT,CCC(C)(C)Cl,галоген,3,ESOL_00438,2-Chloro-2-methylbutane,0,Только обзорные группы
+CTX_DEFAULT,CCC(C)(C)O,спирт,10,ESOL_00998,2-Methylbutan-2-ol,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)(O)CC,спирт,10,ESOL_00446,3-Methyl-3-pentanol,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)=O,кетон,10,ESOL_00148,2-Butanone,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)C,алкан,12,ESOL_01126,2-Methylbutane,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)C(=O)OC1CC(C)C=C2C=CC(C)C(CCC3CC(O)CC(=O)O3)C21,"сложный эфир, спирт, алкен",0,ESOL_00344,Lovastatin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC(C)C(C)=O,кетон,5,ESOL_00937,3-Methyl-2-pentanone,1,Есть узкая группа
+CTX_DEFAULT,CCC(C)C(C)C,алкан,8,ESOL_00806,"2,3-Dimethylpentane",1,Есть узкая группа
+CTX_DEFAULT,CCC(C)C1(CC)C(=O)NC(=O)NC1=O,амид,8,ESOL_00177,Butabarbital,2,Есть узкая группа
+CTX_DEFAULT,CCC(C)CC,алкан,10,ESOL_00180,3-Methylpentane,2,Есть узкая группа
+CTX_DEFAULT,CCC(C)CCO,спирт,7,ESOL_00550,3-Methyl-2-pentanol,1,Есть узкая группа
+CTX_DEFAULT,CCC(C)CO,спирт,11,ESOL_00016,2-Methylbutanol,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)Cl,галоген,7,ESOL_00193,2-Chlorobutane,1,Есть узкая группа
+CTX_DEFAULT,CCC(C)O,спирт,12,ESOL_00842,Butan-2-ol,3,Есть узкая группа
+CTX_DEFAULT,CCC(C)c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1O,"фенол, ароматическое кольцо, нитрогруппа",1,ESOL_00677,Dinoseb,0,Только обзорные группы
+CTX_DEFAULT,CCC(C)n1c(=O)[nH]c(C)c(Br)c1=O,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00053,Bromacil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC(C=O)CC,альдегид,6,ESOL_00781,2-Ethylbutanal,2,Есть узкая группа
+CTX_DEFAULT,CCC(CC)CO,спирт,7,ESOL_01099,2-Ethyl-1-butanol,2,Есть узкая группа
+CTX_DEFAULT,CCC(O)(CC)CC,спирт,3,ESOL_01029,3-Ethyl-3-pentanol,1,Есть узкая группа
+CTX_DEFAULT,CCC(O)C(C)C,спирт,7,ESOL_00747,2-Methyl-3-pentanol,1,Есть узкая группа
+CTX_DEFAULT,CCC(O)CC,спирт,9,ESOL_00992,3-Pentanol,2,Есть узкая группа
+CTX_DEFAULT,CCC(c1ccc(O)cc1)C(CC)c1ccc(O)cc1,"фенол, ароматическое кольцо",0,ESOL_00353,Hexestrol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC1(C(C)C)C(=O)NC(=O)NC1=O,амид,7,"ESOL_00701, ESOL_00825","5-Ethyl-5-isopropylbarbituric acid, probarbital",1,Есть узкая группа
+CTX_DEFAULT,CCC1(C)C(=O)NC(=O)NC1=O,амид,6,ESOL_00889,5-Methyl-5-ethylbarbituric acid,2,Есть узкая группа
+CTX_DEFAULT,CCC1(C2=CCC3CCC2C3)C(=O)NC(=O)NC1=O,"амид, алкен",1,ESOL_00346,Reposal,0,Только обзорные группы
+CTX_DEFAULT,CCC1(C2=CCCCC2)C(=O)NC(=O)NC1=O,"амид, алкен",1,ESOL_00051,cyclobarbital,0,Только обзорные группы
+CTX_DEFAULT,CCC1(CC)C(=O)NC(=O)N(C)C1=O,амид,1,ESOL_00404,metharbital,0,Только обзорные группы
+CTX_DEFAULT,CCC1(CC)C(=O)NC(=O)NC1=O,амид,7,ESOL_00285,Barbital,2,Есть узкая группа
+CTX_DEFAULT,CCC1(CC=C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",4,ESOL_00898,5-(3-Methyl-2-butenyl)-5-ethylbarbital,0,Только обзорные группы
+CTX_DEFAULT,CCC1(CCC(C)C)C(=O)NC(=O)NC1=O,амид,4,"ESOL_00147, ESOL_00779","5-Ethyl-5-(3-methylbutyl)barbital, Amobarbital",0,Только обзорные группы
+CTX_DEFAULT,CCC1(c2ccccc2)C(=O)NC(=O)NC1=O,"амид, ароматическое кольцо",3,"ESOL_00323, ESOL_00465","5-Ethyl-5-phenylbarbital, phenobarbital",0,Только обзорные группы
+CTX_DEFAULT,CCC1(c2ccccc2)C(=O)NCNC1=O,"амид, ароматическое кольцо",0,ESOL_00013,Primidone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC1(c2ccccc2)CCC(=O)NC1=O,"амид, ароматическое кольцо",0,ESOL_00179,Glutethimide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC1CCCCC1,циклоалкан,3,ESOL_00947,Ethylcyclohexane,1,Есть узкая группа
+CTX_DEFAULT,CCC1NC(=O)c2cc(S(N)(=O)=O)c(Cl)cc2N1,"амид, амин, галоген, ароматическое кольцо, сульфонамид",0,ESOL_00730,Quinethazone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC=O,альдегид,7,ESOL_00770,Propionaldehyde,1,Есть узкая группа
+CTX_DEFAULT,CCCBr,галоген,10,ESOL_00078,1-Bromopropane,3,Есть узкая группа
+CTX_DEFAULT,CCCC,алкан,8,ESOL_01068,Butane,2,Есть узкая группа
+CTX_DEFAULT,CCCC(=O)CC,кетон,11,ESOL_00395,3-Hexanone,4,Есть узкая группа
+CTX_DEFAULT,CCCC(=O)CCC,кетон,6,ESOL_00237,4-Heptanone,2,Есть узкая группа
+CTX_DEFAULT,CCCC(=O)OC,сложный эфир,12,ESOL_00377,Propyl butyrate,4,Есть узкая группа
+CTX_DEFAULT,CCCC(=O)OCC,сложный эфир,13,ESOL_00609,Methyl pentanoate,5,Есть узкая группа
+CTX_DEFAULT,CCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",10,ESOL_00716,3-Butanoyloxymethylphenytoin,3,Есть узкая группа
+CTX_DEFAULT,CCCC(C)(C)C,алкан,9,ESOL_00211,"2,2-Dimethylpentane",2,Есть узкая группа
+CTX_DEFAULT,CCCC(C)(C)CO,спирт,8,ESOL_00705,"2,2-Dimethylpentanol",2,Есть узкая группа
+CTX_DEFAULT,CCCC(C)(C)O,спирт,13,ESOL_00926,2-Methyl-2-pentanol,4,Есть узкая группа
+CTX_DEFAULT,CCCC(C)(COC(N)=O)COC(N)=O,"сложный эфир, амид",0,ESOL_00171,Meprobamate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCC(C)(O)CC,спирт,12,ESOL_00766,3-Methyl-3-hexanol,4,Есть узкая группа
+CTX_DEFAULT,CCCC(C)=O,кетон,14,ESOL_00059,2-Pentanone,4,Есть узкая группа
+CTX_DEFAULT,CCCC(C)C,алкан,15,ESOL_00478,2-Methylpentane,3,Есть узкая группа
+CTX_DEFAULT,CCCC(C)C1(CC)C(=O)NC(=O)NC1=O,амид,9,ESOL_00571,Pentobarbital,2,Есть узкая группа
+CTX_DEFAULT,CCCC(C)C1(CC)C(=O)NC(=S)NC1=O,амид,2,ESOL_00411,thiopental,0,Только обзорные группы
+CTX_DEFAULT,CCCC(C)CO,спирт,9,ESOL_00895,2-Methylpentanol,2,Есть узкая группа
+CTX_DEFAULT,CCCC(C)O,спирт,15,ESOL_00542,2-Pentanol,4,Есть узкая группа
+CTX_DEFAULT,CCCC(O)CC,спирт,15,ESOL_00388,3-Hexanol,5,Есть узкая группа
+CTX_DEFAULT,CCCC(O)CCC,спирт,6,ESOL_01076,4-Heptanol,2,Есть узкая группа
+CTX_DEFAULT,CCCC1C(=O)N2C(N(C)C)=Nc3ccc(C)cc3N2C1=O,"амид, амин, ароматическое кольцо",0,ESOL_00745,Apazone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCC1CCCC1,циклоалкан,7,ESOL_00455,Propylcyclopentane,3,Есть узкая группа
+CTX_DEFAULT,CCCC1COC(Cn2cncn2)(c2ccc(Cl)cc2Cl)O1,"галоген, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00079,Propiconazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCC=C(C=O)CC,"альдегид, алкен",0,ESOL_00959,2-Ethyl-2-hexanal,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCC=O,альдегид,9,ESOL_01066,Butyraldehyde,2,Есть узкая группа
+CTX_DEFAULT,CCCCBr,галоген,9,ESOL_00267,1-Bromobutane,3,Есть узкая группа
+CTX_DEFAULT,CCCCC,алкан,9,ESOL_00112,Pentane,2,Есть узкая группа
+CTX_DEFAULT,CCCCC(=O)CCCC,кетон,3,ESOL_00178,5-Nonanone,1,Есть узкая группа
+CTX_DEFAULT,CCCCC(=O)OC,сложный эфир,15,ESOL_00630,Propyl propanoate,5,Есть узкая группа
+CTX_DEFAULT,CCCCC(=O)OC1(C(=O)CO)C(C)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",2,ESOL_00851,Betamethasone-17-valerate,0,Только обзорные группы
+CTX_DEFAULT,CCCCC(=O)OCC,сложный эфир,13,ESOL_00074,Pentyl propanoate,5,Есть узкая группа
+CTX_DEFAULT,CCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",12,ESOL_00263,3-Pentanoyloxymethylphenytoin,4,Есть узкая группа
+CTX_DEFAULT,CCCCC(C)(C)O,спирт,14,ESOL_00896,2-Methyl-2-hexanol,5,Есть узкая группа
+CTX_DEFAULT,CCCCC(C)(O)CC,спирт,13,ESOL_00508,3-Methyl-3-heptanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCC(C)=O,кетон,12,ESOL_01009,2-Hexanone,4,Есть узкая группа
+CTX_DEFAULT,CCCCC(C)CC,алкан,11,ESOL_01011,3-Methylheptane,2,Есть узкая группа
+CTX_DEFAULT,CCCCC(C)O,спирт,14,ESOL_00454,2-Hexanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCC(C=O)CC,альдегид,7,ESOL_00777,2-Ethylhexanal,2,Есть узкая группа
+CTX_DEFAULT,CCCCC(CC)CO,спирт,8,ESOL_01055,2-Ethyl-1-hexanol,2,Есть узкая группа
+CTX_DEFAULT,CCCCC(CC)COC(=O)c1ccccc1C(=O)OCC(CC)CCCC,"сложный эфир, ароматическое кольцо",0,ESOL_00867,Di(2-ethylhexyl)-phthalate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCC(O)CC,спирт,16,ESOL_01051,3-Heptanol ,5,Есть узкая группа
+CTX_DEFAULT,CCCCC1(CC)C(=O)NC(=O)NC1=O,амид,7,ESOL_00027,Butethal,2,Есть узкая группа
+CTX_DEFAULT,CCCCC1C(=O)N(c2ccccc2)N(c2ccc(O)cc2)C1=O,"амид, фенол, ароматическое кольцо",2,ESOL_00728,oxyphenbutazone,0,Только обзорные группы
+CTX_DEFAULT,CCCCC1C(=O)N(c2ccccc2)N(c2ccccc2)C1=O,"амид, ароматическое кольцо",5,ESOL_00418,phenylbutazone,0,Только обзорные группы
+CTX_DEFAULT,CCCCC=O,альдегид,11,ESOL_00035,Valeraldehyde,3,Есть узкая группа
+CTX_DEFAULT,CCCCCBr,галоген,12,ESOL_00820,1-Bromopentane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCC,алкан,11,ESOL_00859,Hexane ,3,Есть узкая группа
+CTX_DEFAULT,CCCCCC(=O)OC,сложный эфир,15,ESOL_00359,Methyl hexanoate,5,Есть узкая группа
+CTX_DEFAULT,CCCCCC(=O)OCC,сложный эфир,16,ESOL_00380,Ethyl hexanoate,6,Есть узкая группа
+CTX_DEFAULT,CCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",13,ESOL_00076,3-Hexanoyloxymethylphenyltoin,5,Есть узкая группа
+CTX_DEFAULT,CCCCCC(C)(C)O,спирт,11,ESOL_00929,2-Methyl-2-heptanol,3,Есть узкая группа
+CTX_DEFAULT,CCCCCC(C)=O,кетон,13,ESOL_00757,2-Heptanone,4,Есть узкая группа
+CTX_DEFAULT,CCCCCC(C)C,алкан,10,ESOL_00743,2-Methylheptane,2,Есть узкая группа
+CTX_DEFAULT,CCCCCC(C)O,спирт,17,ESOL_00045,2-Heptanol ,5,Есть узкая группа
+CTX_DEFAULT,CCCCCC(O)CC,спирт,13,ESOL_00892,3-Octanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCCC1CCCC1,циклоалкан,8,ESOL_00823,Pentylcyclopentane,3,Есть узкая группа
+CTX_DEFAULT,CCCCCC=O,альдегид,10,ESOL_00162,Caproaldehyde,2,Есть узкая группа
+CTX_DEFAULT,CCCCCCBr,галоген,12,ESOL_00477,1-Bromohexane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCC,алкан,12,ESOL_00751,Heptane,3,Есть узкая группа
+CTX_DEFAULT,CCCCCCC(=O)OCC,сложный эфир,13,ESOL_00914,Ethyl heptanoate,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",14,ESOL_00175,3-Heptanoyloxymethylphenytoin,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCC(C)=O,кетон,13,ESOL_00978,2-Octanone,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCC(C)O,спирт,14,ESOL_01112,2-Octanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCBr,галоген,15,ESOL_00129,1-Bromoheptane,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC,алкан,13,ESOL_00767,Octane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC(=O)OC,сложный эфир,18,ESOL_00029,Methyl octanoate,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC(=O)OCC,сложный эфир,19,ESOL_00564,Ethyl octanoate,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",13,ESOL_00167,3-Octanoyloxymethylphenytoin,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC(C)=O,кетон,16,ESOL_00948,2-Nonanone,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCC(C)O,спирт,17,ESOL_00393,2-Nonanol,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCBr,галоген,12,ESOL_00989,1-Bromooctane,3,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCC,алкан,12,ESOL_00734,Nonane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCC(=O)OC,сложный эфир,21,ESOL_00979,Methyl nonanoate,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCC(=O)OCC,сложный эфир,19,ESOL_00190,Ethyl nonanoate,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCC(C)=O,кетон,14,ESOL_00244,2-Decanone,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCC(=O)OC,сложный эфир,21,ESOL_00472,Methyl decanoate,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCC(=O)OCC,сложный эфир,20,ESOL_00347,Ethyl decanoate,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCC(C)O,спирт,15,ESOL_00019,2-Undecanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCC(=O)OC,сложный эфир,16,ESOL_00817,methyl laurate,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCC,алкан,16,ESOL_00014,Tetradecane,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCC,алкан,18,ESOL_00975,Hexadecane,8,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCCCCCC,алкан,16,ESOL_01097,Eicosane,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCCCCCCCCCCCC,алкан,6,ESOL_00299,hexacosane,2,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCCCCO,спирт,22,ESOL_00788,1-Octadecanol,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCCO,спирт,26,ESOL_00316,1-Hexadecanol,8,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCCO,спирт,26,ESOL_00969,1-Pentadecanol,8,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCCCO,спирт,23,ESOL_00783,1-Tetradecanol,7,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCCCO,спирт,20,ESOL_00924,1-Dodecanol,6,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCCO,спирт,18,ESOL_01062,1-Decanol,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCCO,спирт,17,ESOL_00613,1-Nonanol,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCO,спирт,15,ESOL_00435,1-Octanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCCOC(=O)c1ccccc1C(=O)OCCCCCCCC,"сложный эфир, ароматическое кольцо",0,ESOL_00968,dioctyl phthalate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCCCCCl,галоген,13,ESOL_00284,1-Chloroheptane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCI,галоген,9,ESOL_00039,1-Iodoheptane,2,Есть узкая группа
+CTX_DEFAULT,CCCCCCCO,спирт,15,ESOL_00025,1-Heptanol,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCCl,галоген,12,ESOL_00296,1-Chlorohexane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCCO,спирт,13,ESOL_00152,1-Hexanol,3,Есть узкая группа
+CTX_DEFAULT,CCCCCCOC(=O)c1ccccc1C(=O)OCCCCCC,"сложный эфир, ароматическое кольцо",0,ESOL_00557,Dihexyl phthalate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCCCc1ccc(O)cc1O,"фенол, ароматическое кольцо",1,ESOL_00847,4-hexylresorcinol,0,Только обзорные группы
+CTX_DEFAULT,CCCCCCc1ccccc1,ароматическое кольцо,13,ESOL_00118,Hexylbenzene ,5,Есть узкая группа
+CTX_DEFAULT,CCCCCCl,галоген,12,ESOL_00153,1-Chloropentane,4,Есть узкая группа
+CTX_DEFAULT,CCCCCO,спирт,16,ESOL_00460,1-Pentanol,3,Есть узкая группа
+CTX_DEFAULT,CCCCCOC(=O)CC,сложный эфир,12,ESOL_00635,Ethyl butyrate,4,Есть узкая группа
+CTX_DEFAULT,CCCCCOC(C)=O,сложный эфир,10,ESOL_01077,Pentyl acetate,3,Есть узкая группа
+CTX_DEFAULT,CCCCCc1ccccc1,ароматическое кольцо,12,ESOL_00447,Pentylbenzene,5,Есть узкая группа
+CTX_DEFAULT,CCCCCl,галоген,9,ESOL_00620,1-Chlorobutane,3,Есть узкая группа
+CTX_DEFAULT,CCCCI,галоген,9,ESOL_00553,1-Iodobutane,3,Есть узкая группа
+CTX_DEFAULT,CCCCN(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",5,ESOL_00369,Neburon,1,Есть узкая группа
+CTX_DEFAULT,CCCCN(CC)C(=O)SCCC,"амид, сульфид",0,ESOL_00574,Pebulate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",3,ESOL_00833,Benfluralin,0,Только обзорные группы
+CTX_DEFAULT,CCCCNC(=O)n1c(NC(=O)OC)nc2ccccc21,"сложный эфир, амид, ароматическое кольцо, гетероароматический цикл",0,ESOL_00990,Benomyl,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCO,спирт,12,ESOL_00520,1-Butanol,2,Есть узкая группа
+CTX_DEFAULT,CCCCOC,простой эфир,10,ESOL_00684,Methyl butyl ether ,3,Есть узкая группа
+CTX_DEFAULT,CCCCOC(=O)CCCCCCCCC(=O)OCCCC,сложный эфир,0,ESOL_00214,dibutyl sebacate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",10,ESOL_00163,Butamben,3,Есть узкая группа
+CTX_DEFAULT,CCCCOC(=O)c1ccccc1C(=O)OCCCC,"сложный эфир, ароматическое кольцо",0,ESOL_00290,dibutylphthalate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCOC=O,"сложный эфир, альдегид",9,ESOL_00575,Butyl acetate,2,Есть узкая группа
+CTX_DEFAULT,CCCCOCCCC,простой эфир,4,ESOL_00923,Dibutyl ether ,1,Есть узкая группа
+CTX_DEFAULT,CCCCOCCO,"спирт, простой эфир",4,ESOL_00653,2-Butoxyethanol,0,Только обзорные группы
+CTX_DEFAULT,CCCCOCN(C(=O)CCl)c1c(CC)cccc1CC,"амид, галоген, ароматическое кольцо, простой эфир",5,ESOL_00375,butachlor,1,Есть узкая группа
+CTX_DEFAULT,CCCCOc1ccc(C(=O)OCC)c(N(CC)CC)c1,"сложный эфир, амин, ароматическое кольцо, простой эфир",0,ESOL_00928,stadacaine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCS,тиол,3,ESOL_01003,Butanethiol ,0,Только обзорные группы
+CTX_DEFAULT,CCCCSP(=O)(SCCCC)SCCCC,фосфорсодержащая группа,0,ESOL_00759,DEF,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCc1c(C)nc(N(C)C)nc1O,"амин, фенол, ароматическое кольцо, гетероароматический цикл",0,ESOL_00126,dimethirimol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCc1c(C)nc(NCC)[nH]c1=O,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00570,Ethirimol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCc1c(C)nc(NCC)nc1OS(=O)(=O)N(C)C,"амин, ароматическое кольцо, сульфонамид, гетероароматический цикл",0,ESOL_00807,bupirimate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCCc1ccccc1,ароматическое кольцо,10,ESOL_01114,Butylbenzene,4,Есть узкая группа
+CTX_DEFAULT,CCCCl,галоген,11,ESOL_00209,1-Chloropropane,3,Есть узкая группа
+CTX_DEFAULT,CCCI,галоген,9,ESOL_00538,1-Iodopropane,3,Есть узкая группа
+CTX_DEFAULT,CCCN(CCC)c1c([N+](=O)[O-])cc(C(C)C)cc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа",1,ESOL_00303,Isopropalin,0,Только обзорные группы
+CTX_DEFAULT,CCCN(CCC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",2,ESOL_00982,Trifluralin,0,Только обзорные группы
+CTX_DEFAULT,CCCN(CCC)c1c([N+](=O)[O-])cc(S(N)(=O)=O)cc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа, сульфонамид",1,ESOL_01033,oryzalin,0,Только обзорные группы
+CTX_DEFAULT,CCCO,спирт,11,ESOL_00540,1-Propanol,2,Есть узкая группа
+CTX_DEFAULT,CCCOC,простой эфир,9,ESOL_00712,Methyl propyl ether ,3,Есть узкая группа
+CTX_DEFAULT,CCCOC(=O)CC,сложный эфир,14,ESOL_00061,Methyl butyrate,5,Есть узкая группа
+CTX_DEFAULT,CCCOC(=O)CCC,сложный эфир,11,ESOL_00328,Ethyl pentanoate,4,Есть узкая группа
+CTX_DEFAULT,CCCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",9,ESOL_00803,Risocaine,3,Есть узкая группа
+CTX_DEFAULT,CCCOC(C)=O,сложный эфир,12,ESOL_00155,Propyl acetate,4,Есть узкая группа
+CTX_DEFAULT,CCCOC(C)C,простой эфир,3,ESOL_00093,Propylisopropylether,0,Только обзорные группы
+CTX_DEFAULT,CCCOC=O,"сложный эфир, альдегид",11,ESOL_00332,Propyl formate,3,Есть узкая группа
+CTX_DEFAULT,CCCOCC,простой эфир,12,ESOL_00349,Ethyl propyl ether,4,Есть узкая группа
+CTX_DEFAULT,CCCOCCC,простой эфир,5,ESOL_00782,Dipropyl ether,2,Есть узкая группа
+CTX_DEFAULT,CCCOP(=S)(OCCC)SCC(=O)N1CCCCC1C,"амид, фосфорсодержащая группа",0,ESOL_00038,Piperophos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCCSCCC,сульфид,0,ESOL_00818,Di-n-propylsulfide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCC[N+](=O)[O-],нитрогруппа,7,ESOL_00087,1-Nitropropane,2,Есть узкая группа
+CTX_DEFAULT,CCCc1ccccc1,ароматическое кольцо,9,ESOL_01079,Propylbenzene ,3,Есть узкая группа
+CTX_DEFAULT,CCCl,галоген,7,ESOL_01088,Chloroethane,2,Есть узкая группа
+CTX_DEFAULT,CCI,галоген,7,ESOL_00475,Iodoethane,2,Есть узкая группа
+CTX_DEFAULT,CCN(CC)C(=O)C(C)Oc1cccc2ccccc12,"амид, ароматическое кольцо, простой эфир",0,ESOL_00607,Napropamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN(CC)C(=O)C(Cl)=CCOP(=O)(OC)OC,"амид, галоген, алкен, фосфорсодержащая группа",0,ESOL_00292,Dimecron,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN(CC)C(=O)CSc1ccc(Cl)nn1,"амид, галоген, ароматическое кольцо, сульфид, гетероароматический цикл",0,ESOL_00326,Azintamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN(CC)C(=S)SSC(=S)N(CC)CC,"амин, дисульфид",1,ESOL_00430,Disulfiram,0,Только обзорные группы
+CTX_DEFAULT,CCN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)c(N)c1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",0,ESOL_00024,Dinitramine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN(CC)c1ccccc1,"амин, ароматическое кольцо",2,ESOL_00461,"N,N-Diethylaniline",0,Только обзорные группы
+CTX_DEFAULT,CCN(CC)c1nc(Cl)nc(N(CC)CC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",2,ESOL_00421,Chlorazine,0,Только обзорные группы
+CTX_DEFAULT,CCN(CC)c1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",5,ESOL_00245,Ipazine,0,Только обзорные группы
+CTX_DEFAULT,CCN(Cc1c(F)cccc1Cl)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",1,ESOL_00893,Flumetralin,0,Только обзорные группы
+CTX_DEFAULT,CCN1C(=O)c2ccccc2Oc2ccccc21,"амид, ароматическое кольцо, простой эфир",0,ESOL_00809,RTI 9,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1C(=O)c2cccnc2N(CC)c2ncccc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",3,ESOL_00442,RTI 2,1,Есть узкая группа
+CTX_DEFAULT,CCN1c2cc(Cl)ccc2NC(=O)c2cccnc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00089,RTI 24,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1c2cc(N(C)C)cc(C)c2NC(=O)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00723,RTI 22,0,Только обзорные группы
+CTX_DEFAULT,CCN1c2cc(OC)cc(C)c2NC(=O)c2cccnc21,"амид, амин, ароматическое кольцо, простой эфир, гетероароматический цикл",1,ESOL_00288,RTI 23,0,Только обзорные группы
+CTX_DEFAULT,CCN1c2ccccc2C(=O)N(C)c2ccccc21,"амид, амин, ароматическое кольцо",0,ESOL_00453,RTI 19,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1c2ccccc2N(C)C(=O)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00300,RTI 5,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1c2ccccc2N(C)C(=S)c2cccnc21,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00625,RTI 17,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1c2nc(N(C)CCO)ccc2NC(=O)c2cccnc21,"амид, амин, спирт, ароматическое кольцо, гетероароматический цикл",0,ESOL_00925,RTI 6,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCN1c2ncccc2C(=O)N(C)c2ccc(Cl)nc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",1,ESOL_00951,RTI 12,0,Только обзорные группы
+CTX_DEFAULT,CCN1c2ncccc2C(=O)N(C)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",4,ESOL_00250,Reverse Transcriptase inhibitor 1,1,Есть узкая группа
+CTX_DEFAULT,CCN1c2ncccc2C(=O)Nc2c(C(F)(F)F)cc(C)nc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",1,ESOL_00858,RTI 13,0,Только обзорные группы
+CTX_DEFAULT,CCN1c2ncccc2C(=O)Nc2c(C)cc(C)nc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_01052,RTI 15,0,Только обзорные группы
+CTX_DEFAULT,CCN1c2ncccc2C(=S)N(C)c2cccnc21,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00808,RTI 16,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCNC(=O)C(C)OC(=O)Nc1ccccc1,"сложный эфир, амид, ароматическое кольцо",1,ESOL_00985,Carbetamide,0,Только обзорные группы
+CTX_DEFAULT,CCNC(=S)NCC,амин,0,ESOL_00628,"1,3-diethylthiourea",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCNP(=S)(OC)OC(C)=CC(=O)OC(C)C,"сложный эфир, амин, алкен, фосфорсодержащая группа",0,ESOL_00204,Propetamphos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCNc1ccccc1,"амин, ароматическое кольцо",5,ESOL_00257,N-Ethylaniline,1,Есть узкая группа
+CTX_DEFAULT,CCNc1nc(Cl)nc(N(CC)CC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",6,ESOL_00066,Trietazine,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(Cl)nc(NC(C)(C)C#N)n1,"амин, нитрил, галоген, ароматическое кольцо, гетероароматический цикл",3,ESOL_00864,Cyanazine,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",9,ESOL_00235,Atrazine,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(Cl)nc(NCC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",4,ESOL_00686,simazine,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(NC(C)(C)C)nc(OC)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",4,ESOL_01010,Terbumeton,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(NC(C)(C)C)nc(SC)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",4,ESOL_00549,Terbutryn,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(NC(C)C)nc(OC)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",7,ESOL_00636,Atratone,0,Только обзорные группы
+CTX_DEFAULT,CCNc1nc(NC(C)C)nc(SC)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",9,ESOL_00539,Ametryn,0,Только обзорные группы
+CTX_DEFAULT,CCO,спирт,7,ESOL_00983,Ethanol,1,Есть узкая группа
+CTX_DEFAULT,CCOC(=O)C=Cc1ccccc1,"сложный эфир, ароматическое кольцо, алкен",1,ESOL_00738,ethyl cinnamate,0,Только обзорные группы
+CTX_DEFAULT,CCOC(=O)CC,сложный эфир,11,ESOL_00903,Ethyl propionate,4,Есть узкая группа
+CTX_DEFAULT,CCOC(=O)CC(=O)OCC,сложный эфир,1,ESOL_00133,Malonic acid diethylester,0,Только обзорные группы
+CTX_DEFAULT,CCOC(=O)CC(SP(=S)(OC)OC)C(=O)OCC,"сложный эфир, фосфорсодержащая группа",0,ESOL_00354,Malathion,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)CCN(SN(C)C(=O)Oc1cccc2c1OC(C)(C)C2)C(C)C,"сложный эфир, амид, амин, ароматическое кольцо, простой эфир",0,ESOL_00529,Benfuracarb,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)N(C)C(=O)CSP(=S)(OCC)OCC,"сложный эфир, амид, фосфорсодержащая группа",0,ESOL_00956,Mecarbam,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)NCCOc1ccc(Oc2ccccc2)cc1,"сложный эфир, амид, ароматическое кольцо, простой эфир",0,ESOL_00517,Fenoxycarb,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)Nc1cccc(OC(=O)Nc2ccccc2)c1,"сложный эфир, амид, ароматическое кольцо",0,ESOL_01110,Desmedipham,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",8,ESOL_00246,Benzocaine,2,Есть узкая группа
+CTX_DEFAULT,CCOC(=O)c1ccc(O)cc1,"сложный эфир, фенол, ароматическое кольцо",6,ESOL_00715,Ethyl-p-hydroxybenzoate ,1,Есть узкая группа
+CTX_DEFAULT,CCOC(=O)c1ccccc1,"сложный эфир, ароматическое кольцо",7,ESOL_00814,Ethyl benzoate ,1,Есть узкая группа
+CTX_DEFAULT,CCOC(=O)c1ccccc1C(=O)OCC,"сложный эфир, ароматическое кольцо",1,ESOL_01072,Diethyl phthalate ,0,Только обзорные группы
+CTX_DEFAULT,CCOC(=O)c1ccccc1S(=O)(=O)NN(C=O)c1nc(Cl)cc(OC)n1,"сложный эфир, амид, галоген, ароматическое кольцо, простой эфир, альдегид, сульфонамид, гетероароматический цикл",0,ESOL_00294,Chlorimuron-ethyl (ph 7),0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(=O)c1cncn1C(C)c1ccccc1,"сложный эфир, ароматическое кольцо, гетероароматический цикл",0,ESOL_00456,Etomidate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC(C)=O,сложный эфир,11,ESOL_00210,Ethyl acetate,3,Есть узкая группа
+CTX_DEFAULT,CCOC(C)OCC,простой эфир,1,ESOL_00651,"1,1-Diethoxyethane ",0,Только обзорные группы
+CTX_DEFAULT,CCOC(N)=O,"сложный эфир, амид",3,ESOL_00253,O-Ethyl carbamate,0,Только обзорные группы
+CTX_DEFAULT,CCOC1Oc2ccc(OS(C)(=O)=O)cc2C1(C)C,"ароматическое кольцо, простой эфир",0,ESOL_00337,ethofumesate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOC=O,"сложный эфир, альдегид",8,ESOL_01000,Ethyl formate,2,Есть узкая группа
+CTX_DEFAULT,CCOCC,простой эфир,6,ESOL_00831,Diethyl ether ,2,Есть узкая группа
+CTX_DEFAULT,CCOCCOCC,простой эфир,2,ESOL_00566,"1,2-Diethoxyethane ",0,Только обзорные группы
+CTX_DEFAULT,CCOP(=O)(OCC)OCC,фосфорсодержащая группа,0,ESOL_00796,Triethyl phosphate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(CC)Oc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",2,ESOL_00184,Trichloronate,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(NC(C)C)Oc1ccccc1C(=O)OC(C)C,"сложный эфир, амин, ароматическое кольцо, фосфорсодержащая группа",0,ESOL_00305,Isofenphos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)N1C(=O)c2ccccc2C1=O,"амид, ароматическое кольцо, фосфорсодержащая группа",1,ESOL_01085,Ditalimfos,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)ON=C(C#N)c1ccccc1,"нитрил, ароматическое кольцо, фосфорсодержащая группа",0,ESOL_00203,Phoxim,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1cc(C)nc(C(C)C)n1,"ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",0,ESOL_00018,Diazinon,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",2,ESOL_00933,Parathion,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1ccc([S+](C)[O-])cc1,"ароматическое кольцо, фосфорсодержащая группа",1,ESOL_00748,fensulfothion,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1ccc2oc(=O)c(Cl)c(C)c2c1,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",0,ESOL_00849,Coumaphos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1nc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",0,ESOL_00681,chlorpyrifos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)Oc1nc(Cl)n(C(C)C)n1,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",0,ESOL_00226,Isazofos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)SC(CCl)N1C(=O)c2ccccc2C1=O,"амид, галоген, ароматическое кольцо, фосфорсодержащая группа",0,"ESOL_00260, ESOL_00500","Dialifor, Dialifos",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOP(=S)(OCC)SCCSCC,"сульфид, фосфорсодержащая группа",3,ESOL_00960,Disulfoton,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)SCSC(C)(C)C,"сульфид, фосфорсодержащая группа",4,ESOL_00031,Terbufos,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)SCSCC,"сульфид, фосфорсодержащая группа",4,ESOL_00022,Phorate,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)SCSP(=S)(OCC)OCC,фосфорсодержащая группа,1,ESOL_00700,Ethion,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)SCSc1ccc(Cl)cc1,"галоген, ароматическое кольцо, сульфид, фосфорсодержащая группа",2,ESOL_00218,Carbophenthion,0,Только обзорные группы
+CTX_DEFAULT,CCOP(=S)(OCC)SCn1c(=O)oc2cc(Cl)ccc21,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",0,ESOL_00486,Phosalone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOc1ccc(C(C)(C)COCc2cccc(Oc3ccccc3)c2)cc1,"ароматическое кольцо, простой эфир",0,ESOL_00181,Etofenprox,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOc1ccc(NC(C)=O)cc1,"амид, ароматическое кольцо, простой эфир",5,ESOL_00023,Phenacetin,0,Только обзорные группы
+CTX_DEFAULT,CCOc1ccc(NC(N)=O)cc1,"амид, ароматическое кольцо, простой эфир",3,ESOL_00311,Dulcin,0,Только обзорные группы
+CTX_DEFAULT,CCOc1ccc2nc(S(N)(=O)=O)sc2c1,"ароматическое кольцо, простой эфир, сульфонамид, гетероароматический цикл",0,ESOL_00401,Ethoxyzolamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCOc1ccccc1,"ароматическое кольцо, простой эфир",6,ESOL_00737,Phenetole,1,Есть узкая группа
+CTX_DEFAULT,CCS,тиол,3,ESOL_00277,Ethanethiol,0,Только обзорные группы
+CTX_DEFAULT,CCSC(=O)N(CC(C)C)CC(C)C,"амид, сульфид",0,ESOL_00617,Butylate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCSC(=O)N(CC)C1CCCCC1,"амид, сульфид",0,ESOL_00270,cycloate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCSCC,сульфид,1,ESOL_00436,Diethyl sulfide,0,Только обзорные группы
+CTX_DEFAULT,CCSCCSP(=S)(OC)OC,"сульфид, фосфорсодержащая группа",2,ESOL_01125,Thiometon,0,Только обзорные группы
+CTX_DEFAULT,CCSCc1ccccc1OC(=O)NC,"сложный эфир, амид, ароматическое кольцо, сульфид",1,ESOL_00132,ethiofencarb,0,Только обзорные группы
+CTX_DEFAULT,CCSSCC,дисульфид,1,ESOL_00565,Diethyldisulfide,0,Только обзорные группы
+CTX_DEFAULT,CC[N+](=O)[O-],нитрогруппа,7,ESOL_00168,Nitroethane,2,Есть узкая группа
+CTX_DEFAULT,CCc1ccc(C)cc1,ароматическое кольцо,7,ESOL_00697,4-Ethyltoluene,2,Есть узкая группа
+CTX_DEFAULT,CCc1ccc(CC)cc1,ароматическое кольцо,3,ESOL_00030,"1,4-Diethylbenzene ",1,Есть узкая группа
+CTX_DEFAULT,CCc1ccc2ccccc2c1,ароматическое кольцо,3,ESOL_00584,2-Ethylnaphthalene,1,Есть узкая группа
+CTX_DEFAULT,CCc1cccc(C)c1N(C(=O)CCl)C(C)COC,"амид, галоген, ароматическое кольцо, простой эфир",0,ESOL_00480,Metolachlor,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CCc1cccc(CC)c1N(COC)C(=O)CCl,"амид, галоген, ароматическое кольцо, простой эфир",5,ESOL_00362,alachlor,1,Есть узкая группа
+CTX_DEFAULT,CCc1cccc2ccccc12,ароматическое кольцо,3,ESOL_00104,1-Ethylnaphthalene ,1,Есть узкая группа
+CTX_DEFAULT,CCc1ccccc1,ароматическое кольцо,9,ESOL_00897,Ethylbenzene,2,Есть узкая группа
+CTX_DEFAULT,CCc1ccccc1C,ароматическое кольцо,7,ESOL_00283,2-Ethyltoluene,2,Есть узкая группа
+CTX_DEFAULT,CCc1ccccc1CC,ароматическое кольцо,3,ESOL_00084,"1,2-Diethylbenzene",1,Есть узкая группа
+CTX_DEFAULT,CCc1ccccn1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00868,2-Ethyl pyridine,0,Только обзорные группы
+CTX_DEFAULT,CI,галоген,2,ESOL_00173,Iodomethane,0,Только обзорные группы
+CTX_DEFAULT,CN(C(=O)COc1nc2ccccc2s1)c1ccccc1,"амид, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00398,Mefenacet,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN(C(=O)NC(C)(C)c1ccccc1)c1ccccc1,"амид, ароматическое кольцо",0,ESOL_00394,Methyldymron,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN(C)C(=O)C(c1ccccc1)c1ccccc1,"амид, ароматическое кольцо",1,ESOL_00721,diphenamid,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)N(C)C,амид,1,ESOL_01082,tetramethylurea,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)NC1CC2CC1C1CCCC21,амид,0,ESOL_00708,Norea,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN(C)C(=O)NC1CCCCCCC1,амид,1,ESOL_00987,Cycluron,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)Nc1ccc(-n2nc(C(C)(C)C)oc2=O)c(Cl)c1,"амид, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00360,Dimefuron,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",8,ESOL_00731,Diuron,1,Есть узкая группа
+CTX_DEFAULT,CN(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",6,ESOL_00264,Monuron,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)Nc1ccc(Oc2ccc(Cl)cc2)cc1,"амид, галоген, ароматическое кольцо, простой эфир",3,ESOL_01021,Chloroxuron,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)Nc1cccc(C(F)(F)F)c1,"амид, галоген, ароматическое кольцо",2,ESOL_00338,Fluometuron,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)Nc1cccc(OC(=O)NC(C)(C)C)c1,"сложный эфир, амид, ароматическое кольцо",1,ESOL_00597,karbutilate,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)Nc1ccccc1,"амид, ароматическое кольцо",5,ESOL_00348,Fenuron,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)OC1=CC(=O)CC(C)(C)C1,"сложный эфир, амид, кетон, алкен",1,ESOL_00829,dimetan,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=O)SCCCCOc1ccccc1,"амид, ароматическое кольцо, простой эфир, сульфид",1,ESOL_00037,Fenothiocarb,0,Только обзорные группы
+CTX_DEFAULT,CN(C)C(=S)SSC(=S)N(C)C,"амин, дисульфид",0,ESOL_01060,Thiram,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN(C)c1ccccc1,"амин, ароматическое кольцо",2,ESOL_01001,"N,N-Dimethylaniline",0,Только обзорные группы
+CTX_DEFAULT,CN(C)c1nc(N(C)C)nc(N(C)C)n1,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00872,Altretamine,0,Только обзорные группы
+CTX_DEFAULT,CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21,"амид, галоген, ароматическое кольцо",1,ESOL_00746,Diazepam,0,Только обзорные группы
+CTX_DEFAULT,CN1C(=O)CN=C(c2ccccc2)c2cc([N+](=O)[O-])ccc21,"амид, ароматическое кольцо, нитрогруппа",2,ESOL_00493,Nimetazepam,0,Только обзорные группы
+CTX_DEFAULT,CN1C(=O)c2cccnc2Oc2ccccc21,"амид, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00530,RTI 10,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN1C(C(=O)Nc2ccccn2)=C(O)c2ccccc2S1(=O)=O,"амид, ароматическое кольцо, алкен, сульфонамид, гетероароматический цикл",0,ESOL_00592,piroxicam,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CN1CC(O)N(c2nnc(C(C)(C)C)s2)C1=O,"амид, спирт, ароматическое кольцо, гетероароматический цикл",0,ESOL_00370,Buthidazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)C(C)SCCSP(=O)(OC)OC,"амид, сульфид, фосфорсодержащая группа",0,ESOL_01064,vamidothion,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)C=C(C)OP(=O)(OC)OC,"амид, алкен, фосфорсодержащая группа",2,ESOL_00804,Azodrin,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)ON=C(CSC)C(C)(C)C,"амид, сульфид",0,ESOL_01092,thiofanox,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)ON=C(SC)C(=O)N(C)C,"амид, сульфид",0,ESOL_01124,Oxamyl,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)Oc1cc(C(C)(C)C)cc(C(C)(C)C)c1,"сложный эфир, амид, ароматическое кольцо",0,ESOL_01094,butacarb,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)Oc1cc(C)cc(C)c1,"сложный эфир, амид, ароматическое кольцо",2,ESOL_01045,XMC,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1ccc(N(C)C)c(C)c1,"сложный эфир, амид, амин, ароматическое кольцо",0,ESOL_00392,Aminocarb,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)Oc1cccc(N=CN(C)C)c1,"сложный эфир, амид, амин, ароматическое кольцо",1,ESOL_00223,Formetanate,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1cccc2c1OC(C)(C)C2,"сложный эфир, амид, ароматическое кольцо, простой эфир",0,ESOL_00468,Carbofuran,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNC(=O)Oc1cccc2ccccc12,"сложный эфир, амид, ароматическое кольцо",2,ESOL_00952,Carbaryl,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1ccccc1,"сложный эфир, амид, ароматическое кольцо",4,ESOL_00387,Metolcarb,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1ccccc1C(C)C,"сложный эфир, амид, ароматическое кольцо",2,ESOL_01013,Isoprocarb,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1ccccc1C1OCCO1,"сложный эфир, амид, ароматическое кольцо, простой эфир",1,ESOL_00514,Dioxacarb,0,Только обзорные группы
+CTX_DEFAULT,CNC(=O)Oc1ccccc1OC(C)C,"сложный эфир, амид, ароматическое кольцо, простой эфир",1,ESOL_00192,Propoxur,0,Только обзорные группы
+CTX_DEFAULT,CNN,амин,0,ESOL_00201,Methyl hydrazine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CNc1ccccc1,"амин, ароматическое кольцо",5,ESOL_00881,N-Methylaniline ,1,Есть узкая группа
+CTX_DEFAULT,CNc1cnn(-c2cccc(C(F)(F)F)c2)c(=O)c1Cl,"амин, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00243,norflurazon,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CO,спирт,3,ESOL_00146,Methanol,0,Только обзорные группы
+CTX_DEFAULT,COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-],"сложный эфир, амин, ароматическое кольцо, нитрогруппа, алкен",0,ESOL_00048,nifedipine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(=O)Nc1cccc(OC(=O)Nc2cccc(C)c2)c1,"сложный эфир, амид, ароматическое кольцо",0,ESOL_00032,Phenmedipham,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(=O)Nc1nc2ccc(C(=O)c3ccccc3)cc2[nH]1,"сложный эфир, амид, ароматическое кольцо, кетон, гетероароматический цикл",0,ESOL_00949,Mebendazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(=O)c1cc(O)c(O)c(O)c1,"сложный эфир, фенол, ароматическое кольцо",0,ESOL_00658,methyl gallate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(=O)c1ccc(O)cc1,"сложный эфир, фенол, ароматическое кольцо",6,ESOL_00534,Methylparaben,1,Есть узкая группа
+CTX_DEFAULT,COC(=O)c1ccccc1,"сложный эфир, ароматическое кольцо",7,ESOL_00726,Methyl benzoate ,1,Есть узкая группа
+CTX_DEFAULT,COC(=O)c1ccccc1C(=O)OC,"сложный эфир, ароматическое кольцо",1,ESOL_00563,Dimethyl phthalate,0,Только обзорные группы
+CTX_DEFAULT,COC(=O)c1ccccc1OC1OC(COC2OCC(O)C(O)C2O)C(O)C(O)C1O,"сложный эфир, спирт, ароматическое кольцо, простой эфир",0,ESOL_01050,Monotropitoside,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(=O)c1cccnc1,"сложный эфир, ароматическое кольцо, гетероароматический цикл",2,ESOL_00860,methyl nicotinate,0,Только обзорные группы
+CTX_DEFAULT,COC(C)(C)C,простой эфир,1,ESOL_00314,Methyl t-butyl ether ,0,Только обзорные группы
+CTX_DEFAULT,COC(C)(C)CCCC(C)CC=CC(C)=CC(=O)OC(C)C,"сложный эфир, простой эфир, алкен",0,ESOL_00902,Methoprene,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC(C)=O,сложный эфир,8,ESOL_00919,Methyl acetate,2,Есть узкая группа
+CTX_DEFAULT,COC1=C(OC)C2C(=O)OCC2C=C1,"сложный эфир, простой эфир, алкен",0,ESOL_00678,meconin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC1=CC(=O)CC(C)C12Oc1c(Cl)c(OC)cc(OC)c1C2=O,"галоген, ароматическое кольцо, простой эфир, кетон, алкен",0,ESOL_01061,Griseofulvin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC1=CC2OC3C=CC(O)=CC3C(=O)C2C(O)=C1,"простой эфир, кетон, алкен",0,ESOL_01037,gentisin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COC=O,"сложный эфир, альдегид",6,ESOL_00105,Methyl formate,1,Есть узкая группа
+CTX_DEFAULT,COCC(=O)N(c1c(C)cccc1C)C(C)C(=O)OC,"сложный эфир, амид, ароматическое кольцо, простой эфир",0,ESOL_00191,metalaxyl,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COCCCNc1nc(NC(C)C)nc(SC)n1,"амин, ароматическое кольцо, простой эфир, сульфид, гетероароматический цикл",4,ESOL_00707,Methoproptryne,0,Только обзорные группы
+CTX_DEFAULT,COCOC,простой эфир,1,ESOL_00840,Dimethoxymethane,0,Только обзорные группы
+CTX_DEFAULT,CON(C)C(=O)Nc1ccc(Br)c(Cl)c1,"амид, галоген, ароматическое кольцо",3,ESOL_00357,Chlorbromuron,1,Есть узкая группа
+CTX_DEFAULT,CON(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",7,ESOL_00408,Linuron,1,Есть узкая группа
+CTX_DEFAULT,CON(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",5,ESOL_00827,Monolinuron,0,Только обзорные группы
+CTX_DEFAULT,COP(=O)(NC(C)=O)SC,"амид, фосфорсодержащая группа",0,ESOL_00758,Acephate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COP(=O)(OC)C(O)C(Cl)(Cl)Cl,"спирт, галоген, фосфорсодержащая группа",0,ESOL_00485,Trichlorfon,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COP(=O)(OC)OC(=CCl)c1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, алкен, фосфорсодержащая группа",0,ESOL_01127,Stirofos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COP(=O)(OC)OC(Br)C(Cl)(Cl)Br,"галоген, фосфорсодержащая группа",1,ESOL_00869,Naled,0,Только обзорные группы
+CTX_DEFAULT,COP(=S)(OC)Oc1cc(Cl)c(Br)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",2,ESOL_01017,Bromophos,1,Есть узкая группа
+CTX_DEFAULT,COP(=S)(OC)Oc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",4,ESOL_00646,Ronnel,1,Есть узкая группа
+CTX_DEFAULT,COP(=S)(OC)Oc1cc(Cl)c(I)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",2,ESOL_00158,Iodofenphos,1,Есть узкая группа
+CTX_DEFAULT,COP(=S)(OC)Oc1ccc(SC)c(C)c1,"ароматическое кольцо, сульфид, фосфорсодержащая группа",1,ESOL_00229,Fenthion,0,Только обзорные группы
+CTX_DEFAULT,COP(=S)(OC)Oc1ccc(Sc2ccc(OP(=S)(OC)OC)cc2)cc1,"ароматическое кольцо, сульфид, фосфорсодержащая группа",0,ESOL_01116,Abate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COP(=S)(OC)Oc1ccc([N+](=O)[O-])c(C)c1,"ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",2,ESOL_00274,Fenitrothion,0,Только обзорные группы
+CTX_DEFAULT,COP(=S)(OC)Oc1ccc([N+](=O)[O-])cc1Cl,"галоген, ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",1,ESOL_00473,Dicapthon,0,Только обзорные группы
+CTX_DEFAULT,COP(=S)(OC)SCC(=O)N(C)C=O,"амид, альдегид, фосфорсодержащая группа",2,ESOL_00080,Formothion,0,Только обзорные группы
+CTX_DEFAULT,COP(=S)(OC)SCC(=O)N(c1ccc(Cl)cc1)C(C)C,"амид, галоген, ароматическое кольцо, фосфорсодержащая группа",0,ESOL_00117,Anilofos,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1c(O)c(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо, простой эфир",1,ESOL_00291,tetrachloroguaiacol,0,Только обзорные группы
+CTX_DEFAULT,COc1c2occc2c(OC)c2c(=O)cc(C)oc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00778,Khellin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1c2occc2cc2ccc(=O)oc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00604,Methoxsalen,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1cc(C2c3cc4c(cc3C(OC3OC5COC(C)OC5C(O)C3O)C3COC(=O)C23)OCO4)cc(OC)c1O,"сложный эфир, спирт, фенол, ароматическое кольцо, простой эфир",0,ESOL_00219,"Etoposide (148-167,25mg/ml)",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1cc2c(N)nc(N3CCN(C(=O)OCC(C)(C)O)CC3)nc2c(OC)c1OC,"сложный эфир, амид, амин, спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00754,Trimazosin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1ccc(C(O)(c2cncnc2)C2CC2)cc1,"спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00320,Ancymidol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1ccc(C(c2ccc(OC)cc2)C(Cl)(Cl)Cl)cc1,"галоген, ароматическое кольцо, простой эфир",0,ESOL_00261,Methoxychlor,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1ccc(C=O)cc1,"ароматическое кольцо, простой эфир, альдегид",3,ESOL_00912,p-Methoxybenzaldehyde,0,Только обзорные группы
+CTX_DEFAULT,COc1ccc(Cl)cc1,"галоген, ароматическое кольцо, простой эфир",3,ESOL_00271,4-Chloroanisole,0,Только обзорные группы
+CTX_DEFAULT,COc1ccc(NC(=O)N(C)C)cc1Cl,"амид, галоген, ароматическое кольцо, простой эфир",2,ESOL_00837,Metoxuron,0,Только обзорные группы
+CTX_DEFAULT,COc1ccc(Oc2ccc(NC(=O)N(C)C)cc2)cc1,"амид, ароматическое кольцо, простой эфир",2,ESOL_00696,Difenoxuron,0,Только обзорные группы
+CTX_DEFAULT,COc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, простой эфир, нитрогруппа",3,ESOL_00295,p-Nitroanisole,0,Только обзорные группы
+CTX_DEFAULT,COc1ccc2ccc(=O)oc2c1CC=C(C)C,"ароматическое кольцо, простой эфир, алкен, гетероароматический цикл",0,ESOL_00812,osthole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,COc1cccc(Cl)c1,"галоген, ароматическое кольцо, простой эфир",3,ESOL_00573,3-Chloroanisole,0,Только обзорные группы
+CTX_DEFAULT,COc1ccccc1,"ароматическое кольцо, простой эфир",7,ESOL_00693,Anisole,1,Есть узкая группа
+CTX_DEFAULT,COc1ccccc1Cl,"галоген, ароматическое кольцо, простой эфир",4,ESOL_01016,2-Chloroanisole,0,Только обзорные группы
+CTX_DEFAULT,COc1ccccc1O,"фенол, ароматическое кольцо, простой эфир",5,"ESOL_00680, ESOL_01069","Guaiacol, o-Methoxyphenol",0,Только обзорные группы
+CTX_DEFAULT,COc1ccccc1OCC(O)COC(N)=O,"сложный эфир, амид, спирт, ароматическое кольцо, простой эфир",1,ESOL_00374,Methocarbamol,0,Только обзорные группы
+CTX_DEFAULT,COc1ccccc1[N+](=O)[O-],"ароматическое кольцо, простой эфир, нитрогруппа",3,ESOL_00673,o-Nitroanisole,0,Только обзорные группы
+CTX_DEFAULT,COc1cnc2cncnc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",1,ESOL_00798,7-methoxypteridine,0,Только обзорные группы
+CTX_DEFAULT,COc1cnc2ncncc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",1,ESOL_00224,6-methoxypteridine,0,Только обзорные группы
+CTX_DEFAULT,COc1nc(NC(C)C)nc(NC(C)C)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",4,ESOL_00383,Prometon,0,Только обзорные группы
+CTX_DEFAULT,COc1ncc2nccnc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",2,ESOL_00513,2-methoxypteridine,0,Только обзорные группы
+CTX_DEFAULT,COc1ncnc2nccnc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",1,ESOL_00507,4-methoxypteridine,0,Только обзорные группы
+CTX_DEFAULT,CS(=O)(=O)c1ccc(C(O)C(CO)NC(=O)C(Cl)Cl)cc1,"амид, спирт, галоген, ароматическое кольцо",1,ESOL_00410,Thiamphenicol,0,Только обзорные группы
+CTX_DEFAULT,CSC,сульфид,1,ESOL_00251,Dimethyl sulfide,0,Только обзорные группы
+CTX_DEFAULT,CSC[S+]([O-])CC(CO)NC(=O)C=Cc1c(C)[nH]c(=O)[nH]c1=O,"амид, спирт, ароматическое кольцо, алкен, сульфид, гетероароматический цикл",0,ESOL_00511,"Sparsomycin (3,8mg/ml)",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,CSSC,дисульфид,1,ESOL_01047,Dimethyldisulfide,0,Только обзорные группы
+CTX_DEFAULT,CSc1ccccc1,"ароматическое кольцо, сульфид",2,ESOL_00857,thioanisole,0,Только обзорные группы
+CTX_DEFAULT,CSc1nc(N(C)C)nc(N(C)C)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",1,ESOL_00688,Simetryn,0,Только обзорные группы
+CTX_DEFAULT,CSc1nc(NC(C)C)nc(NC(C)C)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",4,ESOL_00904,Prometryn,0,Только обзорные группы
+CTX_DEFAULT,CSc1nnc(C(C)(C)C)c(=O)n1N,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",0,ESOL_00160,Metribuzin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,C[N+](=O)[O-],нитрогруппа,4,ESOL_00940,Nitromethane,1,Есть узкая группа
+CTX_DEFAULT,Cc1[nH]c(=O)n(C(C)(C)C)c(=O)c1Cl,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00739,Terbacil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1c(C)c(C)c(C)c(C)c1C,ароматическое кольцо,1,ESOL_00930,Hexamethylbenzene,0,Только обзорные группы
+CTX_DEFAULT,Cc1c(C)c2c3ccccc3ccc2c2ccccc12,ароматическое кольцо,2,ESOL_00850,"5,6-Dimethylchrysene",0,Только обзорные группы
+CTX_DEFAULT,Cc1c(F)c(F)c(COC(=O)C2C(C=C(Cl)C(F)(F)F)C2(C)C)c(F)c1F,"сложный эфир, галоген, ароматическое кольцо, алкен",0,ESOL_00479,Tetrafluthrin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1c(N(C)C)c(=O)n(-c2ccccc2)n1C,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00991,aminopyrine,0,Только обзорные группы
+CTX_DEFAULT,Cc1c(N)c(=O)n(-c2ccccc2)n1C,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00546,ampyrone,0,Только обзорные группы
+CTX_DEFAULT,Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",3,ESOL_00329,"2,4,6-Trinitrotoluene",0,Только обзорные группы
+CTX_DEFAULT,Cc1c([N+](=O)[O-])cccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",3,ESOL_00419,"2,6-Dinitrotoluene",0,Только обзорные группы
+CTX_DEFAULT,Cc1c2ccccc2c(C)c2c1ccc1ccccc12,ароматическое кольцо,0,ESOL_00259,"7,12-Dimethylbenz(a)anthracene",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1c2ccccc2c(C)c2ccccc12,ароматическое кольцо,1,ESOL_00358,"9,10-Dimethylanthracene",0,Только обзорные группы
+CTX_DEFAULT,Cc1c2ccccc2cc2ccccc12,ароматическое кольцо,2,ESOL_00682,9-Methylanthracene,0,Только обзорные группы
+CTX_DEFAULT,Cc1c[nH]c(=O)[nH]c1=O,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00107,thymine,0,Только обзорные группы
+CTX_DEFAULT,Cc1c[nH]c(=O)nc1N,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00585,5-methylcytosine,0,Только обзорные группы
+CTX_DEFAULT,Cc1c[nH]c2ccccc12,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00512,3-methylindole,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(=O)[nH]c(=S)[nH]1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00647,methylthiouracil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cc(=O)n(-c2ccccc2)n1C,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00683,Antipyrene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C(=O)NNCc2ccccc2)no1,"амид, амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_01107,Isocarboxazid,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cc(C)c(C)c(C)c1C,ароматическое кольцо,2,ESOL_00212,Pentamethylbenzene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C)c(C)cc1C,ароматическое кольцо,2,ESOL_01083,"1,2,4,5-Tetramethylbenzene",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C)c(O)c(C)c1,"фенол, ароматическое кольцо",3,ESOL_00834,"2,4,6-Trimethylphenol",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C)c2ccccc2c1,ароматическое кольцо,2,ESOL_00094,"1,3-Dimethylnaphthalene",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C)cc(C)c1,ароматическое кольцо,2,ESOL_00967,"1,3,5-Trimethylbenzene ",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(C)cc(O)c1,"фенол, ароматическое кольцо",3,ESOL_00876,"3,5-Dimethylphenol",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc(Cl)ccc1N=CN(C)C,"амин, галоген, ароматическое кольцо",0,ESOL_00433,chlordimeform,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cc(OC(=O)N(C)C)n(-c2ccccc2)n1,"сложный эфир, амид, ароматическое кольцо, гетероароматический цикл",0,ESOL_00279,Pyrolan,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cc(S(=O)(=O)c2ccccc2)ccc1NS(=O)(=O)C(F)(F)F,"галоген, ароматическое кольцо, сульфонамид",0,ESOL_00582,Perfluidone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cc([N+](=O)[O-])cc([N+](=O)[O-])c1O,"фенол, ароматическое кольцо, нитрогруппа",1,ESOL_00884,DNOC,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc2c3ccccc3ccc2c2ccccc12,ароматическое кольцо,2,ESOL_00058,6-Methylchrysene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc2ccccc2c2ccc3ccccc3c12,ароматическое кольцо,2,ESOL_00736,5-Methylchrysene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cc2ccccc2cc1C,ароматическое кольцо,1,ESOL_00906,"2,3-Dimethylnaphthalene",0,Только обзорные группы
+CTX_DEFAULT,Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(CC(O)C(O)C(O)CO)c2cc1C,"спирт, ароматическое кольцо, гетероароматический цикл",0,ESOL_00588,Riboflavin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc(-c2ccccc2)cc1,ароматическое кольцо,2,ESOL_00234,4-Methylbiphenyl,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(Br)cc1,"галоген, ароматическое кольцо",3,ESOL_00830,4-Bromotoluene,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccc(C(C)C)c(O)c1,"фенол, ароматическое кольцо",2,ESOL_00931,Thymol,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(C(C)C)cc1,ароматическое кольцо,5,ESOL_01023,4-Isopropyltoluene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(C(C)C)cc1O,"фенол, ароматическое кольцо",2,ESOL_00426,Carvacrol,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(C)c(C)c1,ароматическое кольцо,4,ESOL_00763,"1,2,4-Trimethylbenzene",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(C)c2ccccc12,ароматическое кольцо,1,ESOL_00057,"1,4-Dimethylnaphthalene ",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(C)cc1,ароматическое кольцо,4,ESOL_00083,p-Xylene ,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccc(Cl)cc1,"галоген, ароматическое кольцо",3,ESOL_00159,4-Chlorotoluene,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccc(N)cc1,"амин, ароматическое кольцо",2,ESOL_00385,p-Methylaniline ,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(N=CN(C)C=Nc2ccc(C)cc2C)c(C)c1,"амин, ароматическое кольцо",0,ESOL_00382,Amitraz,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc(NC(=O)N(C)C)cc1Cl,"амид, галоген, ароматическое кольцо",2,ESOL_00407,Chlortoluron,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(O)c(C)c1,"фенол, ароматическое кольцо",4,ESOL_00544,"2,4-Dimethylphenol",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(O)cc1,"фенол, ароматическое кольцо",4,ESOL_00999,p-Cresol,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(O)cc1C,"фенол, ароматическое кольцо",3,ESOL_01040,"3,4-Dimethylphenol",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc(OP(=O)(Oc2cccc(C)c2)Oc2ccccc2C)cc1,"ароматическое кольцо, фосфорсодержащая группа",0,ESOL_00161,Tricresyl phosphate,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc(S(N)(=O)=O)cc1,"ароматическое кольцо, сульфонамид",2,ESOL_00741,p-Toluenesulfonamide ,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа",3,ESOL_00993,p-Nitrotoluene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc([N+](=O)[O-])cc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",4,ESOL_00221,"2,4-Dinitrotoluene",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc2c(c1)C(=O)N(C)c1cc(N)ccc1O2,"амид, амин, ароматическое кольцо, простой эфир",0,ESOL_01104,RTI 11,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc2c(c1)Oc1ncc(N)cc1C(=O)N2C,"амид, амин, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00164,RTI 3,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc2c(ccc3c4c5c(cccc5cc32)CC4)c1,ароматическое кольцо,1,ESOL_00813,3-Methylcholanthrene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc2c(ccc3ccccc32)c1,ароматическое кольцо,1,ESOL_00289,2-Methylphenanthrene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc2cc(C)ccc2c1,ароматическое кольцо,1,ESOL_00616,"2,6-Dimethylnaphthalene ",0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc2cc3ccccc3cc2c1,ароматическое кольцо,1,ESOL_00390,2-Methylanthracene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccc2ccc(C)nc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00049,"2,7-dimethylquinoline",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccc2ccccc2c1,ароматическое кольцо,6,ESOL_00351,2-Methylnapthalene,1,Есть узкая группа
+CTX_DEFAULT,Cc1cccc(C)c1,ароматическое кольцо,4,ESOL_00144,m-Xylene ,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc(C)c1C,ароматическое кольцо,2,ESOL_00391,"1,2,3-Trimethylbenzene ",0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc(C)c1NC(=O)c1cc(S(N)(=O)=O)c(Cl)cc1O,"амид, фенол, галоген, ароматическое кольцо, сульфонамид",0,ESOL_00946,Xipamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cccc(C)c1O,"фенол, ароматическое кольцо",3,ESOL_00469,"2,6-Dimethylphenol",0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc(C)n1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00141,"2,6-Dimethylpyridine",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cccc(N)c1,"амин, ароматическое кольцо",2,ESOL_00241,m-Methylaniline,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc(O)c1,"фенол, ароматическое кольцо",5,ESOL_00342,3-Methylphenol,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",2,ESOL_01122,m-Nitrotoluene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc2c(C)cccc12,ароматическое кольцо,1,ESOL_00632,"1,5-Dimethlnapthalene",0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc2c1Cc1ccccc1-2,ароматическое кольцо,1,ESOL_00034,1-Methylfluorene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc2c1ccc1ccccc12,ароматическое кольцо,1,ESOL_01054,1-Methylphenanthrene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccc2ccccc12,ароматическое кольцо,6,ESOL_00606,1-Methylnaphthalene,1,Есть узкая группа
+CTX_DEFAULT,Cc1cccc2sc3nncn3c12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00977,Tricyclazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccccc1,ароматическое кольцо,7,ESOL_01057,Toluene ,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccccc1-n1c(C)nc2ccccc2c1=O,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00182,Methaqualone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccccc1Br,"галоген, ароматическое кольцо",3,ESOL_00252,2-Bromotoluene,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccccc1C,ароматическое кольцо,5,ESOL_00841,o-Xylene ,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccccc1C(C)C,ароматическое кольцо,3,ESOL_00333,2-Isopropyltoluene,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccccc1Cl,"галоген, ароматическое кольцо",5,ESOL_00198,2-Chlorotoluene,1,Есть узкая группа
+CTX_DEFAULT,Cc1ccccc1N,"амин, ароматическое кольцо",2,ESOL_00595,o-Toluidine,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccccc1N1C(=O)c2cc(S(N)(=O)=O)c(Cl)cc2NC1C,"амид, амин, галоген, ароматическое кольцо, сульфонамид",0,ESOL_00373,Metolazone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccccc1O,"фенол, ароматическое кольцо",5,ESOL_00055,2-Methylphenol,0,Только обзорные группы
+CTX_DEFAULT,Cc1ccccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",5,ESOL_00281,o-Nitrotoluene,0,Только обзорные группы
+CTX_DEFAULT,Cc1cccnc1C,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00216,"2,3-Dimethylpyridine",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccnc(C)c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00612,"2,4-Dimethylpyridine",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1,"амид, амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00225,nevirapine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ccncc1C,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00130,"3,4-Dimethylpyridine",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1cnc2cncnc2n1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00685,7-methylpteridine,0,Только обзорные группы
+CTX_DEFAULT,Cc1cncc(C)c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00954,"3,5-Dimethylpyridine",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1nc(N(C)C)nc(OC(=O)N(C)C)c1C,"сложный эфир, амид, амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00476,Pirimicarb,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ncc([N+](=O)[O-])n1CCO,"спирт, ароматическое кольцо, нитрогруппа, гетероароматический цикл",0,"ESOL_00703, ESOL_00822","Metranidazole, Metronidazole",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1ncc2nccnc2n1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00551,2-methylpteridine,0,Только обзорные группы
+CTX_DEFAULT,Cc1ncnc2nccnc12,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00081,4-methylpteridine,0,Только обзорные группы
+CTX_DEFAULT,Cc1nnc2n1-c1ccc(Cl)cc1C(c1ccccc1Cl)=NC2,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00248,Triazolam,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cc1occc1C(=O)Nc1ccccc1,"амид, ароматическое кольцо, гетероароматический цикл",1,ESOL_00001,Fenfuram,0,Только обзорные группы
+CTX_DEFAULT,Cl/C=C\Cl,"галоген, алкен",0,ESOL_01101,"cis 1,2-Dichloroethylene",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC(Br)Br,галоген,4,ESOL_00352,Chlorodibromethane,2,Есть узкая группа
+CTX_DEFAULT,ClC(Cl)(Cl)C(Cl)(Cl)Cl,галоген,2,ESOL_00085,Hexachloroethane,0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)(Cl)Cl,галоген,1,ESOL_00307,Tetrachloromethane,0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)=C(Cl)C(Cl)=C(Cl)Cl,"галоген, алкен",1,ESOL_00548,"Hexachloro-1,3-butadiene",0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)=C(Cl)Cl,"галоген, алкен",1,ESOL_01005,Tetrachloroethylene,0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)=C(c1ccc(Cl)cc1)c1ccc(Cl)cc1,"галоген, ароматическое кольцо, алкен",0,ESOL_00028,"P,P'-DDE",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC(Cl)Br,галоген,4,ESOL_00577,Bromodichloromethane,2,Есть узкая группа
+CTX_DEFAULT,ClC(Cl)C(Cl)(Cl)Cl,галоген,4,ESOL_01071,Pentachloroethane,0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)C(Cl)Cl,галоген,3,ESOL_00287,"1,1,2,2-Tetrachloroethane",0,Только обзорные группы
+CTX_DEFAULT,ClC(Cl)Cl,галоген,3,ESOL_00773,Trichloromethane,1,Есть узкая группа
+CTX_DEFAULT,ClC1(Cl)C2(Cl)C3(Cl)C4(Cl)C(Cl)(Cl)C5(Cl)C3(Cl)C1(Cl)C5(Cl)C24Cl,галоген,0,ESOL_00988,Mirex,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC1=C(Cl)C(Cl)(C2(Cl)C(Cl)=C(Cl)C(Cl)=C2Cl)C(Cl)=C1Cl,"галоген, алкен",0,ESOL_00432,Dienochlor,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC1=C(Cl)C2(Cl)C3C(Cl)C(Cl)CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",0,ESOL_01046,Chlordane,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC1=C(Cl)C2(Cl)C3C(Cl)C=CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",1,ESOL_00899,Heptachlor,0,Только обзорные группы
+CTX_DEFAULT,ClC1=C(Cl)C2(Cl)C3C4C=CC(C4)C3C1(Cl)C2(Cl)Cl,"галоген, алкен",0,ESOL_00414,Aldrin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC1=C(Cl)C2(Cl)C3C4CC(C5OC45)C3C1(Cl)C2(Cl)Cl,"галоген, простой эфир, алкен",0,ESOL_00008,Dieldrin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC1=C(Cl)C2(Cl)C3CC=CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",1,ESOL_00799,Chlordene,0,Только обзорные группы
+CTX_DEFAULT,ClC1C(Cl)C(Cl)C(Cl)C(Cl)C1Cl,галоген,0,ESOL_00304,Lindane,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,ClC=C(Cl)Cl,"галоген, алкен",2,ESOL_00142,Trichloroethylene,0,Только обзорные группы
+CTX_DEFAULT,ClCBr,галоген,5,ESOL_00403,Bromochloromethane,2,Есть узкая группа
+CTX_DEFAULT,ClCC(Cl)(Cl)Cl,галоген,4,ESOL_00519,"1,1,1,2-Tetrachloroethane",0,Только обзорные группы
+CTX_DEFAULT,ClCC(Cl)Cl,галоген,5,ESOL_00278,"1,1,2-Trichloroethane",0,Только обзорные группы
+CTX_DEFAULT,ClCCBr,галоген,6,ESOL_00439,1-Chloro-2-bromoethane,2,Есть узкая группа
+CTX_DEFAULT,ClCCCCl,галоген,2,ESOL_00663,"1,3-Dichloropropane",0,Только обзорные группы
+CTX_DEFAULT,ClCCCl,галоген,4,ESOL_00437,"1,2-Dichloroethane",1,Есть узкая группа
+CTX_DEFAULT,ClCCl,галоген,3,ESOL_00103,Dichloromethane,1,Есть узкая группа
+CTX_DEFAULT,ClCc1ccccc1,"галоген, ароматическое кольцо",2,ESOL_00355,Benzylchloride,0,Только обзорные группы
+CTX_DEFAULT,Clc1c(Cl)c(Cl)c(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",0,ESOL_00603,"2,2',3,3',4,4',5,5',6,6'-PCB",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1c(Cl)c(Cl)c(-c2ccccc2)c(Cl)c1Cl,"галоген, ароматическое кольцо",1,ESOL_00586,"2,3,4,5,6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1c(Cl)c(Cl)c2nccnc2c1Cl,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00101,chlorquinox,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1cc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",0,ESOL_00297,"2,2',3,3',4,4',5,5'-PCB",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1cc(Cl)c(-c2c(Cl)cc(Cl)cc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",1,ESOL_00871,"2,2',4,4',6,6'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)c(-c2c(Cl)cccc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",3,ESOL_00006,"2,2,4,6,6'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)c(-c2cc(Cl)c(Cl)cc2Cl)cc1Cl,"галоген, ароматическое кольцо",0,ESOL_01042,"2,2',4,4',5,5'-PCB",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1cc(Cl)c(-c2cccc(Cl)c2Cl)cc1Cl,"галоген, ароматическое кольцо",2,ESOL_00319,"2,2',3,4,5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)c(Cl)c(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",0,ESOL_00060,"2,2',3,3',5,5',6,6'-PCB",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1cc(Cl)c(Cl)c(Cl)c1,"галоген, ароматическое кольцо",4,ESOL_00187,"1,2,3,5-Tetrachlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",4,ESOL_00122,Pentachlorobenzene,0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо",2,ESOL_00567,"1,2,4,5-Tetrachlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1cc(Cl)cc(Cl)c1,"галоген, ароматическое кольцо",2,ESOL_00522,"1,3,5-Trichlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",2,ESOL_00661,"2,2',3,4,4',5',6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2c(Cl)cc(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",1,ESOL_01120,"2,3,3',4,4'6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2c(Cl)ccc(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",2,ESOL_00020,"2,2',3,4,6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2c(Cl)cccc2Cl)cc1,"галоген, ароматическое кольцо",3,ESOL_00962,"2,4,6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",3,ESOL_00908,"2,3',4,4',5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)cc1Cl,"галоген, ароматическое кольцо",1,ESOL_00862,"2,3,3',4,4',5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2cc(Cl)ccc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",4,ESOL_00547,"2,2',4,5'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2cc(Cl)ccc2Cl)cc1,"галоген, ароматическое кольцо",4,ESOL_00907,"2,4',5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2ccc(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",3,ESOL_00559,"2,3',4,4'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2ccc(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",2,ESOL_00560,"2,2',3,3',4,4'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2ccc(Cl)cc2)cc1,"галоген, ароматическое кольцо",1,ESOL_00215,"4,4'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2cccc(Cl)c2Cl)cc1,"галоген, ароматическое кольцо",2,ESOL_00324,"2',3,4-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2ccccc2)cc1Cl,"галоген, ароматическое кольцо",2,ESOL_00397,"3,4-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(-c2ccccc2Cl)cc1,"галоген, ароматическое кольцо",6,ESOL_00166,"2,4'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Br)cc1,"галоген, ароматическое кольцо",4,ESOL_00665,p-Chlorobromobenzene,2,Есть узкая группа
+CTX_DEFAULT,Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1,"галоген, ароматическое кольцо",3,ESOL_00855,DDT,0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)Cl)cc1,"галоген, ароматическое кольцо",3,"ESOL_00450, ESOL_01019","DDD, P,P'-DDD",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(C(c2ccccc2Cl)C(Cl)Cl)cc1,"галоген, ароматическое кольцо",1,ESOL_00672,"O,P'-DDD",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c1,"галоген, ароматическое кольцо",3,ESOL_00879,"2,2',3,4,5,5',6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1,"галоген, ароматическое кольцо",2,ESOL_00824,"2,2',3,5,5',6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c1,"галоген, ароматическое кольцо",2,ESOL_00668,"2,2',3,4,5,5'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(-c2ccc(Cl)c(Cl)c2)c1,"галоген, ароматическое кольцо",4,ESOL_00097,"2,3',4',5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(-c2cccc(Cl)c2Cl)c1,"галоген, ароматическое кольцо",4,ESOL_00729,"2,2',3,5'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(Cl)c1,"галоген, ароматическое кольцо",6,ESOL_00247,"1,2,4-Trichlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",3,ESOL_00170,"1,2,3,4-Tetrachlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccc(Cl)cc1,"галоген, ароматическое кольцо",3,ESOL_00509,"1,4-Dichlorobenzene",1,Есть узкая группа
+CTX_DEFAULT,Clc1ccc(I)cc1,"галоген, ароматическое кольцо",4,ESOL_00836,p-Chloroiodobenzene,2,Есть узкая группа
+CTX_DEFAULT,Clc1ccc2ccccc2c1,"галоген, ароматическое кольцо",2,ESOL_00011,2-Chloronapthalene,1,Есть узкая группа
+CTX_DEFAULT,Clc1cccc(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",1,ESOL_00054,"2,2',3,3',5,6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(-c2cc(Cl)ccc2Cl)c1,"галоген, ароматическое кольцо",3,ESOL_00077,"2,3',5-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(-c2cccc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",1,ESOL_00417,"2,2',3,3'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(-c2ccccc2)c1,"галоген, ароматическое кольцо",3,ESOL_00040,3-Chlorobiphenyl,0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(Br)c1,"галоген, ароматическое кольцо",4,ESOL_00887,m-Chlorobromobenzene,2,Есть узкая группа
+CTX_DEFAULT,Clc1cccc(C(Cl)(Cl)Cl)n1,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_01058,Nitrapyrin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Clc1cccc(Cl)c1,"галоген, ароматическое кольцо",5,ESOL_00854,"1,3-Dichlorobenzene",1,Есть узкая группа
+CTX_DEFAULT,Clc1cccc(Cl)c1-c1c(Cl)cccc1Cl,"галоген, ароматическое кольцо",2,ESOL_00970,"2,2',6,6'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(Cl)c1-c1ccccc1,"галоген, ароматическое кольцо",3,ESOL_00911,"2,6-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(Cl)c1Cl,"галоген, ароматическое кольцо",4,ESOL_00306,"1,2,3-Trichlorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Clc1cccc(I)c1,"галоген, ароматическое кольцо",3,ESOL_00138,m-Chloroiodobenzene,1,Есть узкая группа
+CTX_DEFAULT,Clc1cccc2ccccc12,"галоген, ароматическое кольцо",2,ESOL_00452,1-Chloronapthalene,1,Есть узкая группа
+CTX_DEFAULT,Clc1ccccc1,"галоген, ароматическое кольцо",5,ESOL_00443,Chlorobenzene,1,Есть узкая группа
+CTX_DEFAULT,Clc1ccccc1-c1ccccc1,"галоген, ароматическое кольцо",5,ESOL_00119,2-Chlorobiphenyl,0,Только обзорные группы
+CTX_DEFAULT,Clc1ccccc1-c1ccccc1Cl,"галоген, ароматическое кольцо",2,ESOL_00069,"2,2'-PCB",0,Только обзорные группы
+CTX_DEFAULT,Clc1ccccc1Br,"галоген, ароматическое кольцо",5,ESOL_01049,o-Chlorobromobenzene,2,Есть узкая группа
+CTX_DEFAULT,Clc1ccccc1Cl,"галоген, ароматическое кольцо",4,ESOL_00601,"1,2-Dichlorobenzene",1,Есть узкая группа
+CTX_DEFAULT,Clc1ccccc1I,"галоген, ароматическое кольцо",3,ESOL_00466,o-Chloroiodobenzene,1,Есть узкая группа
+CTX_DEFAULT,Cn1c(=O)c2[nH]cnc2n(C)c1=O,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00026,Theophylline,0,Только обзорные группы
+CTX_DEFAULT,Cn1c(=O)c2c(ncn2C)n(C)c1=O,"ароматическое кольцо, гетероароматический цикл",3,ESOL_01038,Caffeine,0,Только обзорные группы
+CTX_DEFAULT,Cn1c(=O)c2c(ncn2CC(O)CO)n(C)c1=O,"спирт, ароматическое кольцо, гетероароматический цикл",2,ESOL_01027,Dyphylline,0,Только обзорные группы
+CTX_DEFAULT,Cn1c(=O)on(-c2ccc(Cl)c(Cl)c2)c1=O,"галоген, ароматическое кольцо, гетероароматический цикл",1,ESOL_00502,Methazole,0,Только обзорные группы
+CTX_DEFAULT,Cn1cc(-c2ccccc2)c(=O)c(-c2cccc(C(F)(F)F)c2)c1,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00622,Fluridone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Cn1ccc(=O)[nH]c1=O,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00727,1-methyluracil,0,Только обзорные группы
+CTX_DEFAULT,Cn1cnc2c1c(=O)[nH]c(=O)n2C,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00115,theobromine,0,Только обзорные группы
+CTX_DEFAULT,FC(F)(Cl)C(F)(Cl)Cl,галоген,3,ESOL_00670,"1,1,2-Trichlorotrifluoroethane",1,Есть узкая группа
+CTX_DEFAULT,FC(F)(Cl)C(F)(F)Cl,галоген,3,ESOL_01080,"1,2-Dichlorotetrafluoroethane",1,Есть узкая группа
+CTX_DEFAULT,FC(F)(F)C(Cl)Br,галоген,0,ESOL_01123,halothane,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,FC(F)(F)c1ccccc1,"галоген, ароматическое кольцо",2,ESOL_00556,Benzyltrifluoride,0,Только обзорные группы
+CTX_DEFAULT,Fc1ccc(F)cc1,"галоген, ароматическое кольцо",1,ESOL_00980,"1,4-Difluorobenzene",0,Только обзорные группы
+CTX_DEFAULT,Fc1cccc(Br)c1,"галоген, ароматическое кольцо",4,ESOL_00664,m-Fluorobromobenzene,2,Есть узкая группа
+CTX_DEFAULT,Fc1cccc(F)c1,"галоген, ароматическое кольцо",2,ESOL_00462,"1,3-Difluorobenzene",1,Есть узкая группа
+CTX_DEFAULT,Fc1ccccc1,"галоген, ароматическое кольцо",5,ESOL_00208,Fluorobenzene,1,Есть узкая группа
+CTX_DEFAULT,Fc1ccccc1Br,"галоген, ароматическое кольцо",3,ESOL_00589,o-Fluorobromobenzene,1,Есть узкая группа
+CTX_DEFAULT,ICI,галоген,1,ESOL_01075,Diiodomethane,0,Только обзорные группы
+CTX_DEFAULT,Ic1cccc2ccccc12,"галоген, ароматическое кольцо",2,ESOL_00275,1-Iodonapthalene,1,Есть узкая группа
+CTX_DEFAULT,Ic1ccccc1,"галоген, ароматическое кольцо",5,ESOL_00372,Iodobenzene,1,Есть узкая группа
+CTX_DEFAULT,N#CC(Cl)(Cl)Cl,"нитрил, галоген",1,ESOL_00242,Trichloroacetonitrile,0,Только обзорные группы
+CTX_DEFAULT,N#CC(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)c1ccccc1,"спирт, нитрил, ароматическое кольцо, простой эфир",0,ESOL_00000,Amigdalin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,N#CCCCl,"нитрил, галоген",4,ESOL_00463,3-chloropropionitrile,0,Только обзорные группы
+CTX_DEFAULT,N#CCCl,"нитрил, галоген",4,ESOL_00183,Chloroacetonitrile,0,Только обзорные группы
+CTX_DEFAULT,N#CN=C(N)N,"амин, нитрил",0,ESOL_00909,2-cyanoguanidine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,N#Cc1c(Cl)c(Cl)c(Cl)c(C#N)c1Cl,"нитрил, галоген, ароматическое кольцо",0,ESOL_00096,Chlorothalonil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,N#Cc1cc(Br)c(O)c(Br)c1,"фенол, нитрил, галоген, ароматическое кольцо",0,ESOL_00396,bromoxynil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,N#Cc1cc(I)c(O)c(I)c1,"фенол, нитрил, галоген, ароматическое кольцо",0,ESOL_00110,Ioxynil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,N#Cc1ccccc1,"нитрил, ароматическое кольцо",2,ESOL_00017,Benzonitrile,0,Только обзорные группы
+CTX_DEFAULT,N#Cc1ccccc1C#N,"нитрил, ароматическое кольцо",1,ESOL_01121,Phthalonitrile,0,Только обзорные группы
+CTX_DEFAULT,N=C(N)NS(=O)(=O)c1ccc(N)cc1,"амин, ароматическое кольцо, сульфонамид",3,ESOL_00533,sulfaguanidine,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)CCl,"амид, галоген",3,ESOL_00157,chloroacetamide,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)NC1NC(=O)NC1=O,амид,1,ESOL_00448,allantoin,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)NCc1ccccc1,"амид, ароматическое кольцо",2,ESOL_00406,benzylurea,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)c1ccccc1,"амид, ароматическое кольцо",3,ESOL_01048,Benzamide,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)c1ccccc1O,"амид, фенол, ароматическое кольцо",4,ESOL_00280,o-Hydroxybenzamide,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)c1cccnc1,"амид, ароматическое кольцо, гетероароматический цикл",2,ESOL_01043,nicotinamide,0,Только обзорные группы
+CTX_DEFAULT,NC(=O)c1cnccn1,"амид, ароматическое кольцо, гетероароматический цикл",0,ESOL_00067,Pyrazinamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,NC(=S)Nc1ccccc1,"амин, ароматическое кольцо",2,ESOL_00236,Phenylthiourea,0,Только обзорные группы
+CTX_DEFAULT,NC(N)=O,амид,1,ESOL_00785,Urea,0,Только обзорные группы
+CTX_DEFAULT,NC(N)=S,амин,0,ESOL_00082,Thiourea,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,NNC(=O)c1ccncc1,"амид, амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00791,Isonazid,0,Только обзорные группы
+CTX_DEFAULT,NNc1ccccc1,"амин, ароматическое кольцо",3,ESOL_00769,Phenylhydrazine,0,Только обзорные группы
+CTX_DEFAULT,NS(=O)(=O)c1cc(C2(O)NC(=O)c3ccccc32)ccc1Cl,"амид, спирт, галоген, ароматическое кольцо, сульфонамид",0,ESOL_01117,Chlorthalidone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,NS(=O)(=O)c1cc2c(cc1C(F)(F)F)NC(Cc1ccccc1)NS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",0,ESOL_00861,Bendroflumethiazide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,NS(=O)(=O)c1cc2c(cc1Cl)N=CNS2(=O)=O,"галоген, ароматическое кольцо, сульфонамид",0,ESOL_00888,chlorothiazide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,NS(=O)(=O)c1cc2c(cc1Cl)NC(C(Cl)Cl)NS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",1,ESOL_00761,Trichlomethiazide,0,Только обзорные группы
+CTX_DEFAULT,NS(=O)(=O)c1cc2c(cc1Cl)NCNS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",1,ESOL_00633,hydrochlorothiazide,0,Только обзорные группы
+CTX_DEFAULT,Nc1cc(N2CCCCC2)nc(N)[n+]1[O-],"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00495,Minoxidil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1cc2c3ccccc3ccc2c2ccccc12,"амин, ароматическое кольцо",1,ESOL_00623,6-aminochrysene,0,Только обзорные группы
+CTX_DEFAULT,Nc1cc[nH]c(=O)n1,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00669,cytosine,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc(-c2ccc(N)cc2)cc1,"амин, ароматическое кольцо",1,ESOL_00568,p-benzidine,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc(Cl)cc1,"амин, галоген, ароматическое кольцо",3,ESOL_00704,p-Chloroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc(O)cc1,"амин, фенол, ароматическое кольцо",3,ESOL_00063,p-Aminophenol,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1,"амин, ароматическое кольцо",1,ESOL_00200,Dapsone,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc(S(N)(=O)=O)cc1,"амин, ароматическое кольцо, сульфонамид",4,ESOL_00302,Sulfanilamide,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc([N+](=O)[O-])cc1,"амин, ароматическое кольцо, нитрогруппа",3,ESOL_00440,p-Nitroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccc2cc3ccccc3cc2c1,"амин, ароматическое кольцо",1,ESOL_00114,2-aminoanthracene,0,Только обзорные группы
+CTX_DEFAULT,Nc1cccc(Cl)c1,"амин, галоген, ароматическое кольцо",3,ESOL_00334,m-Chloroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1cccc([N+](=O)[O-])c1,"амин, ароматическое кольцо, нитрогруппа",2,ESOL_00619,m-Nitroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1cccc2ccccc12,"амин, ароматическое кольцо",1,ESOL_00143,1-Napthylamine,0,Только обзорные группы
+CTX_DEFAULT,Nc1cccc2nc3ccccc3cc12,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00496,1-aminoacridine,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccccc1,"амин, ароматическое кольцо",5,ESOL_00631,Aniline ,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccccc1Cl,"амин, галоген, ароматическое кольцо",2,ESOL_00572,o-Chloroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccccc1O,"амин, фенол, ароматическое кольцо",2,ESOL_00189,o-Aminophenol,0,Только обзорные группы
+CTX_DEFAULT,Nc1ccccc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа",2,ESOL_00416,o-Nitroaniline,0,Только обзорные группы
+CTX_DEFAULT,Nc1cnn(-c2ccccc2)c(=O)c1Br,"амин, галоген, ароматическое кольцо, гетероароматический цикл",2,ESOL_00047,brompyrazone,1,Есть узкая группа
+CTX_DEFAULT,Nc1cnn(-c2ccccc2)c(=O)c1Cl,"амин, галоген, ароматическое кольцо, гетероароматический цикл",2,ESOL_00997,Pyrazon,1,Есть узкая группа
+CTX_DEFAULT,Nc1nc(=O)[nH]cc1F,"амин, галоген, ароматическое кольцо, гетероароматический цикл",1,ESOL_00927,Flucytosine,0,Только обзорные группы
+CTX_DEFAULT,Nc1nc(N)c2nc(-c3ccccc3)c(N)nc2n1,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00379,Triamterene,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1nc(O)nc2nc[nH]c12,"амин, фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_00938,isoguanine,0,Только обзорные группы
+CTX_DEFAULT,Nc1nc2[nH]cnc2c(=O)[nH]1,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00918,guanine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1nc[nH]n1,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00483,Amitrole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1nccs1,"амин, ароматическое кольцо, гетероароматический цикл",0,ESOL_00386,aminothiazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1ncnc2c1ccn2C1OC(CO)C(O)C1O,"амин, спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00150,tubercidin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Nc1ncnc2nc[nH]c12,"амин, ароматическое кольцо, гетероароматический цикл",1,ESOL_00318,adenine,0,Только обзорные группы
+CTX_DEFAULT,O=C(C=CC=Cc1ccc2c(c1)OCO2)N1CCCCC1,"амид, ароматическое кольцо, простой эфир, алкен",0,ESOL_01090,Piperine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(CC(Cl)Cl)NC1=C(Cl)C(=O)c2ccccc2C1=O,"амид, галоген, ароматическое кольцо, кетон, алкен",0,ESOL_01018,Quinonamid,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(Cn1ccnc1[N+](=O)[O-])NCc1ccccc1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",0,ESOL_00064,Benznidazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(NC(=O)c1c(F)cccc1F)Nc1cc(Cl)c(F)c(Cl)c1F,"амид, галоген, ароматическое кольцо",0,ESOL_00262,TEFLUBENZURON,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(NC(=O)c1c(F)cccc1F)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",0,ESOL_00963,difluron,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(NC(CO)C(O)c1ccc([N+](=O)[O-])cc1)C(Cl)Cl,"амид, спирт, галоген, ароматическое кольцо, нитрогруппа",1,ESOL_01028,Chloramphenicol,0,Только обзорные группы
+CTX_DEFAULT,O=C(Nc1ccc([N+](=O)[O-])cc1Cl)c1cc(Cl)ccc1O,"амид, фенол, галоген, ароматическое кольцо, нитрогруппа",0,ESOL_00111,Niclosamide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(Nc1cccc(Cl)c1)OCC#CCCl,"сложный эфир, амид, галоген, ароматическое кольцо, алкин",3,ESOL_00877,Barban,0,Только обзорные группы
+CTX_DEFAULT,O=C(Nc1ccccc1)N(Cc1ccc(Cl)cc1)C1CCCC1,"амид, галоген, ароматическое кольцо",0,ESOL_00775,Pencycuron,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(Nc1ccccc1)Nc1ccccc1,"амид, ароматическое кольцо",2,ESOL_00322,Carbanilide,0,Только обзорные группы
+CTX_DEFAULT,O=C(Nc1ccccc1)c1ccccc1I,"амид, галоген, ароматическое кольцо",2,ESOL_00587,benodanil,0,Только обзорные группы
+CTX_DEFAULT,O=C(Nc1ccccc1)c1ccccc1O,"амид, фенол, ароматическое кольцо",4,ESOL_01086,salicylanilide,0,Только обзорные группы
+CTX_DEFAULT,O=C(OCC(O)CO)c1ccccc1Nc1ccnc2cc(Cl)ccc12,"сложный эфир, амин, спирт, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00449,Glafenine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C(c1ccccc1)C(O)c1ccccc1,"спирт, ароматическое кольцо, кетон",2,ESOL_00543,benzoin,0,Только обзорные группы
+CTX_DEFAULT,O=C(c1ccccc1)c1ccccc1,"ароматическое кольцо, кетон",1,ESOL_01096,Benzophenone,0,Только обзорные группы
+CTX_DEFAULT,O=C1C(Cl)C(CCl)CN1c1cccc(C(F)(F)F)c1,"амид, галоген, ароматическое кольцо",0,ESOL_00656,Flurochloridone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1C(O)=C(C2CCC(c3ccc(Cl)cc3)CC2)C(=O)c2ccccc21,"галоген, ароматическое кольцо, кетон, алкен",0,ESOL_00065,"Atovaquone(0,430mg/ml) - neutral",0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1C2(Cl)C3(Cl)C4(Cl)C(Cl)(Cl)C5(Cl)C3(Cl)C1(Cl)C5(Cl)C24Cl,"галоген, кетон",0,ESOL_00429,Kepone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1C2CC=CCC2C(=O)N1SC(Cl)(Cl)C(Cl)Cl,"амид, галоген, алкен",0,ESOL_00422,captafol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1C=C2CC3(O)COc4c(ccc(O)c4O)C3=C2C=C1O,"спирт, фенол, ароматическое кольцо, простой эфир, кетон, алкен",0,ESOL_00790,hematein,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1CC(c2ccc(O)c(O)c2)Oc2cc(O)cc(O)c21,"фенол, ароматическое кольцо, простой эфир, кетон",0,ESOL_01095,Eriodictyol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1CCC(=O)N1,амид,0,ESOL_00805,Succinimide,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1,"амид, ароматическое кольцо",1,ESOL_00981,Thalidomide,0,Только обзорные группы
+CTX_DEFAULT,O=C1CCCCC1,кетон,0,ESOL_00240,Cyclohexanone,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1CCCN1,амид,0,ESOL_00010,2-pyrrolidone,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1CN(N=Cc2ccc([N+](=O)[O-])o2)C(=O)N1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",1,ESOL_00070,nitrofurantoin,0,Только обзорные группы
+CTX_DEFAULT,O=C1CN=C(c2ccccc2)c2cc([N+](=O)[O-])ccc2N1,"амид, ароматическое кольцо, нитрогруппа",3,ESOL_00627,Nitrazepam,0,Только обзорные группы
+CTX_DEFAULT,O=C1CN=C(c2ccccc2Cl)c2cc([N+](=O)[O-])ccc2N1,"амид, галоген, ароматическое кольцо, нитрогруппа",2,ESOL_00740,Clonazepam,0,Только обзорные группы
+CTX_DEFAULT,O=C1CNC(=O)N1,амид,1,ESOL_00846,hydantoin,0,Только обзорные группы
+CTX_DEFAULT,O=C1CSC(=S)N1,"амид, сульфид",0,ESOL_00427,rhodanine,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C(=O)C(=O)N1,"амид, кетон",0,ESOL_00662,alloxan,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C(=O)N1,амид,0,ESOL_01115,parabanic acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C(O)(C2(O)C(=O)NC(=O)NC2=O)C(=O)N1,"амид, спирт",0,ESOL_00733,alloxantin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1NC(=O)C(c2ccccc2)(c2ccccc2)N1,"амид, ароматическое кольцо",1,ESOL_00258,Phenytoin,0,Только обзорные группы
+CTX_DEFAULT,O=C1NC(=O)C2(CC2)C(=O)N1,амид,0,ESOL_00137,Cyclopropyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2(CCC2)C(=O)N1,амид,0,ESOL_00042,Cyclobutyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2(CCCC2)C(=O)N1,амид,0,ESOL_00984,Cyclopentyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2(CCCCC2)C(=O)N1,амид,0,ESOL_00828,Cyclohexyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2(CCCCCC2)C(=O)N1,амид,0,ESOL_00874,Cycloheptyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2(CCCCCCC2)C(=O)N1,амид,0,ESOL_01093,Cyclooctyl-5-spirobarbituric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)C2C3C(C(O)(c4ccccc4)c4ccccn4)=CC(C3=C(c3ccccc3)c3ccccn3)C12,"амид, спирт, ароматическое кольцо, алкен, гетероароматический цикл",0,ESOL_00922,norbormide,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1NC(=O)C2C=CC=CC12,"амид, алкен",0,ESOL_00760,phthalamide,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1NC(=O)c2ccccc21,"амид, ароматическое кольцо",1,ESOL_00724,phthalimide,0,Только обзорные группы
+CTX_DEFAULT,O=C1NCCN1c1ncc([N+](=O)[O-])s1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",0,ESOL_01014,Niridazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1Nc2ccc(Cl)cc2C(c2ccccc2)=NC1O,"амид, спирт, галоген, ароматическое кольцо",2,ESOL_00424,Oxazepam,0,Только обзорные группы
+CTX_DEFAULT,O=C1Nc2ccc(Cl)cc2C(c2ccccc2Cl)=NC1O,"амид, спирт, галоген, ароматическое кольцо",2,ESOL_00885,Lorazepam,0,Только обзорные группы
+CTX_DEFAULT,O=C1OC(c2ccc(O)cc2)(c2ccc(O)cc2)c2ccccc21,"сложный эфир, фенол, ароматическое кольцо",0,ESOL_00644,phenolphthalein,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=C1c2ccccc2C(=O)c2ccccc21,"ароматическое кольцо, кетон",0,ESOL_01111,Anthraquinone,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=C1c2ccccc2Cc2ccccc2N1CCF,"амид, галоген, ароматическое кольцо",0,ESOL_01034,RTI 20,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=CNC(N1C=CN(C(NC=O)C(Cl)(Cl)Cl)C=C1)C(Cl)(Cl)Cl,"амид, амин, галоген, альдегид, алкен",0,ESOL_00621,triforine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=Cc1ccc(O)cc1,"фенол, ароматическое кольцо, альдегид",4,ESOL_00580,p-Hydroxybenzaldehyde ,0,Только обзорные группы
+CTX_DEFAULT,O=Cc1ccc2c(c1)OCO2,"ароматическое кольцо, простой эфир, альдегид",0,ESOL_00525,piperonal,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=Cc1ccccc1,"ароматическое кольцо, альдегид",3,ESOL_00527,Benzaldehyde,0,Только обзорные группы
+CTX_DEFAULT,O=Cc1ccco1,"ароматическое кольцо, альдегид, гетероароматический цикл",1,ESOL_00523,Furfural,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])C(Cl)(Cl)Cl,"галоген, нитрогруппа",1,ESOL_00910,Chloropicrin,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-],нитрогруппа,0,ESOL_00618,nitroglycerin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=[N+]([O-])c1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо, нитрогруппа",1,ESOL_00654,Quintozene,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",2,ESOL_00492,"1,3,5-Trinitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc(C=NO)o1,"ароматическое кольцо, нитрогруппа, гетероароматический цикл",1,ESOL_00481,nifuroxime,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc(Cl)c(Cl)c1,"галоген, ароматическое кольцо, нитрогруппа",3,ESOL_00308,"3,4-Dichloronitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc(Cl)cc1,"галоген, ароматическое кольцо, нитрогруппа",3,ESOL_00366,p-Chloronitrobenzene,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc(O)cc1,"фенол, ароматическое кольцо, нитрогруппа",3,ESOL_00413,p-Nitrophenol,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc(Oc2ccc(Cl)cc2Cl)cc1,"галоген, ароматическое кольцо, простой эфир, нитрогруппа",1,ESOL_00071,Nitrofen,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа",1,ESOL_00345,"1,4-Dinitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cccc(Cl)c1,"галоген, ароматическое кольцо, нитрогруппа",4,ESOL_00545,m-Chloronitrobenzene ,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cccc(Cl)c1Cl,"галоген, ароматическое кольцо, нитрогруппа",3,ESOL_00090,"2,3-Dichloronitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cccc(O)c1,"фенол, ароматическое кольцо, нитрогруппа",2,ESOL_00123,m-Nitrophenol,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cccc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",4,ESOL_00699,"1,3-Dinitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1cccc2ccccc12,"ароматическое кольцо, нитрогруппа",1,ESOL_00936,1-Nitronapthalene,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccccc1,"ароматическое кольцо, нитрогруппа",4,ESOL_00371,Nitrobenzene,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccccc1Cl,"галоген, ароматическое кольцо, нитрогруппа",3,ESOL_00368,o-Chloronitrobenzene,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccccc1O,"фенол, ароматическое кольцо, нитрогруппа",3,ESOL_00106,o-Nitrophenol,0,Только обзорные группы
+CTX_DEFAULT,O=[N+]([O-])c1ccccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",1,ESOL_00973,"1,2-Dinitrobenzene",0,Только обзорные группы
+CTX_DEFAULT,O=c1[nH]c(=O)c2[nH]c(=O)[nH]c2[nH]1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00852,uric acid,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=c1[nH]c2c(c(=O)n1C1CCCCC1)CCC2,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00021,Lenacil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=c1[nH]c2cc(Cl)ccc2o1,"галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00660,Chlorzoxazone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=c1[nH]cc(F)c(=O)[nH]1,"галоген, ароматическое кольцо, гетероароматический цикл",1,ESOL_00149,5-fluorouracil,0,Только обзорные группы
+CTX_DEFAULT,O=c1[nH]cnc2[nH]ncc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00719,allopurinol,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=c1[nH]cnc2nc[nH]c12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00206,Hypoxanthine,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,O=c1c(O)c(-c2ccc(O)cc2O)oc2cc(O)cc(O)c12,"фенол, ароматическое кольцо, гетероароматический цикл",0,ESOL_00428,Morin,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=c1cc[nH]c(=O)[nH]1,"ароматическое кольцо, гетероароматический цикл",2,ESOL_00317,uracil,0,Только обзорные группы
+CTX_DEFAULT,O=c1ccnc(S)[nH]1,"ароматическое кольцо, тиол, гетероароматический цикл",0,ESOL_00774,thiouracil,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=c1oc2ccccc2c(O)c1C(CC(O)c1ccc(-c2ccc(Br)cc2)cc1)c1ccccc1,"спирт, фенол, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00939,bromadiolone,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,O=c1oc2ccccc2c(O)c1C1CCCc2ccccc21,"фенол, ароматическое кольцо, гетероароматический цикл",0,ESOL_00488,Coumatetralyl,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00659,fluconazole,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OC(Cn1cncn1)(c1ccc(F)cc1)c1ccccc1F,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00265,Flutriafol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OC(c1ccc(Cl)cc1)(c1ccc(Cl)cc1)C(Cl)(Cl)Cl,"спирт, галоген, ароматическое кольцо",1,ESOL_00498,Dicofol,0,Только обзорные группы
+CTX_DEFAULT,OC(c1ccc(Cl)cc1)(c1cncnc1)c1ccccc1Cl,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",0,ESOL_00725,Fenarimol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OC(c1ccccc1)C(O)c1ccccc1,"спирт, ароматическое кольцо",1,ESOL_00562,hydrobenzoin,0,Только обзорные группы
+CTX_DEFAULT,OC(c1ccccc1)c1ccccc1,"спирт, ароматическое кольцо",2,ESOL_00471,benzhydrol,0,Только обзорные группы
+CTX_DEFAULT,OC1C(O)C(O)C(O)C(O)C1O,спирт,0,ESOL_01026,d-inositol,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OC1C=CC2C1C1(Cl)C(Cl)=C(Cl)C2(Cl)C1(Cl)Cl,"спирт, галоген, алкен",1,ESOL_00792,hydroxychlordene,0,Только обзорные группы
+CTX_DEFAULT,OC1CCCCC1,спирт,1,ESOL_00230,Cyclohexanol ,0,Только обзорные группы
+CTX_DEFAULT,OC1CCCCCC1,спирт,1,ESOL_00409,Cycloheptanol,0,Только обзорные группы
+CTX_DEFAULT,OC1CCCCCCC1,спирт,1,ESOL_00309,Cyclooctanol,0,Только обзорные группы
+CTX_DEFAULT,OC1COC(O)C(O)C1O,"спирт, простой эфир",1,ESOL_00102,L-arabinose,0,Только обзорные группы
+CTX_DEFAULT,OCC(O)C(O)C(O)C(O)CO,спирт,2,"ESOL_00233, ESOL_00276","Sorbitol, mannitol",0,Только обзорные группы
+CTX_DEFAULT,OCC(O)C(O)CO,спирт,3,ESOL_00802,Erythritol,0,Только обзорные группы
+CTX_DEFAULT,OCC(O)C1OC2OC(C(Cl)(Cl)Cl)OC2C1O,"спирт, галоген, простой эфир",0,ESOL_00381,chloralose,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCC(O)CO,спирт,2,ESOL_00679,Glycerol,0,Только обзорные группы
+CTX_DEFAULT,OCC1OC(O)(CO)C(O)C1O,"спирт, простой эфир",0,ESOL_00875,Fructose,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCC1OC(O)C(O)C(O)C1O,"спирт, простой эфир",2,ESOL_00341,glucose,0,Только обзорные группы
+CTX_DEFAULT,OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",0,ESOL_01025,Sucrose,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",0,ESOL_00441,Lactose,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCC1OC(OCC2OC(OC3(CO)OC(CO)C(O)C3O)C(O)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",0,ESOL_00298,Raffinose,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCC1OC(n2cnc3c(O)ncnc32)C(O)C1O,"спирт, фенол, ароматическое кольцо, простой эфир, гетероароматический цикл",0,ESOL_00109,Inosine,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,OCCOc1ccccc1,"спирт, ароматическое кольцо, простой эфир",4,ESOL_00890,2-Phenoxyethanol,0,Только обзорные группы
+CTX_DEFAULT,OCc1ccccc1,"спирт, ароматическое кольцо",3,ESOL_00487,Phenylmethanol,0,Только обзорные группы
+CTX_DEFAULT,OCc1ccccc1OC1OC(CO)C(O)C(O)C1O,"спирт, ароматическое кольцо, простой эфир",1,ESOL_00537,Salicin,0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",4,ESOL_00402,Pentachlorophenol,0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)c(Cl)cc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",4,ESOL_01078,"2,3,5,6-Tetrachlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)cc(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",6,ESOL_00853,"2,3,4,6-Tetrachlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)cc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",4,ESOL_01032,"2,4,6-Trichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)ccc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",5,ESOL_00784,"2,3,6-Trichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1c(Cl)cccc1Cl,"фенол, галоген, ароматическое кольцо",4,ESOL_01024,"2,6-Dichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1c2ccccc2cc2ccccc12,"фенол, ароматическое кольцо",1,ESOL_00389,9-anthrol,0,Только обзорные группы
+CTX_DEFAULT,Oc1cc(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",5,ESOL_01065,"2,3,4,5-Tetrachlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1cc(Cl)c(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",6,ESOL_00764,"2,4,5-Trichlorophenol ",0,Только обзорные группы
+CTX_DEFAULT,Oc1cc(Cl)cc(Cl)c1,"фенол, галоген, ароматическое кольцо",3,ESOL_01053,"3,5-Dichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1cc(Cl)cc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",5,ESOL_00629,"2,3,5-Trichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1cc(Cl)ccc1Oc1ccc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо, простой эфир",1,ESOL_00964,Triclosan,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc(-c2ccccc2)cc1,"фенол, ароматическое кольцо",2,ESOL_00503,p-Phenylphenol,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc(Br)cc1,"фенол, галоген, ароматическое кольцо",3,ESOL_00489,4-Bromophenol,1,Есть узкая группа
+CTX_DEFAULT,Oc1ccc(Cl)c(Cl)c1,"фенол, галоген, ароматическое кольцо",5,ESOL_00457,"3,4-Dichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",6,ESOL_00692,"2,3,4-Trichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc(Cl)cc1,"фенол, галоген, ароматическое кольцо",6,ESOL_00239,4-Chlorophenol ,1,Есть узкая группа
+CTX_DEFAULT,Oc1ccc(Cl)cc1Cc1cc(Cl)ccc1O,"фенол, галоген, ароматическое кольцо",0,ESOL_01109,Dichlorophen,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,Oc1ccc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",7,ESOL_00590,"2,4-Dichlorophenol ",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc(O)cc1,"фенол, ароматическое кольцо",1,ESOL_00843,"1,4-Benzenediol",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc2c(c1)CCCC2,"фенол, ароматическое кольцо",1,ESOL_00156,"5,6,7,8-tetrahydro-2-naphthol",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc2ccccc2c1,"фенол, ароматическое кольцо",1,ESOL_00194,2-Napthol,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccc2ncccc2c1,"фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_00207,6-hydroxyquinoline,0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc(Cl)c1,"фенол, галоген, ароматическое кольцо",6,ESOL_00886,3-Chlorophenol,0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",6,ESOL_00376,"2,3-Dichlorophenol",0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc(O)c1,"фенол, ароматическое кольцо",2,ESOL_00151,"1,3-Benzenediol",0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc2ccccc12,"фенол, ароматическое кольцо",2,ESOL_00752,1-Napthol,0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc2cccnc12,"фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_00642,8-quinolinol,0,Только обзорные группы
+CTX_DEFAULT,Oc1cccc2ncccc12,"фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_00399,5-hydroxyquinoline,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccccc1,"фенол, ароматическое кольцо",5,ESOL_00113,Phenol,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccccc1Cl,"фенол, галоген, ароматическое кольцо",6,ESOL_00735,2-Chlorophenol,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccccc1O,"фенол, ароматическое кольцо",2,ESOL_00249,"1,2-Benzenediol",0,Только обзорные группы
+CTX_DEFAULT,Oc1ccccn1,"фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_00599,2-Hydroxypyridine,0,Только обзорные группы
+CTX_DEFAULT,Oc1ccncc1,"фенол, ароматическое кольцо, гетероароматический цикл",1,ESOL_01100,4-hydroxypyridine,0,Только обзорные группы
+CTX_DEFAULT,Oc1ncc2nccnc2n1,"фенол, ароматическое кольцо, гетероароматический цикл",2,ESOL_00145,2-hydroxypteridine,0,Только обзорные группы
+CTX_DEFAULT,Sc1ccccc1,"ароматическое кольцо, тиол",2,ESOL_01044,Thiophenol ,0,Только обзорные группы
+CTX_DEFAULT,Sc1nc2ccccc2s1,"ароматическое кольцо, тиол, гетероароматический цикл",1,ESOL_00602,mercaptobenzothiazole,0,Только обзорные группы
+CTX_DEFAULT,c1cc2c3c(c4ccc5ccccc5c4cc3c1)CC2,ароматическое кольцо,1,ESOL_00755,Cholanthrene,0,Только обзорные группы
+CTX_DEFAULT,c1cc2c3c(cccc3c1)CC2,ароматическое кольцо,0,ESOL_00499,Acenapthene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61,ароматическое кольцо,0,ESOL_00718,Coronene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cc2ccc3ccc4ccc5cccc6c(c1)c2c3c4c56,ароматическое кольцо,0,ESOL_00676,Benzo[ghi]perylene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cc2ccc3cccc4ccc(c1)c2c34,ароматическое кольцо,0,ESOL_00650,Pyrene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cc2cccc3c4cccc5cccc(c(c1)c23)c54,ароматическое кольцо,0,ESOL_00220,Perylene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc(-c2ccc(-c3ccccc3)cc2)cc1,ароматическое кольцо,1,ESOL_00579,p-terphenyl,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(-c2ccccc2)cc1,ароматическое кольцо,4,ESOL_00870,Biphenyl,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(C2CO2)cc1,"ароматическое кольцо, простой эфир",1,ESOL_00098,styrene oxide,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(CCc2ccccc2)cc1,ароматическое кольцо,2,ESOL_00286,Bibenzyl ,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(Cc2ccccc2)cc1,ароматическое кольцо,2,ESOL_00891,Diphenylmethane,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(N=Nc2ccccc2)cc1,ароматическое кольцо,0,ESOL_01022,Azobenzene,0,"Есть разрез, совпадений в контексте нет"
+CTX_DEFAULT,c1ccc(NNc2ccccc2)cc1,"амин, ароматическое кольцо",2,ESOL_01098,hydrazobenzene,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(Nc2ccccc2)cc1,"амин, ароматическое кольцо",1,ESOL_00036,Diphenylamine,0,Только обзорные группы
+CTX_DEFAULT,c1ccc(Oc2ccccc2)cc1,"ароматическое кольцо, простой эфир",1,ESOL_01041,Diphenyl ether ,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2[nH]ccc2c1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00943,Indole,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2[nH]ncc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00916,indazole,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2[nH]nnc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00467,Benzotriazole,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)-c1cccc3c1c-2cc1ccccc13,ароматическое кольцо,0,ESOL_00321,Benzo(b)fluoranthene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)-c1cccc3cccc-2c13,ароматическое кольцо,0,ESOL_00092,Fluoranthene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)CCC2,ароматическое кольцо,0,ESOL_00135,Indan,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)CCCC2,ароматическое кольцо,1,ESOL_00643,"1,2,3,4-Tetrahydronapthalene",0,Только обзорные группы
+CTX_DEFAULT,c1ccc2c(c1)CCN2,"амин, ароматическое кольцо",0,ESOL_00935,indoline,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)Cc1c-2ccc2ccccc12,ароматическое кольцо,0,ESOL_01015,Benzo(a)fluorene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)Cc1cc3ccccc3cc1-2,ароматическое кольцо,0,ESOL_00845,Benzo(b)fluorene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)Cc1ccccc1-2,ароматическое кольцо,1,ESOL_00531,Fluorene ,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2c(c1)[nH]c1ccccc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00801,Carbazole,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)c1cccc3ccc4cccc2c4c31,ароматическое кольцо,0,ESOL_01004,Benzo(e)pyrene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)c1ccccc1c1ccccc21,ароматическое кольцо,0,ESOL_00865,Triphenylene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)cc1ccc3cccc4ccc2c1c34,ароматическое кольцо,0,ESOL_00637,Benzo(a)pyrene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)ccc1c2ccc2c3ccccc3ccc21,ароматическое кольцо,0,ESOL_00003,Picene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)ccc1c3ccccc3ccc21,ароматическое кольцо,2,ESOL_00052,Chrysene,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2c(c1)ccc1ccccc12,ароматическое кольцо,2,ESOL_00611,Phenanthrene,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2c(c1)cnc1ccccc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00765,phenanthridine,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)oc1ccccc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00336,Dibenzofurane,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c(c1)sc1ccccc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00558,Dibenzothiophene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2c3c(ccc2c1)-c1cccc2cccc-3c12,ароматическое кольцо,0,ESOL_00780,Benzo(j)fluoranthene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2cc3c(cc2c1)-c1cccc2cccc-3c12,ароматическое кольцо,0,ESOL_00497,Benzo(k)fluoranthene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2cc3cc4ccccc4cc3cc2c1,ароматическое кольцо,0,ESOL_00819,Napthacene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2cc3ccccc3cc2c1,ароматическое кольцо,2,ESOL_00768,Anthracene,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2ccccc2c1,ароматическое кольцо,2,ESOL_00256,Napthalene,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2cnccc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00116,Isoquinoline,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2nc(-c3ccc4ccccc4n3)ccc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00795,biquinoline,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2nc3ccccc3cc2c1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00339,Acridine,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2ncccc2c1,"ароматическое кольцо, гетероароматический цикл",3,ESOL_00657,Quinoline,0,Только обзорные группы
+CTX_DEFAULT,c1ccc2ocnc2c1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00459,Benzoxazole,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccc2scnc2c1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00005,benzothiazole,0,Только обзорные группы
+CTX_DEFAULT,c1ccccc1,ароматическое кольцо,1,ESOL_00835,Benzene ,0,Только обзорные группы
+CTX_DEFAULT,c1ccncc1,"ароматическое кольцо, гетероароматический цикл",3,ESOL_00128,Pyridine,0,Только обзорные группы
+CTX_DEFAULT,c1ccnnc1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00186,Pyridazine,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1ccoc1,"ароматическое кольцо, гетероароматический цикл",1,ESOL_00706,Furane,0,Только обзорные группы
+CTX_DEFAULT,c1ccsc1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00004,Thiophene,0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cnc2c(c1)ccc1ncccc12,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00313,"1,7-phenantroline",0,Нет допустимого разреза и других совпадений
+CTX_DEFAULT,c1cnc2ncncc2n1,"ароматическое кольцо, гетероароматический цикл",4,ESOL_00932,Pteridine,0,Только обзорные группы
+CTX_DEFAULT,c1cncnc1,"ароматическое кольцо, гетероароматический цикл",0,ESOL_00365,Pyrimidine,0,Нет допустимого разреза и других совпадений

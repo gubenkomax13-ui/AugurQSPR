@@ -1,0 +1,32 @@
+n,family_a,family_b,smiles_a,smiles_b,names_a,names_b,found,relation,core,change,similarity
+3,alkane,alcohol,CCC,CCCO,Propane,1-Propanol,True,разные,*CC,*C → *CO,0.25
+3,alkane,halo_Cl,CCC,CCCCl,Propane,1-Chloropropane,True,разные,*CC,*C → *CCl,0.25
+3,alkane,halo_Br,CCC,CCCBr,Propane,1-Bromopropane,True,разные,*CC,*C → *CBr,0.25
+3,alcohol,halo_Cl,CCCO,CCCCl,1-Propanol,1-Chloropropane,True,разные,*CCC,*Cl → *O,0.38461538461538464
+3,alcohol,halo_Br,CCCO,CCCBr,1-Propanol,1-Bromopropane,True,разные,*CCC,*Br → *O,0.38461538461538464
+4,alkane,alcohol,CCCC,CCCCO,Butane,1-Butanol,True,разные,*CCC,*C → *CO,0.29411764705882354
+4,alkane,halo_Cl,CCCC,CCCCCl,Butane,1-Chlorobutane,True,разные,*CCC,*C → *CCl,0.29411764705882354
+4,alkane,halo_Br,CCCC,CCCCBr,Butane,1-Bromobutane,True,разные,*CCC,*C → *CBr,0.29411764705882354
+4,alcohol,halo_Cl,CCCCO,CCCCCl,1-Butanol,1-Chlorobutane,True,разные,*CCCC,*Cl → *O,0.4444444444444444
+4,alcohol,halo_Br,CCCCO,CCCCBr,1-Butanol,1-Bromobutane,True,разные,*CCCC,*Br → *O,0.4444444444444444
+5,alkane,alcohol,CCCCC,CCCCCO,Pentane,1-Pentanol,True,разные,*CCCC,*C → *CO,0.38095238095238093
+5,alkane,halo_Cl,CCCCC,CCCCCCl,Pentane,1-Chloropentane,True,разные,*CCCC,*C → *CCl,0.38095238095238093
+5,alkane,halo_Br,CCCCC,CCCCCBr,Pentane,1-Bromopentane,True,разные,*CCCC,*C → *CBr,0.38095238095238093
+5,alcohol,halo_Cl,CCCCCO,CCCCCCl,1-Pentanol,1-Chloropentane,True,разные,*CCCCC,*Cl → *O,0.5238095238095238
+5,alcohol,halo_Br,CCCCCO,CCCCCBr,1-Pentanol,1-Bromopentane,True,разные,*CCCCC,*Br → *O,0.5238095238095238
+6,alkane,alcohol,CCCCCC,CCCCCCO,Hexane ,1-Hexanol,True,разные,*CCCCC,*C → *CO,0.4583333333333333
+6,alkane,halo_Cl,CCCCCC,CCCCCCCl,Hexane ,1-Chlorohexane,True,разные,*CCCCC,*C → *CCl,0.4583333333333333
+6,alkane,halo_Br,CCCCCC,CCCCCCBr,Hexane ,1-Bromohexane,True,разные,*CCCCC,*C → *CBr,0.4583333333333333
+6,alcohol,halo_Cl,CCCCCCO,CCCCCCCl,1-Hexanol,1-Chlorohexane,True,разные,*CCCCCC,*Cl → *O,0.5833333333333334
+6,alcohol,halo_Br,CCCCCCO,CCCCCCBr,1-Hexanol,1-Bromohexane,True,разные,*CCCCCC,*Br → *O,0.5833333333333334
+7,alkane,alcohol,CCCCCCC,CCCCCCCO,Heptane,1-Heptanol,True,разные,*CCCCCC,*C → *CO,0.5185185185185185
+7,alkane,halo_Cl,CCCCCCC,CCCCCCCCl,Heptane,1-Chloroheptane,True,разные,*CCCCCC,*C → *CCl,0.5185185185185185
+7,alkane,halo_Br,CCCCCCC,CCCCCCCBr,Heptane,1-Bromoheptane,True,разные,*CCCCCC,*C → *CBr,0.5185185185185185
+7,alcohol,halo_Cl,CCCCCCCO,CCCCCCCCl,1-Heptanol,1-Chloroheptane,True,разные,*CCCCCCC,*Cl → *O,0.6296296296296297
+7,alcohol,halo_Br,CCCCCCCO,CCCCCCCBr,1-Heptanol,1-Bromoheptane,True,разные,*CCCCCCC,*Br → *O,0.6296296296296297
+8,alkane,alcohol,CCCCCCCC,CCCCCCCCO,Octane,1-Octanol,True,разные,*CCCCCCC,*C → *CO,0.5666666666666667
+8,alkane,halo_Br,CCCCCCCC,CCCCCCCCBr,Octane,1-Bromooctane,True,разные,*CCCCCCC,*C → *CBr,0.5666666666666667
+8,alcohol,halo_Br,CCCCCCCCO,CCCCCCCCBr,1-Octanol,1-Bromooctane,True,разные,*CCCCCCCC,*Br → *O,0.6666666666666666
+9,alkane,alcohol,CCCCCCCCC,CCCCCCCCCO,Nonane,1-Nonanol,True,разные,*CCCCCCCC,*C → *CO,0.6060606060606061
+14,alkane,alcohol,CCCCCCCCCCCCCC,CCCCCCCCCCCCCCO,Tetradecane,1-Tetradecanol,True,разные,*CCCCCCCCCCCCC,*C → *CO,0.7291666666666666
+16,alkane,alcohol,CCCCCCCCCCCCCCCC,CCCCCCCCCCCCCCCCO,Hexadecane,1-Hexadecanol,True,разные,*CCCCCCCCCCCCCCC,*C → *CO,0.7592592592592593

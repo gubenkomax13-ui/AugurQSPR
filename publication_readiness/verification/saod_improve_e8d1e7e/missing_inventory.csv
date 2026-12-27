@@ -1,0 +1,1118 @@
+context,neighbors,smiles,groups,value,ids,name,conflict,n
+CTX_DEFAULT,1,BrC(Br)(Br)Br,галоген,-3.14,ESOL_00722,Tetrabromomethane,False,1
+CTX_DEFAULT,3,BrC(Br)Br,галоген,-1.91,ESOL_00484,Tribromomethane,False,1
+CTX_DEFAULT,8,BrCBr,галоген,-1.17,ESOL_00614,Dibromomethane,False,1
+CTX_DEFAULT,8,BrCCBr,галоген,-1.68,ESOL_01012,"1,2-Dibromoethane",False,1
+CTX_DEFAULT,1,Brc1cc(Br)c(Br)cc1Br,"галоген, ароматическое кольцо",-6.98,ESOL_00268,"1,2,4,5-Tetrabromobenzene",False,1
+CTX_DEFAULT,1,Brc1cc(Br)cc(Br)c1,"галоген, ароматическое кольцо",-5.6,ESOL_00645,"1,3,5-Tribromobenzene",False,1
+CTX_DEFAULT,4,Brc1ccc(Br)c(Br)c1,"галоген, ароматическое кольцо",-4.5,ESOL_00423,"1,2,4-tribromobenzene",False,1
+CTX_DEFAULT,7,Brc1ccc(Br)cc1,"галоген, ароматическое кольцо",-4.07,ESOL_00501,"1,4-Dibromobenzene",False,1
+CTX_DEFAULT,8,Brc1ccc(I)cc1,"галоген, ароматическое кольцо",-4.56,ESOL_00445,p-Bromoiodobenzene,False,1
+CTX_DEFAULT,7,Brc1ccc2ccccc2c1,"галоген, ароматическое кольцо",-4.4,"ESOL_00222, ESOL_00554","2-Bromonapthalene, 2-bromonaphthalene",False,2
+CTX_DEFAULT,5,Brc1cccc(Br)c1,"галоген, ароматическое кольцо",-3.54,ESOL_00787,"1,3-Dibromobenzene",False,1
+CTX_DEFAULT,10,Brc1cccc2ccccc12,"галоген, ароматическое кольцо",-4.35,ESOL_00139,1-Bromonapthalene,False,1
+CTX_DEFAULT,58,Brc1ccccc1,"галоген, ароматическое кольцо",-2.55,ESOL_00714,Bromobenzene,False,1
+CTX_DEFAULT,5,Brc1ccccc1Br,"галоген, ароматическое кольцо",-3.5,ESOL_01031,"1,2-Dibromobenzene",False,1
+CTX_DEFAULT,0,C,алкан,-0.9,ESOL_00934,Methane,False,1
+CTX_DEFAULT,2,C#C,алкин,0.29,ESOL_00953,Ethyne,False,1
+CTX_DEFAULT,4,C#CC,алкин,-0.41,ESOL_00202,Propyne,False,1
+CTX_DEFAULT,5,C#CC(C)N(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо, алкин",-3.9,ESOL_00905,Buturon,False,1
+CTX_DEFAULT,3,C#CC(C)OC(=O)Nc1cccc(Cl)c1,"сложный эфир, амид, галоген, ароматическое кольцо, алкин",-2.617,ESOL_00742,Chlorbufam,False,1
+CTX_DEFAULT,6,C#CC1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"спирт, кетон, алкен, алкин",-5.66,ESOL_00185,Ethisterone,False,1
+CTX_DEFAULT,5,C#CC1(O)CCC2C3CCC4=CC(=O)CCC4(O)C3CCC21C,"спирт, кетон, алкен, алкин",-4.57,ESOL_00995,Norethisterone,False,1
+CTX_DEFAULT,3,C#CC1(O)CCC2C3CCC4=Cc5oncc5CC4(C)C3CCC21C,"спирт, ароматическое кольцо, алкен, алкин, гетероароматический цикл",-5.507000000000001,ESOL_00552,Danazol,False,1
+CTX_DEFAULT,3,C#CC1(O)CCC2C3CCc4cc(O)ccc4C3CCC21C,"спирт, фенол, ароматическое кольцо, алкин",-4.3,ESOL_00816,Ethinyl estradiol,False,1
+CTX_DEFAULT,0,C#CC1(OC(C)=O)CCC2C3CCC4=CC(=O)CCC4C3CCC21C,"сложный эфир, кетон, алкен, алкин",-4.8,ESOL_01084,norethindrone acetate,False,1
+CTX_DEFAULT,22,C#CCC,алкин,-1.24,ESOL_00506,1-Butyne,False,1
+CTX_DEFAULT,35,C#CCCC,алкин,-1.64,ESOL_00786,1-Pentyne,False,1
+CTX_DEFAULT,59,C#CCCCC,алкин,-2.36,ESOL_00196,1-Hexyne ,False,1
+CTX_DEFAULT,60,C#CCCCCC,алкин,-3.01,ESOL_00811,1-Heptyne,False,1
+CTX_DEFAULT,68,C#CCCCCCC,алкин,,ESOL_00050,1-Octyne ,False,1
+CTX_DEFAULT,54,C#CCCCCCCC,алкин,-4.24,ESOL_00197,1-Nonyne ,False,1
+CTX_DEFAULT,1,C/C=C/C=O,"альдегид, алкен",0.32,ESOL_00356,t-Crotonaldehyde,False,1
+CTX_DEFAULT,3,C/C=C/CC,алкен,,ESOL_00140,trans-2-Pentene ,False,1
+CTX_DEFAULT,41,C/C=C/CCCC,алкен,-3.82,ESOL_00821,trans-2-Heptene ,False,1
+CTX_DEFAULT,1,C/C=C\CC,алкен,-2.54,ESOL_01091,cis-2-Pentene,False,1
+CTX_DEFAULT,0,C1=CCC=CC1,алкен,-2.06,ESOL_00955,"1,4-Cyclohexadiene",False,1
+CTX_DEFAULT,2,C1=CCCC1,алкен,-2.1,ESOL_00732,Cyclopentene ,False,1
+CTX_DEFAULT,3,C1=CCCCC1,алкен,-2.59,ESOL_00363,Cyclohexene,False,1
+CTX_DEFAULT,2,C1=CCCCCC1,алкен,-3.18,ESOL_01059,Cycloheptene,False,1
+CTX_DEFAULT,0,C1=Cc2cccc3cccc1c23,"ароматическое кольцо, алкен",-3.96,ESOL_00634,Acenapthylene,False,1
+CTX_DEFAULT,0,C1CCC2CCCCC2C1,циклоалкан,-5.19,ESOL_01002,Decalin,False,1
+CTX_DEFAULT,6,C1CCCC1,циклоалкан,-2.64,ESOL_00594,Cyclopentane ,False,1
+CTX_DEFAULT,6,C1CCCCC1,циклоалкан,-3.1,ESOL_00431,Cyclohexane,False,1
+CTX_DEFAULT,4,C1CCCCCC1,циклоалкан,-3.51,ESOL_00331,Cycloheptane,False,1
+CTX_DEFAULT,5,C1CCCCCCC1,циклоалкан,-4.15,ESOL_00771,Cyclooctane,False,1
+CTX_DEFAULT,2,C1CCOC1,простой эфир,0.49,ESOL_00415,Tetrahydrofurane ,False,1
+CTX_DEFAULT,1,C1CCOCC1,простой эфир,,ESOL_00810,Tetrahydropyran ,False,1
+CTX_DEFAULT,7,C=C,алкен,-0.4,ESOL_00689,Ethylene,False,1
+CTX_DEFAULT,5,C=C(Br)CC1(C(C)CC)C(=O)NC(=O)NC1=O,"амид, галоген, алкен",,ESOL_00900,butallylonal,False,1
+CTX_DEFAULT,7,C=C(C)C,алкен,-2.33,ESOL_00526,2-Methylpropene,False,1
+CTX_DEFAULT,5,C=C(C)C(=C)C,алкен,-2.4,ESOL_00528,"2,3-Dimethyl-1,3-Butadiene",False,1
+CTX_DEFAULT,0,C=C(C)C1CC=C(C)C(=O)C1,"кетон, алкен",-2.06,ESOL_00217,Carvone,False,1
+CTX_DEFAULT,1,C=C(C)C1CC=C(C)CC1,алкен,-4.26,ESOL_00134,d-Limonene,False,1
+CTX_DEFAULT,0,C=C(C)C1Cc2c(ccc3c2OC2COc4cc(OC)c(OC)cc4C2C3=O)O1,"ароматическое кольцо, простой эфир, кетон, алкен",-4.42,ESOL_00009,Rotenone,False,1
+CTX_DEFAULT,7,C=C(C)CC,алкен,-2.73,ESOL_00641,2-Methyl-1-Butene,False,1
+CTX_DEFAULT,35,C=C(C)CCC,алкен,,ESOL_00120,2-Methyl-1-Pentene,False,1
+CTX_DEFAULT,4,C=C(C)CN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа, алкен",-6.124,ESOL_00169,Ethalfluralin,False,1
+CTX_DEFAULT,1,C=C(Cl)CSC(=S)N(CC)CC,"амин, галоген, алкен, сульфид",-3.39,ESOL_01087,Sulfallate,False,1
+CTX_DEFAULT,2,C=C(Cl)Cl,"галоген, алкен",-1.64,ESOL_00033,"1,1-Dichloroethylene",False,1
+CTX_DEFAULT,18,C=CC,алкен,-1.08,ESOL_01108,Propylene,False,1
+CTX_DEFAULT,9,C=CC#N,"нитрил, алкен",0.15,ESOL_01007,Acrylonitrile,False,1
+CTX_DEFAULT,6,C=CC(=C)C,алкен,-2.03,ESOL_00227,"2-Methyl-1,3-Butadiene ",False,1
+CTX_DEFAULT,6,C=CC(=O)OC,"сложный эфир, алкен",,ESOL_01020,Methyl acrylate,False,1
+CTX_DEFAULT,2,C=CC(C)(O)CCC=C(C)C,"спирт, алкен",-1.99,ESOL_00228,linalool,False,1
+CTX_DEFAULT,18,C=CC(C)C,алкен,-2.73,ESOL_00598,3-Methyl-1-Butene,False,1
+CTX_DEFAULT,5,C=CC(O)CCC,"спирт, алкен",-0.59,ESOL_00921,1-Hexene-3-ol,False,1
+CTX_DEFAULT,1,C=CC1(C)OC(=O)N(c2cc(Cl)cc(Cl)c2)C1=O,"сложный эфир, амид, галоген, ароматическое кольцо, алкен",-4.925,ESOL_00863,Vinclozolin,False,1
+CTX_DEFAULT,7,C=CC=C,алкен,-1.87,ESOL_00154,"1,3-Butadiene",False,1
+CTX_DEFAULT,10,C=CC=O,"альдегид, алкен",0.57,ESOL_00205,Acrolein,False,1
+CTX_DEFAULT,30,C=CCC,алкен,-1.94,ESOL_00667,1-Butene,False,1
+CTX_DEFAULT,10,C=CCC1(C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",-1.7080000000000002,ESOL_00649,5-Allyl-5-isopropylbarbital,False,1
+CTX_DEFAULT,11,C=CCC1(C(C)CC)C(=O)NC(=O)NC1=O,"амид, алкен",-2.016,ESOL_00273,Talbutal,False,1
+CTX_DEFAULT,11,C=CCC1(C(C)CCC)C(=O)NC(=O)NC1=O,"амид, алкен",-2.356,ESOL_00425,Secobarbital,False,1
+CTX_DEFAULT,5,C=CCC1(C(C)CCC)C(=O)NC(=S)NC1=O,"амид, алкен",-3.46,ESOL_00091,thiamylal,False,1
+CTX_DEFAULT,8,C=CCC1(C)C(=O)NC(=O)NC1=O,"амид, алкен",-1.16,ESOL_00231,5-Allyl-5-methylbarbital,False,1
+CTX_DEFAULT,17,C=CCC1(CC)C(=O)NC(=O)NC1=O,"амид, алкен",-1.614,ESOL_00691,5-Allyl-5-ethylbarbital,False,1
+CTX_DEFAULT,7,C=CCC1(CC=C)C(=O)NC(=O)NC1=O,"амид, алкен",-2.077,ESOL_00772,"5,5-Diallylbarbital",False,1
+CTX_DEFAULT,7,C=CCC1(c2ccccc2)C(=O)NC(=O)NC1=O,"амид, ароматическое кольцо, алкен",-2.369,ESOL_00073,5-Allyl-5-phenylbarbital,False,1
+CTX_DEFAULT,6,C=CCC=C,алкен,-2.09,ESOL_00882,"1,4-Pentadiene ",False,1
+CTX_DEFAULT,39,C=CCCC,алкен,-2.68,ESOL_00012,1-Pentene ,False,1
+CTX_DEFAULT,8,C=CCCC=C,алкен,-2.68,ESOL_00942,"1,5-Hexadiene ",False,1
+CTX_DEFAULT,64,C=CCCCC,алкен,-3.23,ESOL_00945,1-Hexene,False,1
+CTX_DEFAULT,62,C=CCCCCC,алкен,-3.73,ESOL_00569,1-Heptene,False,1
+CTX_DEFAULT,70,C=CCCCCCC,алкен,-4.44,ESOL_00384,1-Octene ,False,1
+CTX_DEFAULT,55,C=CCCCCCCC,алкен,-5.05,ESOL_00444,1-Nonene ,False,1
+CTX_DEFAULT,59,C=CCCCCCCCC,алкен,-5.51,ESOL_00124,1-Decene,False,1
+CTX_DEFAULT,18,C=CCCCO,"спирт, алкен",-0.15,ESOL_00041,4-Pentene-1-ol,False,1
+CTX_DEFAULT,0,C=CCS[S+]([O-])CC=C,алкен,-0.83,ESOL_00848,allicin,False,1
+CTX_DEFAULT,1,C=CCc1ccc(O)c(OC)c1,"фенол, ароматическое кольцо, простой эфир, алкен",-1.56,ESOL_00648,Eugenol,False,1
+CTX_DEFAULT,5,C=CCc1ccc(OC)cc1,"ароматическое кольцо, простой эфир, алкен",-2.92,ESOL_00596,Estragole,False,1
+CTX_DEFAULT,7,C=CCl,"галоген, алкен",,ESOL_00720,Chloroethylene,False,1
+CTX_DEFAULT,6,C=COCC,"простой эфир, алкен",-0.85,ESOL_00505,Ethyl vinyl ether,False,1
+CTX_DEFAULT,46,C=Cc1ccccc1,"ароматическое кольцо, алкен",-2.82,ESOL_00839,Styrene,False,1
+CTX_DEFAULT,6,CBr,галоген,-0.79,ESOL_00581,Bromomethane,False,1
+CTX_DEFAULT,16,CC,алкан,,ESOL_00600,Ethane,False,1
+CTX_DEFAULT,4,CC#N,нитрил,0.26,ESOL_00516,Acetonitrile,False,1
+CTX_DEFAULT,10,CC(=O)C(C)(C)C,кетон,-0.72,ESOL_00238,"3,3-Dimethyl-2-butanone",False,1
+CTX_DEFAULT,28,CC(=O)C(C)C,кетон,-0.12,ESOL_00974,3-Methyl-2-butanone,False,1
+CTX_DEFAULT,3,CC(=O)C1(C)CCC2C3C=C(C)C4=CC(=O)CCC4(C)C3CCC21C,"кетон, алкен",-5.27,ESOL_00756,Medrogestone,False,1
+CTX_DEFAULT,5,CC(=O)C1(O)CCC2C3CC(C)C4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"спирт, галоген, кетон, алкен",,ESOL_01070,Fluoromethalone,False,1
+CTX_DEFAULT,11,CC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"спирт, кетон, алкен",-3.817,ESOL_00541,Hydroxyprogesterone-17a,False,1
+CTX_DEFAULT,6,CC(=O)C1CCC2C3CC=C4CC(O)CCC4(C)C3CCC12C,"спирт, кетон, алкен",-4.65,ESOL_00172,pregnenolone,False,1
+CTX_DEFAULT,11,CC(=O)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"кетон, алкен",,ESOL_00420,Progesterone,False,1
+CTX_DEFAULT,21,CC(=O)CC(C)C,кетон,-0.74,ESOL_00269,4-Methyl-2-pentanone,False,1
+CTX_DEFAULT,1,CC(=O)CC(c1ccc(Cl)cc1)c1c(O)c2ccccc2oc1=O,"фенол, галоген, ароматическое кольцо, кетон, гетероароматический цикл",-5.839,ESOL_00583,Coumachlor,False,1
+CTX_DEFAULT,2,CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O,"фенол, ароматическое кольцо, кетон, гетероароматический цикл",-3.893,ESOL_00561,Warfarin,False,1
+CTX_DEFAULT,2,CC(=O)CCC1C(=O)N(c2ccccc2)N(c2ccccc2)C1=O,"амид, ароматическое кольцо, кетон",,ESOL_00710,kebuzone,False,1
+CTX_DEFAULT,7,CC(=O)N(C)C,амид,1.11,ESOL_00687,"N,N-Dimethylacetamide",False,1
+CTX_DEFAULT,0,CC(=O)N(c1onc(C)c1C)[S+]([O-])c1ccc(N)cc1,"амид, амин, ароматическое кольцо, гетероароматический цикл",-3.59,ESOL_00518,acetyl sulfisoxazole,False,1
+CTX_DEFAULT,0,CC(=O)Nc1cc(NS(=O)(=O)C(F)(F)F)c(C)cc1C,"амид, галоген, ароматическое кольцо, сульфонамид",-3.24,ESOL_01089,Mefluidide,False,1
+CTX_DEFAULT,12,CC(=O)Nc1ccc(Br)cc1,"амид, галоген, ароматическое кольцо",-3.083,ESOL_00046,p-Bromoacetanilide,False,1
+CTX_DEFAULT,20,CC(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",-2.843,ESOL_00878,p-Chloroacetanilide,False,1
+CTX_DEFAULT,8,CC(=O)Nc1ccc(F)cc1,"амид, галоген, ароматическое кольцо",-1.78,ESOL_00361,p-Fluoroacetanilide,False,1
+CTX_DEFAULT,18,CC(=O)Nc1ccc(O)cc1,"амид, фенол, ароматическое кольцо",-1.03,ESOL_00915,p-Hydroxyacetanilide,False,1
+CTX_DEFAULT,13,CC(=O)Nc1ccc([N+](=O)[O-])cc1,"амид, ароматическое кольцо, нитрогруппа",-2.692,ESOL_00913,4-Nitroacetanilide,False,1
+CTX_DEFAULT,61,CC(=O)Nc1ccccc1,"амид, ароматическое кольцо",-1.33,ESOL_00789,Acetanilide,False,1
+CTX_DEFAULT,0,CC(=O)Nc1nnc(S(N)(=O)=O)s1,"амид, ароматическое кольцо, сульфонамид, гетероароматический цикл",-2.36,ESOL_00412,acetazolamide,False,1
+CTX_DEFAULT,9,CC(=O)OC(C)C,сложный эфир,-0.55,ESOL_00713,Isopropyl acetate,False,1
+CTX_DEFAULT,2,CC(=O)OC1(C(C)=O)CCC2C3C=C(C)C4=CC(=O)CCC4(C)C3CCC21C,"сложный эфир, кетон, алкен",-5.35,ESOL_00254,megestrol acetate,False,1
+CTX_DEFAULT,9,CC(=O)OC1(C)CCC2C3CCC4=CC(=O)CCC4(C)C3CCC21C,"сложный эфир, кетон, алкен",-5.284,ESOL_00961,methyltestosterone acetate,False,1
+CTX_DEFAULT,8,CC(=O)OC1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",-5.184,ESOL_00451,testosterone acetate,False,1
+CTX_DEFAULT,8,CC(=O)OCC(=O)C1(O)C(C)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",-4.9,ESOL_01067,dexamethasone acetate,False,1
+CTX_DEFAULT,5,CC(=O)OCC(=O)C1(O)C(OC(C)=O)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",-4.13,ESOL_00266,triamcinolone diacetate,False,1
+CTX_DEFAULT,5,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)C=CC4(C)C3C(O)CC21C,"сложный эфир, спирт, кетон, алкен",-4.37,ESOL_00711,prednisolone acetate,False,1
+CTX_DEFAULT,7,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3C(=O)CC21C,"сложный эфир, спирт, кетон, алкен",-4.21,ESOL_00702,cortisone acetate,False,1
+CTX_DEFAULT,8,CC(=O)OCC(=O)C1(O)CCC2C3CCC4=CC(=O)CCC4(C)C3C(O)CC21C,"сложный эфир, спирт, кетон, алкен",-4.88,ESOL_00883,Hydrocortisone 21-acetate,False,1
+CTX_DEFAULT,10,CC(=O)OCC(=O)C1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",-4.63,ESOL_00405,deoxycorticosterone acetate,False,1
+CTX_DEFAULT,22,CC(=O)OCC(C)C,сложный эфир,-1.21,ESOL_01118,Isobutyl acetate,False,1
+CTX_DEFAULT,0,CC(=O)OCC(COC(C)=O)OC(C)=O,сложный эфир,-0.6,ESOL_00125,Glyceryl triacetate,False,1
+CTX_DEFAULT,12,CC(=O)OCCC(C)C,сложный эфир,-1.92,ESOL_00075,Isopentyl acetate,False,1
+CTX_DEFAULT,7,CC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",,ESOL_00510,3-Ethanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,2,CC(=O)SC1CC2=CC(=O)CCC2(C)C2CCC3(C)C(CCC34CCC(=O)O4)C12,"сложный эфир, кетон, алкен, сульфид",-4.173,ESOL_01039,Spironolactone,False,1
+CTX_DEFAULT,47,CC(=O)c1ccccc1,"ароматическое кольцо, кетон",-1.28,ESOL_00794,Acetophenone,False,1
+CTX_DEFAULT,0,CC(C)(C)C(=O)C(Oc1ccc(Cl)cc1)n1cncn1,"галоген, ароматическое кольцо, простой эфир, кетон, гетероароматический цикл",-3.61,ESOL_01106,Triadimefon,False,1
+CTX_DEFAULT,11,CC(C)(C)CCO,спирт,,ESOL_00690,"3,3-Dimethyl-1-butanol",False,1
+CTX_DEFAULT,13,CC(C)(C)CO,спирт,-0.4,ESOL_01105,"2,2-Dimethylpropanol",False,1
+CTX_DEFAULT,47,CC(C)(C)Cc1ccccc1,ароматическое кольцо,-4.15,ESOL_00464,t-Pentylbenzene,False,1
+CTX_DEFAULT,13,CC(C)(C)c1ccc(O)cc1,"фенол, ароматическое кольцо",-2.41,ESOL_00136,p-t-Butylphenol,False,1
+CTX_DEFAULT,46,CC(C)(C)c1ccccc1,ароматическое кольцо,-3.66,ESOL_00709,t-Butylbenzene ,False,1
+CTX_DEFAULT,5,CC(C)=CC1C(C(=O)OCc2cccc(Oc3ccccc3)c2)C1(C)C,"сложный эфир, ароматическое кольцо, простой эфир, алкен",-5.24,ESOL_00986,phenothrin,False,1
+CTX_DEFAULT,2,CC(C)=CCC/C(C)=C\CO,"спирт, алкен",-2.46,ESOL_00165,Nerol,False,1
+CTX_DEFAULT,6,CC(C)=CCC1(C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",-2.593,ESOL_01036,5-(3-Methyl-2-butenyl)-5-isoPrbarbital,False,1
+CTX_DEFAULT,2,CC(C)=CCCC(C)=CC=O,"альдегид, алкен",-2.06,ESOL_00002,citral,False,1
+CTX_DEFAULT,18,CC(C)Br,галоген,,ESOL_00490,2-Bromopropane,False,1
+CTX_DEFAULT,36,CC(C)C,алкан,-2.55,ESOL_00108,2-Methylpropane,False,1
+CTX_DEFAULT,1,CC(C)C(=O)C(C)C,кетон,-1.3,ESOL_01035,"2,4-Dimethyl-3-pentanone",False,1
+CTX_DEFAULT,1,CC(C)C(C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1)c1ccc(OC(F)F)cc1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир",-6.876,ESOL_00086,Flucythrinate,False,1
+CTX_DEFAULT,11,CC(C)C(C)(C)C,алкан,-4.36,ESOL_01119,"2,2,3-Trimethylbutane",False,1
+CTX_DEFAULT,24,CC(C)C(C)C,алкан,-3.65,ESOL_00666,"2,3-Dimethylbutane",False,1
+CTX_DEFAULT,6,CC(C)C(C)C(C)C,алкан,-4.8,ESOL_00121,"2,3,4-Trimethylpentane",False,1
+CTX_DEFAULT,26,CC(C)C(C)O,спирт,,ESOL_00470,3-Methyl-2-butanol,False,1
+CTX_DEFAULT,2,CC(C)C(Nc1ccc(C(F)(F)F)cc1Cl)C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, амин, нитрил, галоген, ароматическое кольцо, простой эфир",-8.003,ESOL_00482,Fluvalinate,False,1
+CTX_DEFAULT,6,CC(C)C(O)C(C)C,спирт,-1.22,ESOL_00255,"2,4-Dimethyl-3-pentanol",False,1
+CTX_DEFAULT,4,CC(C)C1(C(C)C)C(=O)NC(=O)NC1=O,амид,-2.766,ESOL_00282,"5,5-Diisopropylbarbital",False,1
+CTX_DEFAULT,28,CC(C)CBr,галоген,-2.43,ESOL_00474,1-Bromo-2-methylpropane,False,1
+CTX_DEFAULT,25,CC(C)CC(C)(C)C,алкан,-4.74,ESOL_00491,"2,2,4-Trimethylpentane",False,1
+CTX_DEFAULT,21,CC(C)CC(C)(C)O,спирт,-0.92,ESOL_00873,"2,4-Dimethyl-2-pentanol ",False,1
+CTX_DEFAULT,19,CC(C)CC(C)C,алкан,-4.26,ESOL_00335,"2,4-Dimethylpentane",False,1
+CTX_DEFAULT,22,CC(C)CC(C)O,спирт,-0.8,ESOL_01103,4-Methyl-2-pentanol,False,1
+CTX_DEFAULT,13,CC(C)CCC(C)(C)C,алкан,-5.05,ESOL_00056,"2,2,5-Trimethylhexane",False,1
+CTX_DEFAULT,4,CC(C)CCCCCOC(=O)c1ccccc1C(=O)OCCCCCC(C)C,"сложный эфир, ароматическое кольцо",-6.6370000000000005,ESOL_00965,diisooctyl phthalate,False,1
+CTX_DEFAULT,24,CC(C)CCCO,спирт,-1.14,ESOL_00994,4-Methylpentanol,False,1
+CTX_DEFAULT,36,CC(C)CCO,спирт,-0.51,ESOL_00524,3-Methylbutan-1-ol,False,1
+CTX_DEFAULT,22,CC(C)CCOC=O,"сложный эфир, альдегид",-1.52,ESOL_00793,Isopentyl formate,False,1
+CTX_DEFAULT,29,CC(C)CCl,галоген,-2.0,ESOL_00815,1-Chloro-2-methylpropane,False,1
+CTX_DEFAULT,0,CC(C)CNC(=O)N1CCNC1=O,амид,-2.15,ESOL_00515,isocarbamid,False,1
+CTX_DEFAULT,35,CC(C)CO,спирт,0.1,ESOL_01073,2-Methylpropan-1-ol,False,1
+CTX_DEFAULT,20,CC(C)COC=O,"сложный эфир, альдегид",-1.01,ESOL_00856,Isobutyl formate,False,1
+CTX_DEFAULT,47,CC(C)Cc1ccccc1,ароматическое кольцо,-4.12,ESOL_01074,Isobutylbenzene,False,1
+CTX_DEFAULT,22,CC(C)Cl,галоген,-1.41,ESOL_00015,2-Chloropropane,False,1
+CTX_DEFAULT,18,CC(C)I,галоген,-2.09,ESOL_00972,2-Iodopropane,False,1
+CTX_DEFAULT,0,CC(C)N(C(=O)CCl)c1ccccc1,"амид, галоген, ароматическое кольцо",-2.48,ESOL_00838,propachlor,False,1
+CTX_DEFAULT,1,CC(C)N(C(=O)SCC(Cl)=C(Cl)Cl)C(C)C,"амид, галоген, алкен, сульфид",-4.88,ESOL_00941,Triallate,False,1
+CTX_DEFAULT,1,CC(C)N(C(=O)SCC(Cl)=CCl)C(C)C,"амид, галоген, алкен, сульфид",-4.2860000000000005,ESOL_01056,Diallate,False,1
+CTX_DEFAULT,0,CC(C)NC(=O)N1CC(=O)N(c2cc(Cl)cc(Cl)c2)C1=O,"амид, галоген, ароматическое кольцо",-4.376,ESOL_00832,Rovral,False,1
+CTX_DEFAULT,4,CC(C)Nc1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.43,ESOL_00894,Propazine,False,1
+CTX_DEFAULT,30,CC(C)O,спирт,,ESOL_00350,2-Propanol,False,1
+CTX_DEFAULT,1,CC(C)OC(=O)C(O)(c1ccc(Br)cc1)c1ccc(Br)cc1,"сложный эфир, спирт, галоген, ароматическое кольцо",-4.93,ESOL_00996,bromopropylate,False,1
+CTX_DEFAULT,1,CC(C)OC(=O)C(O)(c1ccc(Cl)cc1)c1cccc(Cl)c1,"сложный эфир, спирт, галоген, ароматическое кольцо",-4.53,ESOL_00694,chloropropylate,False,1
+CTX_DEFAULT,11,CC(C)OC(=O)Nc1cccc(Cl)c1,"сложный эфир, амид, галоген, ароматическое кольцо",,ESOL_00950,Chloropham,False,1
+CTX_DEFAULT,5,CC(C)OC(C)C,простой эфир,-1.1,ESOL_00199,Diisopropyl ether ,False,1
+CTX_DEFAULT,23,CC(C)OC=O,"сложный эфир, альдегид",-0.63,ESOL_00044,Isopropyl formate,False,1
+CTX_DEFAULT,0,CC(C)OP(=S)(OC(C)C)SCCNS(=O)(=O)c1ccccc1,"ароматическое кольцо, сульфонамид, фосфорсодержащая группа",,ESOL_00330,Bensulide,False,1
+CTX_DEFAULT,0,CC(C)Oc1cc(-n2nc(C(C)(C)C)oc2=O)c(Cl)cc1Cl,"галоген, ароматическое кольцо, простой эфир, гетероароматический цикл",-5.696000000000001,ESOL_00195,Oxadiazon,False,1
+CTX_DEFAULT,1,CC(C)SC(C)C,сульфид,-2.24,ESOL_00698,Diisopropylsulfide,False,1
+CTX_DEFAULT,20,CC(C)[N+](=O)[O-],нитрогруппа,,ESOL_00800,2-Nitropropane,False,1
+CTX_DEFAULT,8,CC(C)c1ccc(NC(=O)N(C)C)cc1,"амид, ароматическое кольцо",-3.536,ESOL_00325,Isoproturon,False,1
+CTX_DEFAULT,49,CC(C)c1ccccc1,ароматическое кольцо,-3.27,ESOL_00099,Isopropylbenzene ,False,1
+CTX_DEFAULT,8,CC(Cl)(Cl)Cl,галоген,-2.0,ESOL_00826,"1,1,1-Trichloroethane",False,1
+CTX_DEFAULT,8,CC(Cl)CCl,галоген,-1.6,ESOL_00958,"1,2-Dichloropropane",False,1
+CTX_DEFAULT,10,CC(Cl)Cl,галоген,-1.29,ESOL_00301,"1,1-Dichloroethane",False,1
+CTX_DEFAULT,9,CC(N)=O,амид,1.58,ESOL_00605,Acetamide,False,1
+CTX_DEFAULT,10,CC(O)C(C)(C)C,спирт,-0.62,ESOL_00608,"3,3-Dimethyl-2-butanol",False,1
+CTX_DEFAULT,48,CC(O)c1ccccc1,"спирт, ароматическое кольцо",-0.92,ESOL_00957,1-Phenylethanol,False,1
+CTX_DEFAULT,6,CC1(C)C(=O)NC(=O)NC1=O,амид,-1.742,ESOL_00971,"5,5-Dimethylbarbituric acid",False,1
+CTX_DEFAULT,5,CC1(C)C(C(=O)OC(C#N)c2cccc(Oc3ccccc3)c2)C1(C)C,"сложный эфир, нитрил, ароматическое кольцо, простой эфир",-6.025,ESOL_00901,Fenpropathrin,False,1
+CTX_DEFAULT,6,CC1(C)C(C=C(Br)Br)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",-8.402000000000001,ESOL_00272,Deltamethrin,False,1
+CTX_DEFAULT,7,CC1(C)C(C=C(Cl)C(F)(F)F)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",-8.176,ESOL_00744,Cyhalothrin,False,1
+CTX_DEFAULT,5,CC1(C)C(C=C(Cl)Cl)C1C(=O)OC(C#N)c1ccc(F)c(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",-7.337000000000001,ESOL_00127,Cyfluthrin,False,1
+CTX_DEFAULT,6,CC1(C)C(C=C(Cl)Cl)C1C(=O)OC(C#N)c1cccc(Oc2ccccc2)c1,"сложный эфир, нитрил, галоген, ароматическое кольцо, простой эфир, алкен",-8.017000000000001,ESOL_00458,Cypermethrin,False,1
+CTX_DEFAULT,5,CC1(C)C(C=C(Cl)Cl)C1C(=O)OCc1cccc(Oc2ccccc2)c1,"сложный эфир, галоген, ароматическое кольцо, простой эфир, алкен",-6.291,ESOL_00591,Permethrin,False,1
+CTX_DEFAULT,0,CC1(C)C2CCC1(C)C(O)C2,спирт,-2.32,ESOL_00749,borneol,False,1
+CTX_DEFAULT,1,CC1(C)CON(Cc2ccccc2Cl)C1=O,"амид, галоген, ароматическое кольцо",-2.338,ESOL_00652,Clomazone,False,1
+CTX_DEFAULT,6,CC1(C)OC2CC3C4CCC5=CC(=O)C=CC5(C)C4(F)C(O)CC3(C)C2(C(=O)CO)O1,"спирт, галоген, простой эфир, кетон, алкен",-4.31,ESOL_00917,triamcinolone acetonide,False,1
+CTX_DEFAULT,5,CC12C=CC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",-3.18,ESOL_00576,Prednisolone,False,1
+CTX_DEFAULT,8,CC12C=CC(=O)C=C1CCC1C3CC(O)C(O)(C(=O)CO)C3(C)CC(O)C12F,"спирт, галоген, кетон, алкен",-3.68,ESOL_00062,Triamcinolone,False,1
+CTX_DEFAULT,5,CC12CC(=O)C3C(CCC4=CC(=O)CCC43C)C1CCC2=O,"кетон, алкен",-3.48,ESOL_00578,adrenosterone,False,1
+CTX_DEFAULT,1,CC12CC1(C)C(=O)N(c1cc(Cl)cc(Cl)c1)C2=O,"амид, галоген, ароматическое кольцо",-4.8,ESOL_00675,Procymidone,False,1
+CTX_DEFAULT,7,CC12CCC(=O)C=C1CCC1C2C(=O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",,ESOL_00340,Cortisone,False,1
+CTX_DEFAULT,5,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C(C(=O)CO)CCC12,"спирт, кетон, алкен",-3.24,ESOL_00966,Corticosterone,False,1
+CTX_DEFAULT,8,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C)C1CCC2(O)C(=O)CO,"спирт, кетон, алкен",-3.09,ESOL_00364,Hydrocortisone ,False,1
+CTX_DEFAULT,5,CC12CCC(=O)C=C1CCC1C2C(O)CC2(C=O)C(C(=O)CO)CCC12,"спирт, альдегид, кетон, алкен",-3.85,ESOL_00695,aldosterone,False,1
+CTX_DEFAULT,8,CC12CCC(=O)C=C1CCC1C2CCC2(C)C(C(=O)CO)CCC12,"спирт, кетон, алкен",,ESOL_00100,Deoxycorticosterone,False,1
+CTX_DEFAULT,13,CC12CCC(=O)C=C1CCC1C2CCC2(C)C(O)CCC12,"спирт, кетон, алкен",,ESOL_00750,Testosterone,False,1
+CTX_DEFAULT,7,CC12CCC(=O)C=C1CCC1C2CCC2(C)C1CCC2(C)O,"спирт, кетон, алкен",,ESOL_00310,17a-Methyltestosterone,False,1
+CTX_DEFAULT,5,CC12CCC(=O)C=C1CCC1C3CCC(O)(C(=O)CO)C3(C)CC(O)C12F,"спирт, галоген, кетон, алкен",-3.43,ESOL_00131,Fludrocortisone,False,1
+CTX_DEFAULT,0,CC12CCC(C1)C(C)(C)C2=O,кетон,-1.85,ESOL_00797,D-fenchone,False,1
+CTX_DEFAULT,0,CC12CCC(CC1)C(C)(C)O2,простой эфир,-1.69,"ESOL_00213, ESOL_00976","1,8-Cineole, eucalyptol",True,2
+CTX_DEFAULT,0,CC12CCC(CC1=O)C2(C)C,кетон,-1.96,ESOL_00072,Camphor,False,1
+CTX_DEFAULT,2,CC12CCC3C(=CCc4cc(O)ccc43)C1CCC2=O,"фенол, ароматическое кольцо, кетон, алкен",-5.282,ESOL_00293,Equilin,False,1
+CTX_DEFAULT,3,CC12CCC3C(CC=C4CC(O)CCC43C)C1CCC2=O,"спирт, кетон, алкен",-4.12,ESOL_00674,Prasterone,False,1
+CTX_DEFAULT,6,CC12CCC3C(CCC4=CC(=O)CCC43C)C1CCC2=O,"кетон, алкен",-3.69,ESOL_00944,Androstenedione,False,1
+CTX_DEFAULT,3,CC12CCC3C(CCC4CC(=O)CCC43C)C1CCC2O,"спирт, кетон",,ESOL_00920,Stanolone,False,1
+CTX_DEFAULT,5,CC12CCC3C(CCC4CC(O)CCC43C)C1CCC2=O,"спирт, кетон",-4.281000000000001,"ESOL_00232, ESOL_00655","Androsterone, Epiandrosterone",True,2
+CTX_DEFAULT,2,CC12CCC3C(CCC4CC5SC5CC43C)C1CCC2O,"спирт, сульфид",,ESOL_01030,Epitostanol,False,1
+CTX_DEFAULT,3,CC12CCC3c4ccc(O)cc4CCC3C1CC(O)C2O,"спирт, фенол, ароматическое кольцо",-4.955,ESOL_00844,estriol,False,1
+CTX_DEFAULT,4,CC12CCC3c4ccc(O)cc4CCC3C1CCC2=O,"фенол, ароматическое кольцо, кетон",-3.955,ESOL_00624,Estrone,False,1
+CTX_DEFAULT,3,CC12CCC3c4ccc(O)cc4CCC3C1CCC2O,"спирт, фенол, ароматическое кольцо",-5.03,ESOL_00007,Estradiol,False,1
+CTX_DEFAULT,1,CC12CCc3c(ccc4cc(O)ccc34)C1CCC2=O,"фенол, ароматическое кольцо, кетон",-5.24,ESOL_00434,Equilenin,False,1
+CTX_DEFAULT,10,CC1=C(C(=O)Nc2ccccc2)CCCO1,"амид, ароматическое кольцо, простой эфир, алкен",-2.56,ESOL_00504,pyracarbolid,False,1
+CTX_DEFAULT,2,CC1=C(C(=O)Nc2ccccc2)S(=O)(=O)CCO1,"амид, ароматическое кольцо, простой эфир, алкен",-2.281,ESOL_01113,Oxycarboxin,False,1
+CTX_DEFAULT,10,CC1=C(C(=O)Nc2ccccc2)SCCO1,"амид, ароматическое кольцо, простой эфир, алкен, сульфид",,ESOL_00400,Carboxin,False,1
+CTX_DEFAULT,0,CC1=C2C3OC(=O)C(C)C3CCC2(C)C=CC1=O,"сложный эфир, кетон, алкен",-3.09,ESOL_00536,Santonin,False,1
+CTX_DEFAULT,1,CC1=CC(=O)CC(C)(C)C1,"кетон, алкен",-1.06,ESOL_00176,isophorone,False,1
+CTX_DEFAULT,0,CC1=CC(=O)c2ccccc2C1=O,"ароматическое кольцо, кетон, алкен",,ESOL_00610,Menadione,False,1
+CTX_DEFAULT,2,CC1=CCCCC1,алкен,-3.27,ESOL_00776,1-Methylcyclohexene ,False,1
+CTX_DEFAULT,0,CC1CC(C)C(=O)C(C(O)CC2CC(=O)NC(=O)C2)C1,"амид, спирт, кетон",-1.13,ESOL_00174,cycloheximide,False,1
+CTX_DEFAULT,5,CC1CC2C3CC(F)C4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO,"спирт, галоген, кетон, алкен",-5.613,ESOL_01008,Flumethasone,False,1
+CTX_DEFAULT,7,CC1CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC2(C)C1(O)C(=O)CO,"спирт, галоген, кетон, алкен",-3.59,ESOL_00615,Dexamethasone,False,1
+CTX_DEFAULT,0,CC1CCC(C(C)C)C(=O)C1,кетон,-2.35,ESOL_00088,Menthone,False,1
+CTX_DEFAULT,0,CC1CCC(C(C)C)C(O)C1,спирт,-2.53,ESOL_00043,menthol,False,1
+CTX_DEFAULT,1,CC1CCC(C)CC1,циклоалкан,-4.47,ESOL_00312,"trans-1,4-Dimethylcyclohexane",False,1
+CTX_DEFAULT,5,CC1CCCC1,циклоалкан,-3.3,ESOL_01102,Methylcyclopentane,False,1
+CTX_DEFAULT,6,CC1CCCCC1,циклоалкан,-3.85,ESOL_00532,Methylcyclohexane ,False,1
+CTX_DEFAULT,2,CC1CCCCC1C,циклоалкан,-4.3,ESOL_00753,"cis-1,2-Dimethylcyclohexane",False,1
+CTX_DEFAULT,9,CC1CCCCC1NC(=O)Nc1ccccc1,"амид, ароматическое кольцо",-4.11,ESOL_00521,Siduron,False,1
+CTX_DEFAULT,1,CC1CCCO1,простой эфир,0.11,ESOL_00535,2-Methyltetrahydrofurane,False,1
+CTX_DEFAULT,0,CC1CO1,простой эфир,-0.59,ESOL_00626,"1,2-Propylene oxide",False,1
+CTX_DEFAULT,0,CC1COC2CC3(C)C(CC4C5C=C6CC(O)CCC6(C)CC5CCC43C)OC2C1,"спирт, простой эфир, алкен",-7.32,ESOL_00188,Diosgenin,False,1
+CTX_DEFAULT,0,CC1Cc2ccccc2N1NC(=O)c1ccc(Cl)c(S(N)(=O)=O)c1,"амид, амин, галоген, ароматическое кольцо, сульфонамид",-3.5860000000000003,ESOL_00343,Indapamide,False,1
+CTX_DEFAULT,1,CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O,"сложный эфир, спирт, простой эфир, алкен",-4.081,ESOL_00555,"Digoxin (L1=41,8mg/mL, L2=68,2mg/mL, Z=40,1mg/mL)",False,1
+CTX_DEFAULT,1,CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CCC5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O,"сложный эфир, спирт, простой эфир, алкен",,ESOL_00640,Digitoxin,False,1
+CTX_DEFAULT,1,CC=C(C(=CC)c1ccc(O)cc1)c1ccc(O)cc1,"фенол, ароматическое кольцо, алкен",-4.95,ESOL_00866,Dienestrol,False,1
+CTX_DEFAULT,2,CC=C(C)C,алкен,-2.56,ESOL_00762,2-Methy-2-Butene,False,1
+CTX_DEFAULT,2,CC=CC=O,"альдегид, алкен",0.32,ESOL_01081,2-butenal,False,1
+CTX_DEFAULT,5,CC=Cc1ccc(OC)cc1,"ароматическое кольцо, простой эфир, алкен",-3.13,ESOL_00315,Anethole,False,1
+CTX_DEFAULT,23,CCBr,галоген,-1.09,ESOL_00638,Bromoethane,False,1
+CTX_DEFAULT,57,CCC,алкан,-1.94,ESOL_00494,Propane,False,1
+CTX_DEFAULT,1,CCC#CCC,алкин,-1.99,ESOL_00639,3-Hexyne,False,1
+CTX_DEFAULT,19,CCC#N,нитрил,0.28,ESOL_00671,Propionitrile,False,1
+CTX_DEFAULT,2,CCC(=C(CC)c1ccc(O)cc1)c1ccc(O)cc1,"фенол, ароматическое кольцо, алкен",-4.07,ESOL_00095,diethylstilbestrol,False,1
+CTX_DEFAULT,6,CCC(=O)CC,кетон,-0.28,ESOL_01006,3-Pentanone,False,1
+CTX_DEFAULT,10,CCC(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",-3.0,ESOL_00378,Propanil,False,1
+CTX_DEFAULT,15,CCC(=O)OC,сложный эфир,-0.14,ESOL_00367,Methyl propionate,False,1
+CTX_DEFAULT,5,CCC(=O)OC1CCC2C3CCC4=CC(=O)CCC4(C)C3CCC12C,"сложный эфир, кетон, алкен",-5.37,ESOL_00717,testosterone propionate,False,1
+CTX_DEFAULT,7,CCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-4.907,ESOL_00593,3-Propanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,0,CCC(Br)(CC)C(=O)NC(N)=O,"амид, галоген",-2.68,ESOL_00068,Carbromal,False,1
+CTX_DEFAULT,15,CCC(C)(C)C,алкан,,ESOL_00880,"2,2-Dimethylbutane",False,1
+CTX_DEFAULT,7,CCC(C)(C)CC,алкан,-4.23,ESOL_01063,"3,3-Dimethylpentane",False,1
+CTX_DEFAULT,9,CCC(C)(C)CO,спирт,-1.04,ESOL_00327,"2,2-Dimethyl-1-butanol",False,1
+CTX_DEFAULT,7,CCC(C)(C)Cl,галоген,-2.51,ESOL_00438,2-Chloro-2-methylbutane,False,1
+CTX_DEFAULT,14,CCC(C)(C)O,спирт,0.15,ESOL_00998,2-Methylbutan-2-ol,False,1
+CTX_DEFAULT,8,CCC(C)(O)CC,спирт,-0.36,ESOL_00446,3-Methyl-3-pentanol,False,1
+CTX_DEFAULT,18,CCC(C)=O,кетон,0.52,ESOL_00148,2-Butanone,False,1
+CTX_DEFAULT,46,CCC(C)C,алкан,-3.18,ESOL_01126,2-Methylbutane,False,1
+CTX_DEFAULT,0,CCC(C)C(=O)OC1CC(C)C=C2C=CC(C)C(CCC3CC(O)CC(=O)O3)C21,"сложный эфир, спирт, алкен",-6.005,ESOL_00344,Lovastatin,False,1
+CTX_DEFAULT,12,CCC(C)C(C)=O,кетон,-0.67,ESOL_00937,3-Methyl-2-pentanone,False,1
+CTX_DEFAULT,14,CCC(C)C(C)C,алкан,-4.28,ESOL_00806,"2,3-Dimethylpentane",False,1
+CTX_DEFAULT,16,CCC(C)C1(CC)C(=O)NC(=O)NC1=O,амид,-2.39,ESOL_00177,Butabarbital,False,1
+CTX_DEFAULT,15,CCC(C)CC,алкан,,ESOL_00180,3-Methylpentane,False,1
+CTX_DEFAULT,13,CCC(C)CCO,спирт,,ESOL_00550,3-Methyl-2-pentanol,False,1
+CTX_DEFAULT,16,CCC(C)CO,спирт,-0.47,ESOL_00016,2-Methylbutanol,False,1
+CTX_DEFAULT,15,CCC(C)Cl,галоген,-1.96,ESOL_00193,2-Chlorobutane,False,1
+CTX_DEFAULT,28,CCC(C)O,спирт,0.47,ESOL_00842,Butan-2-ol,False,1
+CTX_DEFAULT,1,CCC(C)c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1O,"фенол, ароматическое кольцо, нитрогруппа",-3.38,ESOL_00677,Dinoseb,False,1
+CTX_DEFAULT,0,CCC(C)n1c(=O)[nH]c(C)c(Br)c1=O,"галоген, ароматическое кольцо, гетероароматический цикл",-2.523,ESOL_00053,Bromacil,False,1
+CTX_DEFAULT,6,CCC(C=O)CC,альдегид,-1.52,ESOL_00781,2-Ethylbutanal,False,1
+CTX_DEFAULT,7,CCC(CC)CO,спирт,-1.17,ESOL_01099,2-Ethyl-1-butanol,False,1
+CTX_DEFAULT,2,CCC(O)(CC)CC,спирт,-0.85,ESOL_01029,3-Ethyl-3-pentanol,False,1
+CTX_DEFAULT,10,CCC(O)C(C)C,спирт,-0.7,ESOL_00747,2-Methyl-3-pentanol,False,1
+CTX_DEFAULT,12,CCC(O)CC,спирт,-0.24,ESOL_00992,3-Pentanol,False,1
+CTX_DEFAULT,1,CCC(c1ccc(O)cc1)C(CC)c1ccc(O)cc1,"фенол, ароматическое кольцо",-4.43,ESOL_00353,Hexestrol,False,1
+CTX_DEFAULT,17,CCC1(C(C)C)C(=O)NC(=O)NC1=O,амид,-2.1790000000000003,"ESOL_00701, ESOL_00825","5-Ethyl-5-isopropylbarbituric acid, probarbital",True,2
+CTX_DEFAULT,13,CCC1(C)C(=O)NC(=O)NC1=O,амид,-1.228,ESOL_00889,5-Methyl-5-ethylbarbituric acid,False,1
+CTX_DEFAULT,11,CCC1(C2=CCC3CCC2C3)C(=O)NC(=O)NC1=O,"амид, алкен",-2.696,ESOL_00346,Reposal,False,1
+CTX_DEFAULT,11,CCC1(C2=CCCCC2)C(=O)NC(=O)NC1=O,"амид, алкен",-2.17,ESOL_00051,cyclobarbital,False,1
+CTX_DEFAULT,1,CCC1(CC)C(=O)NC(=O)N(C)C1=O,амид,-2.23,ESOL_00404,metharbital,False,1
+CTX_DEFAULT,14,CCC1(CC)C(=O)NC(=O)NC1=O,амид,-2.4,ESOL_00285,Barbital,False,1
+CTX_DEFAULT,12,CCC1(CC=C(C)C)C(=O)NC(=O)NC1=O,"амид, алкен",-2.253,ESOL_00898,5-(3-Methyl-2-butenyl)-5-ethylbarbital,False,1
+CTX_DEFAULT,11,CCC1(CCC(C)C)C(=O)NC(=O)NC1=O,амид,-2.5629999999999997,"ESOL_00147, ESOL_00779","5-Ethyl-5-(3-methylbutyl)barbital, Amobarbital",True,2
+CTX_DEFAULT,14,CCC1(c2ccccc2)C(=O)NC(=O)NC1=O,"амид, ароматическое кольцо",-2.322,"ESOL_00323, ESOL_00465","5-Ethyl-5-phenylbarbital, phenobarbital",False,2
+CTX_DEFAULT,2,CCC1(c2ccccc2)C(=O)NCNC1=O,"амид, ароматическое кольцо",-2.64,ESOL_00013,Primidone,False,1
+CTX_DEFAULT,2,CCC1(c2ccccc2)CCC(=O)NC1=O,"амид, ароматическое кольцо",-2.337,ESOL_00179,Glutethimide,False,1
+CTX_DEFAULT,4,CCC1CCCCC1,циклоалкан,-4.25,ESOL_00947,Ethylcyclohexane,False,1
+CTX_DEFAULT,0,CCC1NC(=O)c2cc(S(N)(=O)=O)c(Cl)cc2N1,"амид, амин, галоген, ароматическое кольцо, сульфонамид",,ESOL_00730,Quinethazone,False,1
+CTX_DEFAULT,26,CCC=O,альдегид,,ESOL_00770,Propionaldehyde,False,1
+CTX_DEFAULT,48,CCCBr,галоген,-1.73,ESOL_00078,1-Bromopropane,False,1
+CTX_DEFAULT,74,CCCC,алкан,-2.57,ESOL_01068,Butane,False,1
+CTX_DEFAULT,12,CCCC(=O)CC,кетон,-0.83,ESOL_00395,3-Hexanone,False,1
+CTX_DEFAULT,7,CCCC(=O)CCC,кетон,-1.3,ESOL_00237,4-Heptanone,False,1
+CTX_DEFAULT,15,CCCC(=O)OC,сложный эфир,-1.92,ESOL_00377,Propyl butyrate,False,1
+CTX_DEFAULT,18,CCCC(=O)OCC,сложный эфир,-1.36,ESOL_00609,Methyl pentanoate,False,1
+CTX_DEFAULT,7,CCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-5.071000000000001,ESOL_00716,3-Butanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,13,CCCC(C)(C)C,алкан,-4.36,ESOL_00211,"2,2-Dimethylpentane",False,1
+CTX_DEFAULT,7,CCCC(C)(C)CO,спирт,-1.52,ESOL_00705,"2,2-Dimethylpentanol",False,1
+CTX_DEFAULT,10,CCCC(C)(C)O,спирт,-0.49,ESOL_00926,2-Methyl-2-pentanol,False,1
+CTX_DEFAULT,0,CCCC(C)(COC(N)=O)COC(N)=O,"сложный эфир, амид",-1.807,ESOL_00171,Meprobamate,False,1
+CTX_DEFAULT,7,CCCC(C)(O)CC,спирт,-0.98,ESOL_00766,3-Methyl-3-hexanol,False,1
+CTX_DEFAULT,48,CCCC(C)=O,кетон,-0.19,ESOL_00059,2-Pentanone,False,1
+CTX_DEFAULT,64,CCCC(C)C,алкан,-3.74,ESOL_00478,2-Methylpentane,False,1
+CTX_DEFAULT,16,CCCC(C)C1(CC)C(=O)NC(=O)NC1=O,амид,-2.39,ESOL_00571,Pentobarbital,False,1
+CTX_DEFAULT,5,CCCC(C)C1(CC)C(=O)NC(=S)NC1=O,амид,-3.36,ESOL_00411,thiopental,False,1
+CTX_DEFAULT,9,CCCC(C)CO,спирт,-1.11,ESOL_00895,2-Methylpentanol,False,1
+CTX_DEFAULT,46,CCCC(C)O,спирт,-0.29,ESOL_00542,2-Pentanol,False,1
+CTX_DEFAULT,12,CCCC(O)CC,спирт,-0.8,ESOL_00388,3-Hexanol,False,1
+CTX_DEFAULT,6,CCCC(O)CCC,спирт,-1.4,ESOL_01076,4-Heptanol,False,1
+CTX_DEFAULT,0,CCCC1C(=O)N2C(N(C)C)=Nc3ccc(C)cc3N2C1=O,"амид, амин, ароматическое кольцо",-3.5380000000000003,ESOL_00745,Apazone,False,1
+CTX_DEFAULT,4,CCCC1CCCC1,циклоалкан,-4.74,ESOL_00455,Propylcyclopentane,False,1
+CTX_DEFAULT,0,CCCC1COC(Cn2cncn2)(c2ccc(Cl)cc2Cl)O1,"галоген, ароматическое кольцо, простой эфир, гетероароматический цикл",-3.4930000000000003,ESOL_00079,Propiconazole,False,1
+CTX_DEFAULT,0,CCCC=C(C=O)CC,"альдегид, алкен",-2.46,ESOL_00959,2-Ethyl-2-hexanal,False,1
+CTX_DEFAULT,39,CCCC=O,альдегид,-0.01,ESOL_01066,Butyraldehyde,False,1
+CTX_DEFAULT,60,CCCCBr,галоген,-2.37,ESOL_00267,1-Bromobutane,False,1
+CTX_DEFAULT,81,CCCCC,алкан,-3.18,ESOL_00112,Pentane,False,1
+CTX_DEFAULT,5,CCCCC(=O)CCCC,кетон,-2.58,ESOL_00178,5-Nonanone,False,1
+CTX_DEFAULT,52,CCCCC(=O)OC,сложный эфир,,ESOL_00630,Propyl propanoate,False,1
+CTX_DEFAULT,6,CCCCC(=O)OC1(C(=O)CO)C(C)CC2C3CCC4=CC(=O)C=CC4(C)C3(F)C(O)CC21C,"сложный эфир, спирт, галоген, кетон, алкен",-4.71,ESOL_00851,Betamethasone-17-valerate,False,1
+CTX_DEFAULT,17,CCCCC(=O)OCC,сложный эфир,-2.25,ESOL_00074,Pentyl propanoate,False,1
+CTX_DEFAULT,7,CCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-4.678,ESOL_00263,3-Pentanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,46,CCCCC(C)(C)O,спирт,-1.08,ESOL_00896,2-Methyl-2-hexanol,False,1
+CTX_DEFAULT,9,CCCCC(C)(O)CC,спирт,-1.6,ESOL_00508,3-Methyl-3-heptanol,False,1
+CTX_DEFAULT,48,CCCCC(C)=O,кетон,-0.8,ESOL_01009,2-Hexanone,False,1
+CTX_DEFAULT,51,CCCCC(C)CC,алкан,-5.16,ESOL_01011,3-Methylheptane,False,1
+CTX_DEFAULT,48,CCCCC(C)O,спирт,-0.89,ESOL_00454,2-Hexanol,False,1
+CTX_DEFAULT,7,CCCCC(C=O)CC,альдегид,-2.13,ESOL_00777,2-Ethylhexanal,False,1
+CTX_DEFAULT,9,CCCCC(CC)CO,спирт,-2.11,ESOL_01055,2-Ethyl-1-hexanol,False,1
+CTX_DEFAULT,3,CCCCC(CC)COC(=O)c1ccccc1C(=O)OCC(CC)CCCC,"сложный эфир, ароматическое кольцо",-6.96,ESOL_00867,Di(2-ethylhexyl)-phthalate,False,1
+CTX_DEFAULT,50,CCCCC(O)CC,спирт,-1.47,ESOL_01051,3-Heptanol ,False,1
+CTX_DEFAULT,11,CCCCC1(CC)C(=O)NC(=O)NC1=O,амид,-1.661,ESOL_00027,Butethal,False,1
+CTX_DEFAULT,2,CCCCC1C(=O)N(c2ccccc2)N(c2ccc(O)cc2)C1=O,"амид, фенол, ароматическое кольцо",-3.73,ESOL_00728,oxyphenbutazone,False,1
+CTX_DEFAULT,2,CCCCC1C(=O)N(c2ccccc2)N(c2ccccc2)C1=O,"амид, ароматическое кольцо",-3.81,ESOL_00418,phenylbutazone,False,1
+CTX_DEFAULT,59,CCCCC=O,альдегид,-0.85,ESOL_00035,Valeraldehyde,False,1
+CTX_DEFAULT,77,CCCCCBr,галоген,,ESOL_00820,1-Bromopentane,False,1
+CTX_DEFAULT,84,CCCCCC,алкан,-3.84,ESOL_00859,Hexane ,False,1
+CTX_DEFAULT,47,CCCCCC(=O)OC,сложный эфир,-1.87,ESOL_00359,Methyl hexanoate,False,1
+CTX_DEFAULT,50,CCCCCC(=O)OCC,сложный эфир,,ESOL_00380,Ethyl hexanoate,False,1
+CTX_DEFAULT,7,CCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-5.886,ESOL_00076,3-Hexanoyloxymethylphenyltoin,False,1
+CTX_DEFAULT,44,CCCCCC(C)(C)O,спирт,-1.72,ESOL_00929,2-Methyl-2-heptanol,False,1
+CTX_DEFAULT,62,CCCCCC(C)=O,кетон,-1.45,ESOL_00757,2-Heptanone,False,1
+CTX_DEFAULT,76,CCCCCC(C)C,алкан,-5.08,ESOL_00743,2-Methylheptane,False,1
+CTX_DEFAULT,63,CCCCCC(C)O,спирт,-1.55,ESOL_00045,2-Heptanol ,False,1
+CTX_DEFAULT,44,CCCCCC(O)CC,спирт,-1.98,ESOL_00892,3-Octanol,False,1
+CTX_DEFAULT,42,CCCCCC1CCCC1,циклоалкан,-6.08,ESOL_00823,Pentylcyclopentane,False,1
+CTX_DEFAULT,61,CCCCCC=O,альдегид,-1.3,ESOL_00162,Caproaldehyde,False,1
+CTX_DEFAULT,67,CCCCCCBr,галоген,-3.81,ESOL_00477,1-Bromohexane,False,1
+CTX_DEFAULT,75,CCCCCCC,алкан,-4.53,ESOL_00751,Heptane,False,1
+CTX_DEFAULT,39,CCCCCCC(=O)OCC,сложный эфир,-2.74,ESOL_00914,Ethyl heptanoate,False,1
+CTX_DEFAULT,6,CCCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-6.301,ESOL_00175,3-Heptanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,50,CCCCCCC(C)=O,кетон,-2.05,ESOL_00978,2-Octanone,False,1
+CTX_DEFAULT,50,CCCCCCC(C)O,спирт,-2.09,ESOL_01112,2-Octanol,False,1
+CTX_DEFAULT,72,CCCCCCCBr,галоген,-4.43,ESOL_00129,1-Bromoheptane,False,1
+CTX_DEFAULT,76,CCCCCCCC,алкан,-5.24,ESOL_00767,Octane,False,1
+CTX_DEFAULT,40,CCCCCCCC(=O)OC,сложный эфир,-3.17,ESOL_00029,Methyl octanoate,False,1
+CTX_DEFAULT,41,CCCCCCCC(=O)OCC,сложный эфир,-3.39,ESOL_00564,Ethyl octanoate,False,1
+CTX_DEFAULT,6,CCCCCCCC(=O)OCN1C(=O)NC(c2ccccc2)(c2ccccc2)C1=O,"сложный эфир, амид, ароматическое кольцо",-6.523,ESOL_00167,3-Octanoyloxymethylphenytoin,False,1
+CTX_DEFAULT,55,CCCCCCCC(C)=O,кетон,-2.58,ESOL_00948,2-Nonanone,False,1
+CTX_DEFAULT,55,CCCCCCCC(C)O,спирт,-2.74,ESOL_00393,2-Nonanol,False,1
+CTX_DEFAULT,57,CCCCCCCCBr,галоген,-5.06,ESOL_00989,1-Bromooctane,False,1
+CTX_DEFAULT,57,CCCCCCCCC,алкан,-5.88,ESOL_00734,Nonane,False,1
+CTX_DEFAULT,43,CCCCCCCCC(=O)OC,сложный эфир,-3.38,ESOL_00979,Methyl nonanoate,False,1
+CTX_DEFAULT,34,CCCCCCCCC(=O)OCC,сложный эфир,,ESOL_00190,Ethyl nonanoate,False,1
+CTX_DEFAULT,42,CCCCCCCCC(C)=O,кетон,-3.3,ESOL_00244,2-Decanone,False,1
+CTX_DEFAULT,33,CCCCCCCCCC(=O)OC,сложный эфир,-4.69,ESOL_00472,Methyl decanoate,False,1
+CTX_DEFAULT,36,CCCCCCCCCC(=O)OCC,сложный эфир,-4.1,ESOL_00347,Ethyl decanoate,False,1
+CTX_DEFAULT,43,CCCCCCCCCC(C)O,спирт,-2.94,ESOL_00019,2-Undecanol,False,1
+CTX_DEFAULT,24,CCCCCCCCCCCC(=O)OC,сложный эфир,-4.69,ESOL_00817,methyl laurate,False,1
+CTX_DEFAULT,33,CCCCCCCCCCCCCC,алкан,-7.96,ESOL_00014,Tetradecane,False,1
+CTX_DEFAULT,22,CCCCCCCCCCCCCCCC,алкан,-8.4,ESOL_00975,Hexadecane,False,1
+CTX_DEFAULT,8,CCCCCCCCCCCCCCCCCCCC,алкан,-8.172,ESOL_01097,Eicosane,False,1
+CTX_DEFAULT,5,CCCCCCCCCCCCCCCCCCCCCCCCCC,алкан,-8.334,ESOL_00299,hexacosane,False,1
+CTX_DEFAULT,10,CCCCCCCCCCCCCCCCCCO,спирт,-8.4,ESOL_00788,1-Octadecanol,False,1
+CTX_DEFAULT,16,CCCCCCCCCCCCCCCCO,спирт,-7.0,ESOL_00316,1-Hexadecanol,False,1
+CTX_DEFAULT,22,CCCCCCCCCCCCCCCO,спирт,-6.35,ESOL_00969,1-Pentadecanol,False,1
+CTX_DEFAULT,22,CCCCCCCCCCCCCCO,спирт,-5.84,ESOL_00783,1-Tetradecanol,False,1
+CTX_DEFAULT,33,CCCCCCCCCCCCO,спирт,-4.8,ESOL_00924,1-Dodecanol,False,1
+CTX_DEFAULT,42,CCCCCCCCCCO,спирт,-3.63,ESOL_01062,1-Decanol,False,1
+CTX_DEFAULT,58,CCCCCCCCCO,спирт,-3.01,ESOL_00613,1-Nonanol,False,1
+CTX_DEFAULT,58,CCCCCCCCO,спирт,-2.39,ESOL_00435,1-Octanol,False,1
+CTX_DEFAULT,4,CCCCCCCCOC(=O)c1ccccc1C(=O)OCCCCCCCC,"сложный эфир, ароматическое кольцо",-5.115,ESOL_00968,dioctyl phthalate,False,1
+CTX_DEFAULT,73,CCCCCCCCl,галоген,-4.0,ESOL_00284,1-Chloroheptane,False,1
+CTX_DEFAULT,72,CCCCCCCI,галоген,-4.81,ESOL_00039,1-Iodoheptane,False,1
+CTX_DEFAULT,76,CCCCCCCO,спирт,-1.81,ESOL_00025,1-Heptanol,False,1
+CTX_DEFAULT,68,CCCCCCCl,галоген,-3.12,ESOL_00296,1-Chlorohexane,False,1
+CTX_DEFAULT,71,CCCCCCO,спирт,-1.24,ESOL_00152,1-Hexanol,False,1
+CTX_DEFAULT,5,CCCCCCOC(=O)c1ccccc1C(=O)OCCCCCC,"сложный эфир, ароматическое кольцо",-6.144,ESOL_00557,Dihexyl phthalate,False,1
+CTX_DEFAULT,1,CCCCCCc1ccc(O)cc1O,"фенол, ароматическое кольцо",-2.59,ESOL_00847,4-hexylresorcinol,False,1
+CTX_DEFAULT,77,CCCCCCc1ccccc1,ароматическое кольцо,-5.21,ESOL_00118,Hexylbenzene ,False,1
+CTX_DEFAULT,79,CCCCCCl,галоген,-2.73,ESOL_00153,1-Chloropentane,False,1
+CTX_DEFAULT,81,CCCCCO,спирт,,ESOL_00460,1-Pentanol,False,1
+CTX_DEFAULT,44,CCCCCOC(=O)CC,сложный эфир,-1.28,ESOL_00635,Ethyl butyrate,False,1
+CTX_DEFAULT,44,CCCCCOC(C)=O,сложный эфир,-1.89,ESOL_01077,Pentyl acetate,False,1
+CTX_DEFAULT,47,CCCCCc1ccccc1,ароматическое кольцо,-4.64,ESOL_00447,Pentylbenzene,False,1
+CTX_DEFAULT,61,CCCCCl,галоген,,ESOL_00620,1-Chlorobutane,False,1
+CTX_DEFAULT,57,CCCCI,галоген,-2.96,ESOL_00553,1-Iodobutane,False,1
+CTX_DEFAULT,3,CCCCN(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",-4.77,ESOL_00369,Neburon,False,1
+CTX_DEFAULT,0,CCCCN(CC)C(=O)SCCC,"амид, сульфид",-3.53,ESOL_00574,Pebulate,False,1
+CTX_DEFAULT,6,CCCCN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",-5.53,ESOL_00833,Benfluralin,False,1
+CTX_DEFAULT,0,CCCCNC(=O)n1c(NC(=O)OC)nc2ccccc21,"сложный эфир, амид, ароматическое кольцо, гетероароматический цикл",,ESOL_00990,Benomyl,False,1
+CTX_DEFAULT,70,CCCCO,спирт,,ESOL_00520,1-Butanol,False,1
+CTX_DEFAULT,58,CCCCOC,простой эфир,-0.99,ESOL_00684,Methyl butyl ether ,False,1
+CTX_DEFAULT,3,CCCCOC(=O)CCCCCCCCC(=O)OCCCC,сложный эфир,-3.896,ESOL_00214,dibutyl sebacate,False,1
+CTX_DEFAULT,12,CCCCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",-3.082,ESOL_00163,Butamben,False,1
+CTX_DEFAULT,5,CCCCOC(=O)c1ccccc1C(=O)OCCCC,"сложный эфир, ароматическое кольцо",,ESOL_00290,dibutylphthalate,False,1
+CTX_DEFAULT,47,CCCCOC=O,"сложный эфир, альдегид",-1.37,ESOL_00575,Butyl acetate,False,1
+CTX_DEFAULT,8,CCCCOCCCC,простой эфир,-1.85,ESOL_00923,Dibutyl ether ,False,1
+CTX_DEFAULT,41,CCCCOCCO,"спирт, простой эфир",-0.42,ESOL_00653,2-Butoxyethanol,False,1
+CTX_DEFAULT,1,CCCCOCN(C(=O)CCl)c1c(CC)cccc1CC,"амид, галоген, ароматическое кольцо, простой эфир",-4.19,ESOL_00375,butachlor,False,1
+CTX_DEFAULT,0,CCCCOc1ccc(C(=O)OCC)c(N(CC)CC)c1,"сложный эфир, амин, ароматическое кольцо, простой эфир",-3.84,ESOL_00928,stadacaine,False,1
+CTX_DEFAULT,57,CCCCS,тиол,-2.18,ESOL_01003,Butanethiol ,False,1
+CTX_DEFAULT,0,CCCCSP(=O)(SCCCC)SCCCC,фосфорсодержащая группа,-5.14,ESOL_00759,DEF,False,1
+CTX_DEFAULT,0,CCCCc1c(C)nc(N(C)C)nc1O,"амин, фенол, ароматическое кольцо, гетероароматический цикл",-2.24,ESOL_00126,dimethirimol,False,1
+CTX_DEFAULT,0,CCCCc1c(C)nc(NCC)[nH]c1=O,"амин, ароматическое кольцо, гетероароматический цикл",,ESOL_00570,Ethirimol,False,1
+CTX_DEFAULT,0,CCCCc1c(C)nc(NCC)nc1OS(=O)(=O)N(C)C,"амин, ароматическое кольцо, сульфонамид, гетероароматический цикл",-4.16,ESOL_00807,bupirimate,False,1
+CTX_DEFAULT,47,CCCCc1ccccc1,ароматическое кольцо,-4.06,ESOL_01114,Butylbenzene,False,1
+CTX_DEFAULT,52,CCCCl,галоген,-1.47,ESOL_00209,1-Chloropropane,False,1
+CTX_DEFAULT,43,CCCI,галоген,-2.29,ESOL_00538,1-Iodopropane,False,1
+CTX_DEFAULT,3,CCCN(CCC)c1c([N+](=O)[O-])cc(C(C)C)cc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа",-6.49,ESOL_00303,Isopropalin,False,1
+CTX_DEFAULT,5,CCCN(CCC)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",-5.68,ESOL_00982,Trifluralin,False,1
+CTX_DEFAULT,3,CCCN(CCC)c1c([N+](=O)[O-])cc(S(N)(=O)=O)cc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа, сульфонамид",-5.16,ESOL_01033,oryzalin,False,1
+CTX_DEFAULT,58,CCCO,спирт,,ESOL_00540,1-Propanol,False,1
+CTX_DEFAULT,35,CCCOC,простой эфир,-0.39,ESOL_00712,Methyl propyl ether ,False,1
+CTX_DEFAULT,16,CCCOC(=O)CC,сложный эфир,-0.82,ESOL_00061,Methyl butyrate,False,1
+CTX_DEFAULT,10,CCCOC(=O)CCC,сложный эфир,-1.75,ESOL_00328,Ethyl pentanoate,False,1
+CTX_DEFAULT,11,CCCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",-2.452,ESOL_00803,Risocaine,False,1
+CTX_DEFAULT,14,CCCOC(C)=O,сложный эфир,-0.72,ESOL_00155,Propyl acetate,False,1
+CTX_DEFAULT,11,CCCOC(C)C,простой эфир,-1.34,ESOL_00093,Propylisopropylether,False,1
+CTX_DEFAULT,41,CCCOC=O,"сложный эфир, альдегид",-0.49,ESOL_00332,Propyl formate,False,1
+CTX_DEFAULT,41,CCCOCC,простой эфир,-0.66,ESOL_00349,Ethyl propyl ether,False,1
+CTX_DEFAULT,8,CCCOCCC,простой эфир,-1.62,ESOL_00782,Dipropyl ether,False,1
+CTX_DEFAULT,0,CCCOP(=S)(OCCC)SCC(=O)N1CCCCC1C,"амид, фосфорсодержащая группа",-4.15,ESOL_00038,Piperophos,False,1
+CTX_DEFAULT,0,CCCSCCC,сульфид,-2.58,ESOL_00818,Di-n-propylsulfide,False,1
+CTX_DEFAULT,33,CCC[N+](=O)[O-],нитрогруппа,-0.8,ESOL_00087,1-Nitropropane,False,1
+CTX_DEFAULT,47,CCCc1ccccc1,ароматическое кольцо,-3.37,ESOL_01079,Propylbenzene ,False,1
+CTX_DEFAULT,28,CCCl,галоген,-1.06,ESOL_01088,Chloroethane,False,1
+CTX_DEFAULT,19,CCI,галоген,-1.6,ESOL_00475,Iodoethane,False,1
+CTX_DEFAULT,1,CCN(CC)C(=O)C(C)Oc1cccc2ccccc12,"амид, ароматическое кольцо, простой эфир",-3.57,ESOL_00607,Napropamide,False,1
+CTX_DEFAULT,0,CCN(CC)C(=O)C(Cl)=CCOP(=O)(OC)OC,"амид, галоген, алкен, фосфорсодержащая группа",0.523,ESOL_00292,Dimecron,False,1
+CTX_DEFAULT,0,CCN(CC)C(=O)CSc1ccc(Cl)nn1,"амид, галоген, ароматическое кольцо, сульфид, гетероароматический цикл",-1.716,ESOL_00326,Azintamide,False,1
+CTX_DEFAULT,1,CCN(CC)C(=S)SSC(=S)N(CC)CC,"амин, дисульфид",,ESOL_00430,Disulfiram,False,1
+CTX_DEFAULT,2,CCN(CC)c1c([N+](=O)[O-])cc(C(F)(F)F)c(N)c1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",-5.47,ESOL_00024,Dinitramine,False,1
+CTX_DEFAULT,45,CCN(CC)c1ccccc1,"амин, ароматическое кольцо",-3.03,ESOL_00461,"N,N-Diethylaniline",False,1
+CTX_DEFAULT,2,CCN(CC)c1nc(Cl)nc(N(CC)CC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.4110000000000005,ESOL_00421,Chlorazine,False,1
+CTX_DEFAULT,4,CCN(CC)c1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-3.785,ESOL_00245,Ipazine,False,1
+CTX_DEFAULT,3,CCN(Cc1c(F)cccc1Cl)c1c([N+](=O)[O-])cc(C(F)(F)F)cc1[N+](=O)[O-],"амин, галоген, ароматическое кольцо, нитрогруппа",-6.78,ESOL_00893,Flumetralin,False,1
+CTX_DEFAULT,3,CCN1C(=O)c2ccccc2Oc2ccccc21,"амид, ароматическое кольцо, простой эфир",-3.68,ESOL_00809,RTI 9,False,1
+CTX_DEFAULT,4,CCN1C(=O)c2cccnc2N(CC)c2ncccc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",-2.86,ESOL_00442,RTI 2,False,1
+CTX_DEFAULT,6,CCN1c2cc(Cl)ccc2NC(=O)c2cccnc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",-5.36,ESOL_00089,RTI 24,False,1
+CTX_DEFAULT,4,CCN1c2cc(N(C)C)cc(C)c2NC(=O)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",-4.871,ESOL_00723,RTI 22,False,1
+CTX_DEFAULT,4,CCN1c2cc(OC)cc(C)c2NC(=O)c2cccnc21,"амид, амин, ароматическое кольцо, простой эфир, гетероароматический цикл",-5.153,ESOL_00288,RTI 23,False,1
+CTX_DEFAULT,3,CCN1c2ccccc2C(=O)N(C)c2ccccc21,"амид, амин, ароматическое кольцо",-4.749,ESOL_00453,RTI 19,False,1
+CTX_DEFAULT,8,CCN1c2ccccc2N(C)C(=O)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",,ESOL_00300,RTI 5,False,1
+CTX_DEFAULT,4,CCN1c2ccccc2N(C)C(=S)c2cccnc21,"амин, ароматическое кольцо, гетероароматический цикл",-4.706,ESOL_00625,RTI 17,False,1
+CTX_DEFAULT,2,CCN1c2nc(N(C)CCO)ccc2NC(=O)c2cccnc21,"амид, амин, спирт, ароматическое кольцо, гетероароматический цикл",-3.36,ESOL_00925,RTI 6,False,1
+CTX_DEFAULT,5,CCN1c2ncccc2C(=O)N(C)c2ccc(Cl)nc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.114,ESOL_00951,RTI 12,False,1
+CTX_DEFAULT,5,CCN1c2ncccc2C(=O)N(C)c2cccnc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",,ESOL_00250,Reverse Transcriptase inhibitor 1,False,1
+CTX_DEFAULT,3,CCN1c2ncccc2C(=O)Nc2c(C(F)(F)F)cc(C)nc21,"амид, амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.207,ESOL_00858,RTI 13,False,1
+CTX_DEFAULT,5,CCN1c2ncccc2C(=O)Nc2c(C)cc(C)nc21,"амид, амин, ароматическое кольцо, гетероароматический цикл",-4.553999999999999,ESOL_01052,RTI 15,False,1
+CTX_DEFAULT,5,CCN1c2ncccc2C(=S)N(C)c2cccnc21,"амин, ароматическое кольцо, гетероароматический цикл",-4.634,ESOL_00808,RTI 16,False,1
+CTX_DEFAULT,9,CCNC(=O)C(C)OC(=O)Nc1ccccc1,"сложный эфир, амид, ароматическое кольцо",-1.83,ESOL_00985,Carbetamide,False,1
+CTX_DEFAULT,0,CCNC(=S)NCC,амин,-1.46,ESOL_00628,"1,3-diethylthiourea",False,1
+CTX_DEFAULT,0,CCNP(=S)(OC)OC(C)=CC(=O)OC(C)C,"сложный эфир, амин, алкен, фосфорсодержащая группа",-3.408,ESOL_00204,Propetamphos,False,1
+CTX_DEFAULT,47,CCNc1ccccc1,"амин, ароматическое кольцо",-1.7,ESOL_00257,N-Ethylaniline,False,1
+CTX_DEFAULT,5,CCNc1nc(Cl)nc(N(CC)CC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.06,ESOL_00066,Trietazine,False,1
+CTX_DEFAULT,5,CCNc1nc(Cl)nc(NC(C)(C)C#N)n1,"амин, нитрил, галоген, ароматическое кольцо, гетероароматический цикл",-3.15,ESOL_00864,Cyanazine,False,1
+CTX_DEFAULT,7,CCNc1nc(Cl)nc(NC(C)C)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-3.85,ESOL_00235,Atrazine,False,1
+CTX_DEFAULT,3,CCNc1nc(Cl)nc(NCC)n1,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.55,ESOL_00686,simazine,False,1
+CTX_DEFAULT,3,CCNc1nc(NC(C)(C)C)nc(OC)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",,ESOL_01010,Terbumeton,False,1
+CTX_DEFAULT,3,CCNc1nc(NC(C)(C)C)nc(SC)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",-4.0,ESOL_00549,Terbutryn,False,1
+CTX_DEFAULT,5,CCNc1nc(NC(C)C)nc(OC)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",-2.084,ESOL_00636,Atratone,False,1
+CTX_DEFAULT,5,CCNc1nc(NC(C)C)nc(SC)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",-3.04,ESOL_00539,Ametryn,False,1
+CTX_DEFAULT,30,CCO,спирт,1.1,ESOL_00983,Ethanol,False,1
+CTX_DEFAULT,2,CCOC(=O)C=Cc1ccccc1,"сложный эфир, ароматическое кольцо, алкен",-3.0,ESOL_00738,ethyl cinnamate,False,1
+CTX_DEFAULT,18,CCOC(=O)CC,сложный эфир,-0.66,ESOL_00903,Ethyl propionate,False,1
+CTX_DEFAULT,7,CCOC(=O)CC(=O)OCC,сложный эфир,-0.82,ESOL_00133,Malonic acid diethylester,False,1
+CTX_DEFAULT,0,CCOC(=O)CC(SP(=S)(OC)OC)C(=O)OCC,"сложный эфир, фосфорсодержащая группа",-3.37,ESOL_00354,Malathion,False,1
+CTX_DEFAULT,0,CCOC(=O)CCN(SN(C)C(=O)Oc1cccc2c1OC(C)(C)C2)C(C)C,"сложный эфир, амид, амин, ароматическое кольцо, простой эфир",-4.71,ESOL_00529,Benfuracarb,False,1
+CTX_DEFAULT,0,CCOC(=O)N(C)C(=O)CSP(=S)(OCC)OCC,"сложный эфир, амид, фосфорсодержащая группа",-2.518,ESOL_00956,Mecarbam,False,1
+CTX_DEFAULT,0,CCOC(=O)NCCOc1ccc(Oc2ccccc2)cc1,"сложный эфир, амид, ароматическое кольцо, простой эфир",-4.7,ESOL_00517,Fenoxycarb,False,1
+CTX_DEFAULT,1,CCOC(=O)Nc1cccc(OC(=O)Nc2ccccc2)c1,"сложный эфир, амид, ароматическое кольцо",,ESOL_01110,Desmedipham,False,1
+CTX_DEFAULT,12,CCOC(=O)c1ccc(N)cc1,"сложный эфир, амин, ароматическое кольцо",-2.616,ESOL_00246,Benzocaine,False,1
+CTX_DEFAULT,16,CCOC(=O)c1ccc(O)cc1,"сложный эфир, фенол, ароматическое кольцо",-2.35,ESOL_00715,Ethyl-p-hydroxybenzoate ,False,1
+CTX_DEFAULT,51,CCOC(=O)c1ccccc1,"сложный эфир, ароматическое кольцо",-2.32,ESOL_00814,Ethyl benzoate ,False,1
+CTX_DEFAULT,4,CCOC(=O)c1ccccc1C(=O)OCC,"сложный эфир, ароматическое кольцо",-2.35,ESOL_01072,Diethyl phthalate ,False,1
+CTX_DEFAULT,0,CCOC(=O)c1ccccc1S(=O)(=O)NN(C=O)c1nc(Cl)cc(OC)n1,"сложный эфир, амид, галоген, ароматическое кольцо, простой эфир, альдегид, сульфонамид, гетероароматический цикл",-4.5760000000000005,ESOL_00294,Chlorimuron-ethyl (ph 7),False,1
+CTX_DEFAULT,0,CCOC(=O)c1cncn1C(C)c1ccccc1,"сложный эфир, ароматическое кольцо, гетероароматический цикл",-4.735,ESOL_00456,Etomidate,False,1
+CTX_DEFAULT,24,CCOC(C)=O,сложный эфир,,ESOL_00210,Ethyl acetate,False,1
+CTX_DEFAULT,1,CCOC(C)OCC,простой эфир,-0.43,ESOL_00651,"1,1-Diethoxyethane ",False,1
+CTX_DEFAULT,13,CCOC(N)=O,"сложный эфир, амид",0.85,ESOL_00253,O-Ethyl carbamate,False,1
+CTX_DEFAULT,0,CCOC1Oc2ccc(OS(C)(=O)=O)cc2C1(C)C,"ароматическое кольцо, простой эфир",-3.42,ESOL_00337,ethofumesate,False,1
+CTX_DEFAULT,16,CCOC=O,"сложный эфир, альдегид",,ESOL_01000,Ethyl formate,False,1
+CTX_DEFAULT,8,CCOCC,простой эфир,-0.09,ESOL_00831,Diethyl ether ,False,1
+CTX_DEFAULT,2,CCOCCOCC,простой эфир,-0.77,ESOL_00566,"1,2-Diethoxyethane ",False,1
+CTX_DEFAULT,0,CCOP(=O)(OCC)OCC,фосфорсодержащая группа,0.43,ESOL_00796,Triethyl phosphate,False,1
+CTX_DEFAULT,5,CCOP(=S)(CC)Oc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",-5.752000000000001,ESOL_00184,Trichloronate,False,1
+CTX_DEFAULT,0,CCOP(=S)(NC(C)C)Oc1ccccc1C(=O)OC(C)C,"сложный эфир, амин, ароматическое кольцо, фосфорсодержащая группа",-4.194,ESOL_00305,Isofenphos,False,1
+CTX_DEFAULT,3,CCOP(=S)(OCC)N1C(=O)c2ccccc2C1=O,"амид, ароматическое кольцо, фосфорсодержащая группа",-3.35,ESOL_01085,Ditalimfos,False,1
+CTX_DEFAULT,0,CCOP(=S)(OCC)ON=C(C#N)c1ccccc1,"нитрил, ароматическое кольцо, фосфорсодержащая группа",-4.862,ESOL_00203,Phoxim,False,1
+CTX_DEFAULT,1,CCOP(=S)(OCC)Oc1cc(C)nc(C(C)C)n1,"ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",-3.64,ESOL_00018,Diazinon,False,1
+CTX_DEFAULT,4,CCOP(=S)(OCC)Oc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",-4.66,ESOL_00933,Parathion,False,1
+CTX_DEFAULT,1,CCOP(=S)(OCC)Oc1ccc([S+](C)[O-])cc1,"ароматическое кольцо, фосфорсодержащая группа",-2.3,ESOL_00748,fensulfothion,False,1
+CTX_DEFAULT,0,CCOP(=S)(OCC)Oc1ccc2oc(=O)c(Cl)c(C)c2c1,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",-5.382000000000001,ESOL_00849,Coumaphos,False,1
+CTX_DEFAULT,0,CCOP(=S)(OCC)Oc1nc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",-5.67,ESOL_00681,chlorpyrifos,False,1
+CTX_DEFAULT,1,CCOP(=S)(OCC)Oc1nc(Cl)n(C(C)C)n1,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",-3.658,ESOL_00226,Isazofos,False,1
+CTX_DEFAULT,1,CCOP(=S)(OCC)SC(CCl)N1C(=O)c2ccccc2C1=O,"амид, галоген, ароматическое кольцо, фосфорсодержащая группа",,"ESOL_00260, ESOL_00500","Dialifor, Dialifos",False,2
+CTX_DEFAULT,5,CCOP(=S)(OCC)SCCSCC,"сульфид, фосфорсодержащая группа",,ESOL_00960,Disulfoton,False,1
+CTX_DEFAULT,4,CCOP(=S)(OCC)SCSC(C)(C)C,"сульфид, фосфорсодержащая группа",-4.755,ESOL_00031,Terbufos,False,1
+CTX_DEFAULT,4,CCOP(=S)(OCC)SCSCC,"сульфид, фосфорсодержащая группа",-4.11,ESOL_00022,Phorate,False,1
+CTX_DEFAULT,4,CCOP(=S)(OCC)SCSP(=S)(OCC)OCC,фосфорсодержащая группа,,ESOL_00700,Ethion,False,1
+CTX_DEFAULT,4,CCOP(=S)(OCC)SCSc1ccc(Cl)cc1,"галоген, ароматическое кольцо, сульфид, фосфорсодержащая группа",-5.736000000000001,ESOL_00218,Carbophenthion,False,1
+CTX_DEFAULT,0,CCOP(=S)(OCC)SCn1c(=O)oc2cc(Cl)ccc21,"галоген, ароматическое кольцо, фосфорсодержащая группа, гетероароматический цикл",-5.233,ESOL_00486,Phosalone,False,1
+CTX_DEFAULT,0,CCOc1ccc(C(C)(C)COCc2cccc(Oc3ccccc3)c2)cc1,"ароматическое кольцо, простой эфир",-8.6,ESOL_00181,Etofenprox,False,1
+CTX_DEFAULT,8,CCOc1ccc(NC(C)=O)cc1,"амид, ароматическое кольцо, простой эфир",-2.35,ESOL_00023,Phenacetin,False,1
+CTX_DEFAULT,2,CCOc1ccc(NC(N)=O)cc1,"амид, ароматическое кольцо, простой эфир",-2.17,ESOL_00311,Dulcin,False,1
+CTX_DEFAULT,0,CCOc1ccc2nc(S(N)(=O)=O)sc2c1,"ароматическое кольцо, простой эфир, сульфонамид, гетероароматический цикл",-3.81,ESOL_00401,Ethoxyzolamide,False,1
+CTX_DEFAULT,49,CCOc1ccccc1,"ароматическое кольцо, простой эфир",-2.33,ESOL_00737,Phenetole,False,1
+CTX_DEFAULT,18,CCS,тиол,-0.6,ESOL_00277,Ethanethiol,False,1
+CTX_DEFAULT,0,CCSC(=O)N(CC(C)C)CC(C)C,"амид, сульфид",-3.68,ESOL_00617,Butylate,False,1
+CTX_DEFAULT,0,CCSC(=O)N(CC)C1CCCCC1,"амид, сульфид",,ESOL_00270,cycloate,False,1
+CTX_DEFAULT,2,CCSCC,сульфид,-1.34,ESOL_00436,Diethyl sulfide,False,1
+CTX_DEFAULT,2,CCSCCSP(=S)(OC)OC,"сульфид, фосфорсодержащая группа",-3.091,ESOL_01125,Thiometon,False,1
+CTX_DEFAULT,4,CCSCc1ccccc1OC(=O)NC,"сложный эфир, амид, ароматическое кольцо, сульфид",-2.09,ESOL_00132,ethiofencarb,False,1
+CTX_DEFAULT,2,CCSSCC,дисульфид,-2.42,ESOL_00565,Diethyldisulfide,False,1
+CTX_DEFAULT,3,CC[N+](=O)[O-],нитрогруппа,-0.22,ESOL_00168,Nitroethane,False,1
+CTX_DEFAULT,12,CCc1ccc(C)cc1,ароматическое кольцо,-3.11,ESOL_00697,4-Ethyltoluene,False,1
+CTX_DEFAULT,2,CCc1ccc(CC)cc1,ароматическое кольцо,,ESOL_00030,"1,4-Diethylbenzene ",False,1
+CTX_DEFAULT,6,CCc1ccc2ccccc2c1,ароматическое кольцо,-4.29,ESOL_00584,2-Ethylnaphthalene,False,1
+CTX_DEFAULT,1,CCc1cccc(C)c1N(C(=O)CCl)C(C)COC,"амид, галоген, ароматическое кольцо, простой эфир",,ESOL_00480,Metolachlor,False,1
+CTX_DEFAULT,2,CCc1cccc(CC)c1N(COC)C(=O)CCl,"амид, галоген, ароматическое кольцо, простой эфир",-3.26,ESOL_00362,alachlor,False,1
+CTX_DEFAULT,10,CCc1cccc2ccccc12,ароматическое кольцо,-4.17,ESOL_00104,1-Ethylnaphthalene ,False,1
+CTX_DEFAULT,51,CCc1ccccc1,ароматическое кольцо,-2.77,ESOL_00897,Ethylbenzene,False,1
+CTX_DEFAULT,10,CCc1ccccc1C,ароматическое кольцо,-3.21,ESOL_00283,2-Ethyltoluene,False,1
+CTX_DEFAULT,2,CCc1ccccc1CC,ароматическое кольцо,-3.28,ESOL_00084,"1,2-Diethylbenzene",False,1
+CTX_DEFAULT,2,CCc1ccccn1,"ароматическое кольцо, гетероароматический цикл",0.51,ESOL_00868,2-Ethyl pyridine,False,1
+CTX_DEFAULT,3,CI,галоген,-1.0,ESOL_00173,Iodomethane,False,1
+CTX_DEFAULT,0,CN(C(=O)COc1nc2ccccc2s1)c1ccccc1,"амид, ароматическое кольцо, простой эфир, гетероароматический цикл",-4.873,ESOL_00398,Mefenacet,False,1
+CTX_DEFAULT,0,CN(C(=O)NC(C)(C)c1ccccc1)c1ccccc1,"амид, ароматическое кольцо",-3.35,ESOL_00394,Methyldymron,False,1
+CTX_DEFAULT,5,CN(C)C(=O)C(c1ccccc1)c1ccccc1,"амид, ароматическое кольцо",-2.98,ESOL_00721,diphenamid,False,1
+CTX_DEFAULT,1,CN(C)C(=O)N(C)C,амид,0.94,ESOL_01082,tetramethylurea,False,1
+CTX_DEFAULT,0,CN(C)C(=O)NC1CC2CC1C1CCCC21,амид,-3.1710000000000003,ESOL_00708,Norea,False,1
+CTX_DEFAULT,2,CN(C)C(=O)NC1CCCCCCC1,амид,-2.218,ESOL_00987,Cycluron,False,1
+CTX_DEFAULT,0,CN(C)C(=O)Nc1ccc(-n2nc(C(C)(C)C)oc2=O)c(Cl)c1,"амид, галоген, ароматическое кольцо, гетероароматический цикл",,ESOL_00360,Dimefuron,False,1
+CTX_DEFAULT,14,CN(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",-3.8,ESOL_00731,Diuron,False,1
+CTX_DEFAULT,20,CN(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",-2.89,ESOL_00264,Monuron,False,1
+CTX_DEFAULT,5,CN(C)C(=O)Nc1ccc(Oc2ccc(Cl)cc2)cc1,"амид, галоген, ароматическое кольцо, простой эфир",-4.89,ESOL_01021,Chloroxuron,False,1
+CTX_DEFAULT,3,CN(C)C(=O)Nc1cccc(C(F)(F)F)c1,"амид, галоген, ароматическое кольцо",-3.43,ESOL_00338,Fluometuron,False,1
+CTX_DEFAULT,2,CN(C)C(=O)Nc1cccc(OC(=O)NC(C)(C)C)c1,"сложный эфир, амид, ароматическое кольцо",-2.93,ESOL_00597,karbutilate,False,1
+CTX_DEFAULT,60,CN(C)C(=O)Nc1ccccc1,"амид, ароматическое кольцо",-1.6,ESOL_00348,Fenuron,False,1
+CTX_DEFAULT,1,CN(C)C(=O)OC1=CC(=O)CC(C)(C)C1,"сложный эфир, амид, кетон, алкен",-0.85,ESOL_00829,dimetan,False,1
+CTX_DEFAULT,2,CN(C)C(=O)SCCCCOc1ccccc1,"амид, ароматическое кольцо, простой эфир, сульфид",-3.927,ESOL_00037,Fenothiocarb,False,1
+CTX_DEFAULT,0,CN(C)C(=S)SSC(=S)N(C)C,"амин, дисульфид",,ESOL_01060,Thiram,False,1
+CTX_DEFAULT,45,CN(C)c1ccccc1,"амин, ароматическое кольцо",-1.92,ESOL_01001,"N,N-Dimethylaniline",False,1
+CTX_DEFAULT,1,CN(C)c1nc(N(C)C)nc(N(C)C)n1,"амин, ароматическое кольцо, гетероароматический цикл",-3.364,ESOL_00872,Altretamine,False,1
+CTX_DEFAULT,3,CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc21,"амид, галоген, ароматическое кольцо",-3.754,ESOL_00746,Diazepam,False,1
+CTX_DEFAULT,3,CN1C(=O)CN=C(c2ccccc2)c2cc([N+](=O)[O-])ccc21,"амид, ароматическое кольцо, нитрогруппа",-3.796,ESOL_00493,Nimetazepam,False,1
+CTX_DEFAULT,2,CN1C(=O)c2cccnc2Oc2ccccc21,"амид, ароматическое кольцо, простой эфир, гетероароматический цикл",,ESOL_00530,RTI 10,False,1
+CTX_DEFAULT,0,CN1C(C(=O)Nc2ccccn2)=C(O)c2ccccc2S1(=O)=O,"амид, ароматическое кольцо, алкен, сульфонамид, гетероароматический цикл",-4.16,ESOL_00592,piroxicam,False,1
+CTX_DEFAULT,0,CN1CC(O)N(c2nnc(C(C)(C)C)s2)C1=O,"амид, спирт, ароматическое кольцо, гетероароматический цикл",,ESOL_00370,Buthidazole,False,1
+CTX_DEFAULT,0,CNC(=O)C(C)SCCSP(=O)(OC)OC,"амид, сульфид, фосфорсодержащая группа",1.144,ESOL_01064,vamidothion,False,1
+CTX_DEFAULT,1,CNC(=O)C=C(C)OP(=O)(OC)OC,"амид, алкен, фосфорсодержащая группа",0.6509999999999999,ESOL_00804,Azodrin,False,1
+CTX_DEFAULT,0,CNC(=O)ON=C(CSC)C(C)(C)C,"амид, сульфид",-1.62,ESOL_01092,thiofanox,False,1
+CTX_DEFAULT,0,CNC(=O)ON=C(SC)C(=O)N(C)C,"амид, сульфид",0.106,ESOL_01124,Oxamyl,False,1
+CTX_DEFAULT,0,CNC(=O)Oc1cc(C(C)(C)C)cc(C(C)(C)C)c1,"сложный эфир, амид, ароматическое кольцо",-4.24,ESOL_01094,butacarb,False,1
+CTX_DEFAULT,3,CNC(=O)Oc1cc(C)cc(C)c1,"сложный эфир, амид, ароматическое кольцо",-2.5810000000000004,ESOL_01045,XMC,False,1
+CTX_DEFAULT,1,CNC(=O)Oc1ccc(N(C)C)c(C)c1,"сложный эфир, амид, амин, ароматическое кольцо",-2.36,ESOL_00392,Aminocarb,False,1
+CTX_DEFAULT,2,CNC(=O)Oc1cccc(N=CN(C)C)c1,"сложный эфир, амид, амин, ароматическое кольцо",-2.34,ESOL_00223,Formetanate,False,1
+CTX_DEFAULT,0,CNC(=O)Oc1cccc2c1OC(C)(C)C2,"сложный эфир, амид, ароматическое кольцо, простой эфир",-2.8,ESOL_00468,Carbofuran,False,1
+CTX_DEFAULT,12,CNC(=O)Oc1cccc2ccccc12,"сложный эфир, амид, ароматическое кольцо",-3.224,ESOL_00952,Carbaryl,False,1
+CTX_DEFAULT,52,CNC(=O)Oc1ccccc1,"сложный эфир, амид, ароматическое кольцо",-1.803,ESOL_00387,Metolcarb,False,1
+CTX_DEFAULT,7,CNC(=O)Oc1ccccc1C(C)C,"сложный эфир, амид, ароматическое кольцо",-2.863,ESOL_01013,Isoprocarb,False,1
+CTX_DEFAULT,4,CNC(=O)Oc1ccccc1C1OCCO1,"сложный эфир, амид, ароматическое кольцо, простой эфир",-1.57,ESOL_00514,Dioxacarb,False,1
+CTX_DEFAULT,4,CNC(=O)Oc1ccccc1OC(C)C,"сложный эфир, амид, ароматическое кольцо, простой эфир",-2.05,ESOL_00192,Propoxur,False,1
+CTX_DEFAULT,0,CNN,амин,1.34,ESOL_00201,Methyl hydrazine,False,1
+CTX_DEFAULT,47,CNc1ccccc1,"амин, ароматическое кольцо",-1.28,ESOL_00881,N-Methylaniline ,False,1
+CTX_DEFAULT,0,CNc1cnn(-c2cccc(C(F)(F)F)c2)c(=O)c1Cl,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-4.046,ESOL_00243,norflurazon,False,1
+CTX_DEFAULT,3,CO,спирт,1.57,ESOL_00146,Methanol,False,1
+CTX_DEFAULT,0,COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-],"сложный эфир, амин, ароматическое кольцо, нитрогруппа, алкен",-4.76,ESOL_00048,nifedipine,False,1
+CTX_DEFAULT,1,COC(=O)Nc1cccc(OC(=O)Nc2cccc(C)c2)c1,"сложный эфир, амид, ароматическое кольцо",-4.805,ESOL_00032,Phenmedipham,False,1
+CTX_DEFAULT,0,COC(=O)Nc1nc2ccc(C(=O)c3ccccc3)cc2[nH]1,"сложный эфир, амид, ароматическое кольцо, кетон, гетероароматический цикл",-3.88,ESOL_00949,Mebendazole,False,1
+CTX_DEFAULT,0,COC(=O)c1cc(O)c(O)c(O)c1,"сложный эфир, фенол, ароматическое кольцо",-1.24,ESOL_00658,methyl gallate,False,1
+CTX_DEFAULT,13,COC(=O)c1ccc(O)cc1,"сложный эфир, фенол, ароматическое кольцо",-1.827,ESOL_00534,Methylparaben,False,1
+CTX_DEFAULT,50,COC(=O)c1ccccc1,"сложный эфир, ароматическое кольцо",-1.85,ESOL_00726,Methyl benzoate ,False,1
+CTX_DEFAULT,2,COC(=O)c1ccccc1C(=O)OC,"сложный эфир, ароматическое кольцо",-1.66,ESOL_00563,Dimethyl phthalate,False,1
+CTX_DEFAULT,1,COC(=O)c1ccccc1OC1OC(COC2OCC(O)C(O)C2O)C(O)C(O)C1O,"сложный эфир, спирт, ароматическое кольцо, простой эфир",,ESOL_01050,Monotropitoside,False,1
+CTX_DEFAULT,3,COC(=O)c1cccnc1,"сложный эфир, ароматическое кольцо, гетероароматический цикл",,ESOL_00860,methyl nicotinate,False,1
+CTX_DEFAULT,9,COC(C)(C)C,простой эфир,-0.24,ESOL_00314,Methyl t-butyl ether ,False,1
+CTX_DEFAULT,0,COC(C)(C)CCCC(C)CC=CC(C)=CC(=O)OC(C)C,"сложный эфир, простой эфир, алкен",-5.19,ESOL_00902,Methoprene,False,1
+CTX_DEFAULT,17,COC(C)=O,сложный эфир,0.46,ESOL_00919,Methyl acetate,False,1
+CTX_DEFAULT,0,COC1=C(OC)C2C(=O)OCC2C=C1,"сложный эфир, простой эфир, алкен",-1.899,ESOL_00678,meconin,False,1
+CTX_DEFAULT,0,COC1=CC(=O)CC(C)C12Oc1c(Cl)c(OC)cc(OC)c1C2=O,"галоген, ароматическое кольцо, простой эфир, кетон, алкен",-3.2460000000000004,ESOL_01061,Griseofulvin,False,1
+CTX_DEFAULT,0,COC1=CC2OC3C=CC(O)=CC3C(=O)C2C(O)=C1,"простой эфир, кетон, алкен",-2.943,ESOL_01037,gentisin,False,1
+CTX_DEFAULT,14,COC=O,"сложный эфир, альдегид",0.58,ESOL_00105,Methyl formate,False,1
+CTX_DEFAULT,0,COCC(=O)N(c1c(C)cccc1C)C(C)C(=O)OC,"сложный эфир, амид, ароматическое кольцо, простой эфир",-1.601,ESOL_00191,metalaxyl,False,1
+CTX_DEFAULT,3,COCCCNc1nc(NC(C)C)nc(SC)n1,"амин, ароматическое кольцо, простой эфир, сульфид, гетероароматический цикл",-2.928,ESOL_00707,Methoproptryne,False,1
+CTX_DEFAULT,2,COCOC,простой эфир,,ESOL_00840,Dimethoxymethane,False,1
+CTX_DEFAULT,6,CON(C)C(=O)Nc1ccc(Br)c(Cl)c1,"амид, галоген, ароматическое кольцо",-3.924,ESOL_00357,Chlorbromuron,False,1
+CTX_DEFAULT,14,CON(C)C(=O)Nc1ccc(Cl)c(Cl)c1,"амид, галоген, ароматическое кольцо",-3.592,ESOL_00408,Linuron,False,1
+CTX_DEFAULT,18,CON(C)C(=O)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",-2.57,ESOL_00827,Monolinuron,False,1
+CTX_DEFAULT,0,COP(=O)(NC(C)=O)SC,"амид, фосфорсодержащая группа",0.54,ESOL_00758,Acephate,False,1
+CTX_DEFAULT,0,COP(=O)(OC)C(O)C(Cl)(Cl)Cl,"спирт, галоген, фосфорсодержащая группа",-0.22,ESOL_00485,Trichlorfon,False,1
+CTX_DEFAULT,0,COP(=O)(OC)OC(=CCl)c1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, алкен, фосфорсодержащая группа",-4.522,ESOL_01127,Stirofos,False,1
+CTX_DEFAULT,1,COP(=O)(OC)OC(Br)C(Cl)(Cl)Br,"галоген, фосфорсодержащая группа",-2.28,ESOL_00869,Naled,False,1
+CTX_DEFAULT,3,COP(=S)(OC)Oc1cc(Cl)c(Br)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",-6.09,ESOL_01017,Bromophos,False,1
+CTX_DEFAULT,8,COP(=S)(OC)Oc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",-5.72,ESOL_00646,Ronnel,False,1
+CTX_DEFAULT,3,COP(=S)(OC)Oc1cc(Cl)c(I)cc1Cl,"галоген, ароматическое кольцо, фосфорсодержащая группа",-6.62,ESOL_00158,Iodofenphos,False,1
+CTX_DEFAULT,1,COP(=S)(OC)Oc1ccc(SC)c(C)c1,"ароматическое кольцо, сульфид, фосфорсодержащая группа",-4.57,ESOL_00229,Fenthion,False,1
+CTX_DEFAULT,0,COP(=S)(OC)Oc1ccc(Sc2ccc(OP(=S)(OC)OC)cc2)cc1,"ароматическое кольцо, сульфид, фосфорсодержащая группа",-6.237,ESOL_01116,Abate,False,1
+CTX_DEFAULT,3,COP(=S)(OC)Oc1ccc([N+](=O)[O-])c(C)c1,"ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",-4.04,ESOL_00274,Fenitrothion,False,1
+CTX_DEFAULT,6,COP(=S)(OC)Oc1ccc([N+](=O)[O-])cc1Cl,"галоген, ароматическое кольцо, нитрогруппа, фосфорсодержащая группа",-4.31,ESOL_00473,Dicapthon,False,1
+CTX_DEFAULT,1,COP(=S)(OC)SCC(=O)N(C)C=O,"амид, альдегид, фосфорсодержащая группа",,ESOL_00080,Formothion,False,1
+CTX_DEFAULT,0,COP(=S)(OC)SCC(=O)N(c1ccc(Cl)cc1)C(C)C,"амид, галоген, ароматическое кольцо, фосфорсодержащая группа",-4.432,ESOL_00117,Anilofos,False,1
+CTX_DEFAULT,2,COc1c(O)c(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо, простой эфир",-4.02,ESOL_00291,tetrachloroguaiacol,False,1
+CTX_DEFAULT,0,COc1c2occc2c(OC)c2c(=O)cc(C)oc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",-3.0210000000000004,ESOL_00778,Khellin,False,1
+CTX_DEFAULT,0,COc1c2occc2cc2ccc(=O)oc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",-3.664,ESOL_00604,Methoxsalen,False,1
+CTX_DEFAULT,0,COc1cc(C2c3cc4c(cc3C(OC3OC5COC(C)OC5C(O)C3O)C3COC(=O)C23)OCO4)cc(OC)c1O,"сложный эфир, спирт, фенол, ароматическое кольцо, простой эфир",-3.571,ESOL_00219,"Etoposide (148-167,25mg/ml)",False,1
+CTX_DEFAULT,0,COc1cc2c(N)nc(N3CCN(C(=O)OCC(C)(C)O)CC3)nc2c(OC)c1OC,"сложный эфир, амид, амин, спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",-3.638,ESOL_00754,Trimazosin,False,1
+CTX_DEFAULT,0,COc1ccc(C(O)(c2cncnc2)C2CC2)cc1,"спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",,ESOL_00320,Ancymidol,False,1
+CTX_DEFAULT,1,COc1ccc(C(c2ccc(OC)cc2)C(Cl)(Cl)Cl)cc1,"галоген, ароматическое кольцо, простой эфир",-6.89,ESOL_00261,Methoxychlor,False,1
+CTX_DEFAULT,7,COc1ccc(C=O)cc1,"ароматическое кольцо, простой эфир, альдегид",-1.49,ESOL_00912,p-Methoxybenzaldehyde,False,1
+CTX_DEFAULT,18,COc1ccc(Cl)cc1,"галоген, ароматическое кольцо, простой эфир",-2.78,ESOL_00271,4-Chloroanisole,False,1
+CTX_DEFAULT,6,COc1ccc(NC(=O)N(C)C)cc1Cl,"амид, галоген, ароматическое кольцо, простой эфир",-2.564,ESOL_00837,Metoxuron,False,1
+CTX_DEFAULT,1,COc1ccc(Oc2ccc(NC(=O)N(C)C)cc2)cc1,"амид, ароматическое кольцо, простой эфир",-4.16,ESOL_00696,Difenoxuron,False,1
+CTX_DEFAULT,14,COc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, простой эфир, нитрогруппа",-2.41,ESOL_00295,p-Nitroanisole,False,1
+CTX_DEFAULT,0,COc1ccc2ccc(=O)oc2c1CC=C(C)C,"ароматическое кольцо, простой эфир, алкен, гетероароматический цикл",-4.314,ESOL_00812,osthole,False,1
+CTX_DEFAULT,10,COc1cccc(Cl)c1,"галоген, ароматическое кольцо, простой эфир",-2.78,ESOL_00573,3-Chloroanisole,False,1
+CTX_DEFAULT,55,COc1ccccc1,"ароматическое кольцо, простой эфир",-1.85,ESOL_00693,Anisole,False,1
+CTX_DEFAULT,15,COc1ccccc1Cl,"галоген, ароматическое кольцо, простой эфир",-2.46,ESOL_01016,2-Chloroanisole,False,1
+CTX_DEFAULT,12,COc1ccccc1O,"фенол, ароматическое кольцо, простой эфир",-1.96,"ESOL_00680, ESOL_01069","Guaiacol, o-Methoxyphenol",False,2
+CTX_DEFAULT,1,COc1ccccc1OCC(O)COC(N)=O,"сложный эфир, амид, спирт, ароматическое кольцо, простой эфир",-0.985,ESOL_00374,Methocarbamol,False,1
+CTX_DEFAULT,9,COc1ccccc1[N+](=O)[O-],"ароматическое кольцо, простой эфир, нитрогруппа",-1.96,ESOL_00673,o-Nitroanisole,False,1
+CTX_DEFAULT,3,COc1cnc2cncnc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",-0.91,ESOL_00798,7-methoxypteridine,False,1
+CTX_DEFAULT,3,COc1cnc2ncncc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",-1.139,ESOL_00224,6-methoxypteridine,False,1
+CTX_DEFAULT,3,COc1nc(NC(C)C)nc(NC(C)C)n1,"амин, ароматическое кольцо, простой эфир, гетероароматический цикл",-2.478,ESOL_00383,Prometon,False,1
+CTX_DEFAULT,3,COc1ncc2nccnc2n1,"ароматическое кольцо, простой эфир, гетероароматический цикл",-1.11,ESOL_00513,2-methoxypteridine,False,1
+CTX_DEFAULT,2,COc1ncnc2nccnc12,"ароматическое кольцо, простой эфир, гетероароматический цикл",-1.11,ESOL_00507,4-methoxypteridine,False,1
+CTX_DEFAULT,1,CS(=O)(=O)c1ccc(C(O)C(CO)NC(=O)C(Cl)Cl)cc1,"амид, спирт, галоген, ароматическое кольцо",,ESOL_00410,Thiamphenicol,False,1
+CTX_DEFAULT,1,CSC,сульфид,-0.45,ESOL_00251,Dimethyl sulfide,False,1
+CTX_DEFAULT,0,CSC[S+]([O-])CC(CO)NC(=O)C=Cc1c(C)[nH]c(=O)[nH]c1=O,"амид, спирт, ароматическое кольцо, алкен, сульфид, гетероароматический цикл",-1.981,ESOL_00511,"Sparsomycin (3,8mg/ml)",False,1
+CTX_DEFAULT,1,CSSC,дисульфид,-1.44,ESOL_01047,Dimethyldisulfide,False,1
+CTX_DEFAULT,45,CSc1ccccc1,"ароматическое кольцо, сульфид",-2.39,ESOL_00857,thioanisole,False,1
+CTX_DEFAULT,1,CSc1nc(N(C)C)nc(N(C)C)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",-2.676,ESOL_00688,Simetryn,False,1
+CTX_DEFAULT,4,CSc1nc(NC(C)C)nc(NC(C)C)n1,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",-4.1,ESOL_00904,Prometryn,False,1
+CTX_DEFAULT,0,CSc1nnc(C(C)(C)C)c(=O)n1N,"амин, ароматическое кольцо, сульфид, гетероароматический цикл",,ESOL_00160,Metribuzin,False,1
+CTX_DEFAULT,3,C[N+](=O)[O-],нитрогруппа,,ESOL_00940,Nitromethane,False,1
+CTX_DEFAULT,0,Cc1[nH]c(=O)n(C(C)(C)C)c(=O)c1Cl,"галоген, ароматическое кольцо, гетероароматический цикл",-2.484,ESOL_00739,Terbacil,False,1
+CTX_DEFAULT,1,Cc1c(C)c(C)c(C)c(C)c1C,ароматическое кольцо,,ESOL_00930,Hexamethylbenzene,False,1
+CTX_DEFAULT,5,Cc1c(C)c2c3ccccc3ccc2c2ccccc12,ароматическое кольцо,,ESOL_00850,"5,6-Dimethylchrysene",False,1
+CTX_DEFAULT,0,Cc1c(F)c(F)c(COC(=O)C2C(C=C(Cl)C(F)(F)F)C2(C)C)c(F)c1F,"сложный эфир, галоген, ароматическое кольцо, алкен",-7.321000000000001,ESOL_00479,Tetrafluthrin,False,1
+CTX_DEFAULT,2,Cc1c(N(C)C)c(=O)n(-c2ccccc2)n1C,"амин, ароматическое кольцо, гетероароматический цикл",-0.364,ESOL_00991,aminopyrine,False,1
+CTX_DEFAULT,2,Cc1c(N)c(=O)n(-c2ccccc2)n1C,"амин, ароматическое кольцо, гетероароматический цикл",-0.624,ESOL_00546,ampyrone,False,1
+CTX_DEFAULT,4,Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",-3.22,ESOL_00329,"2,4,6-Trinitrotoluene",False,1
+CTX_DEFAULT,5,Cc1c([N+](=O)[O-])cccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",-3.0,ESOL_00419,"2,6-Dinitrotoluene",False,1
+CTX_DEFAULT,5,Cc1c2ccccc2c(C)c2c1ccc1ccccc12,ароматическое кольцо,-7.02,ESOL_00259,"7,12-Dimethylbenz(a)anthracene",False,1
+CTX_DEFAULT,5,Cc1c2ccccc2c(C)c2ccccc12,ароматическое кольцо,-6.57,ESOL_00358,"9,10-Dimethylanthracene",False,1
+CTX_DEFAULT,11,Cc1c2ccccc2cc2ccccc12,ароматическое кольцо,-5.89,ESOL_00682,9-Methylanthracene,False,1
+CTX_DEFAULT,2,Cc1c[nH]c(=O)[nH]c1=O,"ароматическое кольцо, гетероароматический цикл",-1.506,ESOL_00107,thymine,False,1
+CTX_DEFAULT,2,Cc1c[nH]c(=O)nc1N,"амин, ароматическое кольцо, гетероароматический цикл",-1.4580000000000002,ESOL_00585,5-methylcytosine,False,1
+CTX_DEFAULT,1,Cc1c[nH]c2ccccc12,"ароматическое кольцо, гетероароматический цикл",-2.42,ESOL_00512,3-methylindole,False,1
+CTX_DEFAULT,0,Cc1cc(=O)[nH]c(=S)[nH]1,"ароматическое кольцо, гетероароматический цикл",-2.436,ESOL_00647,methylthiouracil,False,1
+CTX_DEFAULT,2,Cc1cc(=O)n(-c2ccccc2)n1C,"ароматическое кольцо, гетероароматический цикл",0.715,ESOL_00683,Antipyrene,False,1
+CTX_DEFAULT,0,Cc1cc(C(=O)NNCc2ccccc2)no1,"амид, амин, ароматическое кольцо, гетероароматический цикл",-2.461,ESOL_01107,Isocarboxazid,False,1
+CTX_DEFAULT,2,Cc1cc(C)c(C)c(C)c1C,ароматическое кольцо,-4.0,ESOL_00212,Pentamethylbenzene,False,1
+CTX_DEFAULT,2,Cc1cc(C)c(C)cc1C,ароматическое кольцо,-4.59,ESOL_01083,"1,2,4,5-Tetramethylbenzene",False,1
+CTX_DEFAULT,3,Cc1cc(C)c(O)c(C)c1,"фенол, ароматическое кольцо",-2.05,ESOL_00834,"2,4,6-Trimethylphenol",False,1
+CTX_DEFAULT,5,Cc1cc(C)c2ccccc2c1,ароматическое кольцо,-4.29,ESOL_00094,"1,3-Dimethylnaphthalene",False,1
+CTX_DEFAULT,4,Cc1cc(C)cc(C)c1,ароматическое кольцо,-3.4,ESOL_00967,"1,3,5-Trimethylbenzene ",False,1
+CTX_DEFAULT,4,Cc1cc(C)cc(O)c1,"фенол, ароматическое кольцо",-1.4,ESOL_00876,"3,5-Dimethylphenol",False,1
+CTX_DEFAULT,0,Cc1cc(Cl)ccc1N=CN(C)C,"амин, галоген, ароматическое кольцо",-2.86,ESOL_00433,chlordimeform,False,1
+CTX_DEFAULT,0,Cc1cc(OC(=O)N(C)C)n(-c2ccccc2)n1,"сложный эфир, амид, ароматическое кольцо, гетероароматический цикл",-2.09,ESOL_00279,Pyrolan,False,1
+CTX_DEFAULT,0,Cc1cc(S(=O)(=O)c2ccccc2)ccc1NS(=O)(=O)C(F)(F)F,"галоген, ароматическое кольцо, сульфонамид",-3.8,ESOL_00582,Perfluidone,False,1
+CTX_DEFAULT,3,Cc1cc([N+](=O)[O-])cc([N+](=O)[O-])c1O,"фенол, ароматическое кольцо, нитрогруппа",-1.456,ESOL_00884,DNOC,False,1
+CTX_DEFAULT,10,Cc1cc2c3ccccc3ccc2c2ccccc12,ароматическое кольцо,-6.57,ESOL_00058,6-Methylchrysene,False,1
+CTX_DEFAULT,12,Cc1cc2ccccc2c2ccc3ccccc3c12,ароматическое кольцо,-6.59,ESOL_00736,5-Methylchrysene,False,1
+CTX_DEFAULT,3,Cc1cc2ccccc2cc1C,ароматическое кольцо,-4.72,ESOL_00906,"2,3-Dimethylnaphthalene",False,1
+CTX_DEFAULT,0,Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(CC(O)C(O)C(O)CO)c2cc1C,"спирт, ароматическое кольцо, гетероароматический цикл",-3.685,ESOL_00588,Riboflavin,False,1
+CTX_DEFAULT,15,Cc1ccc(-c2ccccc2)cc1,ароматическое кольцо,-4.62,ESOL_00234,4-Methylbiphenyl,False,1
+CTX_DEFAULT,16,Cc1ccc(Br)cc1,"галоген, ароматическое кольцо",,ESOL_00830,4-Bromotoluene,False,1
+CTX_DEFAULT,4,Cc1ccc(C(C)C)c(O)c1,"фенол, ароматическое кольцо",-2.22,ESOL_00931,Thymol,False,1
+CTX_DEFAULT,14,Cc1ccc(C(C)C)cc1,ароматическое кольцо,-3.77,ESOL_01023,4-Isopropyltoluene,False,1
+CTX_DEFAULT,3,Cc1ccc(C(C)C)cc1O,"фенол, ароматическое кольцо",-2.08,ESOL_00426,Carvacrol,False,1
+CTX_DEFAULT,7,Cc1ccc(C)c(C)c1,ароматическое кольцо,-3.31,ESOL_00763,"1,2,4-Trimethylbenzene",False,1
+CTX_DEFAULT,4,Cc1ccc(C)c2ccccc12,ароматическое кольцо,-4.14,ESOL_00057,"1,4-Dimethylnaphthalene ",False,1
+CTX_DEFAULT,11,Cc1ccc(C)cc1,ароматическое кольцо,-2.77,ESOL_00083,p-Xylene ,False,1
+CTX_DEFAULT,23,Cc1ccc(Cl)cc1,"галоген, ароматическое кольцо",-3.08,ESOL_00159,4-Chlorotoluene,False,1
+CTX_DEFAULT,20,Cc1ccc(N)cc1,"амин, ароматическое кольцо",-1.21,ESOL_00385,p-Methylaniline ,False,1
+CTX_DEFAULT,0,Cc1ccc(N=CN(C)C=Nc2ccc(C)cc2C)c(C)c1,"амин, ароматическое кольцо",-5.47,ESOL_00382,Amitraz,False,1
+CTX_DEFAULT,7,Cc1ccc(NC(=O)N(C)C)cc1Cl,"амид, галоген, ароматическое кольцо",-3.483,ESOL_00407,Chlortoluron,False,1
+CTX_DEFAULT,7,Cc1ccc(O)c(C)c1,"фенол, ароматическое кольцо",-1.19,ESOL_00544,"2,4-Dimethylphenol",False,1
+CTX_DEFAULT,24,Cc1ccc(O)cc1,"фенол, ароматическое кольцо",-0.73,ESOL_00999,p-Cresol,False,1
+CTX_DEFAULT,6,Cc1ccc(O)cc1C,"фенол, ароматическое кольцо",,ESOL_01040,"3,4-Dimethylphenol",False,1
+CTX_DEFAULT,0,Cc1ccc(OP(=O)(Oc2cccc(C)c2)Oc2ccccc2C)cc1,"ароматическое кольцо, фосфорсодержащая группа",-6.01,ESOL_00161,Tricresyl phosphate,False,1
+CTX_DEFAULT,11,Cc1ccc(S(N)(=O)=O)cc1,"ароматическое кольцо, сульфонамид",-1.74,ESOL_00741,p-Toluenesulfonamide ,False,1
+CTX_DEFAULT,19,Cc1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа",-2.49,ESOL_00993,p-Nitrotoluene,False,1
+CTX_DEFAULT,7,Cc1ccc([N+](=O)[O-])cc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",-2.82,ESOL_00221,"2,4-Dinitrotoluene",False,1
+CTX_DEFAULT,1,Cc1ccc2c(c1)C(=O)N(C)c1cc(N)ccc1O2,"амид, амин, ароматическое кольцо, простой эфир",-3.928,ESOL_01104,RTI 11,False,1
+CTX_DEFAULT,1,Cc1ccc2c(c1)Oc1ncc(N)cc1C(=O)N2C,"амид, амин, ароматическое кольцо, простой эфир, гетероароматический цикл",-3.043,ESOL_00164,RTI 3,False,1
+CTX_DEFAULT,2,Cc1ccc2c(ccc3c4c5c(cccc5cc32)CC4)c1,ароматическое кольцо,-7.92,ESOL_00813,3-Methylcholanthrene,False,1
+CTX_DEFAULT,8,Cc1ccc2c(ccc3ccccc32)c1,ароматическое кольцо,-5.84,ESOL_00289,2-Methylphenanthrene,False,1
+CTX_DEFAULT,3,Cc1ccc2cc(C)ccc2c1,ароматическое кольцо,-4.89,ESOL_00616,"2,6-Dimethylnaphthalene ",False,1
+CTX_DEFAULT,7,Cc1ccc2cc3ccccc3cc2c1,ароматическое кольцо,,ESOL_00390,2-Methylanthracene,False,1
+CTX_DEFAULT,1,Cc1ccc2ccc(C)nc2c1,"ароматическое кольцо, гетероароматический цикл",-1.94,ESOL_00049,"2,7-dimethylquinoline",False,1
+CTX_DEFAULT,11,Cc1ccc2ccccc2c1,ароматическое кольцо,-3.77,ESOL_00351,2-Methylnapthalene,False,1
+CTX_DEFAULT,11,Cc1cccc(C)c1,ароматическое кольцо,-2.82,ESOL_00144,m-Xylene ,False,1
+CTX_DEFAULT,4,Cc1cccc(C)c1C,ароматическое кольцо,-3.2,ESOL_00391,"1,2,3-Trimethylbenzene ",False,1
+CTX_DEFAULT,0,Cc1cccc(C)c1NC(=O)c1cc(S(N)(=O)=O)c(Cl)cc1O,"амид, фенол, галоген, ароматическое кольцо, сульфонамид",-3.79,ESOL_00946,Xipamide,False,1
+CTX_DEFAULT,6,Cc1cccc(C)c1O,"фенол, ароматическое кольцо",-1.29,ESOL_00469,"2,6-Dimethylphenol",False,1
+CTX_DEFAULT,0,Cc1cccc(C)n1,"ароматическое кольцо, гетероароматический цикл",0.45,ESOL_00141,"2,6-Dimethylpyridine",False,1
+CTX_DEFAULT,7,Cc1cccc(N)c1,"амин, ароматическое кольцо",-0.85,ESOL_00241,m-Methylaniline,False,1
+CTX_DEFAULT,11,Cc1cccc(O)c1,"фенол, ароматическое кольцо",-0.68,ESOL_00342,3-Methylphenol,False,1
+CTX_DEFAULT,10,Cc1cccc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",-2.44,ESOL_01122,m-Nitrotoluene,False,1
+CTX_DEFAULT,3,Cc1cccc2c(C)cccc12,ароматическое кольцо,-4.678999999999999,ESOL_00632,"1,5-Dimethlnapthalene",False,1
+CTX_DEFAULT,2,Cc1cccc2c1Cc1ccccc1-2,ароматическое кольцо,-5.22,ESOL_00034,1-Methylfluorene,False,1
+CTX_DEFAULT,8,Cc1cccc2c1ccc1ccccc12,ароматическое кольцо,-5.85,ESOL_01054,1-Methylphenanthrene,False,1
+CTX_DEFAULT,13,Cc1cccc2ccccc12,ароматическое кольцо,-3.7,ESOL_00606,1-Methylnaphthalene,False,1
+CTX_DEFAULT,0,Cc1cccc2sc3nncn3c12,"ароматическое кольцо, гетероароматический цикл",-2.07,ESOL_00977,Tricyclazole,False,1
+CTX_DEFAULT,69,Cc1ccccc1,ароматическое кольцо,-2.21,ESOL_01057,Toluene ,False,1
+CTX_DEFAULT,0,Cc1ccccc1-n1c(C)nc2ccccc2c1=O,"ароматическое кольцо, гетероароматический цикл",-2.925,ESOL_00182,Methaqualone,False,1
+CTX_DEFAULT,12,Cc1ccccc1Br,"галоген, ароматическое кольцо",-2.23,ESOL_00252,2-Bromotoluene,False,1
+CTX_DEFAULT,12,Cc1ccccc1C,ароматическое кольцо,-2.8,ESOL_00841,o-Xylene ,False,1
+CTX_DEFAULT,10,Cc1ccccc1C(C)C,ароматическое кольцо,-3.76,ESOL_00333,2-Isopropyltoluene,False,1
+CTX_DEFAULT,21,Cc1ccccc1Cl,"галоген, ароматическое кольцо",-3.52,ESOL_00198,2-Chlorotoluene,False,1
+CTX_DEFAULT,12,Cc1ccccc1N,"амин, ароматическое кольцо",-2.21,ESOL_00595,o-Toluidine,False,1
+CTX_DEFAULT,0,Cc1ccccc1N1C(=O)c2cc(S(N)(=O)=O)c(Cl)cc2NC1C,"амид, амин, галоген, ароматическое кольцо, сульфонамид",-3.78,ESOL_00373,Metolazone,False,1
+CTX_DEFAULT,18,Cc1ccccc1O,"фенол, ароматическое кольцо",-0.62,ESOL_00055,2-Methylphenol,False,1
+CTX_DEFAULT,17,Cc1ccccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",-2.33,ESOL_00281,o-Nitrotoluene,False,1
+CTX_DEFAULT,0,Cc1cccnc1C,"ароматическое кольцо, гетероароматический цикл",0.38,ESOL_00216,"2,3-Dimethylpyridine",False,1
+CTX_DEFAULT,0,Cc1ccnc(C)c1,"ароматическое кольцо, гетероароматический цикл",0.38,ESOL_00612,"2,4-Dimethylpyridine",False,1
+CTX_DEFAULT,0,Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1,"амид, амин, ароматическое кольцо, гетероароматический цикл",-3.19,ESOL_00225,nevirapine,False,1
+CTX_DEFAULT,0,Cc1ccncc1C,"ароматическое кольцо, гетероароматический цикл",,ESOL_00130,"3,4-Dimethylpyridine",False,1
+CTX_DEFAULT,3,Cc1cnc2cncnc2n1,"ароматическое кольцо, гетероароматический цикл",-0.8540000000000001,ESOL_00685,7-methylpteridine,False,1
+CTX_DEFAULT,0,Cc1cncc(C)c1,"ароматическое кольцо, гетероароматический цикл",0.38,ESOL_00954,"3,5-Dimethylpyridine",False,1
+CTX_DEFAULT,0,Cc1nc(N(C)C)nc(OC(=O)N(C)C)c1C,"сложный эфир, амид, амин, ароматическое кольцо, гетероароматический цикл",-1.95,ESOL_00476,Pirimicarb,False,1
+CTX_DEFAULT,0,Cc1ncc([N+](=O)[O-])n1CCO,"спирт, ароматическое кольцо, нитрогруппа, гетероароматический цикл",-1.24,"ESOL_00703, ESOL_00822","Metranidazole, Metronidazole",True,2
+CTX_DEFAULT,3,Cc1ncc2nccnc2n1,"ароматическое кольцо, гетероароматический цикл",-0.12,ESOL_00551,2-methylpteridine,False,1
+CTX_DEFAULT,2,Cc1ncnc2nccnc12,"ароматическое кольцо, гетероароматический цикл",-0.466,ESOL_00081,4-methylpteridine,False,1
+CTX_DEFAULT,0,Cc1nnc2n1-c1ccc(Cl)cc1C(c1ccccc1Cl)=NC2,"галоген, ароматическое кольцо, гетероароматический цикл",-4.09,ESOL_00248,Triazolam,False,1
+CTX_DEFAULT,9,Cc1occc1C(=O)Nc1ccccc1,"амид, ароматическое кольцо, гетероароматический цикл",-3.3,ESOL_00001,Fenfuram,False,1
+CTX_DEFAULT,0,Cl/C=C\Cl,"галоген, алкен",-1.3,ESOL_01101,"cis 1,2-Dichloroethylene",False,1
+CTX_DEFAULT,4,ClC(Br)Br,галоген,-1.9,ESOL_00352,Chlorodibromethane,False,1
+CTX_DEFAULT,7,ClC(Cl)(Cl)C(Cl)(Cl)Cl,галоген,-3.67,ESOL_00085,Hexachloroethane,False,1
+CTX_DEFAULT,7,ClC(Cl)(Cl)Cl,галоген,-2.31,ESOL_00307,Tetrachloromethane,False,1
+CTX_DEFAULT,2,ClC(Cl)=C(Cl)C(Cl)=C(Cl)Cl,"галоген, алкен",-4.92,ESOL_00548,"Hexachloro-1,3-butadiene",False,1
+CTX_DEFAULT,2,ClC(Cl)=C(Cl)Cl,"галоген, алкен",-2.54,ESOL_01005,Tetrachloroethylene,False,1
+CTX_DEFAULT,4,ClC(Cl)=C(c1ccc(Cl)cc1)c1ccc(Cl)cc1,"галоген, ароматическое кольцо, алкен",-6.9,ESOL_00028,"P,P'-DDE",False,1
+CTX_DEFAULT,7,ClC(Cl)Br,галоген,-1.54,ESOL_00577,Bromodichloromethane,False,1
+CTX_DEFAULT,8,ClC(Cl)C(Cl)(Cl)Cl,галоген,-2.6,ESOL_01071,Pentachloroethane,False,1
+CTX_DEFAULT,6,ClC(Cl)C(Cl)Cl,галоген,-1.74,ESOL_00287,"1,1,2,2-Tetrachloroethane",False,1
+CTX_DEFAULT,12,ClC(Cl)Cl,галоген,-1.17,ESOL_00773,Trichloromethane,False,1
+CTX_DEFAULT,1,ClC1(Cl)C2(Cl)C3(Cl)C4(Cl)C(Cl)(Cl)C5(Cl)C3(Cl)C1(Cl)C5(Cl)C24Cl,галоген,-6.8,ESOL_00988,Mirex,False,1
+CTX_DEFAULT,0,ClC1=C(Cl)C(Cl)(C2(Cl)C(Cl)=C(Cl)C(Cl)=C2Cl)C(Cl)=C1Cl,"галоген, алкен",-7.278,ESOL_00432,Dienochlor,False,1
+CTX_DEFAULT,5,ClC1=C(Cl)C2(Cl)C3C(Cl)C(Cl)CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",-6.86,ESOL_01046,Chlordane,False,1
+CTX_DEFAULT,4,ClC1=C(Cl)C2(Cl)C3C(Cl)C=CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",-6.317,ESOL_00899,Heptachlor,False,1
+CTX_DEFAULT,5,ClC1=C(Cl)C2(Cl)C3C4C=CC(C4)C3C1(Cl)C2(Cl)Cl,"галоген, алкен",-6.307,ESOL_00414,Aldrin,False,1
+CTX_DEFAULT,2,ClC1=C(Cl)C2(Cl)C3C4CC(C5OC45)C3C1(Cl)C2(Cl)Cl,"галоген, простой эфир, алкен",-6.29,ESOL_00008,Dieldrin,False,1
+CTX_DEFAULT,4,ClC1=C(Cl)C2(Cl)C3CC=CC3C1(Cl)C2(Cl)Cl,"галоген, алкен",-5.64,ESOL_00799,Chlordene,False,1
+CTX_DEFAULT,0,ClC1C(Cl)C(Cl)C(Cl)C(Cl)C1Cl,галоген,-4.64,ESOL_00304,Lindane,False,1
+CTX_DEFAULT,3,ClC=C(Cl)Cl,"галоген, алкен",-1.96,ESOL_00142,Trichloroethylene,False,1
+CTX_DEFAULT,13,ClCBr,галоген,-0.89,ESOL_00403,Bromochloromethane,False,1
+CTX_DEFAULT,8,ClCC(Cl)(Cl)Cl,галоген,-2.18,ESOL_00519,"1,1,1,2-Tetrachloroethane",False,1
+CTX_DEFAULT,8,ClCC(Cl)Cl,галоген,-1.48,ESOL_00278,"1,1,2-Trichloroethane",False,1
+CTX_DEFAULT,17,ClCCBr,галоген,-1.32,ESOL_00439,1-Chloro-2-bromoethane,False,1
+CTX_DEFAULT,9,ClCCCCl,галоген,-1.62,ESOL_00663,"1,3-Dichloropropane",False,1
+CTX_DEFAULT,12,ClCCCl,галоген,-1.06,ESOL_00437,"1,2-Dichloroethane",False,1
+CTX_DEFAULT,11,ClCCl,галоген,-0.63,ESOL_00103,Dichloromethane,False,1
+CTX_DEFAULT,47,ClCc1ccccc1,"галоген, ароматическое кольцо",-2.39,ESOL_00355,Benzylchloride,False,1
+CTX_DEFAULT,0,Clc1c(Cl)c(Cl)c(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",-11.6,ESOL_00603,"2,2',3,3',4,4',5,5',6,6'-PCB",False,1
+CTX_DEFAULT,5,Clc1c(Cl)c(Cl)c(-c2ccccc2)c(Cl)c1Cl,"галоген, ароматическое кольцо",-7.92,ESOL_00586,"2,3,4,5,6-PCB",False,1
+CTX_DEFAULT,0,Clc1c(Cl)c(Cl)c2nccnc2c1Cl,"галоген, ароматическое кольцо, гетероароматический цикл",-5.43,ESOL_00101,chlorquinox,False,1
+CTX_DEFAULT,5,Clc1cc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",-9.16,ESOL_00297,"2,2',3,3',4,4',5,5'-PCB",False,1
+CTX_DEFAULT,2,Clc1cc(Cl)c(-c2c(Cl)cc(Cl)cc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-8.71,ESOL_00871,"2,2',4,4',6,6'-PCB",False,1
+CTX_DEFAULT,7,Clc1cc(Cl)c(-c2c(Cl)cccc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-7.32,ESOL_00006,"2,2,4,6,6'-PCB",False,1
+CTX_DEFAULT,5,Clc1cc(Cl)c(-c2cc(Cl)c(Cl)cc2Cl)cc1Cl,"галоген, ароматическое кольцо",-8.56,ESOL_01042,"2,2',4,4',5,5'-PCB",False,1
+CTX_DEFAULT,10,Clc1cc(Cl)c(-c2cccc(Cl)c2Cl)cc1Cl,"галоген, ароматическое кольцо",-7.21,ESOL_00319,"2,2',3,4,5-PCB",False,1
+CTX_DEFAULT,4,Clc1cc(Cl)c(Cl)c(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",,ESOL_00060,"2,2',3,3',5,5',6,6'-PCB",False,1
+CTX_DEFAULT,10,Clc1cc(Cl)c(Cl)c(Cl)c1,"галоген, ароматическое кольцо",-4.63,ESOL_00187,"1,2,3,5-Tetrachlorobenzene",False,1
+CTX_DEFAULT,16,Clc1cc(Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",-5.65,ESOL_00122,Pentachlorobenzene,False,1
+CTX_DEFAULT,11,Clc1cc(Cl)c(Cl)cc1Cl,"галоген, ароматическое кольцо",-5.56,ESOL_00567,"1,2,4,5-Tetrachlorobenzene",False,1
+CTX_DEFAULT,5,Clc1cc(Cl)cc(Cl)c1,"галоген, ароматическое кольцо",-4.48,ESOL_00522,"1,3,5-Trichlorobenzene",False,1
+CTX_DEFAULT,9,Clc1ccc(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-7.92,ESOL_00661,"2,2',3,4,4',5',6-PCB",False,1
+CTX_DEFAULT,7,Clc1ccc(-c2c(Cl)cc(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",,ESOL_01120,"2,3,3',4,4'6-PCB",False,1
+CTX_DEFAULT,9,Clc1ccc(-c2c(Cl)ccc(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",,ESOL_00020,"2,2',3,4,6-PCB",False,1
+CTX_DEFAULT,8,Clc1ccc(-c2c(Cl)cccc2Cl)cc1,"галоген, ароматическое кольцо",-6.14,ESOL_00962,"2,4,6-PCB",False,1
+CTX_DEFAULT,13,Clc1ccc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-7.39,ESOL_00908,"2,3',4,4',5-PCB",False,1
+CTX_DEFAULT,11,Clc1ccc(-c2cc(Cl)c(Cl)c(Cl)c2Cl)cc1Cl,"галоген, ароматическое кольцо",-7.82,ESOL_00862,"2,3,3',4,4',5-PCB",False,1
+CTX_DEFAULT,11,Clc1ccc(-c2cc(Cl)ccc2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-6.57,ESOL_00547,"2,2',4,5'-PCB",False,1
+CTX_DEFAULT,10,Clc1ccc(-c2cc(Cl)ccc2Cl)cc1,"галоген, ароматическое кольцо",-6.25,ESOL_00907,"2,4',5-PCB",False,1
+CTX_DEFAULT,9,Clc1ccc(-c2ccc(Cl)c(Cl)c2Cl)c(Cl)c1,"галоген, ароматическое кольцо",-7.8,ESOL_00559,"2,3',4,4'-PCB",False,1
+CTX_DEFAULT,7,Clc1ccc(-c2ccc(Cl)c(Cl)c2Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",,ESOL_00560,"2,2',3,3',4,4'-PCB",False,1
+CTX_DEFAULT,19,Clc1ccc(-c2ccc(Cl)cc2)cc1,"галоген, ароматическое кольцо",-6.56,ESOL_00215,"4,4'-PCB",False,1
+CTX_DEFAULT,10,Clc1ccc(-c2cccc(Cl)c2Cl)cc1,"галоген, ароматическое кольцо",-6.29,ESOL_00324,"2',3,4-PCB",False,1
+CTX_DEFAULT,15,Clc1ccc(-c2ccccc2)cc1Cl,"галоген, ароматическое кольцо",-6.39,ESOL_00397,"3,4-PCB",False,1
+CTX_DEFAULT,27,Clc1ccc(-c2ccccc2Cl)cc1,"галоген, ароматическое кольцо",-5.28,ESOL_00166,"2,4'-PCB",False,1
+CTX_DEFAULT,19,Clc1ccc(Br)cc1,"галоген, ароматическое кольцо",-3.63,ESOL_00665,p-Chlorobromobenzene,False,1
+CTX_DEFAULT,5,Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1,"галоген, ароматическое кольцо",-7.15,ESOL_00855,DDT,False,1
+CTX_DEFAULT,4,Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)Cl)cc1,"галоген, ароматическое кольцо",-7.2,"ESOL_00450, ESOL_01019","DDD, P,P'-DDD",False,2
+CTX_DEFAULT,2,Clc1ccc(C(c2ccccc2Cl)C(Cl)Cl)cc1,"галоген, ароматическое кольцо",-6.51,ESOL_00672,"O,P'-DDD",False,1
+CTX_DEFAULT,9,Clc1ccc(Cl)c(-c2c(Cl)c(Cl)c(Cl)c(Cl)c2Cl)c1,"галоген, ароматическое кольцо",-8.94,ESOL_00879,"2,2',3,4,5,5',6-PCB",False,1
+CTX_DEFAULT,11,Clc1ccc(Cl)c(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1,"галоген, ароматическое кольцо",-7.42,ESOL_00824,"2,2',3,5,5',6-PCB",False,1
+CTX_DEFAULT,11,Clc1ccc(Cl)c(-c2cc(Cl)c(Cl)c(Cl)c2Cl)c1,"галоген, ароматическое кольцо",-7.68,ESOL_00668,"2,2',3,4,5,5'-PCB",False,1
+CTX_DEFAULT,15,Clc1ccc(Cl)c(-c2ccc(Cl)c(Cl)c2)c1,"галоген, ароматическое кольцо",-7.25,ESOL_00097,"2,3',4',5-PCB",False,1
+CTX_DEFAULT,15,Clc1ccc(Cl)c(-c2cccc(Cl)c2Cl)c1,"галоген, ароматическое кольцо",-6.47,ESOL_00729,"2,2',3,5'-PCB",False,1
+CTX_DEFAULT,27,Clc1ccc(Cl)c(Cl)c1,"галоген, ароматическое кольцо",-3.59,ESOL_00247,"1,2,4-Trichlorobenzene",False,1
+CTX_DEFAULT,13,Clc1ccc(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо",,ESOL_00170,"1,2,3,4-Tetrachlorobenzene",False,1
+CTX_DEFAULT,19,Clc1ccc(Cl)cc1,"галоген, ароматическое кольцо",-3.27,ESOL_00509,"1,4-Dichlorobenzene",False,1
+CTX_DEFAULT,15,Clc1ccc(I)cc1,"галоген, ароматическое кольцо",-4.03,ESOL_00836,p-Chloroiodobenzene,False,1
+CTX_DEFAULT,7,Clc1ccc2ccccc2c1,"галоген, ароматическое кольцо",-4.14,ESOL_00011,2-Chloronapthalene,False,1
+CTX_DEFAULT,9,Clc1cccc(-c2c(Cl)c(Cl)cc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",-8.6,ESOL_00054,"2,2',3,3',5,6-PCB",False,1
+CTX_DEFAULT,7,Clc1cccc(-c2cc(Cl)ccc2Cl)c1,"галоген, ароматическое кольцо",-6.01,ESOL_00077,"2,3',5-PCB",False,1
+CTX_DEFAULT,9,Clc1cccc(-c2cccc(Cl)c2Cl)c1Cl,"галоген, ароматическое кольцо",-7.28,ESOL_00417,"2,2',3,3'-PCB",False,1
+CTX_DEFAULT,15,Clc1cccc(-c2ccccc2)c1,"галоген, ароматическое кольцо",,ESOL_00040,3-Chlorobiphenyl,False,1
+CTX_DEFAULT,12,Clc1cccc(Br)c1,"галоген, ароматическое кольцо",-3.21,ESOL_00887,m-Chlorobromobenzene,False,1
+CTX_DEFAULT,0,Clc1cccc(C(Cl)(Cl)Cl)n1,"галоген, ароматическое кольцо, гетероароматический цикл",-3.76,ESOL_01058,Nitrapyrin,False,1
+CTX_DEFAULT,19,Clc1cccc(Cl)c1,"галоген, ароматическое кольцо",-3.04,ESOL_00854,"1,3-Dichlorobenzene",False,1
+CTX_DEFAULT,7,Clc1cccc(Cl)c1-c1c(Cl)cccc1Cl,"галоген, ароматическое кольцо",,ESOL_00970,"2,2',6,6'-PCB",False,1
+CTX_DEFAULT,9,Clc1cccc(Cl)c1-c1ccccc1,"галоген, ароматическое кольцо",-5.21,ESOL_00911,"2,6-PCB",False,1
+CTX_DEFAULT,17,Clc1cccc(Cl)c1Cl,"галоген, ароматическое кольцо",-4.0,ESOL_00306,"1,2,3-Trichlorobenzene",False,1
+CTX_DEFAULT,10,Clc1cccc(I)c1,"галоген, ароматическое кольцо",-3.55,ESOL_00138,m-Chloroiodobenzene,False,1
+CTX_DEFAULT,10,Clc1cccc2ccccc12,"галоген, ароматическое кольцо",-3.93,ESOL_00452,1-Chloronapthalene,False,1
+CTX_DEFAULT,77,Clc1ccccc1,"галоген, ароматическое кольцо",-2.38,ESOL_00443,Chlorobenzene,False,1
+CTX_DEFAULT,15,Clc1ccccc1-c1ccccc1,"галоген, ароматическое кольцо",-4.54,ESOL_00119,2-Chlorobiphenyl,False,1
+CTX_DEFAULT,14,Clc1ccccc1-c1ccccc1Cl,"галоген, ароматическое кольцо",-5.27,ESOL_00069,"2,2'-PCB",False,1
+CTX_DEFAULT,16,Clc1ccccc1Br,"галоген, ароматическое кольцо",-3.19,ESOL_01049,o-Chlorobromobenzene,False,1
+CTX_DEFAULT,27,Clc1ccccc1Cl,"галоген, ароматическое кольцо",-3.05,ESOL_00601,"1,2-Dichlorobenzene",False,1
+CTX_DEFAULT,12,Clc1ccccc1I,"галоген, ароматическое кольцо",-3.54,ESOL_00466,o-Chloroiodobenzene,False,1
+CTX_DEFAULT,2,Cn1c(=O)c2[nH]cnc2n(C)c1=O,"ароматическое кольцо, гетероароматический цикл",-1.39,ESOL_00026,Theophylline,False,1
+CTX_DEFAULT,3,Cn1c(=O)c2c(ncn2C)n(C)c1=O,"ароматическое кольцо, гетероароматический цикл",-0.8759999999999999,ESOL_01038,Caffeine,False,1
+CTX_DEFAULT,2,Cn1c(=O)c2c(ncn2CC(O)CO)n(C)c1=O,"спирт, ароматическое кольцо, гетероароматический цикл",-0.17,ESOL_01027,Dyphylline,False,1
+CTX_DEFAULT,9,Cn1c(=O)on(-c2ccc(Cl)c(Cl)c2)c1=O,"галоген, ароматическое кольцо, гетероароматический цикл",-2.82,ESOL_00502,Methazole,False,1
+CTX_DEFAULT,0,Cn1cc(-c2ccccc2)c(=O)c(-c2cccc(C(F)(F)F)c2)c1,"галоген, ароматическое кольцо, гетероароматический цикл",-4.445,ESOL_00622,Fluridone,False,1
+CTX_DEFAULT,1,Cn1ccc(=O)[nH]c1=O,"ароматическое кольцо, гетероароматический цикл",-0.807,ESOL_00727,1-methyluracil,False,1
+CTX_DEFAULT,1,Cn1cnc2c1c(=O)[nH]c(=O)n2C,"ароматическое кольцо, гетероароматический цикл",-2.523,ESOL_00115,theobromine,False,1
+CTX_DEFAULT,1,FC(F)(Cl)C(F)(Cl)Cl,галоген,,ESOL_00670,"1,1,2-Trichlorotrifluoroethane",False,1
+CTX_DEFAULT,1,FC(F)(Cl)C(F)(F)Cl,галоген,,ESOL_01080,"1,2-Dichlorotetrafluoroethane",False,1
+CTX_DEFAULT,0,FC(F)(F)C(Cl)Br,галоген,-1.71,ESOL_01123,halothane,False,1
+CTX_DEFAULT,46,FC(F)(F)c1ccccc1,"галоген, ароматическое кольцо",-2.51,ESOL_00556,Benzyltrifluoride,False,1
+CTX_DEFAULT,2,Fc1ccc(F)cc1,"галоген, ароматическое кольцо",,ESOL_00980,"1,4-Difluorobenzene",False,1
+CTX_DEFAULT,5,Fc1cccc(Br)c1,"галоген, ароматическое кольцо",-2.67,ESOL_00664,m-Fluorobromobenzene,False,1
+CTX_DEFAULT,2,Fc1cccc(F)c1,"галоген, ароматическое кольцо",-2.0,ESOL_00462,"1,3-Difluorobenzene",False,1
+CTX_DEFAULT,50,Fc1ccccc1,"галоген, ароматическое кольцо",-1.8,ESOL_00208,Fluorobenzene,False,1
+CTX_DEFAULT,5,Fc1ccccc1Br,"галоген, ароматическое кольцо",-2.7,ESOL_00589,o-Fluorobromobenzene,False,1
+CTX_DEFAULT,3,ICI,галоген,-2.34,ESOL_01075,Diiodomethane,False,1
+CTX_DEFAULT,9,Ic1cccc2ccccc12,"галоген, ароматическое кольцо",-4.55,ESOL_00275,1-Iodonapthalene,False,1
+CTX_DEFAULT,49,Ic1ccccc1,"галоген, ароматическое кольцо",-3.01,ESOL_00372,Iodobenzene,False,1
+CTX_DEFAULT,7,N#CC(Cl)(Cl)Cl,"нитрил, галоген",-2.168,ESOL_00242,Trichloroacetonitrile,False,1
+CTX_DEFAULT,2,N#CC(OC1OC(COC2OC(CO)C(O)C(O)C2O)C(O)C(O)C1O)c1ccccc1,"спирт, нитрил, ароматическое кольцо, простой эфир",,ESOL_00000,Amigdalin,False,1
+CTX_DEFAULT,10,N#CCCCl,"нитрил, галоген",-0.29,ESOL_00463,3-chloropropionitrile,False,1
+CTX_DEFAULT,10,N#CCCl,"нитрил, галоген",-0.092,ESOL_00183,Chloroacetonitrile,False,1
+CTX_DEFAULT,0,N#CN=C(N)N,"амин, нитрил",-0.31,ESOL_00909,2-cyanoguanidine,False,1
+CTX_DEFAULT,0,N#Cc1c(Cl)c(Cl)c(Cl)c(C#N)c1Cl,"нитрил, галоген, ароматическое кольцо",-5.64,ESOL_00096,Chlorothalonil,False,1
+CTX_DEFAULT,0,N#Cc1cc(Br)c(O)c(Br)c1,"фенол, нитрил, галоген, ароматическое кольцо",-3.33,ESOL_00396,bromoxynil,False,1
+CTX_DEFAULT,0,N#Cc1cc(I)c(O)c(I)c1,"фенол, нитрил, галоген, ароматическое кольцо",,ESOL_00110,Ioxynil,False,1
+CTX_DEFAULT,46,N#Cc1ccccc1,"нитрил, ароматическое кольцо",-1.0,ESOL_00017,Benzonitrile,False,1
+CTX_DEFAULT,1,N#Cc1ccccc1C#N,"нитрил, ароматическое кольцо",-2.38,ESOL_01121,Phthalonitrile,False,1
+CTX_DEFAULT,11,N=C(N)NS(=O)(=O)c1ccc(N)cc1,"амин, ароматическое кольцо, сульфонамид",-1.99,ESOL_00533,sulfaguanidine,False,1
+CTX_DEFAULT,3,NC(=O)CCl,"амид, галоген",-0.02,ESOL_00157,chloroacetamide,False,1
+CTX_DEFAULT,1,NC(=O)NC1NC(=O)NC1=O,амид,-1.6,ESOL_00448,allantoin,False,1
+CTX_DEFAULT,47,NC(=O)NCc1ccccc1,"амид, ароматическое кольцо",-0.95,ESOL_00406,benzylurea,False,1
+CTX_DEFAULT,48,NC(=O)c1ccccc1,"амид, ароматическое кольцо",-0.96,ESOL_01048,Benzamide,False,1
+CTX_DEFAULT,9,NC(=O)c1ccccc1O,"амид, фенол, ароматическое кольцо",,ESOL_00280,o-Hydroxybenzamide,False,1
+CTX_DEFAULT,2,NC(=O)c1cccnc1,"амид, ароматическое кольцо, гетероароматический цикл",0.61,ESOL_01043,nicotinamide,False,1
+CTX_DEFAULT,0,NC(=O)c1cnccn1,"амид, ароматическое кольцо, гетероароматический цикл",-0.667,ESOL_00067,Pyrazinamide,False,1
+CTX_DEFAULT,47,NC(=S)Nc1ccccc1,"амин, ароматическое кольцо",-1.77,ESOL_00236,Phenylthiourea,False,1
+CTX_DEFAULT,3,NC(N)=O,амид,0.96,ESOL_00785,Urea,False,1
+CTX_DEFAULT,0,NC(N)=S,амин,0.32,ESOL_00082,Thiourea,False,1
+CTX_DEFAULT,2,NNC(=O)c1ccncc1,"амид, амин, ароматическое кольцо, гетероароматический цикл",0.009,ESOL_00791,Isonazid,False,1
+CTX_DEFAULT,47,NNc1ccccc1,"амин, ароматическое кольцо",0.07,ESOL_00769,Phenylhydrazine,False,1
+CTX_DEFAULT,0,NS(=O)(=O)c1cc(C2(O)NC(=O)c3ccccc32)ccc1Cl,"амид, спирт, галоген, ароматическое кольцо, сульфонамид",-3.451,ESOL_01117,Chlorthalidone,False,1
+CTX_DEFAULT,0,NS(=O)(=O)c1cc2c(cc1C(F)(F)F)NC(Cc1ccccc1)NS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",-3.59,ESOL_00861,Bendroflumethiazide,False,1
+CTX_DEFAULT,1,NS(=O)(=O)c1cc2c(cc1Cl)N=CNS2(=O)=O,"галоген, ароматическое кольцо, сульфонамид",-3.05,ESOL_00888,chlorothiazide,False,1
+CTX_DEFAULT,1,NS(=O)(=O)c1cc2c(cc1Cl)NC(C(Cl)Cl)NS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",-2.68,ESOL_00761,Trichlomethiazide,False,1
+CTX_DEFAULT,2,NS(=O)(=O)c1cc2c(cc1Cl)NCNS2(=O)=O,"амин, галоген, ароматическое кольцо, сульфонамид",-2.63,ESOL_00633,hydrochlorothiazide,False,1
+CTX_DEFAULT,0,Nc1cc(N2CCCCC2)nc(N)[n+]1[O-],"амин, ароматическое кольцо, гетероароматический цикл",-1.989,ESOL_00495,Minoxidil,False,1
+CTX_DEFAULT,7,Nc1cc2c3ccccc3ccc2c2ccccc12,"амин, ароматическое кольцо",-6.2,ESOL_00623,6-aminochrysene,False,1
+CTX_DEFAULT,2,Nc1cc[nH]c(=O)n1,"амин, ароматическое кольцо, гетероароматический цикл",-1.155,ESOL_00669,cytosine,False,1
+CTX_DEFAULT,12,Nc1ccc(-c2ccc(N)cc2)cc1,"амин, ароматическое кольцо",-2.7,ESOL_00568,p-benzidine,False,1
+CTX_DEFAULT,24,Nc1ccc(Cl)cc1,"амин, галоген, ароматическое кольцо",-1.66,ESOL_00704,p-Chloroaniline,False,1
+CTX_DEFAULT,22,Nc1ccc(O)cc1,"амин, фенол, ароматическое кольцо",-0.8,ESOL_00063,p-Aminophenol,False,1
+CTX_DEFAULT,3,Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1,"амин, ароматическое кольцо",,ESOL_00200,Dapsone,False,1
+CTX_DEFAULT,12,Nc1ccc(S(N)(=O)=O)cc1,"амин, ароматическое кольцо, сульфонамид",-1.34,ESOL_00302,Sulfanilamide,False,1
+CTX_DEFAULT,18,Nc1ccc([N+](=O)[O-])cc1,"амин, ароматическое кольцо, нитрогруппа",,ESOL_00440,p-Nitroaniline,False,1
+CTX_DEFAULT,3,Nc1ccc2cc3ccccc3cc2c1,"амин, ароматическое кольцо",-5.17,ESOL_00114,2-aminoanthracene,False,1
+CTX_DEFAULT,14,Nc1cccc(Cl)c1,"амин, галоген, ароматическое кольцо",-1.37,ESOL_00334,m-Chloroaniline,False,1
+CTX_DEFAULT,9,Nc1cccc([N+](=O)[O-])c1,"амин, ароматическое кольцо, нитрогруппа",-2.19,ESOL_00619,m-Nitroaniline,False,1
+CTX_DEFAULT,10,Nc1cccc2ccccc12,"амин, ароматическое кольцо",-1.92,ESOL_00143,1-Napthylamine,False,1
+CTX_DEFAULT,2,Nc1cccc2nc3ccccc3cc12,"амин, ароматическое кольцо, гетероароматический цикл",-4.22,ESOL_00496,1-aminoacridine,False,1
+CTX_DEFAULT,64,Nc1ccccc1,"амин, ароматическое кольцо",-0.41,ESOL_00631,Aniline ,False,1
+CTX_DEFAULT,15,Nc1ccccc1Cl,"амин, галоген, ароматическое кольцо",-1.52,ESOL_00572,o-Chloroaniline,False,1
+CTX_DEFAULT,11,Nc1ccccc1O,"амин, фенол, ароматическое кольцо",-0.72,ESOL_00189,o-Aminophenol,False,1
+CTX_DEFAULT,10,Nc1ccccc1[N+](=O)[O-],"амин, ароматическое кольцо, нитрогруппа",-1.96,ESOL_00416,o-Nitroaniline,False,1
+CTX_DEFAULT,1,Nc1cnn(-c2ccccc2)c(=O)c1Br,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-3.127,ESOL_00047,brompyrazone,False,1
+CTX_DEFAULT,1,Nc1cnn(-c2ccccc2)c(=O)c1Cl,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-2.878,ESOL_00997,Pyrazon,False,1
+CTX_DEFAULT,2,Nc1nc(=O)[nH]cc1F,"амин, галоген, ароматическое кольцо, гетероароматический цикл",-0.972,ESOL_00927,Flucytosine,False,1
+CTX_DEFAULT,0,Nc1nc(N)c2nc(-c3ccccc3)c(N)nc2n1,"амин, ароматическое кольцо, гетероароматический цикл",-2.404,ESOL_00379,Triamterene,False,1
+CTX_DEFAULT,1,Nc1nc(O)nc2nc[nH]c12,"амин, фенол, ароматическое кольцо, гетероароматический цикл",-3.401,ESOL_00938,isoguanine,False,1
+CTX_DEFAULT,0,Nc1nc2[nH]cnc2c(=O)[nH]1,"амин, ароматическое кольцо, гетероароматический цикл",-3.583,ESOL_00918,guanine,False,1
+CTX_DEFAULT,0,Nc1nc[nH]n1,"амин, ароматическое кольцо, гетероароматический цикл",0.522,ESOL_00483,Amitrole,False,1
+CTX_DEFAULT,0,Nc1nccs1,"амин, ароматическое кольцо, гетероароматический цикл",-0.36,ESOL_00386,aminothiazole,False,1
+CTX_DEFAULT,1,Nc1ncnc2c1ccn2C1OC(CO)C(O)C1O,"амин, спирт, ароматическое кольцо, простой эфир, гетероароматический цикл",,ESOL_00150,tubercidin,False,1
+CTX_DEFAULT,1,Nc1ncnc2nc[nH]c12,"амин, ароматическое кольцо, гетероароматический цикл",-2.12,ESOL_00318,adenine,False,1
+CTX_DEFAULT,0,O=C(C=CC=Cc1ccc2c(c1)OCO2)N1CCCCC1,"амид, ароматическое кольцо, простой эфир, алкен",,ESOL_01090,Piperine,False,1
+CTX_DEFAULT,0,O=C(CC(Cl)Cl)NC1=C(Cl)C(=O)c2ccccc2C1=O,"амид, галоген, ароматическое кольцо, кетон, алкен",-5.03,ESOL_01018,Quinonamid,False,1
+CTX_DEFAULT,0,O=C(Cn1ccnc1[N+](=O)[O-])NCc1ccccc1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",-2.81,ESOL_00064,Benznidazole,False,1
+CTX_DEFAULT,1,O=C(NC(=O)c1c(F)cccc1F)Nc1cc(Cl)c(F)c(Cl)c1F,"амид, галоген, ароматическое кольцо",-7.28,ESOL_00262,TEFLUBENZURON,False,1
+CTX_DEFAULT,1,O=C(NC(=O)c1c(F)cccc1F)Nc1ccc(Cl)cc1,"амид, галоген, ароматическое кольцо",-6.02,ESOL_00963,difluron,False,1
+CTX_DEFAULT,1,O=C(NC(CO)C(O)c1ccc([N+](=O)[O-])cc1)C(Cl)Cl,"амид, спирт, галоген, ароматическое кольцо, нитрогруппа",-2.111,ESOL_01028,Chloramphenicol,False,1
+CTX_DEFAULT,0,O=C(Nc1ccc([N+](=O)[O-])cc1Cl)c1cc(Cl)ccc1O,"амид, фенол, галоген, ароматическое кольцо, нитрогруппа",-4.7,ESOL_00111,Niclosamide,False,1
+CTX_DEFAULT,3,O=C(Nc1cccc(Cl)c1)OCC#CCCl,"сложный эфир, амид, галоген, ароматическое кольцо, алкин",-4.37,ESOL_00877,Barban,False,1
+CTX_DEFAULT,0,O=C(Nc1ccccc1)N(Cc1ccc(Cl)cc1)C1CCCC1,"амид, галоген, ароматическое кольцо",-5.915,ESOL_00775,Pencycuron,False,1
+CTX_DEFAULT,12,O=C(Nc1ccccc1)Nc1ccccc1,"амид, ароматическое кольцо",-3.15,ESOL_00322,Carbanilide,False,1
+CTX_DEFAULT,10,O=C(Nc1ccccc1)c1ccccc1I,"амид, галоген, ароматическое кольцо",-4.21,ESOL_00587,benodanil,False,1
+CTX_DEFAULT,11,O=C(Nc1ccccc1)c1ccccc1O,"амид, фенол, ароматическое кольцо",-3.59,ESOL_01086,salicylanilide,False,1
+CTX_DEFAULT,0,O=C(OCC(O)CO)c1ccccc1Nc1ccnc2cc(Cl)ccc12,"сложный эфир, амин, спирт, галоген, ароматическое кольцо, гетероароматический цикл",-4.571000000000001,ESOL_00449,Glafenine,False,1
+CTX_DEFAULT,12,O=C(c1ccccc1)C(O)c1ccccc1,"спирт, ароматическое кольцо, кетон",-2.85,ESOL_00543,benzoin,False,1
+CTX_DEFAULT,15,O=C(c1ccccc1)c1ccccc1,"ароматическое кольцо, кетон",-3.12,ESOL_01096,Benzophenone,False,1
+CTX_DEFAULT,0,O=C1C(Cl)C(CCl)CN1c1cccc(C(F)(F)F)c1,"амид, галоген, ароматическое кольцо",-4.047,ESOL_00656,Flurochloridone,False,1
+CTX_DEFAULT,0,O=C1C(O)=C(C2CCC(c3ccc(Cl)cc3)CC2)C(=O)c2ccccc21,"галоген, ароматическое кольцо, кетон, алкен",-5.931,ESOL_00065,"Atovaquone(0,430mg/ml) - neutral",False,1
+CTX_DEFAULT,1,O=C1C2(Cl)C3(Cl)C4(Cl)C(Cl)(Cl)C5(Cl)C3(Cl)C1(Cl)C5(Cl)C24Cl,"галоген, кетон",-5.259,ESOL_00429,Kepone,False,1
+CTX_DEFAULT,0,O=C1C2CC=CCC2C(=O)N1SC(Cl)(Cl)C(Cl)Cl,"амид, галоген, алкен",-5.4,ESOL_00422,captafol,False,1
+CTX_DEFAULT,0,O=C1C=C2CC3(O)COc4c(ccc(O)c4O)C3=C2C=C1O,"спирт, фенол, ароматическое кольцо, простой эфир, кетон, алкен",,ESOL_00790,hematein,False,1
+CTX_DEFAULT,0,O=C1CC(c2ccc(O)c(O)c2)Oc2cc(O)cc(O)c21,"фенол, ароматическое кольцо, простой эфир, кетон",-3.62,ESOL_01095,Eriodictyol,False,1
+CTX_DEFAULT,0,O=C1CCC(=O)N1,амид,0.3,ESOL_00805,Succinimide,False,1
+CTX_DEFAULT,2,O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1,"амид, ароматическое кольцо",-2.676,ESOL_00981,Thalidomide,False,1
+CTX_DEFAULT,0,O=C1CCCCC1,кетон,,ESOL_00240,Cyclohexanone,False,1
+CTX_DEFAULT,0,O=C1CCCN1,амид,,ESOL_00010,2-pyrrolidone,False,1
+CTX_DEFAULT,1,O=C1CN(N=Cc2ccc([N+](=O)[O-])o2)C(=O)N1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",,ESOL_00070,nitrofurantoin,False,1
+CTX_DEFAULT,4,O=C1CN=C(c2ccccc2)c2cc([N+](=O)[O-])ccc2N1,"амид, ароматическое кольцо, нитрогруппа",-3.796,ESOL_00627,Nitrazepam,False,1
+CTX_DEFAULT,3,O=C1CN=C(c2ccccc2Cl)c2cc([N+](=O)[O-])ccc2N1,"амид, галоген, ароматическое кольцо, нитрогруппа",,ESOL_00740,Clonazepam,False,1
+CTX_DEFAULT,1,O=C1CNC(=O)N1,амид,-0.4,ESOL_00846,hydantoin,False,1
+CTX_DEFAULT,0,O=C1CSC(=S)N1,"амид, сульфид",-1.77,ESOL_00427,rhodanine,False,1
+CTX_DEFAULT,1,O=C1NC(=O)C(=O)C(=O)N1,"амид, кетон",-1.25,ESOL_00662,alloxan,False,1
+CTX_DEFAULT,1,O=C1NC(=O)C(=O)N1,амид,-0.4,ESOL_01115,parabanic acid,False,1
+CTX_DEFAULT,0,O=C1NC(=O)C(O)(C2(O)C(=O)NC(=O)NC2=O)C(=O)N1,"амид, спирт",-1.99,ESOL_00733,alloxantin,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C(c2ccccc2)(c2ccccc2)N1,"амид, ароматическое кольцо",-4.097,ESOL_00258,Phenytoin,False,1
+CTX_DEFAULT,6,O=C1NC(=O)C2(CC2)C(=O)N1,амид,-1.886,ESOL_00137,Cyclopropyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C2(CCC2)C(=O)N1,амид,-1.655,ESOL_00042,Cyclobutyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C2(CCCC2)C(=O)N1,амид,-2.349,ESOL_00984,Cyclopentyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C2(CCCCC2)C(=O)N1,амид,-3.06,ESOL_00828,Cyclohexyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C2(CCCCCC2)C(=O)N1,амид,-3.168,ESOL_00874,Cycloheptyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,5,O=C1NC(=O)C2(CCCCCCC2)C(=O)N1,амид,-2.982,ESOL_01093,Cyclooctyl-5-spirobarbituric acid,False,1
+CTX_DEFAULT,0,O=C1NC(=O)C2C3C(C(O)(c4ccccc4)c4ccccn4)=CC(C3=C(c3ccccc3)c3ccccn3)C12,"амид, спирт, ароматическое кольцо, алкен, гетероароматический цикл",-3.931,ESOL_00922,norbormide,False,1
+CTX_DEFAULT,0,O=C1NC(=O)C2C=CC=CC12,"амид, алкен",,ESOL_00760,phthalamide,False,1
+CTX_DEFAULT,2,O=C1NC(=O)c2ccccc21,"амид, ароматическое кольцо",-2.61,ESOL_00724,phthalimide,False,1
+CTX_DEFAULT,0,O=C1NCCN1c1ncc([N+](=O)[O-])s1,"амид, ароматическое кольцо, нитрогруппа, гетероароматический цикл",-3.22,ESOL_01014,Niridazole,False,1
+CTX_DEFAULT,3,O=C1Nc2ccc(Cl)cc2C(c2ccccc2)=NC1O,"амид, спирт, галоген, ароматическое кольцо",-3.952,ESOL_00424,Oxazepam,False,1
+CTX_DEFAULT,2,O=C1Nc2ccc(Cl)cc2C(c2ccccc2Cl)=NC1O,"амид, спирт, галоген, ароматическое кольцо",-3.604,ESOL_00885,Lorazepam,False,1
+CTX_DEFAULT,0,O=C1OC(c2ccc(O)cc2)(c2ccc(O)cc2)c2ccccc21,"сложный эфир, фенол, ароматическое кольцо",-2.9,ESOL_00644,phenolphthalein,False,1
+CTX_DEFAULT,1,O=C1c2ccccc2C(=O)c2ccccc21,"ароматическое кольцо, кетон",-5.19,ESOL_01111,Anthraquinone,False,1
+CTX_DEFAULT,2,O=C1c2ccccc2Cc2ccccc2N1CCF,"амид, галоген, ароматическое кольцо",-4.799,ESOL_01034,RTI 20,False,1
+CTX_DEFAULT,0,O=CNC(N1C=CN(C(NC=O)C(Cl)(Cl)Cl)C=C1)C(Cl)(Cl)Cl,"амид, амин, галоген, альдегид, алкен",-4.19,ESOL_00621,triforine,False,1
+CTX_DEFAULT,14,O=Cc1ccc(O)cc1,"фенол, ароматическое кольцо, альдегид",,ESOL_00580,p-Hydroxybenzaldehyde ,False,1
+CTX_DEFAULT,0,O=Cc1ccc2c(c1)OCO2,"ароматическое кольцо, простой эфир, альдегид",-1.63,ESOL_00525,piperonal,False,1
+CTX_DEFAULT,49,O=Cc1ccccc1,"ароматическое кольцо, альдегид",-1.19,ESOL_00527,Benzaldehyde,False,1
+CTX_DEFAULT,1,O=Cc1ccco1,"ароматическое кольцо, альдегид, гетероароматический цикл",-0.1,ESOL_00523,Furfural,False,1
+CTX_DEFAULT,7,O=[N+]([O-])C(Cl)(Cl)Cl,"галоген, нитрогруппа",,ESOL_00910,Chloropicrin,False,1
+CTX_DEFAULT,0,O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-],нитрогруппа,-2.22,ESOL_00618,nitroglycerin,False,1
+CTX_DEFAULT,5,O=[N+]([O-])c1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl,"галоген, ароматическое кольцо, нитрогруппа",-5.82,ESOL_00654,Quintozene,False,1
+CTX_DEFAULT,2,O=[N+]([O-])c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",-2.89,ESOL_00492,"1,3,5-Trinitrobenzene",False,1
+CTX_DEFAULT,1,O=[N+]([O-])c1ccc(C=NO)o1,"ароматическое кольцо, нитрогруппа, гетероароматический цикл",-2.19,ESOL_00481,nifuroxime,False,1
+CTX_DEFAULT,12,O=[N+]([O-])c1ccc(Cl)c(Cl)c1,"галоген, ароматическое кольцо, нитрогруппа",-3.2,ESOL_00308,"3,4-Dichloronitrobenzene",False,1
+CTX_DEFAULT,22,O=[N+]([O-])c1ccc(Cl)cc1,"галоген, ароматическое кольцо, нитрогруппа",-2.92,ESOL_00366,p-Chloronitrobenzene,False,1
+CTX_DEFAULT,22,O=[N+]([O-])c1ccc(O)cc1,"фенол, ароматическое кольцо, нитрогруппа",-0.74,ESOL_00413,p-Nitrophenol,False,1
+CTX_DEFAULT,3,O=[N+]([O-])c1ccc(Oc2ccc(Cl)cc2Cl)cc1,"галоген, ароматическое кольцо, простой эфир, нитрогруппа",-5.46,ESOL_00071,Nitrofen,False,1
+CTX_DEFAULT,9,O=[N+]([O-])c1ccc([N+](=O)[O-])cc1,"ароматическое кольцо, нитрогруппа",-3.39,ESOL_00345,"1,4-Dinitrobenzene",False,1
+CTX_DEFAULT,18,O=[N+]([O-])c1cccc(Cl)c1,"галоген, ароматическое кольцо, нитрогруппа",-2.77,ESOL_00545,m-Chloronitrobenzene ,False,1
+CTX_DEFAULT,8,O=[N+]([O-])c1cccc(Cl)c1Cl,"галоген, ароматическое кольцо, нитрогруппа",,ESOL_00090,"2,3-Dichloronitrobenzene",False,1
+CTX_DEFAULT,10,O=[N+]([O-])c1cccc(O)c1,"фенол, ароматическое кольцо, нитрогруппа",-1.01,ESOL_00123,m-Nitrophenol,False,1
+CTX_DEFAULT,9,O=[N+]([O-])c1cccc([N+](=O)[O-])c1,"ароматическое кольцо, нитрогруппа",-2.29,ESOL_00699,"1,3-Dinitrobenzene",False,1
+CTX_DEFAULT,9,O=[N+]([O-])c1cccc2ccccc12,"ароматическое кольцо, нитрогруппа",-3.54,ESOL_00936,1-Nitronapthalene,False,1
+CTX_DEFAULT,63,O=[N+]([O-])c1ccccc1,"ароматическое кольцо, нитрогруппа",-1.8,ESOL_00371,Nitrobenzene,False,1
+CTX_DEFAULT,18,O=[N+]([O-])c1ccccc1Cl,"галоген, ароматическое кольцо, нитрогруппа",-2.55,ESOL_00368,o-Chloronitrobenzene,False,1
+CTX_DEFAULT,13,O=[N+]([O-])c1ccccc1O,"фенол, ароматическое кольцо, нитрогруппа",-1.74,ESOL_00106,o-Nitrophenol,False,1
+CTX_DEFAULT,7,O=[N+]([O-])c1ccccc1[N+](=O)[O-],"ароматическое кольцо, нитрогруппа",-3.1,ESOL_00973,"1,2-Dinitrobenzene",False,1
+CTX_DEFAULT,0,O=c1[nH]c(=O)c2[nH]c(=O)[nH]c2[nH]1,"ароматическое кольцо, гетероароматический цикл",-3.93,ESOL_00852,uric acid,False,1
+CTX_DEFAULT,0,O=c1[nH]c2c(c(=O)n1C1CCCCC1)CCC2,"ароматическое кольцо, гетероароматический цикл",-4.593999999999999,ESOL_00021,Lenacil,False,1
+CTX_DEFAULT,0,O=c1[nH]c2cc(Cl)ccc2o1,"галоген, ароматическое кольцо, гетероароматический цикл",,ESOL_00660,Chlorzoxazone,False,1
+CTX_DEFAULT,2,O=c1[nH]cc(F)c(=O)[nH]1,"галоген, ароматическое кольцо, гетероароматический цикл",-1.077,ESOL_00149,5-fluorouracil,False,1
+CTX_DEFAULT,0,O=c1[nH]cnc2[nH]ncc12,"ароматическое кольцо, гетероароматический цикл",-2.266,ESOL_00719,allopurinol,False,1
+CTX_DEFAULT,0,O=c1[nH]cnc2nc[nH]c12,"ароматическое кольцо, гетероароматический цикл",-2.296,ESOL_00206,Hypoxanthine,False,1
+CTX_DEFAULT,0,O=c1c(O)c(-c2ccc(O)cc2O)oc2cc(O)cc(O)c12,"фенол, ароматическое кольцо, гетероароматический цикл",-3.083,ESOL_00428,Morin,False,1
+CTX_DEFAULT,3,O=c1cc[nH]c(=O)[nH]1,"ароматическое кольцо, гетероароматический цикл",-1.4880000000000002,ESOL_00317,uracil,False,1
+CTX_DEFAULT,0,O=c1ccnc(S)[nH]1,"ароматическое кольцо, тиол, гетероароматический цикл",-2.273,ESOL_00774,thiouracil,False,1
+CTX_DEFAULT,1,O=c1oc2ccccc2c(O)c1C(CC(O)c1ccc(-c2ccc(Br)cc2)cc1)c1ccccc1,"спирт, фенол, галоген, ароматическое кольцо, гетероароматический цикл",-4.445,ESOL_00939,bromadiolone,False,1
+CTX_DEFAULT,0,O=c1oc2ccccc2c(O)c1C1CCCc2ccccc21,"фенол, ароматическое кольцо, гетероароматический цикл",-2.84,ESOL_00488,Coumatetralyl,False,1
+CTX_DEFAULT,0,OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",-1.8,ESOL_00659,fluconazole,False,1
+CTX_DEFAULT,0,OC(Cn1cncn1)(c1ccc(F)cc1)c1ccccc1F,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",-3.37,ESOL_00265,Flutriafol,False,1
+CTX_DEFAULT,3,OC(c1ccc(Cl)cc1)(c1ccc(Cl)cc1)C(Cl)(Cl)Cl,"спирт, галоген, ароматическое кольцо",-5.666,ESOL_00498,Dicofol,False,1
+CTX_DEFAULT,0,OC(c1ccc(Cl)cc1)(c1cncnc1)c1ccccc1Cl,"спирт, галоген, ароматическое кольцо, гетероароматический цикл",-4.38,ESOL_00725,Fenarimol,False,1
+CTX_DEFAULT,7,OC(c1ccccc1)C(O)c1ccccc1,"спирт, ароматическое кольцо",-1.93,ESOL_00562,hydrobenzoin,False,1
+CTX_DEFAULT,9,OC(c1ccccc1)c1ccccc1,"спирт, ароматическое кольцо",-2.55,ESOL_00471,benzhydrol,False,1
+CTX_DEFAULT,0,OC1C(O)C(O)C(O)C(O)C1O,спирт,0.35,ESOL_01026,d-inositol,False,1
+CTX_DEFAULT,4,OC1C=CC2C1C1(Cl)C(Cl)=C(Cl)C2(Cl)C1(Cl)Cl,"спирт, галоген, алкен",-5.46,ESOL_00792,hydroxychlordene,False,1
+CTX_DEFAULT,5,OC1CCCCC1,спирт,,ESOL_00230,Cyclohexanol ,False,1
+CTX_DEFAULT,3,OC1CCCCCC1,спирт,-0.88,ESOL_00409,Cycloheptanol,False,1
+CTX_DEFAULT,4,OC1CCCCCCC1,спирт,-1.29,ESOL_00309,Cyclooctanol,False,1
+CTX_DEFAULT,1,OC1COC(O)C(O)C1O,"спирт, простой эфир",0.39,ESOL_00102,L-arabinose,False,1
+CTX_DEFAULT,2,OCC(O)C(O)C(O)C(O)CO,спирт,0.5750000000000001,"ESOL_00233, ESOL_00276","Sorbitol, mannitol",True,2
+CTX_DEFAULT,2,OCC(O)C(O)CO,спирт,0.7,ESOL_00802,Erythritol,False,1
+CTX_DEFAULT,0,OCC(O)C1OC2OC(C(Cl)(Cl)Cl)OC2C1O,"спирт, галоген, простой эфир",-1.84,ESOL_00381,chloralose,False,1
+CTX_DEFAULT,2,OCC(O)CO,спирт,1.12,ESOL_00679,Glycerol,False,1
+CTX_DEFAULT,0,OCC1OC(O)(CO)C(O)C1O,"спирт, простой эфир",0.64,ESOL_00875,Fructose,False,1
+CTX_DEFAULT,3,OCC1OC(O)C(O)C(O)C1O,"спирт, простой эфир",0.74,ESOL_00341,glucose,False,1
+CTX_DEFAULT,2,OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",0.79,ESOL_01025,Sucrose,False,1
+CTX_DEFAULT,2,OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",-0.244,ESOL_00441,Lactose,False,1
+CTX_DEFAULT,2,OCC1OC(OCC2OC(OC3(CO)OC(CO)C(O)C3O)C(O)C(O)C2O)C(O)C(O)C1O,"спирт, простой эфир",-0.41,ESOL_00298,Raffinose,False,1
+CTX_DEFAULT,1,OCC1OC(n2cnc3c(O)ncnc32)C(O)C1O,"спирт, фенол, ароматическое кольцо, простой эфир, гетероароматический цикл",-1.23,ESOL_00109,Inosine,False,1
+CTX_DEFAULT,47,OCCOc1ccccc1,"спирт, ароматическое кольцо, простой эфир",,ESOL_00890,2-Phenoxyethanol,False,1
+CTX_DEFAULT,50,OCc1ccccc1,"спирт, ароматическое кольцо",-0.4,ESOL_00487,Phenylmethanol,False,1
+CTX_DEFAULT,1,OCc1ccccc1OC1OC(CO)C(O)C(O)C1O,"спирт, ароматическое кольцо, простой эфир",-0.85,ESOL_00537,Salicin,False,1
+CTX_DEFAULT,9,Oc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-4.28,ESOL_00402,Pentachlorophenol,False,1
+CTX_DEFAULT,10,Oc1c(Cl)c(Cl)cc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-3.37,ESOL_01078,"2,3,5,6-Tetrachlorophenol",False,1
+CTX_DEFAULT,10,Oc1c(Cl)cc(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-3.1,ESOL_00853,"2,3,4,6-Tetrachlorophenol",False,1
+CTX_DEFAULT,8,Oc1c(Cl)cc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",-2.34,ESOL_01032,"2,4,6-Trichlorophenol",False,1
+CTX_DEFAULT,9,Oc1c(Cl)ccc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-2.64,ESOL_00784,"2,3,6-Trichlorophenol",False,1
+CTX_DEFAULT,11,Oc1c(Cl)cccc1Cl,"фенол, галоген, ароматическое кольцо",-1.79,ESOL_01024,"2,6-Dichlorophenol",False,1
+CTX_DEFAULT,5,Oc1c2ccccc2cc2ccccc12,"фенол, ароматическое кольцо",-4.73,ESOL_00389,9-anthrol,False,1
+CTX_DEFAULT,12,Oc1cc(Cl)c(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-3.15,ESOL_01065,"2,3,4,5-Tetrachlorophenol",False,1
+CTX_DEFAULT,11,Oc1cc(Cl)c(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",-2.21,ESOL_00764,"2,4,5-Trichlorophenol ",False,1
+CTX_DEFAULT,4,Oc1cc(Cl)cc(Cl)c1,"фенол, галоген, ароматическое кольцо",-1.34,ESOL_01053,"3,5-Dichlorophenol",False,1
+CTX_DEFAULT,8,Oc1cc(Cl)cc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-2.67,ESOL_00629,"2,3,5-Trichlorophenol",False,1
+CTX_DEFAULT,2,Oc1cc(Cl)ccc1Oc1ccc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо, простой эфир",-4.46,ESOL_00964,Triclosan,False,1
+CTX_DEFAULT,17,Oc1ccc(-c2ccccc2)cc1,"фенол, ароматическое кольцо",-3.48,ESOL_00503,p-Phenylphenol,False,1
+CTX_DEFAULT,18,Oc1ccc(Br)cc1,"фенол, галоген, ароматическое кольцо",-1.09,ESOL_00489,4-Bromophenol,False,1
+CTX_DEFAULT,15,Oc1ccc(Cl)c(Cl)c1,"фенол, галоген, ароматическое кольцо",-1.25,ESOL_00457,"3,4-Dichlorophenol",False,1
+CTX_DEFAULT,9,Oc1ccc(Cl)c(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-2.67,ESOL_00692,"2,3,4-Trichlorophenol",False,1
+CTX_DEFAULT,27,Oc1ccc(Cl)cc1,"фенол, галоген, ароматическое кольцо",-0.7,ESOL_00239,4-Chlorophenol ,False,1
+CTX_DEFAULT,0,Oc1ccc(Cl)cc1Cc1cc(Cl)ccc1O,"фенол, галоген, ароматическое кольцо",-3.953,ESOL_01109,Dichlorophen,False,1
+CTX_DEFAULT,11,Oc1ccc(Cl)cc1Cl,"фенол, галоген, ароматическое кольцо",,ESOL_00590,"2,4-Dichlorophenol ",False,1
+CTX_DEFAULT,12,Oc1ccc(O)cc1,"фенол, ароматическое кольцо",-0.17,ESOL_00843,"1,4-Benzenediol",False,1
+CTX_DEFAULT,1,Oc1ccc2c(c1)CCCC2,"фенол, ароматическое кольцо",-1.99,ESOL_00156,"5,6,7,8-tetrahydro-2-naphthol",False,1
+CTX_DEFAULT,7,Oc1ccc2ccccc2c1,"фенол, ароматическое кольцо",-2.28,ESOL_00194,2-Napthol,False,1
+CTX_DEFAULT,4,Oc1ccc2ncccc2c1,"фенол, ароматическое кольцо, гетероароматический цикл",-2.16,ESOL_00207,6-hydroxyquinoline,False,1
+CTX_DEFAULT,16,Oc1cccc(Cl)c1,"фенол, галоген, ароматическое кольцо",-0.7,ESOL_00886,3-Chlorophenol,False,1
+CTX_DEFAULT,13,Oc1cccc(Cl)c1Cl,"фенол, галоген, ароматическое кольцо",-1.3,ESOL_00376,"2,3-Dichlorophenol",False,1
+CTX_DEFAULT,5,Oc1cccc(O)c1,"фенол, ароматическое кольцо",0.81,ESOL_00151,"1,3-Benzenediol",False,1
+CTX_DEFAULT,12,Oc1cccc2ccccc12,"фенол, ароматическое кольцо",-2.22,ESOL_00752,1-Napthol,False,1
+CTX_DEFAULT,4,Oc1cccc2cccnc12,"фенол, ароматическое кольцо, гетероароматический цикл",-2.42,ESOL_00642,8-quinolinol,False,1
+CTX_DEFAULT,4,Oc1cccc2ncccc12,"фенол, ароматическое кольцо, гетероароматический цикл",-2.54,ESOL_00399,5-hydroxyquinoline,False,1
+CTX_DEFAULT,69,Oc1ccccc1,"фенол, ароматическое кольцо",0.0,ESOL_00113,Phenol,False,1
+CTX_DEFAULT,21,Oc1ccccc1Cl,"фенол, галоген, ароматическое кольцо",-1.06,ESOL_00735,2-Chlorophenol,False,1
+CTX_DEFAULT,7,Oc1ccccc1O,"фенол, ароматическое кольцо",0.62,ESOL_00249,"1,2-Benzenediol",False,1
+CTX_DEFAULT,2,Oc1ccccn1,"фенол, ароматическое кольцо, гетероароматический цикл",1.02,ESOL_00599,2-Hydroxypyridine,False,1
+CTX_DEFAULT,2,Oc1ccncc1,"фенол, ароматическое кольцо, гетероароматический цикл",,ESOL_01100,4-hydroxypyridine,False,1
+CTX_DEFAULT,3,Oc1ncc2nccnc2n1,"фенол, ароматическое кольцо, гетероароматический цикл",-1.947,ESOL_00145,2-hydroxypteridine,False,1
+CTX_DEFAULT,45,Sc1ccccc1,"ароматическое кольцо, тиол",-2.12,ESOL_01044,Thiophenol ,False,1
+CTX_DEFAULT,1,Sc1nc2ccccc2s1,"ароматическое кольцо, тиол, гетероароматический цикл",-3.18,ESOL_00602,mercaptobenzothiazole,False,1
+CTX_DEFAULT,5,c1cc2c3c(c4ccc5ccccc5c4cc3c1)CC2,ароматическое кольцо,-7.85,ESOL_00755,Cholanthrene,False,1
+CTX_DEFAULT,0,c1cc2c3c(cccc3c1)CC2,ароматическое кольцо,-4.63,ESOL_00499,Acenapthene,False,1
+CTX_DEFAULT,1,c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61,ароматическое кольцо,-9.332,ESOL_00718,Coronene,False,1
+CTX_DEFAULT,5,c1cc2ccc3ccc4ccc5cccc6c(c1)c2c3c4c56,ароматическое кольцо,-9.018,ESOL_00676,Benzo[ghi]perylene,False,1
+CTX_DEFAULT,5,c1cc2ccc3cccc4ccc(c1)c2c34,ароматическое кольцо,,ESOL_00650,Pyrene,False,1
+CTX_DEFAULT,5,c1cc2cccc3c4cccc5cccc(c(c1)c23)c54,ароматическое кольцо,,ESOL_00220,Perylene,False,1
+CTX_DEFAULT,3,c1ccc(-c2ccc(-c3ccccc3)cc2)cc1,ароматическое кольцо,-7.11,ESOL_00579,p-terphenyl,False,1
+CTX_DEFAULT,60,c1ccc(-c2ccccc2)cc1,ароматическое кольцо,,ESOL_00870,Biphenyl,False,1
+CTX_DEFAULT,45,c1ccc(C2CO2)cc1,"ароматическое кольцо, простой эфир",-1.6,ESOL_00098,styrene oxide,False,1
+CTX_DEFAULT,16,c1ccc(CCc2ccccc2)cc1,ароматическое кольцо,-4.62,ESOL_00286,Bibenzyl ,False,1
+CTX_DEFAULT,20,c1ccc(Cc2ccccc2)cc1,ароматическое кольцо,-4.08,ESOL_00891,Diphenylmethane,False,1
+CTX_DEFAULT,5,c1ccc(N=Nc2ccccc2)cc1,ароматическое кольцо,-4.45,ESOL_01022,Azobenzene,False,1
+CTX_DEFAULT,12,c1ccc(NNc2ccccc2)cc1,"амин, ароматическое кольцо",-2.92,ESOL_01098,hydrazobenzene,False,1
+CTX_DEFAULT,16,c1ccc(Nc2ccccc2)cc1,"амин, ароматическое кольцо",-3.504,ESOL_00036,Diphenylamine,False,1
+CTX_DEFAULT,13,c1ccc(Oc2ccccc2)cc1,"ароматическое кольцо, простой эфир",-3.96,ESOL_01041,Diphenyl ether ,False,1
+CTX_DEFAULT,2,c1ccc2[nH]ccc2c1,"ароматическое кольцо, гетероароматический цикл",-1.52,ESOL_00943,Indole,False,1
+CTX_DEFAULT,1,c1ccc2[nH]ncc2c1,"ароматическое кольцо, гетероароматический цикл",-2.16,ESOL_00916,indazole,False,1
+CTX_DEFAULT,0,c1ccc2[nH]nnc2c1,"ароматическое кольцо, гетероароматический цикл",-0.78,ESOL_00467,Benzotriazole,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)-c1cccc3c1c-2cc1ccccc13,ароматическое кольцо,-8.23,ESOL_00321,Benzo(b)fluoranthene,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)-c1cccc3cccc-2c13,ароматическое кольцо,-6.0,ESOL_00092,Fluoranthene,False,1
+CTX_DEFAULT,1,c1ccc2c(c1)CCC2,ароматическое кольцо,-3.04,ESOL_00135,Indan,False,1
+CTX_DEFAULT,2,c1ccc2c(c1)CCCC2,ароматическое кольцо,-4.37,ESOL_00643,"1,2,3,4-Tetrahydronapthalene",False,1
+CTX_DEFAULT,0,c1ccc2c(c1)CCN2,"амин, ароматическое кольцо",-1.04,ESOL_00935,indoline,False,1
+CTX_DEFAULT,6,c1ccc2c(c1)Cc1c-2ccc2ccccc12,ароматическое кольцо,-6.68,ESOL_01015,Benzo(a)fluorene,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)Cc1cc3ccccc3cc1-2,ароматическое кольцо,-8.04,ESOL_00845,Benzo(b)fluorene,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)Cc1ccccc1-2,ароматическое кольцо,-5.0,ESOL_00531,Fluorene ,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)[nH]c1ccccc12,"ароматическое кольцо, гетероароматический цикл",-5.27,ESOL_00801,Carbazole,False,1
+CTX_DEFAULT,8,c1ccc2c(c1)c1cccc3ccc4cccc2c4c31,ароматическое кольцо,-7.8,ESOL_01004,Benzo(e)pyrene,False,1
+CTX_DEFAULT,6,c1ccc2c(c1)c1ccccc1c1ccccc21,ароматическое кольцо,-6.726,ESOL_00865,Triphenylene,False,1
+CTX_DEFAULT,8,c1ccc2c(c1)cc1ccc3cccc4ccc2c1c34,ароматическое кольцо,-8.699,ESOL_00637,Benzo(a)pyrene,False,1
+CTX_DEFAULT,6,c1ccc2c(c1)ccc1c2ccc2c3ccccc3ccc21,ароматическое кольцо,-7.87,ESOL_00003,Picene,False,1
+CTX_DEFAULT,9,c1ccc2c(c1)ccc1c3ccccc3ccc21,ароматическое кольцо,-8.057,ESOL_00052,Chrysene,False,1
+CTX_DEFAULT,14,c1ccc2c(c1)ccc1ccccc12,ароматическое кольцо,-5.26,ESOL_00611,Phenanthrene,False,1
+CTX_DEFAULT,7,c1ccc2c(c1)cnc1ccccc12,"ароматическое кольцо, гетероароматический цикл",-2.78,ESOL_00765,phenanthridine,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)oc1ccccc12,"ароматическое кольцо, гетероароматический цикл",-4.6,ESOL_00336,Dibenzofurane,False,1
+CTX_DEFAULT,5,c1ccc2c(c1)sc1ccccc12,"ароматическое кольцо, гетероароматический цикл",-4.38,ESOL_00558,Dibenzothiophene,False,1
+CTX_DEFAULT,7,c1ccc2c3c(ccc2c1)-c1cccc2cccc-3c12,ароматическое кольцо,,ESOL_00780,Benzo(j)fluoranthene,False,1
+CTX_DEFAULT,6,c1ccc2cc3c(cc2c1)-c1cccc2cccc-3c12,ароматическое кольцо,-8.49,ESOL_00497,Benzo(k)fluoranthene,False,1
+CTX_DEFAULT,5,c1ccc2cc3cc4ccccc4cc3cc2c1,ароматическое кольцо,-8.6,ESOL_00819,Napthacene,False,1
+CTX_DEFAULT,9,c1ccc2cc3ccccc3cc2c1,ароматическое кольцо,-6.35,ESOL_00768,Anthracene,False,1
+CTX_DEFAULT,19,c1ccc2ccccc2c1,ароматическое кольцо,-3.6,ESOL_00256,Napthalene,False,1
+CTX_DEFAULT,5,c1ccc2cnccc2c1,"ароматическое кольцо, гетероароматический цикл",-1.45,ESOL_00116,Isoquinoline,False,1
+CTX_DEFAULT,3,c1ccc2nc(-c3ccc4ccccc4n3)ccc2c1,"ароматическое кольцо, гетероароматический цикл",-5.4,ESOL_00795,biquinoline,False,1
+CTX_DEFAULT,7,c1ccc2nc3ccccc3cc2c1,"ароматическое кольцо, гетероароматический цикл",-3.67,ESOL_00339,Acridine,False,1
+CTX_DEFAULT,5,c1ccc2ncccc2c1,"ароматическое кольцо, гетероароматический цикл",-1.3,ESOL_00657,Quinoline,False,1
+CTX_DEFAULT,0,c1ccc2ocnc2c1,"ароматическое кольцо, гетероароматический цикл",-1.16,ESOL_00459,Benzoxazole,False,1
+CTX_DEFAULT,1,c1ccc2scnc2c1,"ароматическое кольцо, гетероароматический цикл",-1.5,ESOL_00005,benzothiazole,False,1
+CTX_DEFAULT,45,c1ccccc1,ароматическое кольцо,-1.64,ESOL_00835,Benzene ,False,1
+CTX_DEFAULT,6,c1ccncc1,"ароматическое кольцо, гетероароматический цикл",0.76,ESOL_00128,Pyridine,False,1
+CTX_DEFAULT,0,c1ccnnc1,"ароматическое кольцо, гетероароматический цикл",1.1,ESOL_00186,Pyridazine,False,1
+CTX_DEFAULT,1,c1ccoc1,"ароматическое кольцо, гетероароматический цикл",-0.82,ESOL_00706,Furane,False,1
+CTX_DEFAULT,0,c1ccsc1,"ароматическое кольцо, гетероароматический цикл",-1.33,ESOL_00004,Thiophene,False,1
+CTX_DEFAULT,0,c1cnc2c(c1)ccc1ncccc12,"ароматическое кольцо, гетероароматический цикл",-2.68,ESOL_00313,"1,7-phenantroline",False,1
+CTX_DEFAULT,8,c1cnc2ncncc2n1,"ароматическое кольцо, гетероароматический цикл",0.02,ESOL_00932,Pteridine,False,1
+CTX_DEFAULT,0,c1cncnc1,"ароматическое кольцо, гетероароматический цикл",1.1,ESOL_00365,Pyrimidine,False,1

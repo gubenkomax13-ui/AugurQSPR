@@ -1,0 +1,15 @@
+2026-12-27 18:00:03.789 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-27 18:00:03.805 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+.....F..
+======================================================================
+FAIL: test_observed_h_parent_is_an_exact_analogue_in_same_context (test_saod_extended_chemistry.ExtendedChemistry.test_observed_h_parent_is_an_exact_analogue_in_same_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\tests\test_saod_extended_chemistry.py", line 46, in test_observed_h_parent_is_an_exact_analogue_in_same_context
+    self.assertEqual(len(pairs), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.808s
+
+FAILED (failures=1)

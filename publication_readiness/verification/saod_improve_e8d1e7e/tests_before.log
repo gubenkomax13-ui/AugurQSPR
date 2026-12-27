@@ -1,0 +1,33 @@
+F.EF
+======================================================================
+ERROR: test_safety_metadata_preserves_legacy_class_and_status (test_saod_extended_chemistry.ExtendedChemistry.test_safety_metadata_preserves_legacy_class_and_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\tests\test_saod_extended_chemistry.py", line 52, in test_safety_metadata_preserves_legacy_class_and_status
+    self.assertIn('сульфид', row.structural_class_labels)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\generic.py", line 6299, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Series' object has no attribute 'structural_class_labels'
+
+======================================================================
+FAIL: test_missing_values_have_structural_analogues_but_no_property_delta (test_saod_extended_chemistry.ExtendedChemistry.test_missing_values_have_structural_analogues_but_no_property_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\tests\test_saod_extended_chemistry.py", line 31, in test_missing_values_have_structural_analogues_but_no_property_delta
+    self.assertEqual(len(nodes), 4)
+AssertionError: 3 != 4
+
+======================================================================
+FAIL: test_shared_labels_for_sulfur_phosphorus_and_heterocycles (test_saod_extended_chemistry.ExtendedChemistry.test_shared_labels_for_sulfur_phosphorus_and_heterocycles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\tests\test_saod_extended_chemistry.py", line 22, in test_shared_labels_for_sulfur_phosphorus_and_heterocycles
+    self.assertIn(expected, direct.split(', '))
+AssertionError: 'тиол' not found in ['нет меток']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.434s
+
+FAILED (failures=2, errors=1)

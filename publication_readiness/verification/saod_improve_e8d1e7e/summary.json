@@ -1,0 +1,19 @@
+{
+  "rows": 1128,
+  "valid": 1128,
+  "valid_values": 1128,
+  "unique": 1117,
+  "oracle": 56,
+  "class_match": 56,
+  "label_match": 56,
+  "homologs": 41,
+  "homolog_profile": 41,
+  "homolog_any": 41,
+  "cross_pairs": 31,
+  "cross_found": 31,
+  "cross_core": 31,
+  "all_pairs": 6571,
+  "all_cross": 4656,
+  "trends": 868,
+  "seconds": 31.89
+}

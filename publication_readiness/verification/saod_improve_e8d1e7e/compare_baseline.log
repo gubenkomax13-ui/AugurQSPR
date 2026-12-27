@@ -1,0 +1,17 @@
+2026-12-27 18:07:24.078 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-27 18:07:24.094 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+{
+  "core_tables": 27,
+  "core_tables_equal": 27,
+  "core_tables_changed": [],
+  "old_pair_count": 5738,
+  "new_pair_count": 6571,
+  "old_pairs_lost": 0,
+  "new_pairs_added": 833,
+  "old_unlabeled": 15,
+  "new_unlabeled": 0,
+  "processed_descriptive_labels": 1128,
+  "narrow_unsupported": 946,
+  "uncheckable_with_neighbors": 823,
+  "uncheckable_records": 1017
+}

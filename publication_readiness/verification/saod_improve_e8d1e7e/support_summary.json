@@ -1,0 +1,8 @@
+{
+  "uncheckable_records": 1017,
+  "with_structural_neighbors": 823,
+  "without_structural_neighbors": 194,
+  "caveat": "structural candidates are not validated property checks",
+  "numerical_support_reason_records": 829,
+  "numerical_support_reason_with_exploratory_neighbors": 657
+}
