@@ -1,0 +1,9 @@
+record_id,name,input_smiles,canonical_smiles,property_value,chemical_class
+ESOL_00146,Methanol,CO,CO,1.57,alcohol
+ESOL_00209,1-Chloropropane,CCCCl,CCCCl,-1.47,haloalkane
+ESOL_00443,Chlorobenzene,Clc1ccccc1,Clc1ccccc1,-2.38,unsupported
+ESOL_00494,Propane,CCC,CCC,-1.94,alkane
+ESOL_00520,1-Butanol,CCCCO,CCCCO,0.0,alcohol
+ESOL_00540,1-Propanol,CCCO,CCCO,0.62,alcohol
+ESOL_00714,Bromobenzene,Brc1ccccc1,Brc1ccccc1,-2.55,unsupported
+ESOL_00983,Ethanol,CCO,CCO,1.1,alcohol

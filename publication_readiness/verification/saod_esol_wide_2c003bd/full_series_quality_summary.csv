@@ -1,0 +1,2 @@
+series_total,raw_candidate_series,deduplicated_series,independent_scaffold_families,full_series,small_series,secondary_series,overlapping_series,low_confidence_series,consistent_series,consistent_series_compounds,median_series_size,weighted_consistent_coverage
+35,2512,396,17,35,0,4,12,29,13,80,3.0,0.4878048780487805

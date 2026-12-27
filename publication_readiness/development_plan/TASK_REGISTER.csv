@@ -446,3 +446,5 @@ SAOD-ESTER-CP-CYCLE,completed,Ограниченный прогон на теп�
 SAOD-LOO-COVERAGE-UI,completed,Показать покрытие LOO и исключить неконечные значения с регрессионными тестами,publication_readiness/verification/saod_cycle_007e7ac/REPORT.md
 SAOD-FINAL-CHECK-LIMITED,completed,Выполнить ограниченный заранее определённый итоговый прогон и зафиксировать решение об ограничениях,publication_readiness/verification/saod_final_679d877/REPORT.md
 SAOD-ENDPOINT-RESTORE,completed,Корректно читать восстановленные признаки крайних точек,publication_readiness/verification/saod_final_679d877/REPORT.md
+SAOD-WIDE-ESOL-AUDIT,completed,Проверить на 1128 реальных записях классы гомологи межклассовые аналоги и закономерности,publication_readiness/verification/saod_esol_wide_2c003bd/REPORT.md
+SAOD-DELTA-CONVENTIONS,pending,Явно указать противоположные направления разностей в разных таблицах SAOD,publication_readiness/verification/saod_esol_wide_2c003bd/REPORT.md

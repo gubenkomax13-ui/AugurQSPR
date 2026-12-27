@@ -1,0 +1,34 @@
+[
+  {
+    "label": "ароматическое кольцо",
+    "smarts": "[a]",
+    "structures": 1117,
+    "expected": 656,
+    "observed": 656,
+    "mismatches": 0
+  },
+  {
+    "label": "нитрил",
+    "smarts": "[CX2]#[NX1]",
+    "structures": 1117,
+    "expected": 22,
+    "observed": 22,
+    "mismatches": 0
+  },
+  {
+    "label": "фенол",
+    "smarts": "[c][OX2H1]",
+    "structures": 1117,
+    "expected": 90,
+    "observed": 90,
+    "mismatches": 0
+  },
+  {
+    "label": "галоген",
+    "smarts": "[#6]-[F,Cl,Br,I]",
+    "structures": 1117,
+    "expected": 329,
+    "observed": 329,
+    "mismatches": 0
+  }
+]

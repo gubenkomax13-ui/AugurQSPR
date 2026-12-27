@@ -1,0 +1,3 @@
+module,rule,name_a,name_b,value_a,value_b,definition,delta
+core,*Br>>*Cl,Bromobenzene,Chlorobenzene,-2.55,-2.38,A - B,-0.1699999999999999
+analogs,*Br → *Cl,Bromobenzene,Chlorobenzene,-2.55,-2.38,B - A,0.1699999999999999

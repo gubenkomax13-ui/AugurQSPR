@@ -1,0 +1,42 @@
+family,n_a,n_b,smiles_a,smiles_b,names_a,names_b,profile,any_group,rules
+alkane,1,2,C,CC,Methane,Ethane,True,True,Профиль ряда
+alcohol,1,2,CO,CCO,Methanol,Ethanol,True,True,Общее ядро|Профиль ряда
+halo_Br,1,2,CBr,CCBr,Bromomethane,Bromoethane,True,True,Общее ядро|Профиль ряда
+alkane,2,3,CC,CCC,Ethane,Propane,True,True,Общее ядро|Профиль ряда
+alcohol,2,3,CCO,CCCO,Ethanol,1-Propanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Cl,2,3,CCCl,CCCCl,Chloroethane,1-Chloropropane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,2,3,CCBr,CCCBr,Bromoethane,1-Bromopropane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+nitrile,2,3,CC#N,CCC#N,Acetonitrile,Propionitrile,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,3,4,CCC,CCCC,Propane,Butane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,3,4,CCCO,CCCCO,1-Propanol,1-Butanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Cl,3,4,CCCCl,CCCCCl,1-Chloropropane,1-Chlorobutane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,3,4,CCCBr,CCCCBr,1-Bromopropane,1-Bromobutane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+aldehyde,3,4,CCC=O,CCCC=O,Propionaldehyde,Butyraldehyde,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,3,4,COC(C)=O,CCC(=O)OC,Methyl acetate,Methyl propionate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,4,5,CCCC,CCCCC,Butane,Pentane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,4,5,CCCCO,CCCCCO,1-Butanol,1-Pentanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Cl,4,5,CCCCCl,CCCCCCl,1-Chlorobutane,1-Chloropentane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,4,5,CCCCBr,CCCCCBr,1-Bromobutane,1-Bromopentane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+aldehyde,4,5,CCCC=O,CCCCC=O,Butyraldehyde,Valeraldehyde,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,4,5,CCC(=O)OC,CCCC(=O)OC,Methyl propionate,Propyl butyrate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,5,6,CCCCC,CCCCCC,Pentane,Hexane ,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,5,6,CCCCCO,CCCCCCO,1-Pentanol,1-Hexanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Cl,5,6,CCCCCCl,CCCCCCCl,1-Chloropentane,1-Chlorohexane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,5,6,CCCCCBr,CCCCCCBr,1-Bromopentane,1-Bromohexane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+aldehyde,5,6,CCCCC=O,CCCCCC=O,Valeraldehyde,Caproaldehyde,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,5,6,CCCC(=O)OC,CCCCC(=O)OC,Propyl butyrate,Propyl propanoate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,6,7,CCCCCC,CCCCCCC,Hexane ,Heptane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,6,7,CCCCCCO,CCCCCCCO,1-Hexanol,1-Heptanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Cl,6,7,CCCCCCCl,CCCCCCCCl,1-Chlorohexane,1-Chloroheptane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,6,7,CCCCCCBr,CCCCCCCBr,1-Bromohexane,1-Bromoheptane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,6,7,CCCCC(=O)OC,CCCCCC(=O)OC,Propyl propanoate,Methyl hexanoate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,7,8,CCCCCCC,CCCCCCCC,Heptane,Octane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,7,8,CCCCCCCO,CCCCCCCCO,1-Heptanol,1-Octanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+halo_Br,7,8,CCCCCCCBr,CCCCCCCCBr,1-Bromoheptane,1-Bromooctane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alkane,8,9,CCCCCCCC,CCCCCCCCC,Octane,Nonane,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,8,9,CCCCCCCCO,CCCCCCCCCO,1-Octanol,1-Nonanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,9,10,CCCCCCCCCO,CCCCCCCCCCO,1-Nonanol,1-Decanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,9,10,CCCCCCCC(=O)OC,CCCCCCCCC(=O)OC,Methyl octanoate,Methyl nonanoate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+methyl_ester,10,11,CCCCCCCCC(=O)OC,CCCCCCCCCC(=O)OC,Methyl nonanoate,Methyl decanoate,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,14,15,CCCCCCCCCCCCCCO,CCCCCCCCCCCCCCCO,1-Tetradecanol,1-Pentadecanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда
+alcohol,15,16,CCCCCCCCCCCCCCCO,CCCCCCCCCCCCCCCCO,1-Pentadecanol,1-Hexadecanol,True,True,Длина н-алкила|Общее ядро|Профиль ряда

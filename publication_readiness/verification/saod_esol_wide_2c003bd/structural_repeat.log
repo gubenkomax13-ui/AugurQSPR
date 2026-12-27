@@ -1,0 +1,11 @@
+base 2c003bd 3.11.15 2024.03.5 2.2.2 1.13.1 1.5.1
+SHA256 ESOL.csv 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189
+SHA256 PROTOCOL.md e12a93673f892fd4d9d260c70e28f5ba59932bb92c707dc48a0028ad615725ae
+SHA256 RULES.md 468e63a2bb5d53d207ba82c9015061627e27029fe720fd0b7204ffff975b1e11
+SHA256 saod2_core.py c1dadc6c5354aaf70ba56e18e4bd1c56ad71b2190bef46cf75bfd0c1a26af620
+SHA256 saod_groups.py 3c8efbcc38cc7369726ac7d928ccb59625ad3f7d3e75e3629f6f4f3771fb8b79
+SHA256 saod_analogs.py 551f157f53b397e94ebe43d4cfa3dcc45869398469cc54ecd109da2ec44367ef
+prepare 1128 valid 1128 value 1128 secs 10.2
+groups 3687 nodes 1117 secs 21.6
+pairs 5738 trend rows 789 secs 35.1
+SUMMARY {"rows": 1128, "valid": 1128, "valid_values": 1128, "unique": 1117, "oracle": 56, "class_match": 56, "label_match": 56, "homologs": 41, "homolog_profile": 41, "homolog_any": 41, "cross_pairs": 31, "cross_found": 31, "cross_core": 31, "all_pairs": 5738, "all_cross": 4086, "trends": 789, "seconds": 35.43}

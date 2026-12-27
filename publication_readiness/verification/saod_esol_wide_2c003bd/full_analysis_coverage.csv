@@ -1,0 +1,7 @@
+metric,label,value
+loaded,загружено,1128
+analyzed,проанализировано,164
+excluded,исключено,964
+unsupported,не поддерживается,123
+insufficient_support,нет данных для опоры,841
+failed,ошибка расчёта,0
