@@ -1,0 +1,3 @@
+revision 904d48f ESOL input sha256 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189 protocol sha256 bd30977871aeb1850bdb41d0183acd5f62488c6a23c3db5556e6f0f9794f2ed2 python 3.11.15 rdkit 2024.03.5
+edges 807 eligible edges 790 eligible molecules 280
+clean flags 44 of 280 sign agreement 758 of 790

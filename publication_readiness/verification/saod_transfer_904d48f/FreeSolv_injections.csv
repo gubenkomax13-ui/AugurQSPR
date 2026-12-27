@@ -1,0 +1,11 @@
+target,shift,flag,rank,ties,other
+C=CCCCCCCC,2,True,1,2,13
+C=CCCCCCCC,-2,True,1,2,13
+CCCCCCCCCC(C)=O,2,True,1,2,14
+CCCCCCCCCC(C)=O,-2,True,1,2,14
+CCCCCCCCCCO,2,True,1,2,14
+CCCCCCCCCCO,-2,True,1,2,14
+CCCS,2,True,1,2,12
+CCCS,-2,True,1,2,12
+CCc1cccc(O)c1,2,True,7,2,9
+CCc1cccc(O)c1,-2,True,1,2,9

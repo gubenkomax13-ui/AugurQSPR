@@ -1,0 +1,5 @@
+revision 904d48f FreeSolv input sha256 ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72 protocol sha256 11cae84f099de7c1d0c073fa1668b84a45fe74ab0424a3c7aa18f948e63a4306 python 3.11.15 rdkit 2024.03.5
+edges 533 eligible edges 520 eligible molecules 216
+clean flags 10 of 216 sign agreement 492 of 520
+injections 10 detected 10 top1_including_ties 9 median other flags 13.0
+PASS

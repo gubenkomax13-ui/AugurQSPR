@@ -419,3 +419,5 @@ SAOD-LOO-EXPLORATORY-37,completed,Экспериментальная LOO диа�
 SAOD-GROUPS-V1,completed,Карта перекрывающихся структурных групп и повторная проверка FreeSolv и ESOL,publication_readiness/verification/saod_groups_580a250/REPORT.md
 SAOD-GROUPS-COVERAGE,completed,Проверить пропуски и постоянство структурных факторов внутри групп,publication_readiness/verification/saod_groups_9eee7df/REPORT.md
 SAOD-GROUPS-TRANSFER,pending,Проверить повторяемость замен на независимых ядрах и локализацию ошибок,publication_readiness/development_plan/SAOD.md
+SAOD-TRANSFER-PILOT,completed,Пилот переноса структурных замен и искусственных ошибок,publication_readiness/verification/saod_transfer_904d48f/REPORT.md
+SAOD-TRANSFER-VALIDATION,pending,Независимая проверка локализации ошибок и сравнение с действующим SAOD,publication_readiness/verification/saod_transfer_904d48f/REPORT.md

@@ -1,0 +1,11 @@
+target,shift,flag,rank,ties,other
+C=CCC1(C(C)C)C(=O)NC(=O)NC1=O,2,True,6,2,46
+C=CCC1(C(C)C)C(=O)NC(=O)NC1=O,-2,True,4,2,46
+CCCCC(O)CC,2,True,4,2,48
+CCCCC(O)CC,-2,True,4,2,49
+CCCCC1(CC)C(=O)NC(=O)NC1=O,2,True,1,2,43
+CCCCC1(CC)C(=O)NC(=O)NC1=O,-2,False,49,2,42
+CCCCCl,2,True,4,2,50
+CCCCCl,-2,True,4,2,50
+CCOC(C)=O,2,True,4,2,46
+CCOC(C)=O,-2,True,4,2,45
