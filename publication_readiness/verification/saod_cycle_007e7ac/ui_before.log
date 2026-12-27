@@ -1,0 +1,52 @@
+EF
+======================================================================
+ERROR: test_all_unavailable_are_not_described_as_zero_alerts (test_saod_diagnostic_ui_coverage.DiagnosticCoverageTest.test_all_unavailable_are_not_described_as_zero_alerts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\tests\test_saod_diagnostic_ui_coverage.py", line 25, in test_all_unavailable_are_not_described_as_zero_alerts
+    ui._show_experimental_loo(pd.DataFrame({'loo_training_score': [np.nan, np.inf]}), 'empty')
+  File "C:\codex\AugurQSPR\modules\saod_diagnostic_ui.py", line 50, in _show_experimental_loo
+    selected = available[available["loo_training_score"].ge(threshold)]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 6294, in ge
+    return self._flex_method(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 6260, in _flex_method
+    return op(self, other)
+           ^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\ops\common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\arraylike.py", line 60, in __ge__
+    return self._cmp_method(other, operator.ge)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 6121, in _cmp_method
+    return self._construct_result(res_values, name=res_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 6231, in _construct_result
+    out = self._constructor(result, index=self.index, dtype=dtype, copy=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\series.py", line 575, in __init__
+    com.require_length_match(data, index)
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\site-packages\pandas\core\common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (0) does not match length of index (1)
+
+======================================================================
+FAIL: test_partially_unavailable_scores_are_reported (test_saod_diagnostic_ui_coverage.DiagnosticCoverageTest.test_partially_unavailable_scores_are_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\codex\AugurQSPR\.micromamba-root\envs\augur-qspr\Lib\unittest\mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\codex\AugurQSPR\tests\test_saod_diagnostic_ui_coverage.py", line 17, in test_partially_unavailable_scores_are_reported
+    self.assertIn('��� ������: 2', output.lower())
+AssertionError: '��� ������: 2' not found in '����� ��� ������ ��������: 2 �� 3.'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.181s
+
+FAILED (failures=1, errors=1)

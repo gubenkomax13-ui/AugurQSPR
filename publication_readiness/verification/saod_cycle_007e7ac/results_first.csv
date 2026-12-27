@@ -1,0 +1,9 @@
+panel,case,n,reason,truth_count,status_count,status_target,status_other,loo_count,loo_target,loo_other,gain_single,gain_pair,decision,single_ties,pair_ties,single_exact,pair_exact
+ester_cp,control,7,,0,0,0,0,1,0,1,0.84803434895257,1.0163895345372247,none,1,1,False,False
+ester_cp,single_end,7,,1,3,1,2,1,1,0,4.978347812117332,6.7729674213756,ambiguous,1,1,True,False
+ester_cp,single_inner,7,,1,3,1,2,4,1,3,3.9102503902008188,3.647845919466108,ambiguous,1,1,True,False
+ester_cp,opposite,7,,2,4,2,2,0,0,0,1.6248417359828302,10.47329164036938,two,1,1,False,True
+ester_cp,same,7,,2,4,2,2,7,2,5,1.0913515520093948,4.96981795538626,two,1,1,False,True
+ester_cp,inner_pair,7,,2,0,0,0,2,2,0,3.309308654894342,12.140201858699413,ambiguous,1,1,False,True
+ester_cp,end_and_inner,7,,2,0,0,0,2,2,0,1.003168976721636,3.8501367852138975,two,1,1,False,True
+ester_cp,swap,7,,2,4,2,2,0,0,0,1.6702562608030225,18.12434560636859,two,1,1,False,True

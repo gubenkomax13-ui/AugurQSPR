@@ -1,0 +1,59 @@
+{
+  "CCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "row": 359
+    },
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+      "row": 563
+    },
+    {
+      "source": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+      "row": 3
+    }
+  ],
+  "CCCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+      "row": 4
+    },
+    {
+      "source": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+      "row": 9
+    },
+    {
+      "source": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+      "row": 4
+    }
+  ],
+  "CCCCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "row": 29
+    },
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+      "row": 637
+    }
+  ],
+  "CCCCCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "row": 979
+    }
+  ],
+  "CCCCCCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "row": 472
+    }
+  ],
+  "CCCCCCCCCCC(=O)OC": [],
+  "CCCCCCCCCCCC(=O)OC": [
+    {
+      "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "row": 817
+    }
+  ]
+}

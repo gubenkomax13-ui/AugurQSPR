@@ -1,0 +1,96 @@
+{
+  "scope": "specified benchmark and immediately prior SAOD inputs; not all historical datasets or primary papers",
+  "sources": [
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189"
+    },
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+      "sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72"
+    },
+    {
+      "path": "publication_readiness\\benchmark_rc1\\inputs\\Lipophilicity.csv",
+      "sha256": "aed41590cb30609d51d8e08ad3ff06495a76e80e211358801f596b10da69bacd"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\inputs.csv",
+      "sha256": "1b1ee3e3450b93b88a2fde1c78102fdb3cc379931f7d4094ff99b2e69d57d8a5"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\followup_inputs.csv",
+      "sha256": "6550d8303e47879bed1d6ed378bcc8f47d1cf9b87acd49414b48f612dd500f76"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_error_counts_0947b05\\local_inputs.csv",
+      "sha256": "2fe46d750b6cd84af726fba183517f2779bd7d0ddad7d615f709b487f70f8b66"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+      "sha256": "992ab96ec0ea8908eb5f0cbcb753f3ae27bb26eac47892393f25bfade8eafff9"
+    },
+    {
+      "path": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+      "sha256": "bdac27e980fe44a40277f2a30698b28a7728a3c85a3720f787faacc0a568cdbb"
+    }
+  ],
+  "matches": {
+    "CCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+        "row": 359
+      },
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+        "row": 563
+      },
+      {
+        "source": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+        "row": 3
+      }
+    ],
+    "CCCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+        "row": 4
+      },
+      {
+        "source": "publication_readiness\\verification\\saod_ester_25c1f0c\\inputs.csv",
+        "row": 9
+      },
+      {
+        "source": "publication_readiness\\verification\\saod_simple_series_74ab0a1\\ester_independent.csv",
+        "row": 4
+      }
+    ],
+    "CCCCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+        "row": 29
+      },
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\FreeSolv.csv",
+        "row": 637
+      }
+    ],
+    "CCCCCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+        "row": 979
+      }
+    ],
+    "CCCCCCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+        "row": 472
+      }
+    ],
+    "CCCCCCCCCCC(=O)OC": [],
+    "CCCCCCCCCCCC(=O)OC": [
+      {
+        "source": "publication_readiness\\benchmark_rc1\\inputs\\ESOL.csv",
+        "row": 817
+      }
+    ]
+  }
+}

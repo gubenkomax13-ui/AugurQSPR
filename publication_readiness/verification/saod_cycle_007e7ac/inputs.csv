@@ -1,0 +1,8 @@
+group,carbon,smiles,value,temperature,pressure_kpa,uncertainty,compound,inchi
+ester_cp,7,CCCCCC(=O)OC,251.5,323.15,101.325,10.2,methyl hexanoate,"InChI=1S/C7H14O2/c1-3-4-5-6-7(8)9-2/h3-6H2,1-2H3"
+ester_cp,8,CCCCCCC(=O)OC,296.2,323.15,101.325,12.0,methyl heptanoate,"InChI=1S/C8H16O2/c1-3-4-5-6-7-8(9)10-2/h3-7H2,1-2H3"
+ester_cp,9,CCCCCCCC(=O)OC,324.4,323.15,101.325,13.2,methyl octanoate,"InChI=1S/C9H18O2/c1-3-4-5-6-7-8-9(10)11-2/h3-8H2,1-2H3"
+ester_cp,10,CCCCCCCCC(=O)OC,358.6,323.15,101.325,14.6,methyl nonanoate,"InChI=1S/C10H20O2/c1-3-4-5-6-7-8-9-10(11)12-2/h3-9H2,1-2H3"
+ester_cp,11,CCCCCCCCCC(=O)OC,391.8,323.15,101.325,15.9,methyl decanoate,"InChI=1S/C11H22O2/c1-3-4-5-6-7-8-9-10-11(12)13-2/h3-10H2,1-2H3"
+ester_cp,12,CCCCCCCCCCC(=O)OC,420.9,323.15,101.325,17.1,methyl undecanoate,"InChI=1S/C12H24O2/c1-3-4-5-6-7-8-9-10-11-12(13)14-2/h3-11H2,1-2H3"
+ester_cp,13,CCCCCCCCCCCC(=O)OC,457.4,323.15,101.325,18.6,methyl dodecanoate,"InChI=1S/C13H26O2/c1-3-4-5-6-7-8-9-10-11-12-13(14)15-2/h3-12H2,1-2H3"

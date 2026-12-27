@@ -1,0 +1,111 @@
+{
+  "selected": [
+    {
+      "group": "ester_cp",
+      "carbon": 7,
+      "smiles": "CCCCCC(=O)OC",
+      "value": 251.5,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 10.2,
+      "compound": "methyl hexanoate",
+      "inchi": "InChI=1S/C7H14O2/c1-3-4-5-6-7(8)9-2/h3-6H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 8,
+      "smiles": "CCCCCCC(=O)OC",
+      "value": 296.2,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 12,
+      "compound": "methyl heptanoate",
+      "inchi": "InChI=1S/C8H16O2/c1-3-4-5-6-7-8(9)10-2/h3-7H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 9,
+      "smiles": "CCCCCCCC(=O)OC",
+      "value": 324.4,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 13.2,
+      "compound": "methyl octanoate",
+      "inchi": "InChI=1S/C9H18O2/c1-3-4-5-6-7-8-9(10)11-2/h3-8H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 10,
+      "smiles": "CCCCCCCCC(=O)OC",
+      "value": 358.6,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 14.6,
+      "compound": "methyl nonanoate",
+      "inchi": "InChI=1S/C10H20O2/c1-3-4-5-6-7-8-9-10(11)12-2/h3-9H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 11,
+      "smiles": "CCCCCCCCCC(=O)OC",
+      "value": 391.8,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 15.9,
+      "compound": "methyl decanoate",
+      "inchi": "InChI=1S/C11H22O2/c1-3-4-5-6-7-8-9-10-11(12)13-2/h3-10H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 12,
+      "smiles": "CCCCCCCCCCC(=O)OC",
+      "value": 420.9,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 17.1,
+      "compound": "methyl undecanoate",
+      "inchi": "InChI=1S/C12H24O2/c1-3-4-5-6-7-8-9-10-11-12(13)14-2/h3-11H2,1-2H3"
+    },
+    {
+      "group": "ester_cp",
+      "carbon": 13,
+      "smiles": "CCCCCCCCCCCC(=O)OC",
+      "value": 457.4,
+      "temperature": 323.15,
+      "pressure_kpa": 101.325,
+      "uncertainty": 18.6,
+      "compound": "methyl dodecanoate",
+      "inchi": "InChI=1S/C13H26O2/c1-3-4-5-6-7-8-9-10-11-12-13(14)15-2/h3-12H2,1-2H3"
+    }
+  ],
+  "excluded": [
+    {
+      "block": 2,
+      "reason": "other property"
+    },
+    {
+      "block": 4,
+      "reason": "other property"
+    },
+    {
+      "block": 6,
+      "reason": "other property"
+    },
+    {
+      "block": 8,
+      "reason": "other property"
+    },
+    {
+      "block": 10,
+      "reason": "other property"
+    },
+    {
+      "block": 12,
+      "reason": "other property"
+    },
+    {
+      "block": 14,
+      "reason": "other property"
+    }
+  ]
+}
