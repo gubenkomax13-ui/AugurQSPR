@@ -1,0 +1,41 @@
+9eee7df 3.11.15 2024.03.5 2.2.2
+PROTOCOL.md 1f309e4ea50a26fd52324785bf1aef293c575099eea3e93c69d25ce4b4d8d6de
+check.py 7d49e21b2d120e7be5275ab2b55c8dcb04e09a2b8dff07b192bade69913954f3
+saod_groups.py d074ec17134d07736ec1e06f4c8058ecda252da045b21b40fbfd8b1aceafd4e4
+FreeSolv ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72
+peer   same  unique  unknown
+cut
+False    37       0        4
+True    100      17        4
+classes
+ароматическое кольцо                           33
+амин                                           15
+галоген, ароматическое кольцо                  14
+галоген, ароматическое кольцо, простой эфир    11
+нет меток                                       8
+Name: count, dtype: int64
+                     labels  counts  size
+rule
+Без стереометок           0       0     3
+Общее ядро              133     159   274
+Профиль ряда              3       3    22
+Скелет углеводорода      11      11    11
+ESOL 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189
+peer   same  unique  unknown
+cut
+False    78       1        0
+True    279      52        4
+classes
+ароматическое кольцо                   87
+галоген, ароматическое кольцо          23
+амид                                   23
+амин, ароматическое кольцо             15
+амид, галоген, ароматическое кольцо    14
+Name: count, dtype: int64
+                     labels  counts  size
+rule
+Без стереометок           0       0     2
+Общее ядро              233     276   459
+Профиль ряда              3       3    24
+Скелет углеводорода      11      11    11
+PASS

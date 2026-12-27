@@ -35,3 +35,25 @@ class StructuralMapTest(unittest.TestCase):
                          {"C–C", "C=C 2, E", "C=C 2, Z"})
         self.assertEqual(len(groups[groups.rule == "Без стереометок"]), 2)
         self.assertGreaterEqual(nodes["count"].gt(1).sum(), 2)
+
+    def test_h_requires_observed_parent_in_same_context(self):
+        data = prepare(["c1ccccc1", "Fc1ccccc1"])
+        groups, _ = structural_groups(data)
+        self.assertEqual(set(groups.variation), {"H", "*F"})
+        self.assertEqual(groups.scope.nunique(), 1)
+        self.assertTrue(groups.scope.str.startswith("Различаются").all())
+        data.loc[0, "experimental_context_id"] = "other"
+        self.assertTrue(structural_groups(data)[0].empty)
+
+    def test_focused_groups(self):
+        data = prepare([s+"c1ccccc1" for s in ["", "F", "Cl", "C", "CC", "CC(C)", "N"]])
+        groups, nodes = structural_groups(data)
+        core = groups[groups.common=="*c1ccccc1"]
+        self.assertEqual(set(core[core.rule=="Длина н-алкила"].variation), {"*C","*CC"})
+        self.assertEqual(set(core[core.rule=="Замена галогена"].variation), {"*F","*Cl"})
+        self.assertEqual(nodes.loc[nodes.smiles=="c1ccccc1","focused"].item(), 0)
+
+    def test_no_forced_class_match(self):
+        groups, nodes = structural_groups(prepare(["C", "C1CC1"]))
+        self.assertTrue(groups.empty)
+        self.assertTrue(nodes.reason.str.startswith("Нет допустимого").all())

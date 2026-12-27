@@ -1,0 +1,80 @@
+9eee7df 3.11.15 2024.03.5 2.2.2
+PROTOCOL.md 1f309e4ea50a26fd52324785bf1aef293c575099eea3e93c69d25ce4b4d8d6de
+check.py 165fbf4c9772edc406e8717185074c13a64012a261ccf0357cfd8c29f3c2ecf6
+verify.py 6d5930d57d0a88eb18ed0b8ef5438f02bcf283606d2090b35466ab465e4659d9
+saod_groups.py 3c8efbcc38cc7369726ac7d928ccb59625ad3f7d3e75e3629f6f4f3771fb8b79
+FreeSolv ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72
+peer   same  unique  unknown
+cut
+False    37       0        4
+True    100      17        4
+classes
+ароматическое кольцо                           33
+амин                                           15
+галоген, ароматическое кольцо                  14
+галоген, ароматическое кольцо, простой эфир    11
+нет меток                                       8
+Name: count, dtype: int64
+                     labels  counts  size
+rule
+Без стереометок           0       0     3
+Общее ядро              133     159   274
+Профиль ряда              3       3    22
+Скелет углеводорода      11      11    11
+                     labels  counts  size
+rule
+Без стереометок           0       0     3
+Длина н-алкила            0       0   156
+Замена галогена           0       0    18
+Общее ядро              184     260   532
+Профиль ряда              3       3    22
+Скелет углеводорода      11      11    11
+newly covered 82 remaining 80
+reason
+Только обзорные группы                         346
+Есть узкая группа                              216
+Есть разрез, совпадений в контексте нет         58
+Нет допустимого разреза и других совпадений     22
+Name: count, dtype: int64
+new by cut {True: 63, False: 19}
+focused unique 216 3+ groups 91
+H groups 481
+verified H pairs 1316
+ESOL 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189
+peer   same  unique  unknown
+cut
+False    78       1        0
+True    279      52        4
+classes
+ароматическое кольцо                   87
+галоген, ароматическое кольцо          23
+амид                                   23
+амин, ароматическое кольцо             15
+амид, галоген, ароматическое кольцо    14
+Name: count, dtype: int64
+                     labels  counts  size
+rule
+Без стереометок           0       0     2
+Общее ядро              233     276   459
+Профиль ряда              3       3    24
+Скелет углеводорода      11      11    11
+                     labels  counts  size
+rule
+Без стереометок           0       0     2
+Длина н-алкила            0       0   208
+Замена галогена           0       0    34
+Общее ядро              323     474   832
+Профиль ряда              3       3    24
+Скелет углеводорода      11      11    11
+newly covered 109 remaining 305
+reason
+Только обзорные группы                         531
+Есть узкая группа                              281
+Есть разрез, совпадений в контексте нет        251
+Нет допустимого разреза и других совпадений     54
+Name: count, dtype: int64
+new by cut {True: 84, False: 25}
+focused unique 281 3+ groups 123
+H groups 656
+verified H pairs 1653
+PASS

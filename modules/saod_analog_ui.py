@@ -135,7 +135,8 @@ def _show_map(data, key):
         members, nodes = _map_structures(data[columns])
     fields = dict(context="Контекст", rule="Правило", common="Общее", size="Структур",
                   smiles="SMILES", variation="Вариант", classes="Метки", count="Групп",
-                  ids="ID записей", names="Названия")
+                  ids="ID записей", names="Названия", scope="Сопоставимость",
+                  focused="Узких групп", reason="Структурный охват")
     keys = ["rule", "context", "common"]
     groups = members.drop_duplicates(keys).sort_values("size", ascending=False)
     covered = int(nodes["count"].gt(0).sum())
@@ -143,11 +144,18 @@ def _show_map(data, key):
     st.caption("Показаны совпадения от двух структур в одном контексте, включая записи без свойства. "
                "Профиль ряда, ядро с одной точкой замены, насыщенный скелет алканов и моноалкенов "
                "или связность без стереометок. Неизвестная геометрия не подтверждает изомерию. "
-               "Группы могут пересекаться. Карта не меняет оценку выбросов.")
+               "H обозначает найденное исходное соединение без заместителя. "
+               "Отсутствие группы не указывает на ошибку измерения. Карта не меняет оценку выбросов.")
+    st.caption("Узкие группы фиксируют ядро и место замены. Меняется длина н-алкила или галоген. "
+               "Совпадение меток само по себе не доказывает закономерность свойства.")
+    if st.checkbox("Только узкие группы", key=key + "_focused"):
+        groups = groups[groups.scope == "Один тип замены"]
+        if groups.empty:
+            st.info("Узких групп в этом контексте нет.")
     if not groups.empty:
-        options = [tuple(row) for row in groups[keys + ["size"]].itertuples(index=False, name=None)]
+        options = list(groups[keys + ["size", "scope"]].itertuples(index=False, name=None))
         chosen = st.selectbox("Группа", options, key=key + "_group",
-                              format_func=lambda g: f"{g[0]} · {g[2]} · {g[3]} · {g[1]}")
+                              format_func=lambda g: f"{g[0]} · {g[2]} · {g[3]} · {g[4]} · {g[1]}")
         selected = members[(members.rule == chosen[0]) & (members.context == chosen[1])
                            & (members.common == chosen[2])]
         st.dataframe(selected.drop(columns=keys + ["size"]).rename(columns=fields), hide_index=True)
