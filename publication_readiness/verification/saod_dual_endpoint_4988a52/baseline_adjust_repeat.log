@@ -1,0 +1,9 @@
+inside scenarios 62 with newly marked ends 2 new endpoint warnings 2
+       new_end_case  new_end_flags
+panel
+0                 0              0
+1                 0              0
+2                 2              2
+3                 0              0
+short scenarios 126 raw opposite pairs 82 new versus control 70
+PASS

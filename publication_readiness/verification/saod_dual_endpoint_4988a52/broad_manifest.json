@@ -1,0 +1,175 @@
+[
+  {
+    "dataset": "ESOL",
+    "property": "measured log solubility in mols per litre",
+    "family": "alcohol",
+    "pattern": "alcohol|OH-2|branches:unbranched",
+    "context": "CTX_DEFAULT",
+    "positions": [
+      350,
+      842,
+      542,
+      454,
+      45,
+      1112,
+      393,
+      19
+    ],
+    "ids": [
+      "ESOL_00350",
+      "ESOL_00842",
+      "ESOL_00542",
+      "ESOL_00454",
+      "ESOL_00045",
+      "ESOL_01112",
+      "ESOL_00393",
+      "ESOL_00019"
+    ],
+    "coordinates": [
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      11.0
+    ],
+    "source_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189"
+  },
+  {
+    "dataset": "ESOL",
+    "property": "measured log solubility in mols per litre",
+    "family": "alkane",
+    "pattern": "alkane|n-alkane",
+    "context": "CTX_DEFAULT",
+    "positions": [
+      934,
+      600,
+      494,
+      1068,
+      112,
+      859,
+      751,
+      767,
+      734,
+      14,
+      975,
+      1097,
+      299
+    ],
+    "ids": [
+      "ESOL_00934",
+      "ESOL_00600",
+      "ESOL_00494",
+      "ESOL_01068",
+      "ESOL_00112",
+      "ESOL_00859",
+      "ESOL_00751",
+      "ESOL_00767",
+      "ESOL_00734",
+      "ESOL_00014",
+      "ESOL_00975",
+      "ESOL_01097",
+      "ESOL_00299"
+    ],
+    "coordinates": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      14.0,
+      16.0,
+      20.0,
+      26.0
+    ],
+    "source_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189"
+  },
+  {
+    "dataset": "FreeSolv",
+    "property": "expt",
+    "family": "aldehyde",
+    "pattern": "aldehyde|carbonyl-1|branches:unbranched",
+    "context": "CTX_DEFAULT",
+    "positions": [
+      461,
+      28,
+      165,
+      345,
+      521,
+      355,
+      359,
+      282
+    ],
+    "ids": [
+      "FreeSolv_00461",
+      "FreeSolv_00028",
+      "FreeSolv_00165",
+      "FreeSolv_00345",
+      "FreeSolv_00521",
+      "FreeSolv_00355",
+      "FreeSolv_00359",
+      "FreeSolv_00282"
+    ],
+    "coordinates": [
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+    ],
+    "source_sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72"
+  },
+  {
+    "dataset": "FreeSolv",
+    "property": "expt",
+    "family": "alkane",
+    "pattern": "alkane|n-alkane",
+    "context": "CTX_DEFAULT",
+    "positions": [
+      286,
+      330,
+      235,
+      84,
+      130,
+      446,
+      88,
+      494,
+      39,
+      263
+    ],
+    "ids": [
+      "FreeSolv_00286",
+      "FreeSolv_00330",
+      "FreeSolv_00235",
+      "FreeSolv_00084",
+      "FreeSolv_00130",
+      "FreeSolv_00446",
+      "FreeSolv_00088",
+      "FreeSolv_00494",
+      "FreeSolv_00039",
+      "FreeSolv_00263"
+    ],
+    "coordinates": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "source_sha256": "ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72"
+  }
+]

@@ -1,0 +1,8 @@
+carbon,smiles,value,cas,reference,url
+3,CCC,-104.7,74986,"Pittam and Pilcher 1972",https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&Mask=1
+4,CCCC,-125.6,106978,"Pittam and Pilcher 1972",https://webbook.nist.gov/cgi/cbook.cgi?ID=C106978&Mask=1
+5,CCCCC,-146.8,109660,"Good 1970",https://webbook.nist.gov/cgi/cbook.cgi?ID=C109660&Mask=1
+6,CCCCCC,-167.2,110543,"Prosen and Rossini 1945",https://webbook.nist.gov/cgi/cbook.cgi?ID=C110543&Mask=1
+7,CCCCCCC,-187.8,142825,"Prosen and Rossini 1945",https://webbook.nist.gov/cgi/cbook.cgi?ID=C142825&Mask=1
+8,CCCCCCCC,-208.4,111659,"Prosen and Rossini 1945",https://webbook.nist.gov/cgi/cbook.cgi?ID=C111659&Mask=1
+10,CCCCCCCCCC,-249.7,124185,"Prosen and Rossini 1945",https://webbook.nist.gov/cgi/cbook.cgi?ID=C124185&Mask=1

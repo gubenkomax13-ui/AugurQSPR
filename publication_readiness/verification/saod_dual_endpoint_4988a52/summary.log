@@ -1,0 +1,42 @@
+PROTOCOL.md 0e828e2cd01113e2c34200dd2ba515dc8c01d437121e1f6da93dee8251149e6e
+INTERIOR_PROTOCOL.md ccaca250b546a23dbf00b68b4f4886979728124d6ed8e688a10bff00d8d9292b
+BROAD_PROTOCOL.md 93a187d957b49b911c27d7c4f7527b0687153a8b76903d9d6a0852f3ad23e00a
+ROBUST_PROTOCOL.md 3d32be9edd0d1336c6d67539d7ae05955ab6a61b310ff3058084bba8ca2c3b7e
+HYPOTHESIS_PROTOCOL.md 3ed305ca3b61c26a28dcf71d7e2cc5e6fca5da0c271f0fe4915747a1c57c5a91
+EXTERNAL_PROTOCOL.md 465a1245818b2b58fe37ba35b9f91c343e19ab7c6281a0386e7d0d4a92108189
+external.csv 6354939d7111afd871db02da6c77794c6577e4bd5fb1910be0707f63e4677746
+broad_manifest.json bd4634a32976082fb60bbd61b20648fbc2c677cbafdf544e59ef5ea7690aaa03
+pilot cases 133 short additional interior 126 broad cases 126 external cases 26
+PILOT control scenarios 7 targets 0 LOO 0 dual 0 LOO additional 3 dual additional 7
+PILOT opposite scenarios 7 targets 14 LOO 2 dual 14 LOO additional 0 dual additional 0
+PILOT same scenarios 7 targets 14 LOO 14 dual 14 LOO additional 0 dual additional 0
+PILOT swap scenarios 7 targets 14 LOO 1 dual 14 LOO additional 0 dual additional 0
+PILOT interior_up scenarios 7 targets 0 LOO 0 dual 0 LOO additional 0 dual additional 14
+PILOT interior_down scenarios 7 targets 0 LOO 0 dual 0 LOO additional 2 dual additional 14
+PILOT endpoint_and_interior scenarios 7 targets 7 LOO 2 dual 7 LOO additional 0 dual additional 7
+short interior opposite pair 82 of 126 any end 124
+BROAD             endpoint_targets  saod_target  loo_target  interval_target  dual_target  robust_target  saod_other_end  loo_other_end  interval_other_end  dual_other_end  robust_other_end
+type
+control                    0            0           0                0            0              0               6              5                   3               4                 4
+interior                   0            0           0                0            0              0              59             49                  29              31                64
+opposite                   8            7           4                4            7              8               0              0                   0               0                 0
+same                       8            8           7                4            8              8               0              0                   0               0                 0
+single_end                48           40          37               26           35             40              35             18                   9              24                24
+swap                       8            8           3                3            8              8               0              0                   0               0                 0
+HYPOTHESIS             cases  raw  conflicts  unopposed
+type
+control         4    1          0          1
+interior       62   12         62          0
+opposite        4    3          1          3
+same            4    0          2          0
+single_end     48   12         11         12
+swap            4    4          0          4
+EXTERNAL             target_endpoints  saod_target  saod_other  loo_target  loo_other  interior_loo_conflict  dual_target  dual_other  robust_target  robust_other  robust_opposite_pair  robust_unopposed_pair  interval_target  interval_other
+type
+control                    0            0           0           0          0                      0            0           0              0             0                     0                      0                0               0
+interior                   0            0          14           0          3                     10            0           1              0             0                     0                      0                0               2
+opposite                   2            2           0           0          0                      0            2           0              2             0                     1                      1                0               0
+same                       2            2           0           2          0                      1            2           0              2             0                     0                      0                2               0
+single_end                12           12           7          12          0                      0           12           0             12             0                     0                      0               12               0
+swap                       2            2           0           0          0                      0            2           0              2             0                     1                      1                0               0
+PASS

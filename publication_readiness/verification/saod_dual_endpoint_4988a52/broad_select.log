@@ -1,0 +1,7 @@
+ESOL input 8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189 records 165
+PANEL ESOL alcohol alcohol|OH-2|branches:unbranched n 8
+PANEL ESOL alkane alkane|n-alkane n 13
+FreeSolv input ab5895d914ee87cb563bd7b9611e869527bba45bec6b014d34dc495a0f9dcb72 records 154
+PANEL FreeSolv aldehyde aldehyde|carbonyl-1|branches:unbranched n 8
+PANEL FreeSolv alkane alkane|n-alkane n 10
+selected 4 python 3.11.15 rdkit 2024.03.5

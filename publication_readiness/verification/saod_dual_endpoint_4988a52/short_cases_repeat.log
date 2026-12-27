@@ -1,0 +1,12 @@
+protocol 7fb90f79e8678bad7ebb7a9d946ce5d3e29871efa54b5d77871e6dbfb21ef292
+                       cases  raw  interior_conflict  unopposed
+type
+control                    7    1                  2          0
+endpoint_and_interior      7    7                  4          3
+interior_down              7    0                  7          0
+interior_up                7    0                  7          0
+opposite                   7    7                  7          0
+same                       7    0                  0          0
+single_end                84   21                 29          5
+swap                       7    7                  7          0
+PASS 133
