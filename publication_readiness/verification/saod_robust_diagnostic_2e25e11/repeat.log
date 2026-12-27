@@ -1,0 +1,16 @@
+revision 2e25e11 3.11.15 2024.03.5 protocol c6d63476dff4c8ee5c572423e486a9781d358a8b2ff365c610bafd8a5fcfbe7e
+{"panel": "ketone_FreeSolv", "case": "control", "targets": 0, "available_targets": 0, "robust_target": 0, "robust_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 1}
+{"panel": "ketone_FreeSolv", "case": "first_up", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 0}
+{"panel": "ketone_FreeSolv", "case": "first_down", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 0}
+{"panel": "ketone_FreeSolv", "case": "second_up", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 3, "loo_target": 1, "loo_other": 2}
+{"panel": "ketone_FreeSolv", "case": "second_down", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 2}
+{"panel": "ketone_FreeSolv", "case": "opposite", "targets": 2, "available_targets": 2, "robust_target": 2, "robust_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0}
+{"panel": "ketone_FreeSolv", "case": "swap", "targets": 2, "available_targets": 2, "robust_target": 2, "robust_other": 1, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0}
+{"panel": "ketone_ESOL", "case": "control", "targets": 0, "available_targets": 0, "robust_target": 0, "robust_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 0, "loo_other": 0}
+{"panel": "ketone_ESOL", "case": "first_up", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 1}
+{"panel": "ketone_ESOL", "case": "first_down", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 2}
+{"panel": "ketone_ESOL", "case": "second_up", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 3}
+{"panel": "ketone_ESOL", "case": "second_down", "targets": 1, "available_targets": 1, "robust_target": 1, "robust_other": 0, "saod_target": 1, "saod_other": 2, "loo_target": 1, "loo_other": 4}
+{"panel": "ketone_ESOL", "case": "opposite", "targets": 2, "available_targets": 2, "robust_target": 2, "robust_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0}
+{"panel": "ketone_ESOL", "case": "swap", "targets": 2, "available_targets": 2, "robust_target": 2, "robust_other": 0, "saod_target": 0, "saod_other": 0, "loo_target": 2, "loo_other": 0}
+PASS

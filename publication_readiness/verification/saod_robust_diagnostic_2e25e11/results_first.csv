@@ -1,0 +1,15 @@
+panel,case,targets,available_targets,robust_target,robust_other,saod_target,saod_other,loo_target,loo_other
+ketone_FreeSolv,control,0,0,0,0,0,0,0,1
+ketone_FreeSolv,first_up,1,1,1,0,1,2,1,0
+ketone_FreeSolv,first_down,1,1,1,0,1,2,1,0
+ketone_FreeSolv,second_up,1,1,1,0,1,3,1,2
+ketone_FreeSolv,second_down,1,1,1,0,1,2,1,2
+ketone_FreeSolv,opposite,2,2,2,0,0,0,2,0
+ketone_FreeSolv,swap,2,2,2,1,0,0,2,0
+ketone_ESOL,control,0,0,0,0,0,0,0,0
+ketone_ESOL,first_up,1,1,1,0,1,2,1,1
+ketone_ESOL,first_down,1,1,1,0,1,2,1,2
+ketone_ESOL,second_up,1,1,1,0,1,2,1,3
+ketone_ESOL,second_down,1,1,1,0,1,2,1,4
+ketone_ESOL,opposite,2,2,2,0,0,0,2,0
+ketone_ESOL,swap,2,2,2,0,0,0,2,0

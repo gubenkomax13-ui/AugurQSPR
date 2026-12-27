@@ -423,3 +423,5 @@ SAOD-TRANSFER-PILOT,completed,Пилот переноса структурных
 SAOD-TRANSFER-VALIDATION,pending,Независимая проверка локализации ошибок и сравнение с действующим SAOD,publication_readiness/verification/saod_transfer_904d48f/REPORT.md
 SAOD-ATTRIBUTION-PILOT,completed,Пилот локализации по нескольким соседям и сравнение SAOD,publication_readiness/verification/saod_attribution_5c368e8/REPORT.md
 SAOD-ATTRIBUTION-CALIBRATION,pending,Калибровка на независимых данных и проверка загрязнения опоры,publication_readiness/verification/saod_attribution_5c368e8/REPORT.md
+SAOD-ROBUST-LOO-DIAGNOSTIC,completed,Диагностика устойчивой регрессии на ранее изученных рядах,publication_readiness/verification/saod_independent_2e25e11/REPORT.md
+SAOD-INDEPENDENT-BENCHMARK,pending,Найти независимые экспериментальные ряды и проверить ошибки и опорные правила,publication_readiness/verification/saod_independent_2e25e11/REPORT.md
